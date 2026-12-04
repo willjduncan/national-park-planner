@@ -1,38 +1,23 @@
 {
-  "name": "national-park-app",
-  "version": "0.1.0",
+  "name": "national-park-planner",
   "private": true,
-  "dependencies": {
-    "@testing-library/jest-dom": "^5.17.0",
-    "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^13.5.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-scripts": "5.0.1",
-    "web-vitals": "^2.1.4"
-  },
+  "type": "module",
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "content": "tsx scripts/build-content.ts",
+    "nps:snapshot": "tsx --env-file-if-exists=.env.local scripts/nps-snapshot.ts",
+    "photos": "tsx scripts/photos.ts",
+    "test": "vitest run",
+    "dev": "npm run content && npm --prefix web run dev",
+    "api": "cd api/src/Api && dotnet build -o bin/output && cd bin/output && func start --port 7071 --no-build",
+    "build": "npm run content && npm --prefix web run build"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "gray-matter": "^4.0.3",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^3.2.7",
+    "zod": "^4.6.7"
   }
 }
