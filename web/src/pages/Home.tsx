@@ -1,0 +1,132 @@
+import { lazy, Suspense, useMemo, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { allStates, places, thumbnailFor, visitedCount } from '../data/content';
+import {
+  filterPlaces,
+  filtersFromParams,
+  filtersToParams,
+  type PlaceFilters,
+  type PlaceSort,
+  type VisitStatus,
+} from '../lib/filterPlaces';
+
+// MapLibre is large; load it separately so park pages don't pay for it.
+const ParkMap = lazy(() => import('../components/ParkMap').then((m) => ({ default: m.ParkMap })));
+
+export function Home() {
+  const [params, setParams] = useSearchParams();
+  const key = params.toString();
+  const filters = useMemo(() => filtersFromParams(new URLSearchParams(key)), [key]);
+  const shown = useMemo(() => filterPlaces(places, filters), [filters]);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const navigate = useNavigate();
+
+  const update = (patch: Partial<PlaceFilters>) =>
+    setParams(filtersToParams({ ...filters, ...patch }), { replace: true });
+
+  return (
+    <div className="explore">
+      <aside className="explore__panel">
+        <div className="explore__intro">
+          <h1>The parks</h1>
+          <p>
+            <strong>{visitedCount}</strong> of {places.length} national parks visited so far, ranked
+            from favorite on down. Pick one from the list or the map.
+          </p>
+        </div>
+
+        <div className="filters">
+          <input
+            type="search"
+            placeholder="Search parks or states"
+            aria-label="Search parks or states"
+            value={filters.query}
+            onChange={(e) => update({ query: e.target.value })}
+          />
+          <div className="segmented" role="group" aria-label="Visit status">
+            {(
+              [
+                ['all', 'All'],
+                ['visited', 'Visited'],
+                ['not-visited', 'Not yet'],
+              ] as [VisitStatus, string][]
+            ).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={filters.status === value}
+                onClick={() => update({ status: value })}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="filters__row">
+            <select aria-label="State" value={filters.state} onChange={(e) => update({ state: e.target.value })}>
+              <option value="">All states</option>
+              {allStates.map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+            <select
+              aria-label="Sort by"
+              value={filters.sort}
+              onChange={(e) => update({ sort: e.target.value as PlaceSort })}
+            >
+              <option value="rank">My ranking</option>
+              <option value="name">Name</option>
+              <option value="established">Oldest first</option>
+              <option value="size">Largest first</option>
+            </select>
+          </div>
+        </div>
+
+        <p className="explore__count" aria-live="polite">
+          {shown.length === places.length ? `${shown.length} parks` : `${shown.length} of ${places.length} parks`}
+        </p>
+
+        <ol className="place-list">
+          {shown.map((p) => (
+            <li key={p.slug}>
+              <Link
+                to={`/places/${p.slug}`}
+                className={`place-row${hovered === p.slug ? ' is-hovered' : ''}`}
+                onMouseEnter={() => setHovered(p.slug)}
+                onMouseLeave={() => setHovered(null)}
+                onFocus={() => setHovered(p.slug)}
+                onBlur={() => setHovered(null)}
+              >
+                {thumbnailFor(p) ? (
+                  <img className="place-row__thumb" src={thumbnailFor(p)} alt="" loading="lazy" />
+                ) : (
+                  <span className="place-row__thumb" />
+                )}
+                <span className="place-row__body">
+                  <span className="place-row__name">{p.name}</span>
+                  <span className="place-row__meta">{p.states.join(', ')}</span>
+                </span>
+                {p.visited ? (
+                  <span className="rank-badge" title="My ranking">#{p.rank}</span>
+                ) : (
+                  <span className="rank-badge rank-badge--todo">Not yet</span>
+                )}
+              </Link>
+            </li>
+          ))}
+        </ol>
+        {shown.length === 0 && <p className="empty">No parks match those filters.</p>}
+      </aside>
+
+      <section className="explore__map" aria-label="Map of parks">
+        <Suspense fallback={<div className="park-map park-map--loading" />}>
+          <ParkMap
+            places={shown}
+            hovered={hovered}
+            onHover={setHovered}
+            onSelect={(slug) => navigate(`/places/${slug}`)}
+          />
+        </Suspense>
+      </section>
+    </div>
+  );
+}
