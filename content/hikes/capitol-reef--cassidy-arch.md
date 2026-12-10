@@ -1,0 +1,9 @@
+---
+name: Cassidy Arch
+place: capitol-reef
+type: day-hike
+miles: 3.4
+gainFt: 660
+completed: [2026]
+photos: []
+---

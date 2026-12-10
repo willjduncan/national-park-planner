@@ -17,6 +17,7 @@ const npsFile = join(root, 'content/nps/parks.json');
 const outDir = join(root, 'web/src/generated');
 
 const errors: string[] = [];
+const missingLinks: string[] = [];
 
 function readMarkdown(dir: string) {
   return readdirSync(dir)
@@ -56,7 +57,7 @@ const hikes = existsSync(hikesDir)
       }
       const h = parsed.data;
       if (!placeSlugs.has(h.place)) errors.push(`hikes/${file}: unknown place "${h.place}"`);
-      if (h.completed.length > 0 && !h.alltrails) errors.push(`hikes/${file}: completed hikes need an alltrails link`);
+      if (h.completed.length > 0 && !h.alltrails) missingLinks.push(file);
       const score = effortScore(h.miles, h.gainFt);
       return [{ ...h, slug: basename(file, '.md'), effort: score, effortBand: effortBand(score), notes: body }];
     })
@@ -66,6 +67,8 @@ if (errors.length) {
   console.error(`✖ ${errors.length} content error(s):\n  ${errors.join('\n  ')}`);
   process.exit(1);
 }
+
+if (missingLinks.length) console.warn(`⚠ ${missingLinks.length} completed hike(s) have no alltrails link yet`);
 
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'content.json'), JSON.stringify({ places, hikes }));

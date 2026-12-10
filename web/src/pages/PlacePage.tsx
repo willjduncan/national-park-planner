@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { ConditionsPanel } from '../components/ConditionsPanel';
+import { EffortBadge } from '../components/EffortBadge';
 import { getPlace, hikesAt, photosFor, places, visitedCount } from '../data/content';
 import { NotFound } from './NotFound';
 
@@ -18,7 +19,7 @@ export function PlacePage() {
   const nps = place.nps;
   const [hero, ...gallery] = photosFor(place);
   const mine = place.photos.length > 0;
-  const hikes = hikesAt(place.slug);
+  const hikes = [...hikesAt(place.slug)].sort((a, b) => (b.effort ?? -1) - (a.effort ?? -1));
 
   // Previous and next by my ranking, so visited parks can be browsed in order.
   const ranked = places.filter((p) => p.rank !== undefined).sort((a, b) => a.rank! - b.rank! || a.name.localeCompare(b.name));
@@ -97,11 +98,11 @@ export function PlacePage() {
                 <ul className="hike-list">
                   {hikes.map((h) => (
                     <li key={h.slug}>
-                      <strong>{h.name}</strong> · {h.miles} mi
+                      <Link to={`/hikes/${h.slug}`}><strong>{h.name}</strong></Link> · {h.miles} mi
                       {h.gainFt !== undefined && ` · ${number.format(h.gainFt)} ft gain`}
-                      {h.effortBand && <span className={`effort effort--${h.effortBand.replace(' ', '-').toLowerCase()}`}>{h.effortBand}</span>}
+                      <EffortBadge band={h.effortBand} score={h.effort} />
                       {h.alltrails && (
-                        <a href={h.alltrails} target="_blank" rel="noreferrer">AllTrails ↗</a>
+                        <a className="external" href={h.alltrails} target="_blank" rel="noreferrer">AllTrails ↗</a>
                       )}
                     </li>
                   ))}

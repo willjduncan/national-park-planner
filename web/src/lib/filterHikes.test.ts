@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest';
+import type { Hike } from '../data/content';
+import {
+  defaultHikeFilters,
+  filterHikes,
+  hikeFiltersFromParams,
+  hikeFiltersToParams,
+} from './filterHikes';
+
+const hike = (slug: string, over: Partial<Hike>): Hike => ({
+  slug,
+  name: slug,
+  place: 'zion',
+  type: 'day-hike',
+  miles: 1,
+  completed: [],
+  photos: [],
+  effort: null,
+  effortBand: null,
+  notes: '',
+  ...over,
+});
+
+const hikes = [
+  hike('angels', { name: 'Angels Landing', miles: 5.4, gainFt: 1488, effort: 127, effortBand: 'Hard', bestSeason: ['spring', 'fall'] }),
+  hike('parus', { name: "Pa'rus Trail", miles: 3.4, gainFt: 100, effort: 26, effortBand: 'Easy' }),
+  hike('sky', { name: 'Sky Pond', place: 'rocky-mountain', miles: 9.4, gainFt: 1750, effort: 181, effortBand: 'Very hard', bestSeason: ['summer'] }),
+];
+
+describe('filterHikes', () => {
+  it('sorts by effort, hardest first, by default', () => {
+    expect(filterHikes(hikes, defaultHikeFilters).map((h) => h.slug)).toEqual(['sky', 'angels', 'parus']);
+  });
+
+  it('searches hike and park names', () => {
+    const names = { 'rocky-mountain': 'Rocky Mountain', zion: 'Zion' } as Record<string, string>;
+    const f = { ...defaultHikeFilters, query: 'rocky' };
+    expect(filterHikes(hikes, f, (s) => names[s]).map((h) => h.slug)).toEqual(['sky']);
+  });
+
+  it('keeps hikes with no season when filtering by season', () => {
+    const f = { ...defaultHikeFilters, season: 'summer' as const };
+    expect(filterHikes(hikes, f).map((h) => h.slug)).toEqual(['sky', 'parus']);
+  });
+
+  it('filters by effort band and park', () => {
+    expect(filterHikes(hikes, { ...defaultHikeFilters, effort: 'Hard' }).map((h) => h.slug)).toEqual(['angels']);
+    expect(filterHikes(hikes, { ...defaultHikeFilters, place: 'zion' })).toHaveLength(2);
+  });
+});
+
+describe('hike filter URL params', () => {
+  it('round-trips and omits defaults', () => {
+    const f = { ...defaultHikeFilters, place: 'zion', sort: 'miles' as const };
+    const params = hikeFiltersToParams(f);
+    expect(params.toString()).toBe('park=zion&sort=miles');
+    expect(hikeFiltersFromParams(params)).toEqual(f);
+  });
+
+  it('ignores an unknown sort', () => {
+    expect(hikeFiltersFromParams(new URLSearchParams('sort=bogus')).sort).toBe('effort');
+  });
+});

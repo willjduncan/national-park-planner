@@ -1,28 +1,113 @@
-import { Link } from 'react-router-dom';
-import { getPlace, hikes } from '../data/content';
+import { useMemo } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { EffortBadge } from '../components/EffortBadge';
+import { getPlace, hikes, type EffortBand } from '../data/content';
+import {
+  filterHikes,
+  hikeFiltersFromParams,
+  hikeFiltersToParams,
+  type HikeFilters,
+  type HikeSort,
+  type Season,
+} from '../lib/filterHikes';
+
+const number = new Intl.NumberFormat('en-US');
+const placeName = (slug: string) => getPlace(slug)?.name ?? slug;
+const hikePlaces = [...new Set(hikes.map((h) => h.place))].sort((a, b) => placeName(a).localeCompare(placeName(b)));
+const bands: EffortBand[] = ['Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
+const seasons: Season[] = ['spring', 'summer', 'fall', 'winter'];
 
 export function HikesPage() {
+  const [params, setParams] = useSearchParams();
+  const key = params.toString();
+  const filters = useMemo(() => hikeFiltersFromParams(new URLSearchParams(key)), [key]);
+  const shown = useMemo(() => filterHikes(hikes, filters, placeName), [filters]);
+  const update = (patch: Partial<HikeFilters>) =>
+    setParams(hikeFiltersToParams({ ...filters, ...patch }), { replace: true });
+
+  const totalMiles = hikes.filter((h) => h.completed.length).reduce((sum, h) => sum + h.miles, 0);
+
   return (
-    <div className="page">
+    <div className="page page--wide">
       <h1>Hikes</h1>
-      {hikes.length === 0 ? (
-        <div className="empty-state">
-          <p>
-            Every hike will live here, sortable by effort, miles, elevation gain, permits and season.
-          </p>
-          <p className="muted">No hikes have been logged yet. Add files to content/hikes to fill this page.</p>
-        </div>
-      ) : (
-        <ul className="hike-list">
-          {hikes.map((h) => (
-            <li key={h.slug}>
-              <strong>{h.name}</strong> ·{' '}
-              <Link to={`/places/${h.place}`}>{getPlace(h.place)?.name ?? h.place}</Link> · {h.miles} mi
-              {h.effortBand && <span className={`effort effort--${h.effortBand.replace(' ', '-').toLowerCase()}`}>{h.effortBand}</span>}
-            </li>
+      <p className="muted">
+        {hikes.length} hikes across {hikePlaces.length} parks, about {number.format(Math.round(totalMiles))} miles
+        on foot. Effort is √(elevation gain × 2 × miles), the formula Shenandoah uses for its trail ratings.
+      </p>
+
+      <div className="filters filters--inline">
+        <input
+          type="search"
+          placeholder="Search hikes or parks"
+          aria-label="Search hikes or parks"
+          value={filters.query}
+          onChange={(e) => update({ query: e.target.value })}
+        />
+        <select aria-label="Park" value={filters.place} onChange={(e) => update({ place: e.target.value })}>
+          <option value="">All parks</option>
+          {hikePlaces.map((s) => (
+            <option key={s} value={s}>{placeName(s)}</option>
           ))}
-        </ul>
-      )}
+        </select>
+        <select
+          aria-label="Effort"
+          value={filters.effort}
+          onChange={(e) => update({ effort: e.target.value as EffortBand | '' })}
+        >
+          <option value="">Any effort</option>
+          {bands.map((b) => <option key={b}>{b}</option>)}
+        </select>
+        <select
+          aria-label="Season"
+          value={filters.season}
+          onChange={(e) => update({ season: e.target.value as Season | '' })}
+        >
+          <option value="">Any season</option>
+          {seasons.map((s) => <option key={s} value={s}>Good in {s}</option>)}
+        </select>
+        <select aria-label="Sort by" value={filters.sort} onChange={(e) => update({ sort: e.target.value as HikeSort })}>
+          <option value="effort">Hardest first</option>
+          <option value="miles">Longest first</option>
+          <option value="gain">Most climbing first</option>
+          <option value="rating">My rating</option>
+          <option value="name">Name</option>
+        </select>
+      </div>
+
+      <p className="explore__count" aria-live="polite">
+        {shown.length === hikes.length ? `${shown.length} hikes` : `${shown.length} of ${hikes.length} hikes`}
+      </p>
+
+      <div className="table-wrap">
+        <table className="hike-table">
+          <thead>
+            <tr>
+              <th>Hike</th>
+              <th>Park</th>
+              <th className="num">Miles</th>
+              <th className="num">Gain (ft)</th>
+              <th>Effort</th>
+              <th>Done</th>
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((h) => (
+              <tr key={h.slug}>
+                <td>
+                  <Link to={`/hikes/${h.slug}`} className="hike-table__name">{h.name}</Link>
+                  {h.permit && <span className="tag">Permit</span>}
+                </td>
+                <td><Link to={`/places/${h.place}`}>{placeName(h.place)}</Link></td>
+                <td className="num">{h.miles}</td>
+                <td className="num">{h.gainFt === undefined ? '–' : number.format(h.gainFt)}</td>
+                <td><EffortBadge band={h.effortBand} score={h.effort} /></td>
+                <td>{h.completed.join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {shown.length === 0 && <p className="empty">No hikes match those filters.</p>}
     </div>
   );
 }
