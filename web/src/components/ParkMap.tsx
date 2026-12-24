@@ -4,7 +4,6 @@ import {
   NavigationControl,
   Popup,
   type GeoJSONSource,
-  type LngLatBoundsLike,
   setWorkerUrl,
   type MapLayerMouseEvent,
 } from 'maplibre-gl';
@@ -15,44 +14,41 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { useEffect, useRef, useState } from 'react';
 import type { Place } from '../data/content';
+import type { Country } from '../lib/profile';
 
 setWorkerUrl(workerUrl);
 
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
 
-const regions: { label: string; bounds: LngLatBoundsLike }[] = [
-  { label: 'Lower 48', bounds: [[-125, 24], [-66.5, 49.5]] },
-  { label: 'Alaska', bounds: [[-168, 56], [-138, 69.5]] },
-  { label: 'Hawaiʻi', bounds: [[-160.5, 18.7], [-154.6, 22.4]] },
-  { label: 'Am. Samoa', bounds: [[-171, -14.6], [-169.3, -14]] },
-  { label: 'Virgin Is.', bounds: [[-65.1, 18.2], [-64.6, 18.45]] },
-];
-
 function toGeoJson(places: Place[]): FeatureCollection<Point> {
   return {
     type: 'FeatureCollection',
     features: places
-      .filter((p) => p.nps)
+      .filter((p) => p.details)
       .map((p) => ({
         type: 'Feature',
-        geometry: { type: 'Point', coordinates: [p.nps!.longitude, p.nps!.latitude] },
+        geometry: { type: 'Point', coordinates: [p.details!.location.lng, p.details!.location.lat] },
         properties: { slug: p.slug, name: p.name, visited: p.visited, rank: p.rank ?? null },
       })),
   };
 }
 
 interface Props {
+  /** Shortcut buttons. The map opens on the first. */
+  views: Country['mapViews'];
   places: Place[];
   hovered: string | null;
   onHover: (slug: string | null) => void;
   onSelect: (slug: string) => void;
 }
 
-export function ParkMap({ places, hovered, onHover, onSelect }: Props) {
+export function ParkMap({ views, places, hovered, onHover, onSelect }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
   const [loaded, setLoaded] = useState(false);
   const lastHovered = useRef<string | null>(null);
+
+  const initialBounds = useRef(views[0].bounds);
 
   // Keep the latest callbacks without recreating the map.
   const handlers = useRef({ onHover, onSelect });
@@ -64,7 +60,7 @@ export function ParkMap({ places, hovered, onHover, onSelect }: Props) {
     const m = new MapLibreMap({
       container: container.current!,
       style: STYLE_URL,
-      bounds: regions[0].bounds,
+      bounds: initialBounds.current,
       fitBoundsOptions: { padding: 24 },
       attributionControl: { compact: true },
     });
@@ -150,7 +146,7 @@ export function ParkMap({ places, hovered, onHover, onSelect }: Props) {
     <div className="park-map">
       <div ref={container} className="park-map__canvas" />
       <div className="park-map__regions" role="group" aria-label="Jump to region">
-        {regions.map((r) => (
+        {views.map((r) => (
           <button key={r.label} type="button" onClick={() => map.current?.fitBounds(r.bounds, { padding: 24 })}>
             {r.label}
           </button>

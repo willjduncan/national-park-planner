@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { allRegions, places, thumbnailFor, visitedCount } from '../data/content';
+import { allRegions, getCountry, places, thumbnailFor, visitedCount } from '../data/content';
 import {
   filterPlaces,
   filtersFromParams,
@@ -120,6 +120,7 @@ export function Home() {
       <section className="explore__map" aria-label="Map of parks">
         <Suspense fallback={<div className="park-map park-map--loading" />}>
           <ParkMap
+            views={getCountry('US').mapViews}
             places={shown}
             hovered={hovered}
             onHover={setHovered}

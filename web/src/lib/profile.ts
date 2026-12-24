@@ -1,30 +1,30 @@
 import { effortBand, effortScore, type EffortBand } from './effort';
 
-export interface NpsImage {
-  url: string;
-  altText: string;
-  title: string;
-  credit: string;
+export interface Country {
+  code: string;
+  name: string;
+  /** What its regions are called, such as "States". */
+  regionLabel: string;
+  units: 'imperial' | 'metric';
+  regions: string[];
+  /** Map shortcuts as [southwest, northeast]. The first is the starting view. */
+  mapViews: { label: string; bounds: [[lng: number, lat: number], [lng: number, lat: number]] }[];
 }
 
-export interface NpsFee {
-  title: string;
-  cost: string;
-  description: string;
-}
-
-export interface NpsPark {
-  parkCode: string;
-  fullName: string;
-  description: string;
-  latitude: number;
-  longitude: number;
-  url: string;
-  directionsUrl: string;
-  weatherInfo: string;
-  states: string;
-  entranceFees: NpsFee[];
-  images: NpsImage[];
+/**
+ * What an outside source, such as the NPS, says about a place. Each source has an
+ * adapter in scripts/lib that converts its data to this. Only the location is certain.
+ */
+export interface PlaceDetails {
+  /** Short name of the source, shown in links to it. */
+  source: string;
+  location: { lat: number; lng: number };
+  description?: string;
+  weatherInfo?: string;
+  officialUrl?: string;
+  directionsUrl?: string;
+  fees: { title: string; usd: number }[];
+  images: { url: string; alt: string; title: string; credit: string }[];
 }
 
 /** Shared facts about a place, the same for everyone. */
@@ -33,13 +33,13 @@ export interface CatalogPlace {
   slug: string;
   type: string;
   npsCode?: string;
-  country: 'US' | 'NZ';
-  /** States or territories in the US; the local equivalent elsewhere. */
+  /** A code from content/countries.json. */
+  country: string;
   regions: string[];
   established?: number;
   acres?: number;
   visitors2024M?: number;
-  nps: NpsPark | null;
+  details: PlaceDetails | null;
 }
 
 /** Shared facts about a trail. Miles and gain are the listed route. */

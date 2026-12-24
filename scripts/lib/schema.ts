@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import countriesFile from '../../content/countries.json';
 
 export const placeTypes = [
   'national-park',
@@ -10,8 +11,22 @@ export const placeTypes = [
   'international',
 ] as const;
 
-/** ISO country codes for the countries we have parks in. */
-export const countries = ['US', 'NZ'] as const;
+const lngLat = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]);
+
+export const CountrySchema = z.strictObject({
+  /** ISO 3166 code. */
+  code: z.string().regex(/^[A-Z]{2}$/),
+  name: z.string().min(1),
+  /** What its regions are called, such as "States". */
+  regionLabel: z.string().min(1),
+  units: z.enum(['imperial', 'metric']),
+  regions: z.array(z.string().min(1)).min(1),
+  /** Map shortcuts as [southwest, northeast]. The first is the starting view. */
+  mapViews: z.array(z.strictObject({ label: z.string().min(1), bounds: z.tuple([lngLat, lngLat]) })).min(1),
+});
+
+/** Every country we support, with its regions. Add one in content/countries.json. */
+export const countries = z.array(CountrySchema).parse(countriesFile);
 
 export const trailTypes = ['day-hike', 'overnight', 'multi-day', 'scramble', 'summit'] as const;
 
@@ -29,12 +44,18 @@ export const PlaceSchema = z
     slug,
     type: z.enum(placeTypes),
     npsCode: z.string().regex(/^[a-z]{4}$/).optional(),
-    country: z.enum(countries),
-    /** States or territories in the US; the local equivalent elsewhere. */
+    country: z.enum(countries.map((c) => c.code)),
+    /** From that country's list in content/countries.json. */
     regions: z.array(z.string().min(1)).min(1),
     established: z.number().int().optional(),
     acres: z.number().positive().optional(),
     visitors2024M: z.number().nonnegative().optional(),
+  })
+  .superRefine((p, ctx) => {
+    const known = countries.find((c) => c.code === p.country)?.regions ?? [];
+    for (const r of p.regions) {
+      if (!known.includes(r)) ctx.addIssue({ code: 'custom', path: ['regions'], message: `"${r}" is not a region of ${p.country}` });
+    }
   })
   .refine((p) => p.country === 'US' || p.slug.startsWith(`${p.country.toLowerCase()}-`), {
     path: ['slug'],
