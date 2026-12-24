@@ -97,10 +97,14 @@ select {
 .site-nav { display: flex; align-items: center; gap: 0.25rem; }
 .country-switch {
   margin-right: 0.5rem;
-  padding: 0.35rem 0.6rem;
+  padding: 0.35rem 2.2rem 0.35rem 1rem;
   border: 1px solid rgb(255 255 255 / 0.25);
   border-radius: 999px;
-  background: transparent;
+  /* Our own arrow: the browser's sits too close to a rounded edge. */
+  appearance: none;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23f6f3ec' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E")
+    no-repeat right 0.95rem center / 0.7rem;
   color: #f6f3ec;
 }
 .country-switch option { color: var(--ink); }
