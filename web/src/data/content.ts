@@ -58,6 +58,8 @@ export interface Hike {
   permit?: string;
   bestSeason?: ('winter' | 'spring' | 'summer' | 'fall')[];
   alltrails?: string;
+  guide?: string;
+  partial: boolean;
   completed: number[];
   myRating?: number;
   photos: string[];
@@ -123,6 +125,12 @@ export function photosFor(place: Place): Photo[] {
     caption: img.title,
     credit: img.credit || 'NPS',
   }));
+}
+
+/** The photos picked for one hike. Ids refer to its place's photos. */
+export function photosForHike(hike: Hike): Photo[] {
+  const place = getPlace(hike.place);
+  return place ? hike.photos.map((id) => ({ ...myPhoto(place, id), alt: hike.name })) : [];
 }
 
 /** A small image for list rows. */

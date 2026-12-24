@@ -1,7 +1,7 @@
 # Hike review: what did you actually do?
 
-> **Done:** 87 ticked national-park hikes are files in `content/hikes/`, including the July 2021 leg and the 2025 Hawaiʻi / Samoa hikes.
-> Not turned into hikes yet: places outside the national parks, tours/drives/rides, and the Lamar River Trail (needs a distance).
+> **Done:** 88 ticked national-park hikes are files in `content/hikes/`, including the July 2021 leg and the 2025 Hawaiʻi / Samoa hikes.
+> Not turned into hikes yet: places outside the national parks and tours/drives/rides.
 
 These hikes come from your 2021 and 2026 trip plans. Tick each one you did (`[x]`) and fix anything wrong. You can add notes after the dash, such as a 1–5 rating, how long it took, or "brutal in the heat". Delete anything you didn't do. I'll turn the ticked ones into hike files, look up each AllTrails link, and fill in the elevation gain where it's missing.
 

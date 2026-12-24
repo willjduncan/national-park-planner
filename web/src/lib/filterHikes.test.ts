@@ -13,6 +13,7 @@ const hike = (slug: string, over: Partial<Hike>): Hike => ({
   place: 'zion',
   type: 'day-hike',
   miles: 1,
+  partial: false,
   completed: [],
   photos: [],
   effort: null,

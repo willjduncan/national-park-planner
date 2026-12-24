@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { EffortBadge } from '../components/EffortBadge';
+import { PartialBadge } from '../components/PartialBadge';
 import { getPlace, hikes, type EffortBand } from '../data/content';
 import {
   filterHikes,
@@ -25,14 +26,15 @@ export function HikesPage() {
   const update = (patch: Partial<HikeFilters>) =>
     setParams(hikeFiltersToParams({ ...filters, ...patch }), { replace: true });
 
-  const totalMiles = hikes.filter((h) => h.completed.length).reduce((sum, h) => sum + h.miles, 0);
+  const partialCount = hikes.filter((h) => h.partial).length;
+  const totalMiles = hikes.filter((h) => h.completed.length && !h.partial).reduce((sum, h) => sum + h.miles, 0);
 
   return (
     <div className="page page--wide">
       <h1>Hikes</h1>
       <p className="muted">
         {hikes.length} hikes across {hikePlaces.length} parks, about {number.format(Math.round(totalMiles))} miles
-        on foot. Effort is √(elevation gain × 2 × miles), the formula Shenandoah uses for its trail ratings.
+        on foot{partialCount > 0 && <>, plus {partialCount} I only partly finished<PartialBadge /></>}. Effort is √(elevation gain × 2 × miles), the formula Shenandoah uses for its trail ratings.
       </p>
 
       <div className="filters filters--inline">
@@ -95,6 +97,7 @@ export function HikesPage() {
               <tr key={h.slug}>
                 <td>
                   <Link to={`/hikes/${h.slug}`} className="hike-table__name">{h.name}</Link>
+                  {h.partial && <PartialBadge />}
                   {h.permit && <span className="tag">Permit</span>}
                 </td>
                 <td><Link to={`/places/${h.place}`}>{placeName(h.place)}</Link></td>

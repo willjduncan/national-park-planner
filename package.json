@@ -6,6 +6,8 @@
     "content": "tsx scripts/build-content.ts",
     "nps:snapshot": "tsx --env-file-if-exists=.env.local scripts/nps-snapshot.ts",
     "photos": "tsx scripts/photos.ts",
+    "photos:add": "tsx scripts/photos-add.ts",
+    "hike:new": "tsx scripts/hike-new.ts",
     "test": "vitest run",
     "dev": "npm run content && npm --prefix web run dev",
     "api": "cd api/src/Api && dotnet build -o bin/output && cd bin/output && func start --port 7071 --no-build",

@@ -3,7 +3,8 @@ name: Trail of 100 Giants
 place: sequoia
 type: day-hike
 miles: 1.4
-gainFt: 100
+gainFt: 91
+alltrails: https://www.alltrails.com/trail/us/california/trail-of-100-giants
 completed: [2021]
 photos: []
 ---

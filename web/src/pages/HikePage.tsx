@@ -1,6 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { EffortBadge } from '../components/EffortBadge';
-import { getPlace, hikes, hikesAt, thumbnailFor } from '../data/content';
+import { PartialBadge } from '../components/PartialBadge';
+import { PhotoGrid } from '../components/PhotoGrid';
+import { getPlace, hikes, hikesAt, photosForHike, thumbnailFor } from '../data/content';
 import { NotFound } from './NotFound';
 
 const number = new Intl.NumberFormat('en-US');
@@ -27,7 +29,7 @@ export function HikePage() {
     ...(hike.estHours ? [['Time', `about ${hike.estHours} hours`] as [string, string]] : []),
     ...(hike.bestSeason ? [['Best season', hike.bestSeason.join(', ')] as [string, string]] : []),
     ...(hike.permit ? [['Permit', hike.permit] as [string, string]] : []),
-    ...(hike.completed.length ? [['I did it', hike.completed.join(', ')] as [string, string]] : []),
+    ...(hike.completed.length ? [[hike.partial ? 'I tried it' : 'I did it', hike.completed.join(', ')] as [string, string]] : []),
     ...(hike.myRating ? [['My rating', '★'.repeat(hike.myRating) + '☆'.repeat(5 - hike.myRating)] as [string, string]] : []),
   ];
 
@@ -37,6 +39,11 @@ export function HikePage() {
     <article className="page hike-page">
       <Link to="/hikes" className="back-link back-link--dark">← All hikes</Link>
       <h1>{hike.name}</h1>
+      {hike.partial && (
+        <p className="hike-page__partial">
+          <PartialBadge label /> <span className="muted">Treat the distance and gain as approximate.</span>
+        </p>
+      )}
       {place && (
         <Link to={`/places/${place.slug}`} className="hike-page__place">
           {thumb && <img src={thumb} alt="" />}
@@ -53,9 +60,11 @@ export function HikePage() {
         ))}
       </dl>
 
-      {hike.alltrails && (
+      {(hike.alltrails || hike.guide) && (
         <p>
-          <a className="button" href={hike.alltrails} target="_blank" rel="noreferrer">View on AllTrails ↗</a>
+          <a className="button" href={hike.alltrails ?? hike.guide} target="_blank" rel="noreferrer">
+            {hike.alltrails ? 'View on AllTrails' : 'Read the trail guide'} ↗
+          </a>
         </p>
       )}
 
@@ -68,13 +77,15 @@ export function HikePage() {
         )}
       </section>
 
+      <PhotoGrid title="My photos" photos={photosForHike(hike)} />
+
       {others.length > 0 && (
         <section>
           <h2>More in {place?.name}</h2>
           <ul className="hike-list">
             {others.map((h) => (
               <li key={h.slug}>
-                <Link to={`/hikes/${h.slug}`}>{h.name}</Link> · {h.miles} mi{' '}
+                <Link to={`/hikes/${h.slug}`}>{h.name}</Link> {h.partial && <PartialBadge />} · {h.miles} mi{' '}
                 <EffortBadge band={h.effortBand} score={h.effort} />
               </li>
             ))}

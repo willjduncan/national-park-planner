@@ -1,6 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { ConditionsPanel } from '../components/ConditionsPanel';
 import { EffortBadge } from '../components/EffortBadge';
+import { PartialBadge } from '../components/PartialBadge';
+import { PhotoGrid } from '../components/PhotoGrid';
 import { getPlace, hikesAt, photosFor, places, visitedCount } from '../data/content';
 import { NotFound } from './NotFound';
 
@@ -98,7 +100,8 @@ export function PlacePage() {
                 <ul className="hike-list">
                   {hikes.map((h) => (
                     <li key={h.slug}>
-                      <Link to={`/hikes/${h.slug}`}><strong>{h.name}</strong></Link> · {h.miles} mi
+                      <Link to={`/hikes/${h.slug}`}><strong>{h.name}</strong></Link>
+                      {h.partial && <PartialBadge />} · {h.miles} mi
                       {h.gainFt !== undefined && ` · ${number.format(h.gainFt)} ft gain`}
                       <EffortBadge band={h.effortBand} score={h.effort} />
                       {h.alltrails && (
@@ -150,23 +153,7 @@ export function PlacePage() {
           )}
         </div>
 
-        {gallery.length > 0 && (
-          <section className="gallery">
-            <h2>{mine ? 'My photos' : 'Photos'}</h2>
-            <div className="gallery__grid">
-              {gallery.map((img) => (
-                <figure key={img.src}>
-                  <a href={img.srcSet ? img.src.replace(/-1024\.webp$/, '-1600.webp') : img.src} target="_blank" rel="noreferrer">
-                    <img src={img.src} srcSet={img.srcSet} sizes="(max-width: 860px) 100vw, 360px" alt={img.alt} loading="lazy" />
-                  </a>
-                  {(img.caption || img.credit) && (
-                    <figcaption>{img.caption}{img.credit && <small> · {img.credit}</small>}</figcaption>
-                  )}
-                </figure>
-              ))}
-            </div>
-          </section>
-        )}
+        <PhotoGrid title={mine ? 'My photos' : 'Photos'} photos={gallery} />
 
         {(prev || next) && (
           <nav className="pager" aria-label="Browse by ranking">

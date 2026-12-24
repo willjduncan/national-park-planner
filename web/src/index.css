@@ -559,6 +559,17 @@ select {
 .hike-table .effort { margin-left: 0; }
 .hike-table__name { font-weight: 600; text-decoration: none; }
 
+.partial {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.35rem;
+  vertical-align: -0.1em;
+  font-weight: 600;
+  color: var(--canyon);
+}
+.hike-page__partial .partial { margin-left: 0; }
+
 .tag {
   margin-left: 0.5rem;
   font-size: 0.7rem;
