@@ -1,5 +1,5 @@
 {
-  "handle": "will",
+  "handle": "willduncan",
   "displayName": "Will",
   "visits": [
     {
@@ -642,19 +642,27 @@
     {
       "place": "nz-fiordland",
       "rank": 1,
-      "years": [],
+      "years": [
+        2025,
+        2026
+      ],
       "photos": []
     },
     {
       "place": "nz-mount-aspiring",
       "rank": 2,
-      "years": [],
+      "years": [
+        2025,
+        2026
+      ],
       "photos": []
     },
     {
       "place": "nz-aoraki-mount-cook",
       "rank": 3,
-      "years": [],
+      "years": [
+        2026
+      ],
       "photos": []
     },
     {
@@ -680,55 +688,75 @@
     {
       "place": "nz-nelson-lakes",
       "rank": 5,
-      "years": [],
+      "years": [
+        2026
+      ],
       "photos": []
     },
     {
       "place": "nz-abel-tasman",
       "rank": 6,
-      "years": [],
+      "years": [
+        2025
+      ],
       "photos": []
     },
     {
       "place": "nz-kahurangi",
       "rank": 7,
-      "years": [],
+      "years": [
+        2025
+      ],
       "photos": []
     },
     {
       "place": "nz-te-papa-kura-o-taranaki",
       "rank": 8,
-      "years": [],
+      "years": [
+        2026
+      ],
       "photos": []
     },
     {
       "place": "nz-arthurs-pass",
       "rank": 9,
-      "years": [],
+      "years": [
+        2025,
+        2026
+      ],
       "photos": []
     },
     {
       "place": "nz-westland-tai-poutini",
       "rank": 10,
-      "years": [],
+      "years": [
+        2025
+      ],
       "photos": []
     },
     {
       "place": "nz-rakiura",
       "rank": 11,
-      "years": [],
+      "years": [
+        2025
+      ],
       "photos": []
     },
     {
       "place": "nz-whanganui",
       "rank": 12,
-      "years": [],
+      "years": [
+        2025
+      ],
+      "notes": "I paddled the Whanganui River by canoe over four days in October 2025.",
       "photos": []
     },
     {
       "place": "nz-paparoa",
       "rank": 13,
-      "years": [],
+      "years": [
+        2026
+      ],
       "photos": []
     }
   ],
@@ -1177,6 +1205,129 @@
       "photos": []
     },
     {
+      "trail": "nz-abel-tasman--abel-tasman-coast-track",
+      "years": [
+        2025
+      ],
+      "photos": []
+    },
+    {
+      "trail": "nz-aoraki-mount-cook--mueller-hut-route",
+      "years": [
+        2026
+      ],
+      "photos": []
+    },
+    {
+      "trail": "nz-fiordland--hump-ridge-track",
+      "years": [
+        2025
+      ],
+      "photos": []
+    },
+    {
+      "trail": "nz-fiordland--kepler-track",
+      "years": [
+        2025
+      ],
+      "photos": []
+    },
+    {
+      "trail": "nz-fiordland--milford-track",
+      "years": [
+        2025
+      ],
+      "photos": []
+    },
+    {
+      "trail": "nz-kahurangi--heaphy-track",
+      "years": [
+        2025
+      ],
+      "photos": []
+    },
+    {
+      "trail": "nz-mount-aspiring--blue-pools-track",
+      "years": [
+        2026
+      ],
+      "photos": []
+    },
+    {
+      "trail": "nz-mount-aspiring--cascade-saddle-track",
+      "years": [
+        2026
+      ],
+      "notes": "Went on from Dart Hut out through the Rees Valley, because a landslide had closed the way down the Dart.",
+      "photos": []
+    },
+    {
+      "trail": "nz-mount-aspiring--crucible-lake",
+      "years": [
+        2026
+      ],
+      "photos": []
+    },
+    {
+      "trail": "nz-mount-aspiring--gillespie-pass-circuit",
+      "years": [
+        2026
+      ],
+      "photos": []
+    },
+    {
+      "trail": "nz-mount-aspiring--rees-valley-to-dart-hut",
+      "years": [
+        2026
+      ],
+      "miles": 17.4,
+      "notes": "Walked in the other direction, from Dart Hut out to the road, after crossing Cascade Saddle.",
+      "photos": []
+    },
+    {
+      "trail": "nz-mount-aspiring--rob-roy-glacier-track",
+      "years": [
+        2026
+      ],
+      "photos": []
+    },
+    {
+      "trail": "nz-mount-aspiring--routeburn-track",
+      "years": [
+        2025
+      ],
+      "photos": []
+    },
+    {
+      "trail": "nz-nelson-lakes--travers-sabine-circuit",
+      "years": [
+        2026
+      ],
+      "photos": []
+    },
+    {
+      "trail": "nz-paparoa--paparoa-track",
+      "years": [
+        2026
+      ],
+      "photos": []
+    },
+    {
+      "trail": "nz-rakiura--rakiura-track",
+      "years": [
+        2025
+      ],
+      "photos": []
+    },
+    {
+      "trail": "nz-te-papa-kura-o-taranaki--taranaki-maunga-summit-track",
+      "years": [
+        2026
+      ],
+      "notes": "Stayed at Holly Hut on the same trip.",
+      "photos": []
+    },
+    {
       "trail": "nz-tongariro--tongariro-northern-circuit",
       "years": [
         2025
@@ -1194,6 +1345,13 @@
         "img-6795",
         "img-6800"
       ]
+    },
+    {
+      "trail": "nz-westland-tai-poutini--fox-glacier-south-side-walkway",
+      "years": [
+        2025
+      ],
+      "photos": []
     },
     {
       "trail": "redwood--boy-scout-tree",
