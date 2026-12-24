@@ -10,30 +10,31 @@ export const placeTypes = [
   'international',
 ] as const;
 
-export const hikeTypes = ['day-hike', 'overnight', 'multi-day', 'scramble', 'summit'] as const;
+export const trailTypes = ['day-hike', 'overnight', 'multi-day', 'scramble', 'summit'] as const;
 
 const year = z.number().int().min(1990).max(2100);
+const slug = z.string().regex(/^[a-z0-9-]+$/);
 
-export const PlaceSchema = z.object({
+/*
+ * Shared facts, the same for everyone. Strict, so personal fields such as `rank`
+ * can't creep back into these files.
+ */
+
+export const PlaceSchema = z.strictObject({
   name: z.string().min(1),
-  slug: z.string().regex(/^[a-z0-9-]+$/),
+  slug,
   type: z.enum(placeTypes),
   npsCode: z.string().regex(/^[a-z]{4}$/).optional(),
   states: z.array(z.string()).min(1),
   established: z.number().int().optional(),
   acres: z.number().positive().optional(),
   visitors2024M: z.number().nonnegative().optional(),
-  visited: z.boolean(),
-  rank: z.number().int().positive().optional(),
-  yearsVisited: z.array(year).default([]),
-  hikingRank: z.number().int().positive().nullable().optional(),
-  photos: z.array(z.string()).default([]),
 });
 
-export const HikeSchema = z.object({
+export const TrailSchema = z.strictObject({
   name: z.string().min(1),
-  place: z.string().regex(/^[a-z0-9-]+$/),
-  type: z.enum(hikeTypes),
+  place: slug,
+  type: z.enum(trailTypes),
   miles: z.number().positive(),
   gainFt: z.number().nonnegative().optional(),
   estHours: z.number().positive().optional(),
@@ -42,12 +43,41 @@ export const HikeSchema = z.object({
   alltrails: z.url().optional(),
   /** A write-up elsewhere, for routes AllTrails doesn't list. */
   guide: z.url().optional(),
-  /** I started this route but didn't finish it. */
-  partial: z.boolean().default(false),
-  completed: z.array(year).default([]),
-  myRating: z.number().int().min(1).max(5).optional(),
-  photos: z.array(z.string()).default([]),
 });
 
-export type PlaceFrontmatter = z.infer<typeof PlaceSchema>;
-export type HikeFrontmatter = z.infer<typeof HikeSchema>;
+/* One person's history. Today that is content/owner.json; later, records in storage. */
+
+export const VisitSchema = z.strictObject({
+  place: slug,
+  rank: z.number().int().positive(),
+  years: z.array(year),
+  hikingRank: z.number().int().positive().optional(),
+  notes: z.string().optional(),
+  /** Photo ids. The first is the park's hero image. */
+  photos: z.array(z.string()),
+});
+
+export const HikeLogSchema = z
+  .strictObject({
+    trail: slug,
+    years: z.array(year),
+    /** Started this route but didn't finish it. */
+    partial: z.boolean().optional(),
+    /** What the person actually did, when it differs from the listed route. */
+    miles: z.number().positive().optional(),
+    gainFt: z.number().nonnegative().optional(),
+    rating: z.number().int().min(1).max(5).optional(),
+    notes: z.string().optional(),
+    /** Ids from the park's photos. */
+    photos: z.array(z.string()),
+  })
+  .refine((h) => h.gainFt === undefined || h.miles !== undefined, 'gainFt needs miles too');
+
+export const ProfileSchema = z.strictObject({
+  handle: slug,
+  displayName: z.string().min(1),
+  visits: z.array(VisitSchema),
+  hikes: z.array(HikeLogSchema),
+});
+
+export type OwnerProfile = z.infer<typeof ProfileSchema>;

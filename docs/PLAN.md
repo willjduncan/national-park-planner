@@ -11,46 +11,46 @@ National Park Planner is an adventure-first guide to national parks and beyond. 
 | Frontend | Vite, React 19, TypeScript, React Router | Matches the portfolio. |
 | Map | MapLibre GL with OpenFreeMap tiles | Free, with no API key or token. |
 | API | .NET 10 isolated Azure Functions, managed by Static Web Apps | Keeps API keys on the server, and shows C#/.NET work. |
-| Hosting | Azure Static Web Apps (Free) | $0, with a preview URL for every pull request and built-in sign-in for Phase 3. |
-| Content | Markdown and YAML in `content/`, validated at build time | One author, versioned in git, no database needed yet. |
+| Hosting | Azure Static Web Apps (Free) | $0, deployed from `main` by GitHub Actions, with built-in sign-in for Phase 3. |
+| Content | Markdown and YAML in `content/`, validated at build time | One author, versioned in git, no database needed yet. Phase 3 moves personal data to Azure Storage. |
 | Tests | Vitest (web, content pipeline) and xUnit (API) | |
 
 ## Repo layout
 
 ```
 content/
-  places/<slug>.md          # 63 parks, generated from Will's Rankings.xlsx
-  hikes/<place>--<hike>.md  # one file per hike (see _TEMPLATE.md)
-  nps/parks.json            # NPS snapshot, refreshed by a GitHub Action
+  places/<slug>.md             # shared facts about 64 parks
+  trails/<place>--<trail>.md   # shared facts about each trail (see _TEMPLATE.md)
+  owner.json                   # Will's visits, ranks, hikes, notes and photo lists
+  nps/parks.json               # NPS snapshot, refreshed with npm run nps:snapshot
 web/                        # Vite app
 api/                        # Azure Functions (.NET 10 isolated)
 scripts/
-  build-content.ts          # validate content, compute effort, emit JSON for web
-  nps-snapshot.ts           # fetch 63 parks from the NPS API
+  build-content.ts          # validate content, emit JSON for web
+  nps-snapshot.ts           # fetch the parks from the NPS API
   photos.ts                 # resize, strip metadata, emit WebP
 staticwebapp.config.json
-.github/workflows/          # CI, NPS snapshot, deploy
+.github/workflows/          # checks and deploy
 ```
 
 ## Data model
 
-- **Place**:
-  - `slug`, `name`, `type`, `npsCode?`, `states`
-  - `established`, `acres`
-  - `visited`, `rank`, `hikingRank`, `yearsVisited`, `photos`
-  - The markdown body holds the notes.
+- **Place** (shared):
+  - `slug`, `name`, `type`, `npsCode?`, `states`, `established`, `acres`, `visitors2024M`
   - `type` is `national-park` for now, and later can be `wilderness`, `state-park`, `peak` or `international`. This keeps the door open beyond national parks.
   - Sequoia and Kings Canyon are separate places that share NPS code `seki`.
-- **Hike**:
+- **Trail** (shared):
   - `name`, `place`, `type` (`day-hike | overnight | multi-day | scramble | summit`)
-  - `miles`, `gainFt`, `estHours?`, `permit?`, `bestSeason?`
-  - `alltrails` (or `guide`), `partial?`, `completed?`, `myRating?`, `photos`
-  - The markdown body holds the notes.
+  - `miles`, `gainFt` (the listed route), `estHours?`, `permit?`, `bestSeason?`, `alltrails` (or `guide`)
+- **Profile** (personal, `owner.json`):
+  - Visits: `place`, `rank`, `years`, `hikingRank?`, `notes?`, `photos`
+  - Hikes: `trail`, `years`, `partial?`, `miles?` and `gainFt?` when they differ from the listed route, `rating?`, `notes?`, `photos`
+- `web/src/lib/profile.ts` joins a profile to the shared facts. Every page reads the result.
 - **Effort score**: computed as `√(gainFt × 2 × miles)`, the NPS Shenandoah difficulty formula.
   - Bands: <50 Easy, 50–100 Moderate, 100–150 Hard, 150–200 Very hard, 200+ Brutal.
   - The bands can be adjusted once real hikes are in.
 
-The content build fails on invalid content: an unknown place slug, a hike photo that isn't in its park, or a wrong type. A completed hike with no AllTrails or guide link is a warning.
+The content build fails on invalid content: a personal field in a shared file, an unknown place or trail, a hike with no visit, a photo that isn't in its park, or a wrong type. A trail with no AllTrails or guide link is a warning.
 
 ## Phase 1: Explore
 
@@ -61,7 +61,7 @@ The content build fails on invalid content: an unknown place slug, a hike photo 
 | `/places/:slug` | Hero photo, Will's rank and take, hikes done here (with effort and AllTrails links), live conditions, and NPS details (fees, directions, official links). |
 | `/hikes` | The core of the site: every hike, sortable and filterable by effort, miles, gain, type, permit and season. |
 | `/hikes/:slug` | Stats, effort band, notes, photos, AllTrails link, and its place. |
-| `/lists` | Editable lists (Visited, Want to go, ranked bucket list) with drag to reorder. Saved in localStorage for now and synced in Phase 3. |
+| `/lists` | Not built. Ranking and visits move into Phase 3. |
 | `/about` | Who's behind it, and how difficulty is rated. |
 
 ### API (`/api`)
@@ -72,14 +72,14 @@ The content build fails on invalid content: an unknown place slug, a hike photo 
 
 ### Data jobs
 - **NPS snapshot.**
-  - A weekly GitHub Action plus a manual trigger fetches the 63 parks and writes `content/nps/parks.json`.
+  - `npm run nps:snapshot` fetches the parks and writes `content/nps/parks.json`. A weekly GitHub Action is planned.
   - It saves: coordinates, description, images with credits, entrance fees, URLs and directions.
   - It commits only when something changed.
 - **Photos.**
   - Exports go into `photos-src/<slug>/`, which is gitignored.
-  - `scripts/photos.ts` produces WebP images at 3 widths. It **removes EXIF and GPS data** and writes the photo list into the place file.
+  - `scripts/photos.ts` produces WebP images at 3 widths. It **removes EXIF and GPS data** and updates the visit's photo list in `owner.json`.
   - Start by committing the optimized images, at roughly 150–250 KB each.
-  - Move them to Azure Blob Storage if the repo grows past about 200 MB.
+  - They move to Azure Blob Storage in Phase 3.
 - **Fallback images.** Parks without good photos of your own use NPS images, with credit.
 
 ## Phase 2: Plan
@@ -89,30 +89,130 @@ The content build fails on invalid content: an unknown place slug, a hike photo 
 - **Permit and lottery calendar**: Half Dome, Mount Whitney, the Enchantments, Angels Landing, and so on.
 - **Cost analyzer.** Covers fuel, fees and lodging, and answers *does the America the Beautiful pass pay for itself?*
 
-## Phase 3: Accounts and trip reports
-- Built-in Static Web Apps sign-in (GitHub or Microsoft). Lists and trips are stored per user (Azure Table Storage), with shareable itineraries.
-- **Log trips from the app** (next iteration; Will only). Sign in, then from the site itself:
-  - Add or edit a hike: name, stats, AllTrails link, partially completed, notes.
-  - Mark a park visited, add the year and set its rank.
-  - Upload photos from a phone or laptop, with metadata (including GPS) stripped before anything is stored.
-  - To decide: where edits are saved (commits to this repo, or a database and blob storage), and how trail links are found, since the site can't use the AllTrails connector.
-  - Until then, `/log-trip` and the `hike:new` and `photos:add` commands do this.
-- **Trip reports**: markdown blog posts tagged by place and hike, so they show up on those pages.
-- More places beyond national parks: international destinations from the Destinations sheet, peaks and wilderness areas.
+## Phase 3: Accounts and logging trips from the app
+
+**Goal:** Will signs in on his phone and logs a trip: parks, hikes and photos. No code, no commits.
+**Later, without a rebuild:** other people keep their own lists, and parks go beyond the US, starting with New Zealand.
+
+### Principles
+1. **Shared facts and personal history live apart.** Zion's acreage is the same for everyone. Its rank, visits and photos belong to a person.
+2. **Everything personal has an owner from day one,** even while there is only one.
+3. **The server decides who you are.** The API takes the user from the sign-in, never from the request.
+4. **The public site works signed out.** Visitors see Will's parks and hikes, as they do today.
+
+### Where data lives
+| Data | Home | Why |
+|---|---|---|
+| Parks, trails, NPS snapshot | `content/` in git, built into the site | Changes rarely, reviewed in pull requests, free to serve |
+| Visits, hike logs, ranks, notes, profile | Azure Table Storage | Very cheap, and nearly every read is "one user's records" |
+| Photos | Azure Blob Storage, same storage account | Made for files, and out of the repo and the 250 MB site limit |
+
+Move to a SQL database only if features need to query across users, such as leaderboards, friends or search over everyone's trips.
+
+### Splitting today's files
+| Today | Shared (git) | Personal (storage) |
+|---|---|---|
+| `places/<slug>.md` | name, type, country, regions, established, acres, visitors, NPS code | visited, years, rank, hiking rank, notes, photos |
+| `hikes/<slug>.md` | becomes `trails/<slug>.md`: name, place, type, miles, gain, permit, season, link | years, partial, rating, notes, photos, own miles and gain |
+
+- A trail's miles and gain are the listed route. A log can override them with what the person did.
+- Effort is computed from the log's numbers when it has them, else the trail's.
+- A hike with no matching trail is saved as a custom entry on the log. Good ones can be added to `trails/` later.
+
+### Tables
+| Table | Partition key | Row key | Holds |
+|---|---|---|---|
+| `Identities` | provider | provider's user ID | `userId` |
+| `Profiles` | `userId` | `profile` | handle, display name, public or private, units |
+| `Handles` | handle | `handle` | `userId`; keeps handles unique |
+| `Visits` | `userId` | place slug | years, sort key for rank, notes, photo order |
+| `HikeLogs` | `userId` | log ID | trail slug or custom hike, place, years, partial, miles, gain, rating, notes, photo IDs |
+| `Photos` | `userId` | photo ID | place, taken-at, width, height |
+
+- **`userId` is our own random ID.** Google sign-in later means a custom provider, which turns off the built-in GitHub and Microsoft ones. With `Identities`, an account can be linked to a new provider without moving its data.
+- **Rank is a sort key, not a number.** Moving a park changes one record. The number shown is its position in the list.
+- Updates use ETags, so two open tabs can't silently overwrite each other.
+
+### Sign-in and permissions
+- Built-in GitHub sign-in, at `/.auth/login/github`. Free.
+- Anyone can sign in, but only the `owner` role can write. Will gets it through a Static Web Apps invitation.
+- `/api/me/*` requires `owner` in `staticwebapp.config.json`, and the API checks it again.
+- Opening up later means changing that role to `authenticated`, plus the work listed under "Before other people can join".
+- Writes accept only JSON or image bodies with a custom header, so another site can't submit a form as the user.
+
+### API
+| Endpoint | What |
+|---|---|
+| `GET /api/users/{handle}` | A public profile with its visits, hike logs and photos. Cached briefly. The site loads the owner's by default. |
+| `GET /api/me` | The signed-in user, or 401. |
+| `PUT /api/me/visits/{place}`, `DELETE` | Years, notes, photo order. |
+| `PUT /api/me/visits/{place}/rank` | Move a park between two others. |
+| `POST /api/me/hikes`, `PUT /api/me/hikes/{id}`, `DELETE` | Log, edit or remove a hike. |
+| `POST /api/me/photos`, `DELETE /api/me/photos/{id}` | Upload or remove one photo. |
+
+Storage sits behind interfaces (`IVisitStore`, `IPhotoStore`), like the NPS client, so tests don't need Azure and SQL could replace it.
+
+### Photos
+1. The browser reads the capture time, shrinks the photo to 1600 px and uploads it. That stays far below the 30 MB request limit and works on slow connections.
+2. The API decodes it and writes new 480, 1024 and 1600 px files. Re-encoding drops all metadata, including GPS, and rejects files that aren't images.
+3. Blobs are named `<userId>/<photoId>-<width>` with random photo IDs, and served with long cache times.
+
+### Trail links
+The site can't use Claude's AllTrails connector, so the form offers existing trails in that park first. For a new one, paste the AllTrails link and type the miles and gain. Only `https://www.alltrails.com/trail/...` links are accepted there. `/log-trip` stays useful for looking links up.
+
+### Screens
+- **Log a trip:** pick a park, add years, add hikes, add photos, save. Designed for a phone first.
+- **Edit in place** on park and hike pages when signed in.
+- **Rank parks** by dragging, with up and down buttons for keyboards. This replaces the planned `/lists`.
+
+### Beyond the US
+- Places get `country` (`US`, `NZ`) and `regions`, which replaces `states`.
+- US slugs stay as they are. New countries get a prefix, such as `nz-fiordland`, so names never clash.
+- Live conditions go behind one interface with a provider per country: NPS for the US, and for New Zealand whatever its Department of Conservation offers (to be checked). A place with no provider shows weather only.
+- Distances are stored in miles and feet, and shown in the reader's units.
+- Counts such as "38 of 64" become per country.
+
+### Costs and backups
+- Table and blob storage are pay as you go. With one user and a few hundred photos, expect well under $1 a month. Set a budget alert.
+- The storage connection string is an app setting, because the free plan's API can't use managed identity or Key Vault.
+- Turn on blob soft delete. A script exports all tables to JSON, run before each migration and monthly.
+
+### Before other people can join
+Not built now, but nothing above blocks it:
+- Private profiles, including photos that aren't publicly readable
+- Account deletion and data export
+- Photo and storage limits per user, and rate limits
+- A way to report and remove content, plus a privacy policy
+- Google sign-in (needs the Standard plan)
+- Pages at `/u/{handle}`
+
+### Build order
+Each step is its own pull request, and the live site keeps working throughout.
+1. **Split the content (done).** Shared places and trails on one side, and Will's history in one `content/owner.json` on the other. Pages read both through one profile layer. Nothing looks different.
+2. **Add country and regions** to places.
+3. **Storage and read API.** Create the storage account, import `owner.json` and the photos, and switch the site to `GET /api/users/{handle}`. Compare every park and hike before and after.
+4. **Sign-in and hike logging**, then visits and ranking.
+5. **Photo upload.** Then remove photos from the repo.
+6. **Open it up**, or **New Zealand**, whichever Will wants first.
+
+### Decided
+- **First load:** the site ships with a build-time copy of the owner's profile, so pages appear instantly and still work if the API is down. The API then supplies anything newer.
+- **`hike:new` and `photos:add`** keep working until step 5, then are removed.
+
+## Later
+- **Trip reports**: markdown posts tagged by place and hike, so they show up on those pages.
+- **Shareable itineraries** from the Phase 2 planner, stored per user.
+- Peaks and wilderness areas.
 
 ## Milestones
-1. **Scaffold.** `web/`, `api/`, the content pipeline, and CI (lint, typecheck, test, build).
-2. **Places.** The list and place pages from the content plus the NPS snapshot.
-3. **Map.** MapLibre pins, the synced list and filters.
-4. **Hikes.** The schema, effort score, hike index and pages, with the first hikes imported from your trip plans.
-5. **Conditions API.** The Functions endpoint with tests.
-6. **Photos.** The pipeline, and photos for the first batch of parks.
-7. **Lists.** Local, editable and reorderable.
-8. **Deploy.** Azure Static Web Apps, then update the portfolio card with the live link.
+- [x] **Scaffold**, **Places**, **Map**, **Hikes**, **Conditions API**, **Photos**
+- [x] **Deploy** to Azure Static Web Apps (December 2026)
+- [ ] **Phase 3**, in the build order above
+- [ ] **Phase 2** planning tools
+- [ ] Weekly NPS snapshot action (run by hand with `npm run nps:snapshot` for now)
 
 ## Inputs needed from Will
-- [ ] **NPS API key.** Free from nps.gov/subjects/developer. (The old repos' NPS and OpenWeather keys are public on GitHub, so regenerate them.)
-- [ ] **Azure account.** Sign up with your personal Microsoft account and set a $1 budget alert.
-- [ ] **Trip plans.** Exported from Pages as plain text, kept *outside* this repo.
-- [ ] **Photos.** Apple Photos exports into `photos-src/<slug>/`.
-- [ ] Indiana Dunes visit year; the `hikingRank` column (optional).
+- [ ] A storage account in the same Azure subscription as the site (step 3)
+- [ ] A handle for the public profile
+- [ ] A backup of `photos-src/`, which is not in git
+- [ ] Indiana Dunes visit year; the `hikingRank` column (optional)

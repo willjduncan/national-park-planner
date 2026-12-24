@@ -1,18 +1,19 @@
 /**
- * Reads content/places and content/hikes, validates them, merges the NPS snapshot,
- * computes effort scores, and writes web/src/generated/content.json.
+ * Reads the shared places and trails and the owner's history, validates them, merges the
+ * NPS snapshot, and writes web/src/generated/content.json. The site joins them (web/src/lib/profile.ts).
  * Exits non-zero on any invalid content so a bad file can never reach production.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import matter from 'gray-matter';
-import { effortBand, effortScore } from './lib/effort';
-import { HikeSchema, PlaceSchema } from './lib/schema';
+import type { ZodError } from 'zod';
+import { PlaceSchema, ProfileSchema, TrailSchema } from './lib/schema';
 import type { NpsPark } from './lib/nps';
 
 const root = join(import.meta.dirname, '..');
 const placesDir = join(root, 'content/places');
-const hikesDir = join(root, 'content/hikes');
+const trailsDir = join(root, 'content/trails');
+const ownerFile = join(root, 'content/owner.json');
 const npsFile = join(root, 'content/nps/parks.json');
 const outDir = join(root, 'web/src/generated');
 
@@ -24,8 +25,8 @@ function readMarkdown(dir: string) {
     .filter((f) => f.endsWith('.md') && !f.startsWith('_'))
     .sort()
     .map((file) => {
-      const { data, content } = matter(readFileSync(join(dir, file), 'utf8'));
-      return { file, data, body: content.replace(/<!--[\s\S]*?-->/g, '').trim() };
+      const { data } = matter(readFileSync(join(dir, file), 'utf8'));
+      return { file, data };
     });
 }
 
@@ -34,48 +35,67 @@ const nps: Record<string, NpsPark> = existsSync(npsFile)
   : {};
 if (!existsSync(npsFile)) console.warn('⚠ No NPS snapshot yet. Run `npm run nps:snapshot`.');
 
-const places = readMarkdown(placesDir).flatMap(({ file, data, body }) => {
+const issues = (e: ZodError) => e.issues.map((i) => `${i.path.join('.')} ${i.message}`.trim()).join('; ');
+
+const places = readMarkdown(placesDir).flatMap(({ file, data }) => {
   const parsed = PlaceSchema.safeParse(data);
   if (!parsed.success) {
-    errors.push(`places/${file}: ${parsed.error.issues.map((i) => `${i.path.join('.')} ${i.message}`).join('; ')}`);
+    errors.push(`places/${file}: ${issues(parsed.error)}`);
     return [];
   }
   const p = parsed.data;
   if (`${p.slug}.md` !== file) errors.push(`places/${file}: slug "${p.slug}" must match the filename`);
-  if (p.visited && p.rank === undefined) errors.push(`places/${file}: visited places need a rank`);
-  return [{ ...p, notes: body, nps: p.npsCode ? (nps[p.npsCode] ?? null) : null }];
+  return [{ ...p, nps: p.npsCode ? (nps[p.npsCode] ?? null) : null }];
 });
+const placeSlugs = new Set(places.map((p) => p.slug));
 
-const placePhotos = new Map(places.map((p) => [p.slug, new Set(p.photos)]));
+const trails = readMarkdown(trailsDir).flatMap(({ file, data }) => {
+  const parsed = TrailSchema.safeParse(data);
+  if (!parsed.success) {
+    errors.push(`trails/${file}: ${issues(parsed.error)}`);
+    return [];
+  }
+  const t = parsed.data;
+  if (!placeSlugs.has(t.place)) errors.push(`trails/${file}: unknown place "${t.place}"`);
+  if (!t.alltrails && !t.guide) missingLinks.push(file);
+  return [{ ...t, slug: basename(file, '.md') }];
+});
+const trailBySlug = new Map(trails.map((t) => [t.slug, t]));
 
-const hikes = existsSync(hikesDir)
-  ? readMarkdown(hikesDir).flatMap(({ file, data, body }) => {
-      const parsed = HikeSchema.safeParse(data);
-      if (!parsed.success) {
-        errors.push(`hikes/${file}: ${parsed.error.issues.map((i) => `${i.path.join('.')} ${i.message}`).join('; ')}`);
-        return [];
-      }
-      const h = parsed.data;
-      const known = placePhotos.get(h.place);
-      if (!known) errors.push(`hikes/${file}: unknown place "${h.place}"`);
-      for (const id of h.photos) {
-        if (known && !known.has(id)) errors.push(`hikes/${file}: photo "${id}" is not in places/${h.place}.md`);
-      }
-      if (h.completed.length > 0 && !h.alltrails && !h.guide) missingLinks.push(file);
-      const score = effortScore(h.miles, h.gainFt);
-      return [{ ...h, slug: basename(file, '.md'), effort: score, effortBand: effortBand(score), notes: body }];
-    })
-  : [];
+const ownerResult = ProfileSchema.safeParse(JSON.parse(readFileSync(ownerFile, 'utf8')));
+if (!ownerResult.success) errors.push(`owner.json: ${issues(ownerResult.error)}`);
+const owner = ownerResult.data;
+
+const visits = new Map(owner?.visits.map((v) => [v.place, v]));
+if (owner && visits.size !== owner.visits.length) errors.push('owner.json: a place is listed twice in visits');
+for (const v of owner?.visits ?? []) {
+  if (!placeSlugs.has(v.place)) errors.push(`owner.json: visit to unknown place "${v.place}"`);
+}
+const logged = new Set<string>();
+for (const h of owner?.hikes ?? []) {
+  if (logged.has(h.trail)) errors.push(`owner.json: ${h.trail} is logged twice`);
+  logged.add(h.trail);
+  const trail = trailBySlug.get(h.trail);
+  if (!trail) {
+    errors.push(`owner.json: hike on unknown trail "${h.trail}"`);
+    continue;
+  }
+  const visit = visits.get(trail.place);
+  if (!visit) errors.push(`owner.json: ${h.trail} has no visit to ${trail.place}`);
+  for (const id of h.photos) {
+    if (visit && !visit.photos.includes(id)) errors.push(`owner.json: ${h.trail} photo "${id}" is not in ${trail.place}'s photos`);
+  }
+}
 
 if (errors.length) {
   console.error(`✖ ${errors.length} content error(s):\n  ${errors.join('\n  ')}`);
   process.exit(1);
 }
 
-if (missingLinks.length) console.warn(`⚠ ${missingLinks.length} completed hike(s) have no alltrails or guide link: ${missingLinks.join(', ')}`);
+if (missingLinks.length) console.warn(`⚠ ${missingLinks.length} trail(s) have no alltrails or guide link: ${missingLinks.join(', ')}`);
 
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, 'content.json'), JSON.stringify({ places, hikes }));
+writeFileSync(join(outDir, 'content.json'), JSON.stringify({ places, trails, owner }));
 console.log(
-  `✔ ${places.length} places (${places.filter((p) => p.visited).length} visited, ${places.filter((p) => p.nps).length} with NPS data), ${hikes.length} hikes`,
+  `✔ ${places.length} places (${visits.size} visited, ${places.filter((p) => p.nps).length} with NPS data), ${trails.length} trails, ${logged.size} hiked`,
 );

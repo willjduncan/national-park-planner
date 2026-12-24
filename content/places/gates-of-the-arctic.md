@@ -7,6 +7,4 @@ states: [Alaska]
 established: 1980
 acres: 7523897
 visitors2024M: 0.008
-visited: false
-photos: []
 ---

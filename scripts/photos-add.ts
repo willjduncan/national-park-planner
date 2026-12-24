@@ -8,10 +8,10 @@
  * converts HEIC to JPEG, and with --hike also lists the photos on that hike.
  */
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { basename, extname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { getList, setKey } from './lib/frontmatter';
+import { loadOwner, recordVisit, saveOwner } from './lib/owner';
 import { isImage, photoId, processPlace, srcRoot } from './photos';
 
 const root = join(import.meta.dirname, '..');
@@ -25,8 +25,8 @@ const { values, positionals } = parseArgs({ allowPositionals: true, options: { h
 const [place, ...inputs] = positionals;
 if (!place || !inputs.length) fail('usage: npm run photos:add -- <place-slug> <folder or files...> [--hike <hike-slug>]');
 if (!existsSync(join(root, 'content/places', `${place}.md`))) fail(`no content/places/${place}.md`);
-const hikeFile = values.hike && join(root, 'content/hikes', `${values.hike}.md`);
-if (hikeFile && !existsSync(hikeFile)) fail(`no content/hikes/${values.hike}.md`);
+const owner = loadOwner();
+if (values.hike && !owner.hikes.some((h) => h.trail === values.hike)) fail(`${values.hike} isn't logged yet. Run hike:new first.`);
 if (values.hike && !values.hike.startsWith(`${place}--`)) fail(`${values.hike} is not a hike in ${place}`);
 
 const files = inputs.flatMap((p) => {
@@ -46,11 +46,13 @@ function captureTime(file: string): string | null {
 const destDir = join(srcRoot, place);
 mkdirSync(destDir, { recursive: true });
 const added: string[] = [];
+const years = new Set<number>();
 let copied = 0;
 
 for (const file of files) {
   const time = captureTime(file);
-  if (!time) console.warn(`⚠ ${basename(file)} has no capture time, so it sorts by name`);
+  if (time) years.add(Number(time.slice(0, 4)));
+  else console.warn(`⚠ ${basename(file)} has no capture time, so it sorts by name`);
   const heic = /\.hei[cf]$/i.test(file);
   const ext = heic ? '.jpeg' : extname(file).toLowerCase();
   let stem = basename(file, extname(file)).replace(/^\d{8}-\d{4}_/, '');
@@ -69,11 +71,21 @@ for (const file of files) {
   added.push(photoId(destName()));
 }
 
+// Photos belong to a visit, so a first visit is logged from the dates they were taken.
+if (!owner.visits.some((v) => v.place === place)) {
+  if (!years.size) fail(`no visit to ${place} yet, and the photos have no dates. Log a hike there first.`);
+  for (const y of years) recordVisit(owner, place, y);
+  saveOwner(owner);
+  console.log(`✔ Logged a first visit to ${place} (${[...years].join(', ')}), ranked last. Edit content/owner.json to move it.`);
+}
+
 const { count, made } = await processPlace(place);
 console.log(`✔ ${place}: ${copied} new, ${added.length - copied} already there, ${count} in total (${made} files written)`);
 
-if (hikeFile) {
-  const md = readFileSync(hikeFile, 'utf8');
-  writeFileSync(hikeFile, setKey(md, 'photos', `[${[...new Set([...getList(md, 'photos'), ...added])].join(', ')}]`));
+if (values.hike) {
+  const latest = loadOwner();
+  const log = latest.hikes.find((h) => h.trail === values.hike)!;
+  log.photos = [...new Set([...log.photos, ...added])];
+  saveOwner(latest);
   console.log(`✔ Listed ${added.length} photo(s) on ${values.hike}`);
 }

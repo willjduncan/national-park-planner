@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { currentPhotos, photoId, withPhotos } from './photos';
+import { mergeOrder, photoId } from './photos';
 
 describe('photoId', () => {
   it('drops the capture-time prefix and normalizes the name', () => {
@@ -9,17 +9,8 @@ describe('photoId', () => {
   });
 });
 
-describe('photos frontmatter', () => {
-  const md = '---\nname: Zion\nphotos: [img-2, img-1]\nvisited: true\n---\nNotes';
-
-  it('reads the current order', () => {
-    expect(currentPhotos(md)).toEqual(['img-2', 'img-1']);
-    expect(currentPhotos(md.replace('[img-2, img-1]', '[]'))).toEqual([]);
-  });
-
-  it('rewrites only the photos line', () => {
-    expect(withPhotos(md, ['img-1', 'img-3'])).toBe(
-      '---\nname: Zion\nphotos: [img-1, img-3]\nvisited: true\n---\nNotes',
-    );
+describe('mergeOrder', () => {
+  it('keeps the order, drops missing photos and appends new ones', () => {
+    expect(mergeOrder(['b', 'gone', 'a'], ['a', 'b', 'c'])).toEqual(['b', 'a', 'c']);
   });
 });
