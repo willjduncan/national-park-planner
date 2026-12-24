@@ -1,5 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { ConditionsPanel } from '../components/ConditionsPanel';
+import { EffortBadge } from '../components/EffortBadge';
+import { PartialBadge } from '../components/PartialBadge';
+import { PhotoGrid } from '../components/PhotoGrid';
 import { getPlace, hikesAt, photosFor, places, visitedCount } from '../data/content';
 import { NotFound } from './NotFound';
 
@@ -18,7 +21,7 @@ export function PlacePage() {
   const nps = place.nps;
   const [hero, ...gallery] = photosFor(place);
   const mine = place.photos.length > 0;
-  const hikes = hikesAt(place.slug);
+  const hikes = [...hikesAt(place.slug)].sort((a, b) => (b.effort ?? -1) - (a.effort ?? -1));
 
   // Previous and next by my ranking, so visited parks can be browsed in order.
   const ranked = places.filter((p) => p.rank !== undefined).sort((a, b) => a.rank! - b.rank! || a.name.localeCompare(b.name));
@@ -97,11 +100,12 @@ export function PlacePage() {
                 <ul className="hike-list">
                   {hikes.map((h) => (
                     <li key={h.slug}>
-                      <strong>{h.name}</strong> · {h.miles} mi
+                      <Link to={`/hikes/${h.slug}`}><strong>{h.name}</strong></Link>
+                      {h.partial && <PartialBadge />} · {h.miles} mi
                       {h.gainFt !== undefined && ` · ${number.format(h.gainFt)} ft gain`}
-                      {h.effortBand && <span className={`effort effort--${h.effortBand.replace(' ', '-').toLowerCase()}`}>{h.effortBand}</span>}
+                      <EffortBadge band={h.effortBand} score={h.effort} />
                       {h.alltrails && (
-                        <a href={h.alltrails} target="_blank" rel="noreferrer">AllTrails ↗</a>
+                        <a className="external" href={h.alltrails} target="_blank" rel="noreferrer">AllTrails ↗</a>
                       )}
                     </li>
                   ))}
@@ -149,23 +153,7 @@ export function PlacePage() {
           )}
         </div>
 
-        {gallery.length > 0 && (
-          <section className="gallery">
-            <h2>{mine ? 'My photos' : 'Photos'}</h2>
-            <div className="gallery__grid">
-              {gallery.map((img) => (
-                <figure key={img.src}>
-                  <a href={img.srcSet ? img.src.replace(/-1024\.webp$/, '-1600.webp') : img.src} target="_blank" rel="noreferrer">
-                    <img src={img.src} srcSet={img.srcSet} sizes="(max-width: 860px) 100vw, 360px" alt={img.alt} loading="lazy" />
-                  </a>
-                  {(img.caption || img.credit) && (
-                    <figcaption>{img.caption}{img.credit && <small> · {img.credit}</small>}</figcaption>
-                  )}
-                </figure>
-              ))}
-            </div>
-          </section>
-        )}
+        <PhotoGrid title={mine ? 'My photos' : 'Photos'} photos={gallery} />
 
         {(prev || next) && (
           <nav className="pager" aria-label="Browse by ranking">

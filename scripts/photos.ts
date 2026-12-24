@@ -17,11 +17,11 @@ export const WIDTHS = [480, 1024, 1600] as const;
 const QUALITY = 74;
 
 const root = join(import.meta.dirname, '..');
-const srcRoot = join(root, 'photos-src');
+export const srcRoot = join(root, 'photos-src');
 const outRoot = join(root, 'web/public/photos');
 const placesDir = join(root, 'content/places');
 
-const isImage = (f: string) => /\.(jpe?g|png|heic|webp|tiff?)$/i.test(f);
+export const isImage = (f: string) => /\.(jpe?g|png|hei[cf]|webp|tiff?)$/i.test(f);
 
 /** "20210714-0844_IMG_3780 (1).jpeg" -> "img-3780-1" */
 export function photoId(file: string): string {
@@ -41,7 +41,7 @@ export function currentPhotos(markdown: string): string[] {
   return m ? m[1].split(',').map((s) => s.trim()).filter(Boolean) : [];
 }
 
-async function processPlace(slug: string) {
+export async function processPlace(slug: string) {
   const placeFile = join(placesDir, `${slug}.md`);
   if (!existsSync(placeFile)) throw new Error(`photos-src/${slug}: no content/places/${slug}.md`);
 

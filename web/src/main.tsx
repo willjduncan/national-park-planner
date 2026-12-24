@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import './index.css';
+import { HikePage } from './pages/HikePage';
 import { HikesPage } from './pages/HikesPage';
 import { Home } from './pages/Home';
 import { NotFound } from './pages/NotFound';
@@ -15,6 +16,7 @@ const router = createBrowserRouter([
       { path: '/', element: <Home /> },
       { path: '/places/:slug', element: <PlacePage /> },
       { path: '/hikes', element: <HikesPage /> },
+      { path: '/hikes/:slug', element: <HikePage /> },
       { path: '*', element: <NotFound /> },
     ],
   },

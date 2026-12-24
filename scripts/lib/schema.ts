@@ -40,6 +40,10 @@ export const HikeSchema = z.object({
   permit: z.string().optional(),
   bestSeason: z.array(z.enum(['winter', 'spring', 'summer', 'fall'])).optional(),
   alltrails: z.url().optional(),
+  /** A write-up elsewhere, for routes AllTrails doesn't list. */
+  guide: z.url().optional(),
+  /** I started this route but didn't finish it. */
+  partial: z.boolean().default(false),
   completed: z.array(year).default([]),
   myRating: z.number().int().min(1).max(5).optional(),
   photos: z.array(z.string()).default([]),

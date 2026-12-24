@@ -17,6 +17,7 @@ const npsFile = join(root, 'content/nps/parks.json');
 const outDir = join(root, 'web/src/generated');
 
 const errors: string[] = [];
+const missingLinks: string[] = [];
 
 function readMarkdown(dir: string) {
   return readdirSync(dir)
@@ -45,7 +46,7 @@ const places = readMarkdown(placesDir).flatMap(({ file, data, body }) => {
   return [{ ...p, notes: body, nps: p.npsCode ? (nps[p.npsCode] ?? null) : null }];
 });
 
-const placeSlugs = new Set(places.map((p) => p.slug));
+const placePhotos = new Map(places.map((p) => [p.slug, new Set(p.photos)]));
 
 const hikes = existsSync(hikesDir)
   ? readMarkdown(hikesDir).flatMap(({ file, data, body }) => {
@@ -55,8 +56,12 @@ const hikes = existsSync(hikesDir)
         return [];
       }
       const h = parsed.data;
-      if (!placeSlugs.has(h.place)) errors.push(`hikes/${file}: unknown place "${h.place}"`);
-      if (h.completed.length > 0 && !h.alltrails) errors.push(`hikes/${file}: completed hikes need an alltrails link`);
+      const known = placePhotos.get(h.place);
+      if (!known) errors.push(`hikes/${file}: unknown place "${h.place}"`);
+      for (const id of h.photos) {
+        if (known && !known.has(id)) errors.push(`hikes/${file}: photo "${id}" is not in places/${h.place}.md`);
+      }
+      if (h.completed.length > 0 && !h.alltrails && !h.guide) missingLinks.push(file);
       const score = effortScore(h.miles, h.gainFt);
       return [{ ...h, slug: basename(file, '.md'), effort: score, effortBand: effortBand(score), notes: body }];
     })
@@ -66,6 +71,8 @@ if (errors.length) {
   console.error(`✖ ${errors.length} content error(s):\n  ${errors.join('\n  ')}`);
   process.exit(1);
 }
+
+if (missingLinks.length) console.warn(`⚠ ${missingLinks.length} completed hike(s) have no alltrails or guide link: ${missingLinks.join(', ')}`);
 
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'content.json'), JSON.stringify({ places, hikes }));

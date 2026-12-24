@@ -44,13 +44,13 @@ staticwebapp.config.json
 - **Hike**:
   - `name`, `place`, `type` (`day-hike | overnight | multi-day | scramble | summit`)
   - `miles`, `gainFt`, `estHours?`, `permit?`, `bestSeason?`
-  - `alltrails`, `completed?`, `myRating?`, `photos`
+  - `alltrails` (or `guide`), `partial?`, `completed?`, `myRating?`, `photos`
   - The markdown body holds the notes.
 - **Effort score**: computed as `√(gainFt × 2 × miles)`, the NPS Shenandoah difficulty formula.
   - Bands: <50 Easy, 50–100 Moderate, 100–150 Hard, 150–200 Very hard, 200+ Brutal.
   - The bands can be adjusted once real hikes are in.
 
-The content build fails on invalid content: an unknown place slug, a missing AllTrails link, or a wrong type.
+The content build fails on invalid content: an unknown place slug, a hike photo that isn't in its park, or a wrong type. A completed hike with no AllTrails or guide link is a warning.
 
 ## Phase 1: Explore
 
@@ -91,6 +91,12 @@ The content build fails on invalid content: an unknown place slug, a missing All
 
 ## Phase 3: Accounts and trip reports
 - Built-in Static Web Apps sign-in (GitHub or Microsoft). Lists and trips are stored per user (Azure Table Storage), with shareable itineraries.
+- **Log trips from the app** (next iteration; Will only). Sign in, then from the site itself:
+  - Add or edit a hike: name, stats, AllTrails link, partially completed, notes.
+  - Mark a park visited, add the year and set its rank.
+  - Upload photos from a phone or laptop, with metadata (including GPS) stripped before anything is stored.
+  - To decide: where edits are saved (commits to this repo, or a database and blob storage), and how trail links are found, since the site can't use the AllTrails connector.
+  - Until then, `/log-trip` and the `hike:new` and `photos:add` commands do this.
 - **Trip reports**: markdown blog posts tagged by place and hike, so they show up on those pages.
 - More places beyond national parks: international destinations from the Destinations sheet, peaks and wilderness areas.
 
