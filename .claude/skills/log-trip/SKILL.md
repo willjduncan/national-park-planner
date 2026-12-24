@@ -8,25 +8,26 @@ description: Log a park visit on this site - new hikes with AllTrails links, par
 Work from what the user said. Ask only for what is missing and can't be looked up: which hikes, which year, whether they finished each one, and where the photos are.
 
 ## 1. Hikes
-1. Read `content/places/<slug>.md` and list `content/hikes/<slug>--*.md` so you don't duplicate a hike. For a repeat, `hike:new` with the same name (or `--slug`) and a new `--year` just adds the year.
+1. Check `content/owner.json` for existing visits and hikes, and `content/trails/<place>--*.md` for trails already listed, so you don't duplicate one. For a listed trail, `hike:new --place ... --slug ... --year ...` is enough. If it's already logged, that just adds the year.
 2. Look each hike up with the AllTrails connector (`search_trails_by_name` with the park's coordinates, then `find_trails_near_location` if the match is poor). If the connector isn't available, say so and ask for links. Never guess a URL.
 3. Check that the match is the route they did: right park, and length close to what they said. If several fit, ask.
 4. Run `npm run hike:new -- --place ... --name ... --miles ... --gain ... --year ... --alltrails ...`. Options are listed at the top of `scripts/hike-new.ts`.
 
 Rules for the numbers:
-- The user's own distance and gain win over AllTrails. Tell them if the two differ a lot.
+- `--miles` and `--gain` are the listed AllTrails route, shared by everyone. The user's own numbers go in `--my-miles` and `--my-gain`, only when they differ, and those are what the site shows. Tell them if the two differ a lot.
+- With `--my-miles` but no `--my-gain`, the site shows the gain as unknown.
 - Never invent a gain. Leave it out if unknown. AllTrails gains in slot canyons (such as The Narrows) are GPS noise.
-- Didn't finish: add `--partial`. Miles and gain then describe the route, not how far they got. If there was no set route, use their rough distance and leave the gain out. Put what happened in `--note`, in their words.
+- Didn't finish: add `--partial`. If they know roughly how far they got, add `--my-miles`. Put what happened in `--note`, in their words.
 - No AllTrails page: use `--guide <url>`.
 
 ## 2. Photos
 - `npm run photos:add -- <place> <folder or files> [--hike <hike-slug>]`. It copies, so originals stay put. It strips all metadata, including GPS.
 - Look at the photos before importing. Leave out near-duplicates and anything private (documents, tickets, screens), and tell the user what you skipped. Aim for about 10 per park.
-- The first id in the place's `photos:` list is the hero image.
+- The first id in the visit's `photos` list in `content/owner.json` is the hero image.
 
 ## 3. The park
-- A first visit is ranked last. Ask where it belongs, then renumber the `rank:` lines in `content/places/`.
-- Offer to add their take as notes, in their words.
+- A first visit is ranked last. Ask where it belongs, then renumber the `rank` values in `content/owner.json`.
+- Offer to add their take as `notes` on the visit, in their words.
 
 ## 4. Check
 Run `npm run content && npm test && npm --prefix web run lint && (cd web && npx tsc -b)`, then summarize what was added. Commit or push only when asked. Never put booking numbers, addresses or other people's names in the repo.

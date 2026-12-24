@@ -19,14 +19,15 @@ National Park Planner is an adventure-first guide to national parks and beyond. 
 
 ```
 content/
-  places/<slug>.md          # 63 parks, generated from Will's Rankings.xlsx
-  hikes/<place>--<hike>.md  # one file per hike (see _TEMPLATE.md)
-  nps/parks.json            # NPS snapshot, refreshed with npm run nps:snapshot
+  places/<slug>.md             # shared facts about 64 parks
+  trails/<place>--<trail>.md   # shared facts about each trail (see _TEMPLATE.md)
+  owner.json                   # Will's visits, ranks, hikes, notes and photo lists
+  nps/parks.json               # NPS snapshot, refreshed with npm run nps:snapshot
 web/                        # Vite app
 api/                        # Azure Functions (.NET 10 isolated)
 scripts/
-  build-content.ts          # validate content, compute effort, emit JSON for web
-  nps-snapshot.ts           # fetch 63 parks from the NPS API
+  build-content.ts          # validate content, emit JSON for web
+  nps-snapshot.ts           # fetch the parks from the NPS API
   photos.ts                 # resize, strip metadata, emit WebP
 staticwebapp.config.json
 .github/workflows/          # checks and deploy
@@ -34,23 +35,22 @@ staticwebapp.config.json
 
 ## Data model
 
-- **Place**:
-  - `slug`, `name`, `type`, `npsCode?`, `states`
-  - `established`, `acres`
-  - `visited`, `rank`, `hikingRank`, `yearsVisited`, `photos`
-  - The markdown body holds the notes.
+- **Place** (shared):
+  - `slug`, `name`, `type`, `npsCode?`, `states`, `established`, `acres`, `visitors2024M`
   - `type` is `national-park` for now, and later can be `wilderness`, `state-park`, `peak` or `international`. This keeps the door open beyond national parks.
   - Sequoia and Kings Canyon are separate places that share NPS code `seki`.
-- **Hike**:
+- **Trail** (shared):
   - `name`, `place`, `type` (`day-hike | overnight | multi-day | scramble | summit`)
-  - `miles`, `gainFt`, `estHours?`, `permit?`, `bestSeason?`
-  - `alltrails` (or `guide`), `partial?`, `completed?`, `myRating?`, `photos`
-  - The markdown body holds the notes.
+  - `miles`, `gainFt` (the listed route), `estHours?`, `permit?`, `bestSeason?`, `alltrails` (or `guide`)
+- **Profile** (personal, `owner.json`):
+  - Visits: `place`, `rank`, `years`, `hikingRank?`, `notes?`, `photos`
+  - Hikes: `trail`, `years`, `partial?`, `miles?` and `gainFt?` when they differ from the listed route, `rating?`, `notes?`, `photos`
+- `web/src/lib/profile.ts` joins a profile to the shared facts. Every page reads the result.
 - **Effort score**: computed as `√(gainFt × 2 × miles)`, the NPS Shenandoah difficulty formula.
   - Bands: <50 Easy, 50–100 Moderate, 100–150 Hard, 150–200 Very hard, 200+ Brutal.
   - The bands can be adjusted once real hikes are in.
 
-The content build fails on invalid content: an unknown place slug, a hike photo that isn't in its park, or a wrong type. A completed hike with no AllTrails or guide link is a warning.
+The content build fails on invalid content: a personal field in a shared file, an unknown place or trail, a hike with no visit, a photo that isn't in its park, or a wrong type. A trail with no AllTrails or guide link is a warning.
 
 ## Phase 1: Explore
 
@@ -77,7 +77,7 @@ The content build fails on invalid content: an unknown place slug, a hike photo 
   - It commits only when something changed.
 - **Photos.**
   - Exports go into `photos-src/<slug>/`, which is gitignored.
-  - `scripts/photos.ts` produces WebP images at 3 widths. It **removes EXIF and GPS data** and writes the photo list into the place file.
+  - `scripts/photos.ts` produces WebP images at 3 widths. It **removes EXIF and GPS data** and updates the visit's photo list in `owner.json`.
   - Start by committing the optimized images, at roughly 150–250 KB each.
   - They move to Azure Blob Storage in Phase 3.
 - **Fallback images.** Parks without good photos of your own use NPS images, with credit.
@@ -188,7 +188,7 @@ Not built now, but nothing above blocks it:
 
 ### Build order
 Each step is its own pull request, and the live site keeps working throughout.
-1. **Split the content.** Shared places and trails on one side, and Will's history in one `content/owner.json` on the other. Pages read both through one profile layer. Nothing looks different.
+1. **Split the content (done).** Shared places and trails on one side, and Will's history in one `content/owner.json` on the other. Pages read both through one profile layer. Nothing looks different.
 2. **Add country and regions** to places.
 3. **Storage and read API.** Create the storage account, import `owner.json` and the photos, and switch the site to `GET /api/users/{handle}`. Compare every park and hike before and after.
 4. **Sign-in and hike logging**, then visits and ranking.

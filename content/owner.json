@@ -1,0 +1,1410 @@
+{
+  "handle": "will",
+  "displayName": "Will",
+  "visits": [
+    {
+      "place": "glacier",
+      "rank": 1,
+      "years": [
+        2021
+      ],
+      "photos": [
+        "img-4508",
+        "img-4403",
+        "img-4409",
+        "img-4424",
+        "img-4451",
+        "img-4453",
+        "img-4477",
+        "img-4479",
+        "img-4532",
+        "img-4535",
+        "img-4562",
+        "img-4603",
+        "img-4627",
+        "img-4703",
+        "img-4755",
+        "img-4772",
+        "img-4842"
+      ]
+    },
+    {
+      "place": "yosemite",
+      "rank": 2,
+      "years": [
+        2021
+      ],
+      "photos": [
+        "img-3803",
+        "img-3704",
+        "img-3705",
+        "img-3717",
+        "img-3770",
+        "img-3781",
+        "img-3791",
+        "img-3818",
+        "img-3836",
+        "img-3925",
+        "img-3929",
+        "img-3934"
+      ]
+    },
+    {
+      "place": "rocky-mountain",
+      "rank": 3,
+      "years": [
+        2021
+      ],
+      "photos": [
+        "img-1841",
+        "img-1712",
+        "img-1726",
+        "img-1752",
+        "img-1763",
+        "img-1792",
+        "img-1796",
+        "img-1806",
+        "img-1821",
+        "img-1848",
+        "img-1854",
+        "img-1868",
+        "img-1876",
+        "img-1905",
+        "img-1939"
+      ]
+    },
+    {
+      "place": "zion",
+      "rank": 4,
+      "years": [
+        2009,
+        2021,
+        2026
+      ],
+      "photos": [
+        "img-3163",
+        "img-3137",
+        "img-3184",
+        "img-3197",
+        "img-3222",
+        "img-3255",
+        "img-3268",
+        "img-3300",
+        "img-3085",
+        "img-3105"
+      ]
+    },
+    {
+      "place": "kings-canyon",
+      "rank": 5,
+      "years": [
+        2021
+      ],
+      "photos": [
+        "img-3643",
+        "img-3591",
+        "img-3592",
+        "img-3603",
+        "img-3663",
+        "img-3672",
+        "img-3685"
+      ]
+    },
+    {
+      "place": "sequoia",
+      "rank": 5,
+      "years": [
+        2021
+      ],
+      "photos": [
+        "img-3418",
+        "img-3474",
+        "img-3492",
+        "img-3493",
+        "img-3505",
+        "img-3519",
+        "img-3528",
+        "img-3568",
+        "img-3581"
+      ]
+    },
+    {
+      "place": "yellowstone",
+      "rank": 6,
+      "years": [
+        2021
+      ],
+      "photos": [
+        "img-4909",
+        "img-4898",
+        "img-4931",
+        "img-4950",
+        "img-5010",
+        "img-5015",
+        "img-5045",
+        "img-5068"
+      ]
+    },
+    {
+      "place": "grand-teton",
+      "rank": 7,
+      "years": [
+        2021
+      ],
+      "photos": [
+        "img-5390",
+        "img-5111",
+        "img-5125",
+        "img-5162",
+        "img-5177",
+        "img-5226",
+        "img-5248",
+        "img-5252",
+        "img-5295",
+        "img-5298",
+        "img-5399",
+        "img-5436",
+        "img-5446",
+        "img-5489",
+        "img-5551"
+      ]
+    },
+    {
+      "place": "hawaii-volcanoes",
+      "rank": 8,
+      "years": [
+        2025
+      ],
+      "photos": [
+        "img-4894",
+        "img-4912",
+        "img-4933",
+        "img-4939",
+        "img-4944",
+        "img-4958",
+        "img-4963",
+        "img-4983"
+      ]
+    },
+    {
+      "place": "grand-canyon",
+      "rank": 9,
+      "years": [
+        2017,
+        2026
+      ],
+      "photos": [
+        "img-3162",
+        "img-3711",
+        "img-3715",
+        "img-3757",
+        "img-3161",
+        "img-3167",
+        "img-3174",
+        "img-3178",
+        "img-3186",
+        "img-3187",
+        "img-3190",
+        "img-3191",
+        "img-3192",
+        "img-3195",
+        "img-3208",
+        "img-3212"
+      ]
+    },
+    {
+      "place": "canyonlands",
+      "rank": 10,
+      "years": [
+        2026
+      ],
+      "photos": [
+        "img-3726",
+        "img-3584-1",
+        "img-3585",
+        "img-3586",
+        "img-3596",
+        "img-3614",
+        "img-3622",
+        "img-3625",
+        "img-3627",
+        "img-3628",
+        "img-3642",
+        "img-3652",
+        "img-3653",
+        "img-3654",
+        "img-3655",
+        "img-3656",
+        "img-3725",
+        "img-3728"
+      ]
+    },
+    {
+      "place": "bryce-canyon",
+      "rank": 11,
+      "years": [
+        2021,
+        2026
+      ],
+      "photos": [
+        "img-2880",
+        "img-2799",
+        "img-2807",
+        "img-2840",
+        "img-2864",
+        "img-2865",
+        "img-2869",
+        "img-2879",
+        "img-2898",
+        "img-2917",
+        "img-2973",
+        "img-2980",
+        "img-3013",
+        "img-3018",
+        "img-3318",
+        "img-3328",
+        "img-3331",
+        "img-3333"
+      ]
+    },
+    {
+      "place": "haleakala",
+      "rank": 12,
+      "years": [
+        2025
+      ],
+      "photos": [
+        "img-5104",
+        "img-4995",
+        "img-4998",
+        "img-4999",
+        "img-5004",
+        "img-5027",
+        "img-5086",
+        "img-5119"
+      ]
+    },
+    {
+      "place": "north-cascades",
+      "rank": 13,
+      "years": [
+        2021
+      ],
+      "photos": [
+        "img-4221",
+        "img-4162",
+        "img-4170",
+        "img-4190",
+        "img-4208",
+        "img-4213",
+        "img-4220",
+        "img-4227",
+        "img-4233",
+        "img-4254",
+        "img-4286",
+        "img-4304"
+      ]
+    },
+    {
+      "place": "capitol-reef",
+      "rank": 14,
+      "years": [
+        2026
+      ],
+      "photos": [
+        "img-3459",
+        "img-3386-1",
+        "img-3389",
+        "img-3395",
+        "img-3414",
+        "img-3416-1",
+        "img-3430",
+        "img-3434",
+        "img-3435",
+        "img-3439",
+        "img-3457"
+      ]
+    },
+    {
+      "place": "arches",
+      "rank": 15,
+      "years": [
+        2009,
+        2026
+      ],
+      "photos": [
+        "img-3530",
+        "img-3539",
+        "img-3540",
+        "img-3559",
+        "img-3570",
+        "img-3691",
+        "img-3696",
+        "img-3702",
+        "img-3704-1",
+        "img-3715-1"
+      ]
+    },
+    {
+      "place": "mesa-verde",
+      "rank": 16,
+      "years": [
+        2021
+      ],
+      "photos": [
+        "img-2222",
+        "img-2250",
+        "img-2261",
+        "img-2295",
+        "img-2300",
+        "img-2315",
+        "img-2335",
+        "img-2358",
+        "img-2366",
+        "img-2374"
+      ]
+    },
+    {
+      "place": "redwood",
+      "rank": 17,
+      "years": [
+        2021
+      ],
+      "photos": [
+        "img-4028",
+        "img-3951",
+        "img-3953",
+        "img-3973",
+        "img-4032",
+        "img-4094",
+        "img-4101"
+      ]
+    },
+    {
+      "place": "badlands",
+      "rank": 18,
+      "years": [
+        2021
+      ],
+      "photos": [
+        "img-5869",
+        "img-5751",
+        "img-5755",
+        "img-5773",
+        "img-5782",
+        "img-5815",
+        "img-5826",
+        "img-5841",
+        "img-5867"
+      ]
+    },
+    {
+      "place": "great-smoky-mountains",
+      "rank": 19,
+      "years": [
+        2022
+      ],
+      "photos": []
+    },
+    {
+      "place": "carlsbad-caverns",
+      "rank": 20,
+      "years": [
+        2017
+      ],
+      "photos": [
+        "img-3608",
+        "img-3565",
+        "img-3577",
+        "img-3587",
+        "img-3612",
+        "img-3618",
+        "img-3625-1",
+        "img-3627-1",
+        "img-3640"
+      ]
+    },
+    {
+      "place": "great-basin",
+      "rank": 21,
+      "years": [
+        2026
+      ],
+      "photos": [
+        "img-3787",
+        "img-3758",
+        "img-3765",
+        "img-3775",
+        "img-3778",
+        "img-3784",
+        "img-3785",
+        "img-3801",
+        "img-3806",
+        "img-3808"
+      ]
+    },
+    {
+      "place": "joshua-tree",
+      "rank": 22,
+      "years": [
+        2026
+      ],
+      "photos": [
+        "img-3109",
+        "img-3114",
+        "img-3128",
+        "img-3134",
+        "img-3135",
+        "img-3140",
+        "img-3147",
+        "img-3150",
+        "img-3155"
+      ]
+    },
+    {
+      "place": "congaree",
+      "rank": 23,
+      "years": [
+        2009,
+        2010
+      ],
+      "photos": []
+    },
+    {
+      "place": "isle-royale",
+      "rank": 24,
+      "years": [
+        2008
+      ],
+      "photos": []
+    },
+    {
+      "place": "acadia",
+      "rank": 25,
+      "years": [
+        2012
+      ],
+      "photos": []
+    },
+    {
+      "place": "petrified-forest",
+      "rank": 26,
+      "years": [
+        2017
+      ],
+      "photos": [
+        "img-3774",
+        "img-3780-1",
+        "img-3787-1",
+        "img-3788",
+        "img-3789",
+        "img-3791-2",
+        "img-3793",
+        "img-3795"
+      ]
+    },
+    {
+      "place": "american-samoa",
+      "rank": 27,
+      "years": [
+        2025
+      ],
+      "photos": [
+        "img-5247",
+        "img-5203",
+        "img-5210",
+        "img-5227",
+        "img-5228",
+        "img-5236",
+        "img-5242",
+        "img-5263",
+        "img-5274",
+        "img-5291"
+      ]
+    },
+    {
+      "place": "crater-lake",
+      "rank": 28,
+      "years": [
+        2021
+      ],
+      "photos": [
+        "img-4111",
+        "img-4119"
+      ]
+    },
+    {
+      "place": "new-river-gorge",
+      "rank": 29,
+      "years": [
+        2022,
+        2023
+      ],
+      "photos": []
+    },
+    {
+      "place": "mammoth-cave",
+      "rank": 30,
+      "years": [
+        2002
+      ],
+      "photos": []
+    },
+    {
+      "place": "wind-cave",
+      "rank": 31,
+      "years": [
+        2021
+      ],
+      "photos": [
+        "img-5732",
+        "img-5721",
+        "img-5739",
+        "img-5745"
+      ]
+    },
+    {
+      "place": "white-sands",
+      "rank": 32,
+      "years": [
+        2017
+      ],
+      "photos": []
+    },
+    {
+      "place": "death-valley",
+      "rank": 33,
+      "years": [
+        2021
+      ],
+      "photos": [
+        "img-3376",
+        "img-3386",
+        "img-3388",
+        "img-3393",
+        "img-3394",
+        "img-3402",
+        "img-3408",
+        "img-3412",
+        "img-3416"
+      ]
+    },
+    {
+      "place": "black-canyon-of-the-gunnison",
+      "rank": 34,
+      "years": [
+        2021
+      ],
+      "photos": [
+        "img-2120",
+        "img-2127",
+        "img-2165",
+        "img-2175",
+        "img-2190"
+      ]
+    },
+    {
+      "place": "theodore-roosevelt",
+      "rank": 35,
+      "years": [
+        2021
+      ],
+      "photos": [
+        "img-5703",
+        "img-5648",
+        "img-5660",
+        "img-5669",
+        "img-5692",
+        "img-5694"
+      ]
+    },
+    {
+      "place": "cuyahoga-valley",
+      "rank": 36,
+      "years": [
+        2024
+      ],
+      "photos": [
+        "img-3791-1",
+        "img-3769",
+        "img-3771",
+        "img-3776",
+        "img-3780",
+        "img-3785-1"
+      ]
+    },
+    {
+      "place": "indiana-dunes",
+      "rank": 37,
+      "years": [],
+      "photos": []
+    }
+  ],
+  "hikes": [
+    {
+      "trail": "american-samoa--mount-alava",
+      "years": [
+        2025
+      ],
+      "miles": 7.3,
+      "gainFt": 1804,
+      "photos": []
+    },
+    {
+      "trail": "american-samoa--pola-island",
+      "years": [
+        2025
+      ],
+      "miles": 0.5,
+      "gainFt": 134,
+      "photos": []
+    },
+    {
+      "trail": "american-samoa--tuafanua",
+      "years": [
+        2025
+      ],
+      "miles": 1.2,
+      "gainFt": 449,
+      "photos": []
+    },
+    {
+      "trail": "arches--delicate-arch",
+      "years": [
+        2026
+      ],
+      "miles": 3.3,
+      "gainFt": 633,
+      "photos": []
+    },
+    {
+      "trail": "arches--devils-garden",
+      "years": [
+        2026
+      ],
+      "miles": 7.2,
+      "gainFt": 954,
+      "photos": []
+    },
+    {
+      "trail": "arches--windows-double-arch",
+      "years": [
+        2026
+      ],
+      "miles": 1.2,
+      "gainFt": 150,
+      "photos": []
+    },
+    {
+      "trail": "badlands--cliff-shelf",
+      "years": [
+        2021
+      ],
+      "photos": []
+    },
+    {
+      "trail": "badlands--door-trail",
+      "years": [
+        2021
+      ],
+      "miles": 0.75,
+      "gainFt": 19,
+      "photos": []
+    },
+    {
+      "trail": "badlands--notch-trail",
+      "years": [
+        2021
+      ],
+      "miles": 1.5,
+      "gainFt": 108,
+      "notes": "Includes the log ladder.",
+      "photos": []
+    },
+    {
+      "trail": "bryce-canyon--fairyland-loop",
+      "years": [
+        2026
+      ],
+      "miles": 8.3,
+      "gainFt": 1538,
+      "photos": []
+    },
+    {
+      "trail": "bryce-canyon--figure-8",
+      "years": [
+        2021,
+        2026
+      ],
+      "miles": 6.4,
+      "gainFt": 1466,
+      "photos": []
+    },
+    {
+      "trail": "bryce-canyon--rim-trail",
+      "years": [
+        2021
+      ],
+      "miles": 5.5,
+      "gainFt": 600,
+      "notes": "One way, Fairyland Point to Bryce Point.",
+      "photos": []
+    },
+    {
+      "trail": "canyonlands--chesler-park-loop",
+      "years": [
+        2026
+      ],
+      "miles": 10.6,
+      "gainFt": 1800,
+      "photos": []
+    },
+    {
+      "trail": "canyonlands--grand-view-point",
+      "years": [
+        2026
+      ],
+      "miles": 2,
+      "gainFt": 127,
+      "photos": []
+    },
+    {
+      "trail": "canyonlands--mesa-arch",
+      "years": [
+        2026
+      ],
+      "miles": 0.5,
+      "gainFt": 75,
+      "photos": []
+    },
+    {
+      "trail": "canyonlands--pothole-point",
+      "years": [
+        2026
+      ],
+      "miles": 0.6,
+      "gainFt": 22,
+      "photos": []
+    },
+    {
+      "trail": "canyonlands--upheaval-dome",
+      "years": [
+        2026
+      ],
+      "photos": []
+    },
+    {
+      "trail": "canyonlands--white-rim-overlook",
+      "years": [
+        2026
+      ],
+      "photos": []
+    },
+    {
+      "trail": "capitol-reef--cassidy-arch",
+      "years": [
+        2026
+      ],
+      "miles": 3.4,
+      "gainFt": 660,
+      "photos": []
+    },
+    {
+      "trail": "capitol-reef--grand-wash",
+      "years": [
+        2026
+      ],
+      "miles": 4.5,
+      "gainFt": 242,
+      "photos": []
+    },
+    {
+      "trail": "capitol-reef--hickman-bridge",
+      "years": [
+        2026
+      ],
+      "photos": []
+    },
+    {
+      "trail": "capitol-reef--sunset-point",
+      "years": [
+        2026
+      ],
+      "photos": []
+    },
+    {
+      "trail": "glacier--avalanche-lake",
+      "years": [
+        2021
+      ],
+      "miles": 4.6,
+      "gainFt": 500,
+      "photos": []
+    },
+    {
+      "trail": "glacier--grinnell-glacier",
+      "years": [
+        2021
+      ],
+      "partial": true,
+      "miles": 7.6,
+      "gainFt": 1600,
+      "notes": "Part of the trail was closed for bear activity, so we improvised a loop instead of the usual route.",
+      "photos": []
+    },
+    {
+      "trail": "glacier--highline-trail",
+      "years": [
+        2021
+      ],
+      "miles": 11.6,
+      "gainFt": 1338,
+      "notes": "Logan Pass to the Loop, one way.",
+      "photos": []
+    },
+    {
+      "trail": "glacier--iceberg-lake",
+      "years": [
+        2021
+      ],
+      "miles": 9.7,
+      "gainFt": 1397,
+      "photos": []
+    },
+    {
+      "trail": "glacier--st-mary-virginia-falls",
+      "years": [
+        2021
+      ],
+      "photos": []
+    },
+    {
+      "trail": "grand-canyon--rim-to-river-to-rim",
+      "years": [
+        2026
+      ],
+      "miles": 17.5,
+      "gainFt": 4737,
+      "notes": "Rim to river to rim in a single day: down South Kaibab, across the river at Phantom Ranch, and back up Bright Angel. Needs a shuttle between the trailheads.",
+      "photos": []
+    },
+    {
+      "trail": "grand-teton--colter-bay-lakeshore",
+      "years": [
+        2021
+      ],
+      "miles": 2.1,
+      "gainFt": 118,
+      "photos": []
+    },
+    {
+      "trail": "grand-teton--paintbrush-cascade-loop",
+      "years": [
+        2021
+      ],
+      "miles": 20,
+      "gainFt": 4000,
+      "notes": "Up Cascade Canyon to Lake Solitude, over Paintbrush Divide and down Paintbrush Canyon.",
+      "photos": []
+    },
+    {
+      "trail": "grand-teton--static-peak-divide",
+      "years": [
+        2021
+      ],
+      "miles": 16.3,
+      "gainFt": 5000,
+      "photos": []
+    },
+    {
+      "trail": "great-basin--alpine-lakes-loop",
+      "years": [
+        2026
+      ],
+      "photos": []
+    },
+    {
+      "trail": "great-basin--bristlecone-trail",
+      "years": [
+        2026
+      ],
+      "partial": true,
+      "notes": "Went past the bristlecones toward the glacier, but not all the way.",
+      "photos": []
+    },
+    {
+      "trail": "haleakala--pipiwai-trail",
+      "years": [
+        2025
+      ],
+      "notes": "1.8 miles each way from the Kīpahulu Visitor Center, through the bamboo forest.",
+      "photos": []
+    },
+    {
+      "trail": "haleakala--seven-sacred-pools",
+      "years": [
+        2025
+      ],
+      "miles": 0.5,
+      "gainFt": 85,
+      "notes": "Get there before noon.",
+      "photos": []
+    },
+    {
+      "trail": "hawaii-volcanoes--kilauea-iki",
+      "years": [
+        2025
+      ],
+      "miles": 4.3,
+      "gainFt": 958,
+      "photos": []
+    },
+    {
+      "trail": "hawaii-volcanoes--nahuku-lava-tube",
+      "years": [
+        2025
+      ],
+      "miles": 0.3,
+      "gainFt": 29,
+      "photos": []
+    },
+    {
+      "trail": "joshua-tree--arch-rock-heart-rock",
+      "years": [
+        2026
+      ],
+      "photos": []
+    },
+    {
+      "trail": "joshua-tree--barker-dam",
+      "years": [
+        2026
+      ],
+      "photos": []
+    },
+    {
+      "trail": "joshua-tree--hidden-valley",
+      "years": [
+        2026
+      ],
+      "photos": []
+    },
+    {
+      "trail": "joshua-tree--split-rock-loop",
+      "years": [
+        2026
+      ],
+      "photos": []
+    },
+    {
+      "trail": "kings-canyon--copper-creek",
+      "years": [
+        2021
+      ],
+      "partial": true,
+      "miles": 15.7,
+      "photos": []
+    },
+    {
+      "trail": "kings-canyon--general-grant-tree",
+      "years": [
+        2021
+      ],
+      "miles": 0.3,
+      "gainFt": 65,
+      "photos": []
+    },
+    {
+      "trail": "mesa-verde--petroglyph-point",
+      "years": [
+        2021
+      ],
+      "miles": 2.4,
+      "gainFt": 298,
+      "photos": []
+    },
+    {
+      "trail": "north-cascades--blue-lake",
+      "years": [
+        2021
+      ],
+      "miles": 4.4,
+      "gainFt": 889,
+      "photos": []
+    },
+    {
+      "trail": "north-cascades--ladder-creek-falls",
+      "years": [
+        2021
+      ],
+      "miles": 0.4,
+      "gainFt": 85,
+      "photos": []
+    },
+    {
+      "trail": "north-cascades--maple-pass-loop",
+      "years": [
+        2021
+      ],
+      "miles": 7.2,
+      "gainFt": 2125,
+      "photos": []
+    },
+    {
+      "trail": "north-cascades--rainy-lake",
+      "years": [
+        2021
+      ],
+      "photos": []
+    },
+    {
+      "trail": "north-cascades--thornton-lakes",
+      "years": [
+        2021
+      ],
+      "miles": 10.4,
+      "gainFt": 2933,
+      "photos": []
+    },
+    {
+      "trail": "north-cascades--thunder-knob",
+      "years": [
+        2021
+      ],
+      "miles": 3.6,
+      "gainFt": 666,
+      "photos": []
+    },
+    {
+      "trail": "north-cascades--washington-pass-overlook",
+      "years": [
+        2021
+      ],
+      "miles": 0.5,
+      "gainFt": 32,
+      "photos": []
+    },
+    {
+      "trail": "redwood--boy-scout-tree",
+      "years": [
+        2021
+      ],
+      "miles": 5.3,
+      "gainFt": 1000,
+      "photos": []
+    },
+    {
+      "trail": "redwood--fern-canyon",
+      "years": [
+        2021
+      ],
+      "miles": 1,
+      "gainFt": 124,
+      "photos": []
+    },
+    {
+      "trail": "redwood--lady-bird-johnson-grove",
+      "years": [
+        2021
+      ],
+      "photos": []
+    },
+    {
+      "trail": "redwood--miners-ridge-james-irvine",
+      "years": [
+        2021
+      ],
+      "miles": 11.6,
+      "gainFt": 1519,
+      "photos": []
+    },
+    {
+      "trail": "redwood--stout-grove",
+      "years": [
+        2021
+      ],
+      "miles": 0.5,
+      "gainFt": 32,
+      "photos": []
+    },
+    {
+      "trail": "rocky-mountain--chasm-lake",
+      "years": [
+        2021
+      ],
+      "miles": 8.4,
+      "gainFt": 2542,
+      "photos": []
+    },
+    {
+      "trail": "rocky-mountain--emerald-lake",
+      "years": [
+        2021
+      ],
+      "miles": 3.2,
+      "gainFt": 666,
+      "photos": []
+    },
+    {
+      "trail": "rocky-mountain--sky-pond",
+      "years": [
+        2021
+      ],
+      "miles": 9.4,
+      "gainFt": 1788,
+      "photos": []
+    },
+    {
+      "trail": "rocky-mountain--the-loch",
+      "years": [
+        2021
+      ],
+      "miles": 5.4,
+      "gainFt": 1072,
+      "photos": []
+    },
+    {
+      "trail": "sequoia--big-trees-loop",
+      "years": [
+        2021
+      ],
+      "miles": 0.6,
+      "gainFt": 50,
+      "photos": []
+    },
+    {
+      "trail": "sequoia--congress-trail",
+      "years": [
+        2021
+      ],
+      "miles": 3,
+      "gainFt": 456,
+      "photos": []
+    },
+    {
+      "trail": "sequoia--crescent-meadow-tharps-log",
+      "years": [
+        2021
+      ],
+      "miles": 1.6,
+      "gainFt": 193,
+      "photos": []
+    },
+    {
+      "trail": "sequoia--moro-rock",
+      "years": [
+        2021
+      ],
+      "photos": []
+    },
+    {
+      "trail": "sequoia--muir-grove",
+      "years": [
+        2021
+      ],
+      "miles": 4.2,
+      "gainFt": 534,
+      "photos": []
+    },
+    {
+      "trail": "sequoia--trail-of-100-giants",
+      "years": [
+        2021
+      ],
+      "notes": "Just south of the park, in Giant Sequoia National Monument.",
+      "photos": []
+    },
+    {
+      "trail": "sequoia--wolverton-cutoff-loop",
+      "years": [
+        2021
+      ],
+      "photos": []
+    },
+    {
+      "trail": "theodore-roosevelt--buck-hill",
+      "years": [
+        2021
+      ],
+      "miles": 0.2,
+      "gainFt": 72,
+      "photos": []
+    },
+    {
+      "trail": "theodore-roosevelt--little-mo",
+      "years": [
+        2021
+      ],
+      "miles": 0.7,
+      "gainFt": 75,
+      "photos": []
+    },
+    {
+      "trail": "theodore-roosevelt--painted-canyon",
+      "years": [
+        2021
+      ],
+      "miles": 1,
+      "gainFt": 246,
+      "photos": []
+    },
+    {
+      "trail": "theodore-roosevelt--petrified-forest",
+      "years": [
+        2021
+      ],
+      "partial": true,
+      "photos": []
+    },
+    {
+      "trail": "theodore-roosevelt--sperati-point",
+      "years": [
+        2021
+      ],
+      "photos": []
+    },
+    {
+      "trail": "wind-cave--rankin-ridge",
+      "years": [
+        2021
+      ],
+      "photos": []
+    },
+    {
+      "trail": "yellowstone--fairy-falls-grand-prismatic",
+      "years": [
+        2021
+      ],
+      "miles": 6,
+      "gainFt": 200,
+      "photos": []
+    },
+    {
+      "trail": "yellowstone--lamar-river-trail",
+      "years": [
+        2021
+      ],
+      "partial": true,
+      "miles": 3,
+      "notes": "Walked just a few miles of a much longer trail. It was full of animals.",
+      "photos": []
+    },
+    {
+      "trail": "yellowstone--mammoth-terraces",
+      "years": [
+        2021
+      ],
+      "miles": 1.75,
+      "gainFt": 300,
+      "photos": []
+    },
+    {
+      "trail": "yellowstone--north-rim-trail",
+      "years": [
+        2021
+      ],
+      "miles": 3.8,
+      "gainFt": 400,
+      "photos": []
+    },
+    {
+      "trail": "yellowstone--old-faithful-geyser-hill",
+      "years": [
+        2021
+      ],
+      "miles": 1.3,
+      "gainFt": 50,
+      "photos": []
+    },
+    {
+      "trail": "yellowstone--west-thumb",
+      "years": [
+        2021
+      ],
+      "miles": 0.6,
+      "gainFt": 62,
+      "photos": []
+    },
+    {
+      "trail": "yosemite--clouds-rest",
+      "years": [
+        2021
+      ],
+      "miles": 14.5,
+      "gainFt": 3038,
+      "photos": []
+    },
+    {
+      "trail": "yosemite--four-mile-panorama-mist",
+      "years": [
+        2021
+      ],
+      "miles": 14,
+      "gainFt": 4176,
+      "photos": []
+    },
+    {
+      "trail": "yosemite--lembert-dome",
+      "years": [
+        2021
+      ],
+      "miles": 2.8,
+      "gainFt": 850,
+      "photos": []
+    },
+    {
+      "trail": "yosemite--lower-yosemite-fall",
+      "years": [
+        2021
+      ],
+      "miles": 1,
+      "gainFt": 59,
+      "photos": []
+    },
+    {
+      "trail": "yosemite--mirror-lake",
+      "years": [
+        2021
+      ],
+      "miles": 2,
+      "gainFt": 118,
+      "photos": []
+    },
+    {
+      "trail": "zion--angels-landing",
+      "years": [
+        2021
+      ],
+      "miles": 5.4,
+      "gainFt": 1488,
+      "photos": []
+    },
+    {
+      "trail": "zion--emerald-pools",
+      "years": [
+        2021
+      ],
+      "miles": 2.2,
+      "gainFt": 350,
+      "photos": []
+    },
+    {
+      "trail": "zion--parus-trail",
+      "years": [
+        2021
+      ],
+      "miles": 3.4,
+      "gainFt": 131,
+      "photos": []
+    },
+    {
+      "trail": "zion--the-narrows",
+      "years": [
+        2021
+      ],
+      "miles": 9.4,
+      "gainFt": 600,
+      "photos": []
+    }
+  ]
+}

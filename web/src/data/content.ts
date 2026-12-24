@@ -1,72 +1,8 @@
 import raw from '../generated/content.json';
+import { hikesFor, placesFor, type CatalogPlace, type Hike, type Place, type Profile, type Trail } from '../lib/profile';
 
-export interface NpsImage {
-  url: string;
-  altText: string;
-  title: string;
-  credit: string;
-}
-
-export interface NpsFee {
-  title: string;
-  cost: string;
-  description: string;
-}
-
-export interface NpsPark {
-  parkCode: string;
-  fullName: string;
-  description: string;
-  latitude: number;
-  longitude: number;
-  url: string;
-  directionsUrl: string;
-  weatherInfo: string;
-  states: string;
-  entranceFees: NpsFee[];
-  images: NpsImage[];
-}
-
-export interface Place {
-  name: string;
-  slug: string;
-  type: string;
-  npsCode?: string;
-  states: string[];
-  established?: number;
-  acres?: number;
-  visitors2024M?: number;
-  visited: boolean;
-  rank?: number;
-  yearsVisited: number[];
-  hikingRank?: number | null;
-  photos: string[];
-  notes: string;
-  nps: NpsPark | null;
-}
-
-export type EffortBand = 'Easy' | 'Moderate' | 'Hard' | 'Very hard' | 'Brutal';
-
-export interface Hike {
-  slug: string;
-  name: string;
-  place: string;
-  type: 'day-hike' | 'overnight' | 'multi-day' | 'scramble' | 'summit';
-  miles: number;
-  gainFt?: number;
-  estHours?: number;
-  permit?: string;
-  bestSeason?: ('winter' | 'spring' | 'summer' | 'fall')[];
-  alltrails?: string;
-  guide?: string;
-  partial: boolean;
-  completed: number[];
-  myRating?: number;
-  photos: string[];
-  effort: number | null;
-  effortBand: EffortBand | null;
-  notes: string;
-}
+export type { EffortBand } from '../lib/effort';
+export type { Hike, Place } from '../lib/profile';
 
 /**
  * Sequoia and Kings Canyon share NPS code `seki`, so the snapshot gives them the
@@ -76,15 +12,18 @@ const coordinateOverrides: Record<string, [lat: number, lng: number]> = {
   'kings-canyon': [36.7468, -118.9637],
 };
 
-const content = raw as unknown as { places: Place[]; hikes: Hike[] };
+const content = raw as unknown as { places: CatalogPlace[]; trails: Trail[]; owner: Profile };
 
-export const places: Place[] = content.places.map((p) => {
+const catalog = content.places.map((p) => {
   if (!p.nps) return p;
   const [lat, lng] = coordinateOverrides[p.slug] ?? [Number(p.nps.latitude), Number(p.nps.longitude)];
   return { ...p, nps: { ...p.nps, latitude: lat, longitude: lng } };
 });
 
-export const hikes: Hike[] = content.hikes;
+/** The site shows its owner's history. */
+export const places: Place[] = placesFor(catalog, content.owner);
+
+export const hikes: Hike[] = hikesFor(content.trails, content.owner);
 
 export const visitedCount = places.filter((p) => p.visited).length;
 
