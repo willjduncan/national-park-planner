@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { allStates, places, thumbnailFor, visitedCount } from '../data/content';
+import { allRegions, places, thumbnailFor, visitedCount } from '../data/content';
 import {
   filterPlaces,
   filtersFromParams,
@@ -62,9 +62,9 @@ export function Home() {
             ))}
           </div>
           <div className="filters__row">
-            <select aria-label="State" value={filters.state} onChange={(e) => update({ state: e.target.value })}>
+            <select aria-label="State" value={filters.region} onChange={(e) => update({ region: e.target.value })}>
               <option value="">All states</option>
-              {allStates.map((s) => (
+              {allRegions.map((s) => (
                 <option key={s}>{s}</option>
               ))}
             </select>
@@ -103,7 +103,7 @@ export function Home() {
                 )}
                 <span className="place-row__body">
                   <span className="place-row__name">{p.name}</span>
-                  <span className="place-row__meta">{p.states.join(', ')}</span>
+                  <span className="place-row__meta">{p.regions.join(', ')}</span>
                 </span>
                 {p.visited ? (
                   <span className="rank-badge" title="My ranking">#{p.rank}</span>

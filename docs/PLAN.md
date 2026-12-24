@@ -36,7 +36,7 @@ staticwebapp.config.json
 ## Data model
 
 - **Place** (shared):
-  - `slug`, `name`, `type`, `npsCode?`, `states`, `established`, `acres`, `visitors2024M`
+  - `slug`, `name`, `type`, `npsCode?`, `country`, `regions`, `established`, `acres`, `visitors2024M`
   - `type` is `national-park` for now, and later can be `wilderness`, `state-park`, `peak` or `international`. This keeps the door open beyond national parks.
   - Sequoia and Kings Canyon are separate places that share NPS code `seki`.
 - **Trail** (shared):
@@ -189,7 +189,7 @@ Not built now, but nothing above blocks it:
 ### Build order
 Each step is its own pull request, and the live site keeps working throughout.
 1. **Split the content (done).** Shared places and trails on one side, and Will's history in one `content/owner.json` on the other. Pages read both through one profile layer. Nothing looks different.
-2. **Add country and regions** to places.
+2. **Add country and regions (done)** to places. They replace `states`. Slugs outside the US must start with the country code.
 3. **Storage and read API.** Create the storage account, import `owner.json` and the photos, and switch the site to `GET /api/users/{handle}`. Compare every park and hike before and after.
 4. **Sign-in and hike logging**, then visits and ranking.
 5. **Photo upload.** Then remove photos from the repo.

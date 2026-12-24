@@ -10,6 +10,9 @@ export const placeTypes = [
   'international',
 ] as const;
 
+/** ISO country codes for the countries we have parks in. */
+export const countries = ['US', 'NZ'] as const;
+
 export const trailTypes = ['day-hike', 'overnight', 'multi-day', 'scramble', 'summit'] as const;
 
 const year = z.number().int().min(1990).max(2100);
@@ -20,16 +23,27 @@ const slug = z.string().regex(/^[a-z0-9-]+$/);
  * can't creep back into these files.
  */
 
-export const PlaceSchema = z.strictObject({
-  name: z.string().min(1),
-  slug,
-  type: z.enum(placeTypes),
-  npsCode: z.string().regex(/^[a-z]{4}$/).optional(),
-  states: z.array(z.string()).min(1),
-  established: z.number().int().optional(),
-  acres: z.number().positive().optional(),
-  visitors2024M: z.number().nonnegative().optional(),
-});
+export const PlaceSchema = z
+  .strictObject({
+    name: z.string().min(1),
+    slug,
+    type: z.enum(placeTypes),
+    npsCode: z.string().regex(/^[a-z]{4}$/).optional(),
+    country: z.enum(countries),
+    /** States or territories in the US; the local equivalent elsewhere. */
+    regions: z.array(z.string().min(1)).min(1),
+    established: z.number().int().optional(),
+    acres: z.number().positive().optional(),
+    visitors2024M: z.number().nonnegative().optional(),
+  })
+  .refine((p) => p.country === 'US' || p.slug.startsWith(`${p.country.toLowerCase()}-`), {
+    path: ['slug'],
+    message: 'must start with the country code outside the US, such as nz-fiordland',
+  })
+  .refine((p) => p.country === 'US' || p.npsCode === undefined, {
+    path: ['npsCode'],
+    message: 'is only for US parks',
+  });
 
 export const TrailSchema = z.strictObject({
   name: z.string().min(1),

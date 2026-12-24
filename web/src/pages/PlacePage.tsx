@@ -30,7 +30,7 @@ export function PlacePage() {
   const next = i >= 0 && i < ranked.length - 1 ? ranked[i + 1] : undefined;
 
   const stats: [string, string][] = [
-    ['States', place.states.join(', ')],
+    [place.country === 'US' ? 'States' : 'Regions', place.regions.join(', ')],
     ...(place.established ? [['Established', String(place.established)] as [string, string]] : []),
     ...(place.acres ? [['Acres', number.format(place.acres)] as [string, string]] : []),
     ...(place.visitors2024M !== undefined
