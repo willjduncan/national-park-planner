@@ -1219,6 +1219,13 @@
       "photos": []
     },
     {
+      "trail": "nz-arthurs-pass--devils-punchbowl-walking-track",
+      "years": [
+        2025
+      ],
+      "photos": []
+    },
+    {
       "trail": "nz-fiordland--hump-ridge-track",
       "years": [
         2025
@@ -1273,6 +1280,9 @@
       "years": [
         2026
       ],
+      "miles": 26.7,
+      "gainFt": 6160,
+      "notes": "Started at Blue Pools and took the speedboat out from Kerin Forks.",
       "photos": []
     },
     {
