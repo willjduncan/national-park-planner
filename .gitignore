@@ -11,3 +11,4 @@ photos-src/
 web/src/generated/
 web/node_modules
 photos-excluded/
+api-publish/
