@@ -67,7 +67,7 @@ The content build fails on invalid content: a personal field in a shared file, a
 ### API (`/api`)
 | Endpoint | What |
 |---|---|
-| `GET /api/conditions/{npsCode}` | Returns `{ alerts[], closures[], forecast[7], fetchedAt }`.<br>• Alerts and closures come from the NPS API, which needs a key kept on the server.<br>• The forecast comes from Open-Meteo, which needs no key.<br>• Cached for 30 minutes in memory, with `Cache-Control` set. |
+| `GET /api/conditions/{place}` | Returns `{ place, alerts[], forecast[7], fetchedAt }`. `alerts` is null when they couldn't be loaded.<br>• Alerts come from the NPS or DOC, whose keys stay on the server.<br>• The forecast comes from Open-Meteo, which needs no key.<br>• Cached for 30 minutes in memory, with `Cache-Control` set. |
 | `GET /api/health` | Liveness check. |
 
 ### Data jobs
@@ -166,7 +166,7 @@ The site can't use Claude's AllTrails connector, so the form offers existing tra
 - **Rank parks** by dragging, with up and down buttons for keyboards. This replaces the planned `/lists`.
 
 ### Beyond the US
-**First: Tongariro, New Zealand.** One park from data to screen, then storage (step 4), then the other 12 parks. The rest wait because the photos in the repo are already about 150 MB of the site's 250 MB limit.
+**First: Tongariro, New Zealand.** One park from data to screen, then storage (step 4), then hikes and photos for the other 12 parks. Those wait because the photos in the repo are already about 150 MB of the site's 250 MB limit.
 
 - **Countries** live in one list, `content/countries.json`: name, regions, units and map shortcuts. The build rejects a region that isn't on its country's list. It's plain data, so it can be loaded into the database later.
 - **Slugs:** US ones stay as they are. Others get a prefix, such as `nz-tongariro`, so names never clash.
@@ -179,18 +179,17 @@ The site can't use Claude's AllTrails connector, so the form offers existing tra
 | Need | Source |
 |---|---|
 | Boundaries and area | DOC Public Conservation Land. No key, returns WGS84 with `outSR=4326`. Simplified outlines for all 13 parks are about 400 KB. |
-| Walk suggestions | DOC Walking Experiences. No key. Names, difficulty, times and links, but no distance or gain. |
-| Alerts, track details | DOC API. Needs `DOC_API_KEY`, kept on the server. |
+| Tracks and track alerts | DOC API (`/v1/tracks`). Needs `DOC_API_KEY`, kept on the server. Names each track's park, distance, time and difficulty, but no gain. |
+| Huts and campsites | DOC API. Needs separate subscriptions. Not used yet. |
 | Photos | Will's own first, then Wikimedia Commons with a credit for each |
 
 - DOC data is CC BY 4.0. Credit "Crown Copyright: Department of Conservation Te Papa Atawhai [year]", with the date it was acquired and a note that it may be out of date. Check the DOC API's own terms.
-- DOC said some service URLs would change from April 2026, so keep them in one config file.
+- DOC said some service URLs would change from April 2026, so they are all in `scripts/lib/doc.ts`.
 - Wikidata has all 13 parks, but some areas are wrong and it includes Te Urewera, which is no longer a national park. Use DOC for the list and areas.
 
 **Pull requests**
 1. **Shared shape (done).** Countries list, and US parks moved to `PlaceDetails`. Nothing looks different.
-2. **Conditions by place slug.**
-3. **Tongariro and the country switch.**
+2. **Tongariro and the country switch (done).** Conditions by place slug, all 13 parks on the list and map, and Tongariro with its hike and photos. The other 12 have a credited Wikimedia photo until Will's own can be added.
 
 ### Costs and backups
 - Table and blob storage are pay as you go. With one user and a few hundred photos, expect well under $1 a month. Set a budget alert.
@@ -210,11 +209,11 @@ Not built now, but nothing above blocks it:
 Each step is its own pull request, and the live site keeps working throughout.
 1. **Split the content (done).** Shared places and trails on one side, and Will's history in one `content/owner.json` on the other. Pages read both through one profile layer. Nothing looks different.
 2. **Add country and regions (done)** to places. They replace `states`. Slugs outside the US must start with the country code.
-3. **Tongariro**, as described under Beyond the US.
+3. **Tongariro (done)**, as described under Beyond the US.
 4. **Storage and read API.** Create the storage account, import `owner.json` and the photos, and switch the site to `GET /api/users/{handle}`. Compare every park and hike before and after.
 5. **Sign-in and hike logging**, then visits and ranking.
 6. **Photo upload.** Then remove photos from the repo.
-7. **The other New Zealand parks**, then **open it up** to other people.
+7. **Hikes and photos for the other New Zealand parks**, then **open it up** to other people.
 
 ### Decided
 - **First load:** the site ships with a build-time copy of the owner's profile, so pages appear instantly and still work if the API is down. The API then supplies anything newer.

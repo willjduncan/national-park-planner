@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { EffortBadge } from '../components/EffortBadge';
 import { PartialBadge } from '../components/PartialBadge';
-import { getPlace, hikes, type EffortBand } from '../data/content';
+import { getPlace, hikesIn, type EffortBand } from '../data/content';
 import {
   filterHikes,
   hikeFiltersFromParams,
@@ -11,20 +11,25 @@ import {
   type HikeSort,
   type Season,
 } from '../lib/filterHikes';
+import { withCountry } from '../lib/countryUrl';
+import { distance, elevation } from '../lib/units';
+import { useCountry } from '../lib/useCountry';
 
 const number = new Intl.NumberFormat('en-US');
 const placeName = (slug: string) => getPlace(slug)?.name ?? slug;
-const hikePlaces = [...new Set(hikes.map((h) => h.place))].sort((a, b) => placeName(a).localeCompare(placeName(b)));
 const bands: EffortBand[] = ['Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
 const seasons: Season[] = ['spring', 'summer', 'fall', 'winter'];
 
 export function HikesPage() {
+  const { code, units } = useCountry();
+  const hikes = useMemo(() => hikesIn(code), [code]);
+  const hikePlaces = [...new Set(hikes.map((h) => h.place))].sort((a, b) => placeName(a).localeCompare(placeName(b)));
   const [params, setParams] = useSearchParams();
   const key = params.toString();
   const filters = useMemo(() => hikeFiltersFromParams(new URLSearchParams(key)), [key]);
-  const shown = useMemo(() => filterHikes(hikes, filters, placeName), [filters]);
+  const shown = useMemo(() => filterHikes(hikes, filters, placeName), [hikes, filters]);
   const update = (patch: Partial<HikeFilters>) =>
-    setParams(hikeFiltersToParams({ ...filters, ...patch }), { replace: true });
+    setParams(withCountry(hikeFiltersToParams({ ...filters, ...patch }), code), { replace: true });
 
   const partialCount = hikes.filter((h) => h.partial).length;
   const totalMiles = hikes.filter((h) => h.completed.length && !h.partial).reduce((sum, h) => sum + h.miles, 0);
@@ -33,8 +38,9 @@ export function HikesPage() {
     <div className="page page--wide">
       <h1>Hikes</h1>
       <p className="muted">
-        {hikes.length} hikes across {hikePlaces.length} parks, about {number.format(Math.round(totalMiles))} miles
-        on foot{partialCount > 0 && <>, plus {partialCount} I only partly finished<PartialBadge /></>}. Effort is √(elevation gain × 2 × miles), the formula Shenandoah uses for its trail ratings.
+        {hikes.length} {hikes.length === 1 ? 'hike' : 'hikes'} across {hikePlaces.length} {hikePlaces.length === 1 ? 'park' : 'parks'}, about{' '}
+        {number.format(Math.round(distance.value(totalMiles, units)))} {units === 'metric' ? 'kilometers' : 'miles'}{' '}
+        on foot{partialCount > 0 && <>, plus {partialCount} I only partly finished<PartialBadge /></>}. Effort is √(elevation gain × 2 × miles), the formula Shenandoah uses for its trail ratings{units === 'metric' && ', worked out in feet and miles'}.
       </p>
 
       <div className="filters filters--inline">
@@ -77,7 +83,7 @@ export function HikesPage() {
       </div>
 
       <p className="explore__count" aria-live="polite">
-        {shown.length === hikes.length ? `${shown.length} hikes` : `${shown.length} of ${hikes.length} hikes`}
+        {shown.length === hikes.length ? `${shown.length} ${shown.length === 1 ? 'hike' : 'hikes'}` : `${shown.length} of ${hikes.length} hikes`}
       </p>
 
       <div className="table-wrap">
@@ -86,8 +92,8 @@ export function HikesPage() {
             <tr>
               <th>Hike</th>
               <th>Park</th>
-              <th className="num">Miles</th>
-              <th className="num">Gain (ft)</th>
+              <th className="num">{units === 'metric' ? 'Km' : 'Miles'}</th>
+              <th className="num">Gain ({elevation.unit(units)})</th>
               <th>Effort</th>
               <th>Done</th>
             </tr>
@@ -101,8 +107,8 @@ export function HikesPage() {
                   {h.permit && <span className="tag">Permit</span>}
                 </td>
                 <td><Link to={`/places/${h.place}`}>{placeName(h.place)}</Link></td>
-                <td className="num">{h.miles}</td>
-                <td className="num">{h.gainFt === undefined ? '–' : number.format(h.gainFt)}</td>
+                <td className="num">{distance.value(h.miles, units)}</td>
+                <td className="num">{h.gainFt === undefined ? '–' : elevation.value(h.gainFt, units)}</td>
                 <td><EffortBadge band={h.effortBand} score={h.effort} /></td>
                 <td>{h.completed.join(', ')}</td>
               </tr>

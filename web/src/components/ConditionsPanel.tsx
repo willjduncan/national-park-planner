@@ -1,5 +1,12 @@
 import { useConditions, type ParkAlert } from '../lib/conditions';
+import { temperature, wind, type Units } from '../lib/units';
 import { describeWeather } from '../lib/weather';
+
+/** How to name each alert source in a sentence. */
+const sources: Record<string, { name: string; alerts: string }> = {
+  NPS: { name: 'the NPS', alerts: 'NPS alerts' },
+  DOC: { name: 'DOC', alerts: 'DOC track alerts' },
+};
 
 const dayFormat = new Intl.DateTimeFormat('en-US', { weekday: 'short' });
 const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
@@ -11,7 +18,7 @@ function localDate(iso: string) {
   return new Date(y, m - 1, d);
 }
 
-function AlertItem({ alert }: { alert: ParkAlert }) {
+function AlertItem({ alert, sourceName }: { alert: ParkAlert; sourceName: string }) {
   const tone = alert.category.toLowerCase().includes('closure')
     ? 'closure'
     : alert.category.toLowerCase().includes('danger')
@@ -27,7 +34,7 @@ function AlertItem({ alert }: { alert: ParkAlert }) {
         <p>{alert.description}</p>
         {alert.url && (
           <a href={alert.url} target="_blank" rel="noreferrer">
-            More from the NPS ↗
+            More from {sourceName} ↗
           </a>
         )}
       </details>
@@ -35,8 +42,16 @@ function AlertItem({ alert }: { alert: ParkAlert }) {
   );
 }
 
-export function ConditionsPanel({ parkCode }: { parkCode: string }) {
-  const state = useConditions(parkCode);
+interface Props {
+  place: string;
+  source: string;
+  officialUrl?: string;
+  units: Units;
+}
+
+export function ConditionsPanel({ place, source, officialUrl, units }: Readonly<Props>) {
+  const state = useConditions(place);
+  const from = sources[source] ?? { name: source, alerts: `${source} alerts` };
 
   if (state.status === 'loading') {
     return (
@@ -76,7 +91,7 @@ export function ConditionsPanel({ parkCode }: { parkCode: string }) {
                 {weather.icon}
               </span>
               <span className="forecast__temps">
-                <strong>{Math.round(day.highF)}°</strong> {Math.round(day.lowF)}°
+                <strong>{temperature(day.highF, units)}°</strong> {temperature(day.lowF, units)}°
               </span>
               {day.precipitationChance !== null && (
                 <span className="forecast__precip" title="Chance of precipitation">
@@ -85,7 +100,7 @@ export function ConditionsPanel({ parkCode }: { parkCode: string }) {
               )}
               {day.windMaxMph !== null && (
                 <span className="forecast__wind" title="Max wind">
-                  {Math.round(day.windMaxMph)} mph
+                  {wind(day.windMaxMph, units)}
                 </span>
               )}
             </li>
@@ -94,19 +109,24 @@ export function ConditionsPanel({ parkCode }: { parkCode: string }) {
       </ol>
 
       <h3 className="conditions__subhead">
-        Alerts and closures <span className="count">{alerts.length}</span>
+        Alerts and closures {alerts && <span className="count">{alerts.length}</span>}
       </h3>
-      {alerts.length === 0 ? (
-        <p className="muted">No active NPS alerts.</p>
+      {alerts === null ? (
+        <p className="muted">
+          Alerts couldn't be loaded.{' '}
+          {officialUrl && <a href={officialUrl} target="_blank" rel="noreferrer">Check the official site ↗</a>}
+        </p>
+      ) : alerts.length === 0 ? (
+        <p className="muted">No active {from.alerts}.</p>
       ) : (
         <ul className="alerts">
           {alerts.map((a) => (
-            <AlertItem key={a.title} alert={a} />
+            <AlertItem key={a.title} alert={a} sourceName={from.name} />
           ))}
         </ul>
       )}
       <p className="conditions__source">
-        Alerts from the NPS, forecast from Open-Meteo. Updated {timeFormat.format(new Date(fetchedAt))}.
+        Alerts from {from.name}, forecast from Open-Meteo. Updated {timeFormat.format(new Date(fetchedAt))}.
       </p>
     </div>
   );

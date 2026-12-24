@@ -638,6 +638,97 @@
       "rank": 37,
       "years": [],
       "photos": []
+    },
+    {
+      "place": "nz-fiordland",
+      "rank": 1,
+      "years": [],
+      "photos": []
+    },
+    {
+      "place": "nz-mount-aspiring",
+      "rank": 2,
+      "years": [],
+      "photos": []
+    },
+    {
+      "place": "nz-aoraki-mount-cook",
+      "rank": 3,
+      "years": [],
+      "photos": []
+    },
+    {
+      "place": "nz-tongariro",
+      "rank": 4,
+      "years": [
+        2025
+      ],
+      "photos": [
+        "img-6899",
+        "img-6671",
+        "img-6677",
+        "img-6696",
+        "img-6699",
+        "img-6709",
+        "img-6710",
+        "img-6787",
+        "img-6795",
+        "img-6800"
+      ]
+    },
+    {
+      "place": "nz-nelson-lakes",
+      "rank": 5,
+      "years": [],
+      "photos": []
+    },
+    {
+      "place": "nz-abel-tasman",
+      "rank": 6,
+      "years": [],
+      "photos": []
+    },
+    {
+      "place": "nz-kahurangi",
+      "rank": 7,
+      "years": [],
+      "photos": []
+    },
+    {
+      "place": "nz-te-papa-kura-o-taranaki",
+      "rank": 8,
+      "years": [],
+      "photos": []
+    },
+    {
+      "place": "nz-arthurs-pass",
+      "rank": 9,
+      "years": [],
+      "photos": []
+    },
+    {
+      "place": "nz-westland-tai-poutini",
+      "rank": 10,
+      "years": [],
+      "photos": []
+    },
+    {
+      "place": "nz-rakiura",
+      "rank": 11,
+      "years": [],
+      "photos": []
+    },
+    {
+      "place": "nz-whanganui",
+      "rank": 12,
+      "years": [],
+      "photos": []
+    },
+    {
+      "place": "nz-paparoa",
+      "rank": 13,
+      "years": [],
+      "photos": []
     }
   ],
   "hikes": [
@@ -1083,6 +1174,24 @@
       "miles": 0.5,
       "gainFt": 32,
       "photos": []
+    },
+    {
+      "trail": "nz-tongariro--tongariro-northern-circuit",
+      "years": [
+        2025
+      ],
+      "photos": [
+        "img-6899",
+        "img-6671",
+        "img-6677",
+        "img-6696",
+        "img-6699",
+        "img-6709",
+        "img-6710",
+        "img-6787",
+        "img-6795",
+        "img-6800"
+      ]
     },
     {
       "trail": "redwood--boy-scout-tree",

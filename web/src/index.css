@@ -94,7 +94,16 @@ select {
 .brand svg { color: var(--canyon); }
 .brand:hover { color: inherit; }
 
-.site-nav { display: flex; gap: 0.25rem; }
+.site-nav { display: flex; align-items: center; gap: 0.25rem; }
+.country-switch {
+  margin-right: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  background: transparent;
+  color: #f6f3ec;
+}
+.country-switch option { color: var(--ink); }
 .site-nav a {
   color: #cfd6d1;
   text-decoration: none;
@@ -342,11 +351,13 @@ select {
 .photo-credit {
   position: absolute;
   right: 0.75rem;
-  bottom: 0.5rem;
+  bottom: 2.1rem; /* clear of the facts card, which overlaps the photo */
   margin: 0;
   font-size: 0.75rem;
   color: rgb(255 255 255 / 0.75);
 }
+.photo-credit a { color: inherit; }
+.attribution { margin: 1rem 0 0; font-size: 0.75rem; color: var(--muted); }
 
 .place__body {
   max-width: 1120px;
@@ -673,6 +684,11 @@ select {
 .empty-state p:last-child { margin: 0; }
 
 /* ---------- Small screens ---------- */
+
+@media (max-width: 560px) {
+  .site-header { padding: 0 0.75rem; }
+  .brand__name { display: none; }
+}
 
 @media (max-width: 860px) {
   .explore {

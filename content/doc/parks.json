@@ -1,0 +1,487 @@
+{
+  "acquired": "2026-12-24",
+  "parks": {
+    "nz-abel-tasman": {
+      "name": "Abel Tasman National Park",
+      "location": {
+        "lat": -40.9099,
+        "lng": 172.9662
+      },
+      "trackIds": [
+        "10f7110f-51b7-4ab9-8cea-316f62aff0f1",
+        "114ff80d-12f4-4f0b-8384-103f0c8e6efc",
+        "352bc749-033b-4b1e-a3f1-e80ef4ada341",
+        "3760c5fc-65be-400a-9df7-706ef6e3abff",
+        "4acb4ee1-5b57-4925-831e-8e17a8fc6a89",
+        "844a544a-7b28-43f3-a9b0-91f597e36ff7",
+        "99c4befc-4488-47c5-8ee7-2b4727fee536",
+        "b7a56d94-b9f1-4f18-b99d-23b512a544aa",
+        "e165f88d-1b74-468b-a84a-c87ef9aa1d25",
+        "f96d886a-c6a4-478b-bccb-1254daebb217"
+      ],
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/View_south_over_Anatakapau_Bay_and_Mutton_Cove.jpg/1920px-View_south_over_Anatakapau_Bay_and_Mutton_Cove.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/View_south_over_Anatakapau_Bay_and_Mutton_Cove.jpg/250px-View_south_over_Anatakapau_Bay_and_Mutton_Cove.jpg",
+        "alt": "Abel Tasman",
+        "title": "",
+        "credit": "Pseudopanax, Public domain, via Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:View_south_over_Anatakapau_Bay_and_Mutton_Cove.jpg"
+      }
+    },
+    "nz-aoraki-mount-cook": {
+      "name": "Aoraki/Mount Cook National Park",
+      "location": {
+        "lat": -43.5994,
+        "lng": 170.2853
+      },
+      "trackIds": [
+        "09a56a56-c605-445d-855f-7d9259ca7884",
+        "208ac3b1-5ddb-4a20-bc1c-4eabcb983899",
+        "2a80f0c6-f250-404c-8578-7040fd02111b",
+        "3a99949b-3fd9-492e-9970-90b59b345ba6",
+        "45055658-49a3-4560-80a5-86c2e67a7d41",
+        "74d5f7f8-fcdb-49a0-bb4e-6ebd6da9a133",
+        "7d8f8b98-f8a9-468e-bf9b-871859ce8828",
+        "b015efb4-41d5-4e57-a498-fd937797d2b3",
+        "b9a9ecad-6526-4716-aad8-88b3a934a67f",
+        "d152632c-13e3-47ea-94cf-ef0a575c3bac",
+        "f107483d-c2b2-46bb-8355-ec7726357798"
+      ],
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Aoraki_Mount_Cook.JPG/1920px-Aoraki_Mount_Cook.JPG",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Aoraki_Mount_Cook.JPG/250px-Aoraki_Mount_Cook.JPG",
+        "alt": "Aoraki/Mount Cook",
+        "title": "",
+        "credit": "C.M. Lynch, CC BY-SA 3.0, via Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Aoraki_Mount_Cook.JPG"
+      }
+    },
+    "nz-arthurs-pass": {
+      "name": "Arthur's Pass National Park",
+      "location": {
+        "lat": -42.8903,
+        "lng": 171.7229
+      },
+      "trackIds": [
+        "139b02cb-ce7c-44fb-9b1f-dcb4520e45dc",
+        "196fa696-e3da-4d7f-83e5-beeffa0484bb",
+        "1b0f6eca-11f7-4167-b338-b2690262727e",
+        "21f72c66-4688-40fb-a71d-b1d878a12153",
+        "22dd9c7a-d166-4be9-b9a3-c144a63443ef",
+        "2452d706-2295-47a9-ad10-b87260381c79",
+        "29dad154-03ec-44f4-95b0-47fd69275177",
+        "2c7841ec-7f2c-45ff-91a5-54936d435e7f",
+        "2e90bffd-a0ee-4cb3-8314-a75682b61a2b",
+        "3ff9541a-a4e6-4fec-b246-de3bfab46c65",
+        "41c0f59d-e996-4112-8f8c-5702a070dd03",
+        "46211bb6-3340-4a6d-a838-b08780ccb9eb",
+        "54ce2667-09f2-4cd3-a3ad-37d0d81bb5c9",
+        "6e24bb5d-2559-4a3c-a130-e7bb5de6135b",
+        "84cebc4f-5598-4e44-ac48-c1f5eeafce26",
+        "8ab495ee-2509-4752-bf3b-af6db3550cb3",
+        "8eb7182a-4b27-4132-a286-f644c12b36f7",
+        "9dcd154b-f818-4021-b034-5b37260d16d7",
+        "ab482f5e-3b21-4410-8f98-2ed9d10f61e5",
+        "b015ece4-5134-49b2-8788-8607663b616e",
+        "bbde97d0-dcaa-42dd-b1f2-b97accd19685",
+        "c2a8a31d-b22e-432e-8b36-e0f9128bb4ec",
+        "d3f5348a-5667-42d2-97dc-3c14e36d1a22",
+        "d6315ace-97a1-4dd4-9a60-318add7a7b2d",
+        "eac55eb7-66da-43c7-98ad-97f594522d7e",
+        "edfaa8b6-e4c3-44da-a405-dd322fdf2c39"
+      ],
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Waimakariri_River_close_to_Arthur%27s_Pass%2C_New_Zealand.jpg/1920px-Waimakariri_River_close_to_Arthur%27s_Pass%2C_New_Zealand.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Waimakariri_River_close_to_Arthur%27s_Pass%2C_New_Zealand.jpg/250px-Waimakariri_River_close_to_Arthur%27s_Pass%2C_New_Zealand.jpg",
+        "alt": "Arthur's Pass",
+        "title": "",
+        "credit": "Michal Klajban, CC BY-SA 4.0, via Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Waimakariri_River_close_to_Arthur%27s_Pass,_New_Zealand.jpg"
+      }
+    },
+    "nz-fiordland": {
+      "name": "Fiordland National Park",
+      "location": {
+        "lat": -45.3869,
+        "lng": 167.3477
+      },
+      "trackIds": [
+        "02f381ea-8290-4e2b-a4e8-1b582a5a4e7c",
+        "1580316b-e764-4e05-9dc0-5b7c0aa35803",
+        "20fb1791-9ed0-44e2-9f63-14088ceabaca",
+        "22f0a1fc-5055-4236-b4fd-009c770ee3a7",
+        "26f7e543-e3bf-48a3-a174-618bf790f6df",
+        "333d0d28-c676-44f1-9adf-aff2d6f81bfe",
+        "3950bfc7-6993-4c0e-a6e2-ffff95854ce0",
+        "40c0a033-245b-41a9-a7f6-652470b9e6aa",
+        "440b190a-9035-48d2-b11d-5ba2a90b5b2a",
+        "477a1773-f410-4ade-8a0f-b3497d9c7191",
+        "4f6c749e-1b4a-4e36-9de5-19860bf018c5",
+        "5f3e0065-5e22-4752-b887-9529dd762f36",
+        "632056d3-55c6-4112-91e6-7683880095b2",
+        "64597573-1170-46d5-839b-ef980123856c",
+        "66d12e71-4503-4fce-8619-792a1443448e",
+        "6dfee911-d020-4203-9ebc-820dd2cb72d1",
+        "75e00bdb-29b0-4659-b2e7-e58594dfeabb",
+        "7b58932a-9f97-4092-b0fc-7a1c0777d28c",
+        "7e042ab8-2411-46af-a0b8-dcdd8092f6ba",
+        "8283d3ca-d76b-40f3-b317-019dea2c5627",
+        "8ea38166-5e43-439d-a716-f61c6733526f",
+        "9a5a89ea-1c2b-4f25-8ed8-0bb66742a5d5",
+        "9affa889-7e58-465b-bcda-2c4c3b2dd16d",
+        "a40812b1-76fd-4928-8ce3-b883341c3b9b",
+        "ac783de5-aa39-42a7-9970-8dad80abe9e8",
+        "b349db6a-bb46-418f-892a-87e33c3bae40",
+        "c2fa1798-3f08-42df-b8bd-f3531893ce9c",
+        "ca16bd7e-41ae-476b-91a4-585a7904f897",
+        "cb2b46e2-e5e1-433c-8603-c50dfc064e71",
+        "e089385c-a8c2-4cc7-bf40-cc94f52b4d48",
+        "e9420b8f-6135-4d2b-adb9-28b0b90ca288",
+        "eb22eb80-2ca7-47bc-a579-c7dff6d6f793",
+        "ec425c03-cc27-4506-bf7f-5804ebaed71b",
+        "f4c936a1-2fec-4e19-adb0-e4a0fabd1d85",
+        "f8b127aa-9a59-4ff4-a5c6-969c9a6d9439"
+      ],
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Mountains_in_Fiordland_National_Park_08.jpg/1920px-Mountains_in_Fiordland_National_Park_08.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Mountains_in_Fiordland_National_Park_08.jpg/250px-Mountains_in_Fiordland_National_Park_08.jpg",
+        "alt": "Fiordland",
+        "title": "",
+        "credit": "Krzysztof Golik, CC BY-SA 4.0, via Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Mountains_in_Fiordland_National_Park_08.jpg"
+      }
+    },
+    "nz-kahurangi": {
+      "name": "Kahurangi National Park",
+      "location": {
+        "lat": -41.2204,
+        "lng": 172.4273
+      },
+      "trackIds": [
+        "00b900a9-5759-4b40-bac6-f8fe4612b0a0",
+        "0c9a0f3d-60f5-4b46-b343-6f5d78071426",
+        "158cafde-8bda-449a-aee9-0646cf6d605b",
+        "1fa6cfc5-3048-486c-9fea-1db49d3dbf99",
+        "3688729d-697a-43d5-87b8-954a34c0c499",
+        "39469056-f138-4e18-8d45-2162a0a50795",
+        "3cc01b19-7bfd-46e9-9c4c-30723a6a9bac",
+        "3dd97c6e-8446-4e6a-96d9-fc10fc167ffb",
+        "4541e3a0-3ee5-4095-8512-c5e4e19d778a",
+        "47399a4d-95f3-40cf-a787-f8f79bafc58d",
+        "480e82a2-27b9-4d8c-9913-be311729098b",
+        "50a708d0-f405-46c9-b2c7-b55ccd2bb0d9",
+        "5275ad15-ac44-42ed-9b3b-3fd5310ffb87",
+        "54b701ce-110a-4b51-b56b-437ff2fdf2e1",
+        "5bced9f7-8fe9-467e-810e-427a08712700",
+        "61af09f6-fecb-4752-ab44-5343b68e3e41",
+        "665158e7-3ca7-44d1-908b-40e51b11ab4c",
+        "67069d3b-3129-4f77-b17b-320c0dad184f",
+        "6a710164-5341-4e06-a451-df8a7de43473",
+        "6e45e539-babd-4e38-8047-5aaacf61a9c1",
+        "7cbfa573-375c-41ed-98c4-48efc4a6dc40",
+        "7eeccbc3-81a8-44e7-881a-0cd840c09c07",
+        "8e29e5dc-6347-4c6d-b4db-dad4def9638b",
+        "90ad6390-9744-4a24-951f-4a08f40f13c0",
+        "97aa6e32-7297-4894-b8d4-2504b331373c",
+        "9943e482-ca33-4736-8b7a-a0199a2a4a0c",
+        "9cb9df11-d6c2-4a9e-be2e-479268f0b7d9",
+        "a7fde424-fbb4-41be-8bd2-cd61860ca830",
+        "bda74237-cbb1-4231-8c9f-0928dbcf4505",
+        "be6c0278-988d-4094-83e2-ceefee478d70",
+        "c0871f2b-834d-4905-915f-f5461f4ca2d2",
+        "c4d53537-0a26-4f42-8a1c-164bba5e89c1",
+        "cf43ce27-0dfb-4d05-b99d-357d5ac16fd9",
+        "e344779d-609a-4268-b3a2-eb618d0169ab",
+        "f1d1c05d-b341-4bad-a757-daf49db98440",
+        "f5f738fe-69a4-4246-aaee-7ea3c819be6d",
+        "fe99a27b-0ddc-4e9d-8a2e-7310a24cb28f",
+        "ff196db6-ceac-46d1-b107-d8dc5feab9a7"
+      ],
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Sand_flats_near_Kohaihai_River_%28Kahurangi_National_Park%29.jpg/1920px-Sand_flats_near_Kohaihai_River_%28Kahurangi_National_Park%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Sand_flats_near_Kohaihai_River_%28Kahurangi_National_Park%29.jpg/250px-Sand_flats_near_Kohaihai_River_%28Kahurangi_National_Park%29.jpg",
+        "alt": "Kahurangi",
+        "title": "",
+        "credit": "Pseudopanax, Public domain, via Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Sand_flats_near_Kohaihai_River_(Kahurangi_National_Park).jpg"
+      }
+    },
+    "nz-mount-aspiring": {
+      "name": "Mount Aspiring National Park",
+      "location": {
+        "lat": -44.2799,
+        "lng": 168.7877
+      },
+      "trackIds": [
+        "027f27f0-2191-4e42-8c68-5ff659159e33",
+        "129a222f-1e8e-42b0-8b91-ce72d5c20b58",
+        "276d1bde-9a04-4ff9-9e09-c1207ae39450",
+        "28f06b0e-f538-41d9-9f78-58026da0d76b",
+        "2ddd4d15-a749-4533-b357-bc8cc1443a6f",
+        "3943c733-04f5-45e7-9c57-8060d080fa96",
+        "3bd78200-dbc3-46d6-83e0-76f8b16399d5",
+        "40ead183-d61e-42a6-8b4f-6cbf5437e96b",
+        "4c2583bc-009d-4dd0-97d6-1e7cddc6d807",
+        "515e0210-ba1a-4750-8297-a892aba9a23e",
+        "7a49ca70-a12b-4802-98bd-34aec1a67c7c",
+        "7c429040-87f5-42e3-9c53-41505f6300c9",
+        "7d15fb27-a94a-4972-aa14-b251814f868e",
+        "7dffa2e6-1e23-4c6e-a7f0-8a1bf9d5eacc",
+        "86d4736e-ed8f-4d44-b3db-05dfa999ae39",
+        "93ed7d16-981f-4cf4-b015-2c3532b2a42e",
+        "a21c2782-0a7e-4e1d-965b-06c1db9504ce",
+        "b5edd0e1-0d5b-4cac-b2c7-3b37db1113e4",
+        "b6276005-9ce3-4a5b-8927-6c86da8ff3e8",
+        "b92576d7-357e-4716-bea6-1ad11ec3cfce",
+        "d2b1b1fc-83cd-4e64-98c2-04bcf4bae84a",
+        "de0b62d6-89c6-42dd-9fce-3e9f107337a2",
+        "df40312d-f359-4045-8072-7aa12b1aff64",
+        "e2cb1fa9-dd54-4872-9f8f-f8df70230f50",
+        "e57f2343-e606-41ff-9ccc-9c8cc0df1824",
+        "ebad3d99-9102-40b7-8884-1f6a79f4afde",
+        "ed27016c-62c5-4d33-acc8-ac59b3ccda3c",
+        "ed5c6c86-6448-4030-8f39-04c3e0bbc7c4",
+        "fb9e6124-3b36-4141-bdcc-a718cab54325"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Matukituki_valley.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Matukituki_valley.jpg/250px-Matukituki_valley.jpg",
+        "alt": "Mount Aspiring",
+        "title": "",
+        "credit": "Psychoticfish, Public domain, via Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Matukituki_valley.jpg"
+      }
+    },
+    "nz-nelson-lakes": {
+      "name": "Nelson Lakes National Park",
+      "location": {
+        "lat": -42.0418,
+        "lng": 172.6077
+      },
+      "trackIds": [
+        "13765421-93f2-41c8-8471-6ace903cf85d",
+        "16fda832-0dec-4f44-b5c2-99c9900bb8f6",
+        "27816c1f-aab1-4bbf-8b49-5a0b3e2b491d",
+        "4a66a7ab-172c-4671-ace9-5cfc2f488f23",
+        "4b70a1b0-ab34-456e-bfe2-999212fa89af",
+        "628cc4cc-dd80-42be-95cb-d36b914a7d86",
+        "6e9079d6-ce6a-4f13-9e3d-86d37e424634",
+        "80234747-51ff-4a84-932a-a1263cd1bf0a",
+        "86358329-fa21-453e-a111-62abc4a83b77",
+        "900b723c-01a7-45c6-b470-0a765877e8ae",
+        "adc13766-1940-4324-835f-48605635ab51",
+        "b5ba81c7-0d37-4012-8b19-a0041e8284f2",
+        "b9c5aaf1-3ef4-409d-8d22-d16235dd7842",
+        "bf437956-3eeb-4927-b44b-6e2fca4167be",
+        "db4d10ed-d91d-4ad5-8fea-aa3ce0c143b5",
+        "e0f48a2a-8163-49a7-af5f-5a9141837baf",
+        "f482878b-d641-4cab-b762-e1e97b9b2b1d"
+      ],
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Peaks_between_Hukere_Stream_and_Shift_Creek_valley%2C_Nelson_Lakes_National_Park%2C_New_Zealand.jpg/1920px-Peaks_between_Hukere_Stream_and_Shift_Creek_valley%2C_Nelson_Lakes_National_Park%2C_New_Zealand.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Peaks_between_Hukere_Stream_and_Shift_Creek_valley%2C_Nelson_Lakes_National_Park%2C_New_Zealand.jpg/250px-Peaks_between_Hukere_Stream_and_Shift_Creek_valley%2C_Nelson_Lakes_National_Park%2C_New_Zealand.jpg",
+        "alt": "Nelson Lakes",
+        "title": "",
+        "credit": "Michal Klajban, CC BY-SA 4.0, via Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Peaks_between_Hukere_Stream_and_Shift_Creek_valley,_Nelson_Lakes_National_Park,_New_Zealand.jpg"
+      }
+    },
+    "nz-paparoa": {
+      "name": "Paparoa National Park",
+      "location": {
+        "lat": -42.0981,
+        "lng": 171.5046
+      },
+      "trackIds": [
+        "0248db4a-3fd7-496a-a732-23ccc6e2e74c",
+        "1c49372b-d358-4510-a668-9690e8a88d47",
+        "2042f491-c0de-49e6-a251-9b50c33a7603",
+        "24c44b82-7a9b-41db-bc7b-1faf8f1a91f2",
+        "5d572e52-e122-4ef3-8a6b-4c51bb8c0d84",
+        "6deb4441-f5af-4679-97fb-71540df46e64",
+        "836ef9ad-aeb9-45a6-87b9-663a267d5fdb",
+        "85086d4d-d198-47a1-8b9a-5d27b6e2ff75",
+        "88d6791d-65de-41d3-86c6-1ae4f4b69baf",
+        "9ad719b9-ccae-4f07-871a-4c3a0b2b6a61",
+        "b42bfa18-a80e-43a6-93dd-f6beee3e8bf1",
+        "bf5376d8-9801-40a0-abbd-4a822d0eebe0",
+        "c53005d1-c842-4e24-bade-48f61c977f31",
+        "fa758830-4b64-4c62-a30b-9700658dab6a"
+      ],
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Pancake_Rocks_06.jpg/1920px-Pancake_Rocks_06.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Pancake_Rocks_06.jpg/250px-Pancake_Rocks_06.jpg",
+        "alt": "Paparoa",
+        "title": "",
+        "credit": "Krzysztof Golik, CC BY-SA 4.0, via Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Pancake_Rocks_06.jpg"
+      }
+    },
+    "nz-rakiura": {
+      "name": "Rakiura National Park",
+      "location": {
+        "lat": -46.9759,
+        "lng": 167.8144
+      },
+      "trackIds": [
+        "3df63c1e-5917-46f1-9516-dfdb75b58f42",
+        "62552ff0-94d4-4ede-8bb3-6304de174745",
+        "c5273bab-936f-4c43-9647-e36ab4a585fa"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Stewart_Island_Rakiura_Track.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Stewart_Island_Rakiura_Track.jpg/250px-Stewart_Island_Rakiura_Track.jpg",
+        "alt": "Rakiura",
+        "title": "",
+        "credit": "Ingolfson, Public domain, via Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Stewart_Island_Rakiura_Track.jpg"
+      }
+    },
+    "nz-te-papa-kura-o-taranaki": {
+      "name": "Te Papa-Kura-o-Taranaki",
+      "location": {
+        "lat": -39.2832,
+        "lng": 174.053
+      },
+      "trackIds": [
+        "066dcc5a-c245-4894-a7aa-f25c5df65a65",
+        "1354b953-7a06-41e7-bfb8-314bdcbb2133",
+        "19ebde99-a29b-42f3-b043-172e2499c5ad",
+        "257b8808-af87-4912-a23a-095a267c7b3e",
+        "38bffeff-7a7f-41ce-bcdb-11fdcc8102b4",
+        "3bdc5123-17af-4e3c-9505-1dad3b9a65a9",
+        "3fa40a45-6a49-4217-a42c-336ae1a4247f",
+        "41357cfd-3234-4e09-9f33-21a94a88c1d6",
+        "428957db-5e9e-40ce-bdb7-a0eb48d1e263",
+        "5a2baf6c-2698-422d-8828-173e798848bf",
+        "5d11877d-97dc-4d26-bce7-f6fd2f403609",
+        "6473c18c-3a69-492e-b126-443749687cfa",
+        "655e92bc-5f40-48b2-a699-7c134d999746",
+        "677f8af2-e3a6-4fb4-9335-cbba6df63b45",
+        "7442bc69-b841-4f83-a2e9-339aa79dce2c",
+        "783d1723-468e-4bf1-8c51-24dce506f1a5",
+        "830d0147-ae32-4b19-bf1c-2fbccf2e128c",
+        "965027d6-b705-44b3-9891-e0c6d1294d9e",
+        "9b08b597-333a-4a3e-bc6a-a2d5483019cd",
+        "a2ae46de-65d1-4907-a4c3-216dabda3955",
+        "a5180a24-b720-4c45-8ec6-ac37314588d5",
+        "b00bcd4d-080f-4134-a0e9-8c0ea39f3303",
+        "bec9dd8a-869c-414e-8ba0-63b4bad80e14",
+        "c334c867-ea6f-470d-b0ec-452628c30012",
+        "c6e4e393-77ae-4fb3-96aa-6b82c69c4573",
+        "cceefa03-e460-47b3-843d-f19b6e95c8da",
+        "cdf714f6-39d9-473b-bb5e-f3aa28a8395a",
+        "cecc2bb5-17ec-4579-9b50-85ea41461949",
+        "d06f1e79-b3c7-477d-8a3b-12fd8f584530",
+        "d3a34bd1-ff56-411e-81b2-96a2b7107160",
+        "da268657-945e-4e2e-8357-5514200ecba8",
+        "db7a7e15-dc5e-4159-b9bf-505ef8e80527",
+        "e0ff49ce-9dd7-4828-b549-e1e112740284",
+        "f1c6c223-9703-4021-a82f-b4f7c7fc8aa8",
+        "ffad4bf0-c602-4ee2-8ebd-3247193c1164"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Taranaki_Slopes_n.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Taranaki_Slopes_n.jpg/250px-Taranaki_Slopes_n.jpg",
+        "alt": "Te Papa-Kura-o-Taranaki",
+        "title": "",
+        "credit": "JShook, CC BY 2.5, via Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Taranaki_Slopes_n.jpg"
+      }
+    },
+    "nz-tongariro": {
+      "name": "Tongariro National Park",
+      "location": {
+        "lat": -39.2113,
+        "lng": 175.5833
+      },
+      "trackIds": [
+        "05df5d16-3820-4937-879e-9f89a8c0ca02",
+        "0fa3b133-dbd2-49f6-8ef6-3ce489c51671",
+        "147b28e3-b7c8-4292-8912-b8491f044586",
+        "1f1f3cd9-2dde-4db3-97c3-87183f220851",
+        "24b849eb-dd38-4afe-863a-53227b6c3724",
+        "376395b1-7b7b-4ba5-bc5e-52ba0ea08167",
+        "38ceacb1-bf54-40fb-96d3-42894c1f63e1",
+        "3b680480-ad2a-4e27-8ae9-eb425a21c71f",
+        "3fbe3e6a-6360-4a5d-9c51-f1c3736b58c5",
+        "454a0f42-4695-48db-ac03-3fb961c9b9d7",
+        "5ce26066-426b-4060-9b2e-077a8aeafc8c",
+        "8067dd9b-57f7-4801-bbf6-e0513f5c410c",
+        "88627959-0828-4b78-8168-9696db7e0fcf",
+        "90245354-2d6d-4e3c-8e50-37693630da6a",
+        "94e620ea-519a-4d25-86a9-f2e6b5a1b2f2",
+        "a144cba2-2bea-411e-a4b8-023c828689d2",
+        "bc50e273-b6a3-4b05-8d36-d13005d7d135",
+        "bf1824a6-7053-4905-b7aa-be9a7da54ab0",
+        "cf8245d1-3f6d-4867-9a0c-1cb702f66e77",
+        "eaf439e8-a688-46fc-890b-2c1e29277744",
+        "f11af744-98b4-4d33-bed0-41a22d3d8532",
+        "f1485c5a-2d8c-4d2b-9f01-7a449a1adb92"
+      ]
+    },
+    "nz-westland-tai-poutini": {
+      "name": "Westland Tai Poutini National Park",
+      "location": {
+        "lat": -43.47,
+        "lng": 170.0758
+      },
+      "trackIds": [
+        "08761107-ad06-496f-8c51-07dedff47b7e",
+        "0b244bce-bac8-4aad-8661-af975e1a9a09",
+        "0caa9a58-2733-4169-8ddd-ebb7c65bc368",
+        "1fd63c7e-f5b8-408a-abad-110a2929a60d",
+        "3bb93123-6793-49b8-83ea-529cfefb31bc",
+        "4e55aa3e-2b3c-4ed7-bcc2-16328065e48d",
+        "5b2833de-7d7a-4529-96a4-dcd96b1411bc",
+        "6c89499c-310c-49f6-aa7d-8ea40041f378",
+        "72b1b1ea-6c56-4342-8818-08859f70c5c3",
+        "86c4ad83-8461-4d09-b5bb-15e6237233fc",
+        "8c455c18-dc92-4668-a8fd-f598b4cde224",
+        "9c89b756-39ec-43ee-be20-f2ead56c544b",
+        "a790c4e8-ca84-4ec4-a132-358e8ce9b4c5",
+        "b760f94a-1110-4ba7-9564-ab90e4be669a",
+        "bb10b4ae-33f9-4a9b-a6f9-3554088924f3",
+        "c02d8010-3124-4638-bce0-0a807bfe071d",
+        "c1b240bc-9571-4771-ba58-3d6f7670dace",
+        "c2ac3019-d8e1-45ff-9142-a1fe696cb218",
+        "d00301a3-d63b-49e5-bc57-1a197ef0b044",
+        "e186c8e1-6916-4749-9481-5260a83fd3f9",
+        "efc61fcb-475b-4fde-8314-f7f62812a8b9",
+        "f95ec5a3-32fc-4417-b855-0ab660515181",
+        "fd215e48-ea01-469f-9667-bd927fdb3ce4"
+      ],
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Westland_Tai_Poutini_National_Park.jpg/1920px-Westland_Tai_Poutini_National_Park.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Westland_Tai_Poutini_National_Park.jpg/250px-Westland_Tai_Poutini_National_Park.jpg",
+        "alt": "Westland Tai Poutini",
+        "title": "",
+        "credit": "Department of Conservation, CC BY 2.0, via Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Westland_Tai_Poutini_National_Park.jpg"
+      }
+    },
+    "nz-whanganui": {
+      "name": "Whanganui National Park",
+      "location": {
+        "lat": -39.3138,
+        "lng": 174.9682
+      },
+      "trackIds": [
+        "608bed85-0d52-45f8-a019-0b7c3f425f3a",
+        "8670dc4e-01a8-4dfa-8979-8eb42e02816b",
+        "b3da3278-ff9f-41c5-bbdf-fb2155c6d39d",
+        "d848b5e1-dda0-4405-88bb-523dd3bf5ed2",
+        "ebcd19a9-125f-42fa-9c72-5ec8e19de8e3",
+        "ec8dff1f-f26d-43e4-b21d-4b68e48ea4bc"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Whanganui_River.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Whanganui_River.jpg/250px-Whanganui_River.jpg",
+        "alt": "Whanganui",
+        "title": "",
+        "credit": "James Shook, CC BY 2.5, via Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Whanganui_River.jpg"
+      }
+    }
+  }
+}

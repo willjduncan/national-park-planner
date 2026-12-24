@@ -10,25 +10,22 @@ public sealed class ConditionsFunction(ConditionsService conditions, ILogger<Con
 {
     [Function("Conditions")]
     public async Task<IActionResult> Run(
-        [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "conditions/{parkCode}")] HttpRequest req,
-        string parkCode,
+        [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "conditions/{place}")] HttpRequest req,
+        string place,
         CancellationToken ct)
     {
-        if (!ConditionsService.IsValidParkCode(parkCode))
-            return new BadRequestObjectResult(new { error = "Park code must be four lowercase letters." });
-
         try
         {
-            var result = await conditions.GetAsync(parkCode, ct);
-            if (result is null) return new NotFoundObjectResult(new { error = $"Unknown park '{parkCode}'." });
+            var result = await conditions.GetAsync(place, ct);
+            if (result is null) return new NotFoundObjectResult(new { error = "Unknown park." });
 
             req.HttpContext.Response.Headers.CacheControl =
-                $"public, max-age={(int)ConditionsService.ConditionsTtl.TotalSeconds}";
+                $"public, max-age={(int)ConditionsService.TtlFor(result).TotalSeconds}";
             return new OkObjectResult(result);
         }
         catch (HttpRequestException ex)
         {
-            log.LogWarning(ex, "Upstream failure fetching conditions for {ParkCode}", parkCode);
+            log.LogWarning(ex, "Upstream failure fetching conditions for {Place}", place);
             return new ObjectResult(new { error = "Conditions are temporarily unavailable." }) { StatusCode = 502 };
         }
     }

@@ -34,7 +34,7 @@ function toGeoJson(places: Place[]): FeatureCollection<Point> {
 }
 
 interface Props {
-  /** Shortcut buttons. The map opens on the first. */
+  /** Shortcut buttons. The map opens on the first, and moves there when they change. */
   views: Country['mapViews'];
   places: Place[];
   hovered: string | null;
@@ -128,6 +128,14 @@ export function ParkMap({ views, places, hovered, onHover, onSelect }: Props) {
       map.current = null;
     };
   }, []);
+
+  const shownViews = useRef(views);
+  useEffect(() => {
+    if (shownViews.current === views) return;
+    shownViews.current = views;
+    // Countries are far apart, so jump instead of flying across the ocean.
+    map.current?.fitBounds(views[0].bounds, { padding: 24, animate: false });
+  }, [views]);
 
   useEffect(() => {
     if (!loaded) return;
