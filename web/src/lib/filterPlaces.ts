@@ -6,11 +6,11 @@ export type PlaceSort = 'rank' | 'name' | 'established' | 'size';
 export interface PlaceFilters {
   query: string;
   status: VisitStatus;
-  state: string;
+  region: string;
   sort: PlaceSort;
 }
 
-export const defaultFilters: PlaceFilters = { query: '', status: 'all', state: '', sort: 'rank' };
+export const defaultFilters: PlaceFilters = { query: '', status: 'all', region: '', sort: 'rank' };
 
 const byName = (a: Place, b: Place) => a.name.localeCompare(b.name);
 
@@ -28,8 +28,8 @@ export function filterPlaces(places: Place[], f: PlaceFilters): Place[] {
     .filter((p) => {
       if (f.status === 'visited' && !p.visited) return false;
       if (f.status === 'not-visited' && p.visited) return false;
-      if (f.state && !p.states.includes(f.state)) return false;
-      if (q && !p.name.toLowerCase().includes(q) && !p.states.some((s) => s.toLowerCase().includes(q)))
+      if (f.region && !p.regions.includes(f.region)) return false;
+      if (q && !p.name.toLowerCase().includes(q) && !p.regions.some((s) => s.toLowerCase().includes(q)))
         return false;
       return true;
     })
@@ -42,7 +42,8 @@ export function filtersFromParams(params: URLSearchParams): PlaceFilters {
   return {
     query: params.get('q') ?? '',
     status: status === 'visited' || status === 'not-visited' ? status : 'all',
-    state: params.get('state') ?? '',
+    // `state` is the old name, kept so existing links still work.
+    region: params.get('region') ?? params.get('state') ?? '',
     sort: sort === 'name' || sort === 'established' || sort === 'size' ? sort : 'rank',
   };
 }
@@ -51,7 +52,7 @@ export function filtersToParams(f: PlaceFilters): URLSearchParams {
   const params = new URLSearchParams();
   if (f.query) params.set('q', f.query);
   if (f.status !== 'all') params.set('status', f.status);
-  if (f.state) params.set('state', f.state);
+  if (f.region) params.set('region', f.region);
   if (f.sort !== 'rank') params.set('sort', f.sort);
   return params;
 }

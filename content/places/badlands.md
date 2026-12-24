@@ -3,7 +3,8 @@ name: Badlands
 slug: badlands
 type: national-park
 npsCode: badl
-states: [South Dakota]
+country: US
+regions: [South Dakota]
 established: 1978
 acres: 242756
 visitors2024M: 1.11

@@ -4,7 +4,8 @@ import { defaultFilters, filterPlaces, filtersFromParams, filtersToParams } from
 
 const place = (p: Partial<Place> & Pick<Place, 'name' | 'slug'>): Place => ({
   type: 'national-park',
-  states: ['Utah'],
+  country: 'US',
+  regions: ['Utah'],
   visited: false,
   yearsVisited: [],
   photos: [],
@@ -15,7 +16,7 @@ const place = (p: Partial<Place> & Pick<Place, 'name' | 'slug'>): Place => ({
 
 const zion = place({ name: 'Zion', slug: 'zion', visited: true, rank: 4, established: 1919, acres: 147242 });
 const arches = place({ name: 'Arches', slug: 'arches', visited: true, rank: 15, established: 1971, acres: 76679 });
-const denali = place({ name: 'Denali', slug: 'denali', states: ['Alaska'], established: 1917, acres: 4740911 });
+const denali = place({ name: 'Denali', slug: 'denali', regions: ['Alaska'], established: 1917, acres: 4740911 });
 const all = [denali, arches, zion];
 
 const names = (ps: Place[]) => ps.map((p) => p.name);
@@ -30,13 +31,13 @@ describe('filterPlaces', () => {
     expect(names(filterPlaces(all, { ...defaultFilters, status: 'visited' }))).toEqual(['Zion', 'Arches']);
   });
 
-  it('matches the query against names and states, ignoring case', () => {
+  it('matches the query against names and regions, ignoring case', () => {
     expect(names(filterPlaces(all, { ...defaultFilters, query: 'ALAS' }))).toEqual(['Denali']);
     expect(names(filterPlaces(all, { ...defaultFilters, query: ' zi ' }))).toEqual(['Zion']);
   });
 
-  it('filters by state and supports the other sorts', () => {
-    expect(names(filterPlaces(all, { ...defaultFilters, state: 'Utah', sort: 'name' }))).toEqual(['Arches', 'Zion']);
+  it('filters by region and supports the other sorts', () => {
+    expect(names(filterPlaces(all, { ...defaultFilters, region: 'Utah', sort: 'name' }))).toEqual(['Arches', 'Zion']);
     expect(names(filterPlaces(all, { ...defaultFilters, sort: 'established' }))).toEqual(['Denali', 'Zion', 'Arches']);
     expect(names(filterPlaces(all, { ...defaultFilters, sort: 'size' }))).toEqual(['Denali', 'Zion', 'Arches']);
   });
@@ -44,9 +45,13 @@ describe('filterPlaces', () => {
 
 describe('filter URL params', () => {
   it('round-trips and omits defaults', () => {
-    const f = { query: 'utah', status: 'visited', state: 'Utah', sort: 'name' } as const;
+    const f = { query: 'utah', status: 'visited', region: 'Utah', sort: 'name' } as const;
     expect(filtersFromParams(filtersToParams(f))).toEqual(f);
     expect(filtersToParams(defaultFilters).toString()).toBe('');
+  });
+
+  it('still reads links that use the old state param', () => {
+    expect(filtersFromParams(new URLSearchParams('state=Utah')).region).toBe('Utah');
   });
 
   it('falls back to defaults for unknown values', () => {

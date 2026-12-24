@@ -35,9 +35,17 @@ describe('logHike', () => {
 
 describe('schemas', () => {
   it('rejects personal fields in a shared place file', () => {
-    const place = { name: 'Zion', slug: 'zion', type: 'national-park', states: ['Utah'] };
+    const place = { name: 'Zion', slug: 'zion', type: 'national-park', country: 'US', regions: ['Utah'] };
     expect(PlaceSchema.safeParse(place).success).toBe(true);
     expect(PlaceSchema.safeParse({ ...place, rank: 4 }).success).toBe(false);
+  });
+
+  it('needs a country prefix and no NPS code outside the US', () => {
+    const park = { name: 'Fiordland', slug: 'nz-fiordland', type: 'national-park', country: 'NZ', regions: ['Southland'] };
+    expect(PlaceSchema.safeParse(park).success).toBe(true);
+    expect(PlaceSchema.safeParse({ ...park, slug: 'fiordland' }).success).toBe(false);
+    expect(PlaceSchema.safeParse({ ...park, npsCode: 'zion' }).success).toBe(false);
+    expect(PlaceSchema.safeParse({ ...park, country: 'XX' }).success).toBe(false);
   });
 
   it('rejects a gain without the miles it goes with', () => {

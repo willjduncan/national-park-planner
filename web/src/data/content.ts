@@ -78,4 +78,4 @@ export function thumbnailFor(place: Place): string | undefined {
   return place.nps?.images[0]?.url;
 }
 
-export const allStates: string[] = [...new Set(places.flatMap((p) => p.states))].sort();
+export const allRegions: string[] = [...new Set(places.flatMap((p) => p.regions))].sort();

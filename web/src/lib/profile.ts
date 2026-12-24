@@ -33,7 +33,9 @@ export interface CatalogPlace {
   slug: string;
   type: string;
   npsCode?: string;
-  states: string[];
+  country: 'US' | 'NZ';
+  /** States or territories in the US; the local equivalent elsewhere. */
+  regions: string[];
   established?: number;
   acres?: number;
   visitors2024M?: number;
