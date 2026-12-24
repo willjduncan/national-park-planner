@@ -166,11 +166,31 @@ The site can't use Claude's AllTrails connector, so the form offers existing tra
 - **Rank parks** by dragging, with up and down buttons for keyboards. This replaces the planned `/lists`.
 
 ### Beyond the US
-- Places get `country` (`US`, `NZ`) and `regions`, which replaces `states`.
-- US slugs stay as they are. New countries get a prefix, such as `nz-fiordland`, so names never clash.
-- Live conditions go behind one interface with a provider per country: NPS for the US, and for New Zealand whatever its Department of Conservation offers (to be checked). A place with no provider shows weather only.
-- Distances are stored in miles and feet, and shown in the reader's units.
-- Counts such as "38 of 64" become per country.
+**First: Tongariro, New Zealand.** One park from data to screen, then storage (step 4), then the other 12 parks. The rest wait because the photos in the repo are already about 150 MB of the site's 250 MB limit.
+
+- **Countries** live in one list, `content/countries.json`: name, regions, units and map shortcuts. The build rejects a region that isn't on its country's list. It's plain data, so it can be loaded into the database later.
+- **Slugs:** US ones stay as they are. Others get a prefix, such as `nz-tongariro`, so names never clash.
+- **One shape for every source.** Each source (NPS, DOC, Wikidata) has an adapter in `scripts/lib` that converts its data to `PlaceDetails`. Pages never see a source's own format. Snapshots are committed, so the site doesn't depend on a source being up.
+- **Country switch** in the top bar. It changes the list, map, region filter, counts and ranking. Each country has its own ranking. The map keeps the same style, pins and hover.
+- **Conditions** are looked up by place slug, with an alert provider per source. A place without one shows weather only.
+- **Units:** distances are stored in miles and feet. Pages show the units of the park's country. A reader setting can come later.
+
+**New Zealand sources** (checked December 2026)
+| Need | Source |
+|---|---|
+| Boundaries and area | DOC Public Conservation Land. No key, returns WGS84 with `outSR=4326`. Simplified outlines for all 13 parks are about 400 KB. |
+| Walk suggestions | DOC Walking Experiences. No key. Names, difficulty, times and links, but no distance or gain. |
+| Alerts, track details | DOC API. Needs `DOC_API_KEY`, kept on the server. |
+| Photos | Will's own first, then Wikimedia Commons with a credit for each |
+
+- DOC data is CC BY 4.0. Credit "Crown Copyright: Department of Conservation Te Papa Atawhai [year]", with the date it was acquired and a note that it may be out of date. Check the DOC API's own terms.
+- DOC said some service URLs would change from April 2026, so keep them in one config file.
+- Wikidata has all 13 parks, but some areas are wrong and it includes Te Urewera, which is no longer a national park. Use DOC for the list and areas.
+
+**Pull requests**
+1. **Shared shape (done).** Countries list, and US parks moved to `PlaceDetails`. Nothing looks different.
+2. **Conditions by place slug.**
+3. **Tongariro and the country switch.**
 
 ### Costs and backups
 - Table and blob storage are pay as you go. With one user and a few hundred photos, expect well under $1 a month. Set a budget alert.
@@ -190,14 +210,15 @@ Not built now, but nothing above blocks it:
 Each step is its own pull request, and the live site keeps working throughout.
 1. **Split the content (done).** Shared places and trails on one side, and Will's history in one `content/owner.json` on the other. Pages read both through one profile layer. Nothing looks different.
 2. **Add country and regions (done)** to places. They replace `states`. Slugs outside the US must start with the country code.
-3. **Storage and read API.** Create the storage account, import `owner.json` and the photos, and switch the site to `GET /api/users/{handle}`. Compare every park and hike before and after.
-4. **Sign-in and hike logging**, then visits and ranking.
-5. **Photo upload.** Then remove photos from the repo.
-6. **Open it up**, or **New Zealand**, whichever Will wants first.
+3. **Tongariro**, as described under Beyond the US.
+4. **Storage and read API.** Create the storage account, import `owner.json` and the photos, and switch the site to `GET /api/users/{handle}`. Compare every park and hike before and after.
+5. **Sign-in and hike logging**, then visits and ranking.
+6. **Photo upload.** Then remove photos from the repo.
+7. **The other New Zealand parks**, then **open it up** to other people.
 
 ### Decided
 - **First load:** the site ships with a build-time copy of the owner's profile, so pages appear instantly and still work if the API is down. The API then supplies anything newer.
-- **`hike:new` and `photos:add`** keep working until step 5, then are removed.
+- **`hike:new` and `photos:add`** keep working until step 6, then are removed.
 
 ## Later
 - **Trip reports**: markdown posts tagged by place and hike, so they show up on those pages.
@@ -212,7 +233,7 @@ Each step is its own pull request, and the live site keeps working throughout.
 - [ ] Weekly NPS snapshot action (run by hand with `npm run nps:snapshot` for now)
 
 ## Inputs needed from Will
-- [ ] A storage account in the same Azure subscription as the site (step 3)
+- [ ] A storage account in the same Azure subscription as the site (step 4)
 - [ ] A handle for the public profile
 - [ ] A backup of `photos-src/`, which is not in git
 - [ ] Indiana Dunes visit year; the `hikingRank` column (optional)

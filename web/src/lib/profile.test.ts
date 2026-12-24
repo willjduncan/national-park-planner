@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { hikesFor, placesFor, type CatalogPlace, type Profile, type Trail } from './profile';
 
-const place = (slug: string): CatalogPlace => ({ slug, name: slug, type: 'national-park', country: 'US', regions: ['Utah'], nps: null });
+const place = (slug: string): CatalogPlace => ({ slug, name: slug, type: 'national-park', country: 'US', regions: ['Utah'], details: null });
 const trail: Trail = { slug: 'zion--x', name: 'X', place: 'zion', type: 'day-hike', miles: 30, gainFt: 3000 };
 const profile = (over: Partial<Profile>): Profile => ({ handle: 'a', displayName: 'A', visits: [], hikes: [], ...over });
 

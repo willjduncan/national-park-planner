@@ -1,14 +1,14 @@
 /**
  * Reads the shared places and trails and the owner's history, validates them, merges the
- * NPS snapshot, and writes web/src/generated/content.json. The site joins them (web/src/lib/profile.ts).
+ * source snapshots, and writes web/src/generated/content.json. The site joins them (web/src/lib/profile.ts).
  * Exits non-zero on any invalid content so a bad file can never reach production.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import matter from 'gray-matter';
 import type { ZodError } from 'zod';
-import { PlaceSchema, ProfileSchema, TrailSchema } from './lib/schema';
-import type { NpsPark } from './lib/nps';
+import { countries, PlaceSchema, ProfileSchema, TrailSchema } from './lib/schema';
+import { detailsFromNps, type NpsPark } from './lib/nps';
 
 const root = join(import.meta.dirname, '..');
 const placesDir = join(root, 'content/places');
@@ -45,7 +45,8 @@ const places = readMarkdown(placesDir).flatMap(({ file, data }) => {
   }
   const p = parsed.data;
   if (`${p.slug}.md` !== file) errors.push(`places/${file}: slug "${p.slug}" must match the filename`);
-  return [{ ...p, nps: p.npsCode ? (nps[p.npsCode] ?? null) : null }];
+  const park = p.npsCode ? nps[p.npsCode] : undefined;
+  return [{ ...p, details: park ? detailsFromNps(p.slug, park) : null }];
 });
 const placeSlugs = new Set(places.map((p) => p.slug));
 
@@ -95,7 +96,7 @@ if (errors.length) {
 if (missingLinks.length) console.warn(`⚠ ${missingLinks.length} trail(s) have no alltrails or guide link: ${missingLinks.join(', ')}`);
 
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, 'content.json'), JSON.stringify({ places, trails, owner }));
+writeFileSync(join(outDir, 'content.json'), JSON.stringify({ countries, places, trails, owner }));
 console.log(
-  `✔ ${places.length} places (${visits.size} visited, ${places.filter((p) => p.nps).length} with NPS data), ${trails.length} trails, ${logged.size} hiked`,
+  `✔ ${places.length} places (${visits.size} visited, ${places.filter((p) => p.details).length} with details), ${trails.length} trails, ${logged.size} hiked`,
 );

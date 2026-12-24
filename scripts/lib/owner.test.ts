@@ -46,6 +46,7 @@ describe('schemas', () => {
     expect(PlaceSchema.safeParse({ ...park, slug: 'fiordland' }).success).toBe(false);
     expect(PlaceSchema.safeParse({ ...park, npsCode: 'zion' }).success).toBe(false);
     expect(PlaceSchema.safeParse({ ...park, country: 'XX' }).success).toBe(false);
+    expect(PlaceSchema.safeParse({ ...park, regions: ['Utah'] }).success).toBe(false);
   });
 
   it('rejects a gain without the miles it goes with', () => {

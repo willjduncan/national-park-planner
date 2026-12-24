@@ -1,27 +1,19 @@
 import raw from '../generated/content.json';
-import { hikesFor, placesFor, type CatalogPlace, type Hike, type Place, type Profile, type Trail } from '../lib/profile';
+import { hikesFor, placesFor, type CatalogPlace, type Country, type Hike, type Place, type Profile, type Trail } from '../lib/profile';
 
 export type { EffortBand } from '../lib/effort';
 export type { Hike, Place } from '../lib/profile';
 
-/**
- * Sequoia and Kings Canyon share NPS code `seki`, so the snapshot gives them the
- * same coordinates. Move Kings Canyon to Grant Grove so both pins can be clicked.
- */
-const coordinateOverrides: Record<string, [lat: number, lng: number]> = {
-  'kings-canyon': [36.7468, -118.9637],
-};
+const content = raw as unknown as { countries: Country[]; places: CatalogPlace[]; trails: Trail[]; owner: Profile };
 
-const content = raw as unknown as { places: CatalogPlace[]; trails: Trail[]; owner: Profile };
-
-const catalog = content.places.map((p) => {
-  if (!p.nps) return p;
-  const [lat, lng] = coordinateOverrides[p.slug] ?? [Number(p.nps.latitude), Number(p.nps.longitude)];
-  return { ...p, nps: { ...p.nps, latitude: lat, longitude: lng } };
-});
+export function getCountry(code: string): Country {
+  const country = content.countries.find((c) => c.code === code);
+  if (!country) throw new Error(`Unknown country "${code}"`);
+  return country;
+}
 
 /** The site shows its owner's history. */
-export const places: Place[] = placesFor(catalog, content.owner);
+export const places: Place[] = placesFor(content.places, content.owner);
 
 export const hikes: Hike[] = hikesFor(content.trails, content.owner);
 
@@ -35,7 +27,7 @@ export function hikesAt(slug: string): Hike[] {
   return hikes.filter((h) => h.place === slug);
 }
 
-/** A photo to show: one of mine (WebP at several widths) or an NPS image. */
+/** A photo to show: one of mine (WebP at several widths) or one from the place's source. */
 export interface Photo {
   src: string;
   srcSet?: string;
@@ -55,14 +47,14 @@ function myPhoto(place: Place, id: string): Photo {
   };
 }
 
-/** My photos first (the first one is the hero); NPS images only when I have none. */
+/** My photos first (the first one is the hero); the source's images only when I have none. */
 export function photosFor(place: Place): Photo[] {
   if (place.photos.length) return place.photos.map((id) => myPhoto(place, id));
-  return (place.nps?.images ?? []).map((img) => ({
+  return (place.details?.images ?? []).map((img) => ({
     src: img.url,
-    alt: img.altText,
+    alt: img.alt,
     caption: img.title,
-    credit: img.credit || 'NPS',
+    credit: img.credit,
   }));
 }
 
@@ -75,7 +67,7 @@ export function photosForHike(hike: Hike): Photo[] {
 /** A small image for list rows. */
 export function thumbnailFor(place: Place): string | undefined {
   if (place.photos.length) return `/photos/${place.slug}/${place.photos[0]}-480.webp`;
-  return place.nps?.images[0]?.url;
+  return place.details?.images[0]?.url;
 }
 
 export const allRegions: string[] = [...new Set(places.flatMap((p) => p.regions))].sort();

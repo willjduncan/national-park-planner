@@ -10,7 +10,7 @@ const place = (p: Partial<Place> & Pick<Place, 'name' | 'slug'>): Place => ({
   yearsVisited: [],
   photos: [],
   notes: '',
-  nps: null,
+  details: null,
   ...p,
 });
 

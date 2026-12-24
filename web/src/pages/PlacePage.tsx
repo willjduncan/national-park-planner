@@ -3,13 +3,12 @@ import { ConditionsPanel } from '../components/ConditionsPanel';
 import { EffortBadge } from '../components/EffortBadge';
 import { PartialBadge } from '../components/PartialBadge';
 import { PhotoGrid } from '../components/PhotoGrid';
-import { getPlace, hikesAt, photosFor, places, visitedCount } from '../data/content';
+import { getCountry, getPlace, hikesAt, photosFor, places, visitedCount } from '../data/content';
 import { NotFound } from './NotFound';
 
 const number = new Intl.NumberFormat('en-US');
 
-function formatFee(cost: string) {
-  const n = Number(cost);
+function formatFee(n: number) {
   return n === 0 ? 'Free' : `$${n % 1 === 0 ? n : n.toFixed(2)}`;
 }
 
@@ -18,7 +17,7 @@ export function PlacePage() {
   const place = getPlace(slug);
   if (!place) return <NotFound />;
 
-  const nps = place.nps;
+  const details = place.details;
   const [hero, ...gallery] = photosFor(place);
   const mine = place.photos.length > 0;
   const hikes = [...hikesAt(place.slug)].sort((a, b) => (b.effort ?? -1) - (a.effort ?? -1));
@@ -30,7 +29,7 @@ export function PlacePage() {
   const next = i >= 0 && i < ranked.length - 1 ? ranked[i + 1] : undefined;
 
   const stats: [string, string][] = [
-    [place.country === 'US' ? 'States' : 'Regions', place.regions.join(', ')],
+    [getCountry(place.country).regionLabel, place.regions.join(', ')],
     ...(place.established ? [['Established', String(place.established)] as [string, string]] : []),
     ...(place.acres ? [['Acres', number.format(place.acres)] as [string, string]] : []),
     ...(place.visitors2024M !== undefined
@@ -113,36 +112,40 @@ export function PlacePage() {
               )}
             </section>
 
-            {nps && (
+            {details?.description && (
               <section>
                 <h2>About the park</h2>
-                <p>{nps.description}</p>
-                {nps.weatherInfo && (
+                <p>{details.description}</p>
+                {details.weatherInfo && (
                   <>
                     <h3>Weather</h3>
-                    <p>{nps.weatherInfo}</p>
+                    <p>{details.weatherInfo}</p>
                   </>
                 )}
               </section>
             )}
           </div>
 
-          {nps && (
+          {details && (
             <aside className="place__side">
               <section className="card">
                 <h2>Plan a visit</h2>
                 <ul className="links">
-                  <li><a href={nps.url} target="_blank" rel="noreferrer">Official NPS site ↗</a></li>
-                  <li><a href={nps.directionsUrl} target="_blank" rel="noreferrer">Directions ↗</a></li>
+                  {details.officialUrl && (
+                    <li><a href={details.officialUrl} target="_blank" rel="noreferrer">Official {details.source} site ↗</a></li>
+                  )}
+                  {details.directionsUrl && (
+                    <li><a href={details.directionsUrl} target="_blank" rel="noreferrer">Directions ↗</a></li>
+                  )}
                 </ul>
-                {nps.entranceFees.length > 0 && (
+                {details.fees.length > 0 && (
                   <>
                     <h3>Entrance fees</h3>
                     <ul className="fees">
-                      {nps.entranceFees.map((f) => (
+                      {details.fees.map((f) => (
                         <li key={f.title}>
-                          <span>{f.title.replace(/^Entrance - /, '')}</span>
-                          <strong>{formatFee(f.cost)}</strong>
+                          <span>{f.title}</span>
+                          <strong>{formatFee(f.usd)}</strong>
                         </li>
                       ))}
                     </ul>
