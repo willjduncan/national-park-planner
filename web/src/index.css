@@ -647,7 +647,7 @@ select {
   gap: 1rem;
 }
 .gallery figure { margin: 0; }
-.gallery img {
+.gallery__grid img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
@@ -655,8 +655,50 @@ select {
   display: block;
   background: var(--line);
 }
+.gallery__open { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius); background: none; cursor: zoom-in; }
 .gallery figcaption { font-size: 0.85rem; margin-top: 0.35rem; }
 .gallery figcaption small { color: var(--muted); }
+
+/* ---------- Photo viewer ---------- */
+
+html:has(.viewer[open]) { overflow: hidden; }
+.viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 3.5rem 4.5rem 1rem;
+  border: 0;
+  background: rgb(12 18 14 / 0.94);
+  color: #f6f3ec;
+}
+.viewer[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; }
+.viewer::backdrop { background: none; }
+.viewer img { min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }
+.viewer__caption { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 1rem; font-size: 0.9rem; text-align: center; }
+.viewer__caption small { color: #cfd6d1; }
+.viewer__caption a { color: inherit; }
+.viewer__button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.45);
+  color: #fff;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.viewer__button:hover { background: rgb(255 255 255 / 0.2); }
+.viewer__close { top: 0.6rem; right: 0.9rem; }
+.viewer__prev, .viewer__next { top: calc(50% - 1.4rem); font-size: 1.9rem; }
+.viewer__prev { left: 0.9rem; }
+.viewer__next { right: 0.9rem; }
 
 .pager {
   display: flex;
@@ -690,6 +732,9 @@ select {
 /* ---------- Small screens ---------- */
 
 @media (max-width: 560px) {
+  .viewer { padding: 3.75rem 0.5rem 1rem; }
+  .viewer__prev { left: 0.5rem; }
+  .viewer__next { right: 0.5rem; }
   .site-header { padding: 0 0.75rem; }
   .brand__name { display: none; }
 }
