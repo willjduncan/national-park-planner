@@ -21,7 +21,8 @@ export function PlacePage() {
   const country = getCountry(place.country);
   const { units } = country;
   const details = place.details;
-  const [hero, ...gallery] = photosFor(place);
+  const photos = photosFor(place);
+  const hero = photos.at(0);
   const mine = place.photos.length > 0;
   const hikes = [...hikesAt(place.slug)].sort((a, b) => (b.effort ?? -1) - (a.effort ?? -1));
 
@@ -160,7 +161,7 @@ export function PlacePage() {
           )}
         </div>
 
-        <PhotoGrid title={mine ? 'My photos' : 'Photos'} photos={gallery} />
+        <PhotoGrid title={mine ? 'My photos' : 'Photos'} photos={photos} firstIsBanner />
 
         {(prev || next) && (
           <nav className="pager" aria-label="Browse by ranking">
