@@ -104,7 +104,7 @@ The content build fails on invalid content: a personal field in a shared file, a
 | Data | Home | Why |
 |---|---|---|
 | Parks, trails, NPS snapshot | `content/` in git, built into the site | Changes rarely, reviewed in pull requests, free to serve |
-| Visits, hike logs, ranks, notes, profile | Azure Table Storage | Very cheap, and nearly every read is "one user's records" |
+| Visits, outings, ranks, notes, profile | Azure Table Storage | Very cheap, and nearly every read is "one user's records" |
 | Photos | Azure Blob Storage, same storage account | Made for files, and out of the repo and the 250 MB site limit |
 
 Move to a SQL database only if features need to query across users, such as leaderboards, friends or search over everyone's trips.
@@ -126,12 +126,21 @@ Move to a SQL database only if features need to query across users, such as lead
 | `Profiles` | `userId` | `profile` | handle, display name, public or private, units |
 | `Handles` | handle | `handle` | `userId`; keeps handles unique |
 | `Visits` | `userId` | place slug | years, sort key for rank, notes, photo order |
-| `HikeLogs` | `userId` | log ID | trail slug or custom hike, place, years, partial, miles, gain, rating, notes, photo IDs |
-| `Photos` | `userId` | photo ID | place, taken-at, width, height |
+| `Outings` | `userId` | outing ID | kind, title, country, regions, place (optional), location (optional), trail slug (hikes), years, partial, miles, gain, rating, notes, cover photo |
+| `Photos` | `userId` | photo ID | outing (optional), place (optional), country, regions, taken-at, width, height |
 
 - **`userId` is our own random ID.** Google sign-in later means a custom provider, which turns off the built-in GitHub and Microsoft ones. With `Identities`, an account can be linked to a new provider without moving its data.
 - **Rank is a sort key, not a number.** Moving a park changes one record. The number shown is its position in the list.
 - Updates use ETags, so two open tabs can't silently overwrite each other.
+
+### Outings and their photos
+An **outing** is anything worth remembering: a hike, a paddle, or a sight. A hike is one kind of outing, with a trail, distance and gain.
+- **Outings don't need a park.** Each has a country and region, so Elephant Rocks, the Old Ghost Road and the Whanganui canoe trip all have a home. A park is optional.
+- **A photo is stored once and belongs to an outing,** or to a park when it isn't from one. Nothing keeps a second list of the same photos.
+- **Galleries are looked up, not picked by hand.** A park shows its own photos plus those of every outing there. A region shows every outing in it.
+- **Choosing a cover** stays manual: one for each outing and one for each park.
+- **The Hikes page becomes photo cards,** with the table as a second view for sorting and comparing. An outing without photos shows its park's cover.
+- **Moving over:** each hike in `owner.json` becomes an outing. A photo listed on a hike goes to that outing, and the rest stay with the park.
 
 ### Sign-in and permissions
 - Built-in GitHub sign-in, at `/.auth/login/github`. Free.
@@ -143,11 +152,11 @@ Move to a SQL database only if features need to query across users, such as lead
 ### API
 | Endpoint | What |
 |---|---|
-| `GET /api/users/{handle}` | A public profile with its visits, hike logs and photos. Cached briefly. The site loads the owner's by default. |
+| `GET /api/users/{handle}` | A public profile with its visits, outings and photos. Cached briefly. The site loads the owner's by default. |
 | `GET /api/me` | The signed-in user, or 401. |
 | `PUT /api/me/visits/{place}`, `DELETE` | Years, notes, photo order. |
 | `PUT /api/me/visits/{place}/rank` | Move a park between two others. |
-| `POST /api/me/hikes`, `PUT /api/me/hikes/{id}`, `DELETE` | Log, edit or remove a hike. |
+| `POST /api/me/outings`, `PUT /api/me/outings/{id}`, `DELETE` | Log, edit or remove an outing. |
 | `POST /api/me/photos`, `DELETE /api/me/photos/{id}` | Upload or remove one photo. |
 
 Storage sits behind interfaces (`IVisitStore`, `IPhotoStore`), like the NPS client, so tests don't need Azure and SQL could replace it.
@@ -211,13 +220,14 @@ Each step is its own pull request, and the live site keeps working throughout.
 2. **Add country and regions (done)** to places. They replace `states`. Slugs outside the US must start with the country code.
 3. **Tongariro (done)**, as described under Beyond the US.
 4. **Storage and read API.** Create the storage account, import `owner.json` and the photos, and switch the site to `GET /api/users/{handle}`. Compare every park and hike before and after.
-5. **Sign-in and hike logging**, then visits and ranking.
-6. **Photo upload.** Then remove photos from the repo.
-7. **Hikes and photos for the other New Zealand parks**, then **open it up** to other people.
+5. **Outings on the site.** Photo cards on the Hikes page, galleries by park and region, and outings outside the parks.
+6. **Sign-in and logging outings**, then visits and ranking.
+7. **Photo upload.** Then remove photos from the repo.
+8. **Photos for the other New Zealand parks**, then **open it up** to other people.
 
 ### Decided
 - **First load:** the site ships with a build-time copy of the owner's profile, so pages appear instantly and still work if the API is down. The API then supplies anything newer.
-- **`hike:new` and `photos:add`** keep working until step 6, then are removed.
+- **`hike:new` and `photos:add`** keep working until step 7, then are removed.
 
 ## Later
 - **Trip reports**: markdown posts tagged by place and hike, so they show up on those pages.
@@ -232,7 +242,8 @@ Each step is its own pull request, and the live site keeps working throughout.
 - [ ] Weekly NPS snapshot action (run by hand with `npm run nps:snapshot` for now)
 
 ## Inputs needed from Will
-- [ ] A storage account in the same Azure subscription as the site (step 4)
-- [ ] A handle for the public profile
+- [x] A storage account in the same Azure subscription as the site (step 4)
+- [ ] Anonymous blob access allowed on it, and blob soft delete turned on
+- [x] A handle for the public profile: `willduncan`
 - [ ] A backup of `photos-src/`, which is not in git
 - [ ] Indiana Dunes visit year; the `hikingRank` column (optional)
