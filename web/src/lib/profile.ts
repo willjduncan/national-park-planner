@@ -24,7 +24,18 @@ export interface PlaceDetails {
   officialUrl?: string;
   directionsUrl?: string;
   fees: { title: string; usd: number }[];
-  images: { url: string; alt: string; title: string; credit: string }[];
+  images: {
+    url: string;
+    /** A small version for lists. */
+    thumbUrl?: string;
+    alt: string;
+    title: string;
+    credit: string;
+    /** Where the photo and its license are described. */
+    creditUrl?: string;
+  }[];
+  /** A credit line the source asks for. */
+  attribution?: string;
 }
 
 /** Shared facts about a place, the same for everyone. */

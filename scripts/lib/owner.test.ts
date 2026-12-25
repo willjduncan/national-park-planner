@@ -16,6 +16,13 @@ describe('recordVisit', () => {
     expect(o.visits[1]).toEqual({ place: 'olympic', rank: 5, years: [2027], photos: [] });
   });
 
+  it('ranks each country separately', () => {
+    const o = owner();
+    expect(recordVisit(o, 'nz-tongariro', 2025).rank).toBe(1);
+    expect(recordVisit(o, 'nz-fiordland', 2025).rank).toBe(2);
+    expect(recordVisit(o, 'olympic', 2027).rank).toBe(5);
+  });
+
   it('adds a return visit once, in order, and keeps the rank and photos', () => {
     const o = owner();
     recordVisit(o, 'zion', 2009);
@@ -41,11 +48,12 @@ describe('schemas', () => {
   });
 
   it('needs a country prefix and no NPS code outside the US', () => {
-    const park = { name: 'Fiordland', slug: 'nz-fiordland', type: 'national-park', country: 'NZ', regions: ['Southland'] };
+    const park = { name: 'Fiordland', slug: 'nz-fiordland', type: 'national-park', country: 'NZ', regions: ['Southland'], docId: 1, docName: 'Fiordland National Park' };
     expect(PlaceSchema.safeParse(park).success).toBe(true);
     expect(PlaceSchema.safeParse({ ...park, slug: 'fiordland' }).success).toBe(false);
     expect(PlaceSchema.safeParse({ ...park, npsCode: 'zion' }).success).toBe(false);
     expect(PlaceSchema.safeParse({ ...park, country: 'XX' }).success).toBe(false);
+    expect(PlaceSchema.safeParse({ ...park, docId: undefined }).success).toBe(false);
     expect(PlaceSchema.safeParse({ ...park, regions: ['Utah'] }).success).toBe(false);
   });
 

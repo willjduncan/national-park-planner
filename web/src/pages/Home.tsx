@@ -1,6 +1,7 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { allRegions, getCountry, places, thumbnailFor, visitedCount } from '../data/content';
+import { placesIn, regionsIn, thumbnailFor, visitedCountIn } from '../data/content';
+import { withCountry } from '../lib/countryUrl';
 import {
   filterPlaces,
   filtersFromParams,
@@ -9,20 +10,24 @@ import {
   type PlaceSort,
   type VisitStatus,
 } from '../lib/filterPlaces';
+import { useCountry } from '../lib/useCountry';
 
 // MapLibre is large; load it separately so park pages don't pay for it.
 const ParkMap = lazy(() => import('../components/ParkMap').then((m) => ({ default: m.ParkMap })));
 
 export function Home() {
+  const country = useCountry();
+  const places = useMemo(() => placesIn(country.code), [country]);
+  const regionLabel = country.regionLabel.toLowerCase();
   const [params, setParams] = useSearchParams();
   const key = params.toString();
   const filters = useMemo(() => filtersFromParams(new URLSearchParams(key)), [key]);
-  const shown = useMemo(() => filterPlaces(places, filters), [filters]);
+  const shown = useMemo(() => filterPlaces(places, filters), [places, filters]);
   const [hovered, setHovered] = useState<string | null>(null);
   const navigate = useNavigate();
 
   const update = (patch: Partial<PlaceFilters>) =>
-    setParams(filtersToParams({ ...filters, ...patch }), { replace: true });
+    setParams(withCountry(filtersToParams({ ...filters, ...patch }), country.code), { replace: true });
 
   return (
     <div className="explore">
@@ -30,7 +35,7 @@ export function Home() {
         <div className="explore__intro">
           <h1>The parks</h1>
           <p>
-            <strong>{visitedCount}</strong> of {places.length} national parks visited so far, ranked
+            <strong>{visitedCountIn(country.code)}</strong> of {places.length} national parks visited so far, ranked
             from favorite on down. Pick one from the list or the map.
           </p>
         </div>
@@ -38,8 +43,8 @@ export function Home() {
         <div className="filters">
           <input
             type="search"
-            placeholder="Search parks or states"
-            aria-label="Search parks or states"
+            placeholder={`Search parks or ${regionLabel}`}
+            aria-label={`Search parks or ${regionLabel}`}
             value={filters.query}
             onChange={(e) => update({ query: e.target.value })}
           />
@@ -62,9 +67,9 @@ export function Home() {
             ))}
           </div>
           <div className="filters__row">
-            <select aria-label="State" value={filters.region} onChange={(e) => update({ region: e.target.value })}>
-              <option value="">All states</option>
-              {allRegions.map((s) => (
+            <select aria-label={country.regionLabel} value={filters.region} onChange={(e) => update({ region: e.target.value })}>
+              <option value="">All {regionLabel}</option>
+              {regionsIn(country.code).map((s) => (
                 <option key={s}>{s}</option>
               ))}
             </select>
@@ -120,7 +125,7 @@ export function Home() {
       <section className="explore__map" aria-label="Map of parks">
         <Suspense fallback={<div className="park-map park-map--loading" />}>
           <ParkMap
-            views={getCountry('US').mapViews}
+            views={country.mapViews}
             places={shown}
             hovered={hovered}
             onHover={setHovered}

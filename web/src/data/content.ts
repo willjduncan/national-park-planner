@@ -6,8 +6,10 @@ export type { Hike, Place } from '../lib/profile';
 
 const content = raw as unknown as { countries: Country[]; places: CatalogPlace[]; trails: Trail[]; owner: Profile };
 
+export const countries = content.countries;
+
 export function getCountry(code: string): Country {
-  const country = content.countries.find((c) => c.code === code);
+  const country = countries.find((c) => c.code === code);
   if (!country) throw new Error(`Unknown country "${code}"`);
   return country;
 }
@@ -17,7 +19,13 @@ export const places: Place[] = placesFor(content.places, content.owner);
 
 export const hikes: Hike[] = hikesFor(content.trails, content.owner);
 
-export const visitedCount = places.filter((p) => p.visited).length;
+export function placesIn(country: string): Place[] {
+  return places.filter((p) => p.country === country);
+}
+
+export function visitedCountIn(country: string): number {
+  return placesIn(country).filter((p) => p.visited).length;
+}
 
 export function getPlace(slug: string): Place | undefined {
   return places.find((p) => p.slug === slug);
@@ -27,6 +35,10 @@ export function hikesAt(slug: string): Hike[] {
   return hikes.filter((h) => h.place === slug);
 }
 
+export function hikesIn(country: string): Hike[] {
+  return hikes.filter((h) => getPlace(h.place)?.country === country);
+}
+
 /** A photo to show: one of mine (WebP at several widths) or one from the place's source. */
 export interface Photo {
   src: string;
@@ -34,6 +46,7 @@ export interface Photo {
   alt: string;
   caption?: string;
   credit?: string;
+  creditUrl?: string;
 }
 
 const PHOTO_WIDTHS = [480, 1024, 1600];
@@ -55,6 +68,7 @@ export function photosFor(place: Place): Photo[] {
     alt: img.alt,
     caption: img.title,
     credit: img.credit,
+    creditUrl: img.creditUrl,
   }));
 }
 
@@ -67,7 +81,11 @@ export function photosForHike(hike: Hike): Photo[] {
 /** A small image for list rows. */
 export function thumbnailFor(place: Place): string | undefined {
   if (place.photos.length) return `/photos/${place.slug}/${place.photos[0]}-480.webp`;
-  return place.details?.images[0]?.url;
+  const image = place.details?.images[0];
+  return image?.thumbUrl ?? image?.url;
 }
 
-export const allRegions: string[] = [...new Set(places.flatMap((p) => p.regions))].sort();
+/** Regions with at least one park, for the filter. */
+export function regionsIn(country: string): string[] {
+  return [...new Set(placesIn(country).flatMap((p) => p.regions))].sort((a, b) => a.localeCompare(b));
+}

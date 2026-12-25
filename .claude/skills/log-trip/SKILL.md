@@ -26,7 +26,8 @@ Rules for the numbers:
 - The first id in the visit's `photos` list in `content/owner.json` is the hero image.
 
 ## 3. The park
-- A first visit is ranked last. Ask where it belongs, then renumber the `rank` values in `content/owner.json`.
+- Each country has its own ranking. New Zealand slugs start with `nz-`. `--miles` and `--gain` are always miles and feet, and the site converts them.
+- A first visit is ranked last in its country. Ask where it belongs, then renumber the `rank` values in `content/owner.json`.
 - Offer to add their take as `notes` on the visit, in their words.
 
 ## 4. Check

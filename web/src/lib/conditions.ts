@@ -17,8 +17,9 @@ export interface DailyForecast {
 }
 
 export interface Conditions {
-  parkCode: string;
-  alerts: ParkAlert[];
+  place: string;
+  /** Null when they couldn't be loaded, which is not the same as having none. */
+  alerts: ParkAlert[] | null;
   forecast: DailyForecast[];
   fetchedAt: string;
 }
@@ -31,34 +32,34 @@ export type ConditionsState =
 // Reuse responses for the session so moving between parks doesn't refetch.
 const cache = new Map<string, Conditions>();
 
-export function useConditions(parkCode: string): ConditionsState {
-  const cached = cache.get(parkCode);
-  const [state, setState] = useState<{ code: string; value: ConditionsState }>({
-    code: parkCode,
+export function useConditions(place: string): ConditionsState {
+  const cached = cache.get(place);
+  const [state, setState] = useState<{ place: string; value: ConditionsState }>({
+    place,
     value: cached ? { status: 'ready', data: cached } : { status: 'loading' },
   });
 
   useEffect(() => {
-    if (cache.has(parkCode)) return;
+    if (cache.has(place)) return;
     const controller = new AbortController();
-    fetch(`/api/conditions/${parkCode}`, { signal: controller.signal })
+    fetch(`/api/conditions/${place}`, { signal: controller.signal })
       .then(async (res) => {
         if (!res.ok) throw new Error(`The conditions service answered ${res.status}.`);
         const data = (await res.json()) as Conditions;
-        cache.set(parkCode, data);
-        setState({ code: parkCode, value: { status: 'ready', data } });
+        cache.set(place, data);
+        setState({ place, value: { status: 'ready', data } });
       })
       .catch((err: unknown) => {
         if (controller.signal.aborted) return;
         const message = err instanceof Error ? err.message : 'Something went wrong.';
-        setState({ code: parkCode, value: { status: 'error', message } });
+        setState({ place, value: { status: 'error', message } });
       });
     return () => controller.abort();
-  }, [parkCode]);
+  }, [place]);
 
-  // When parkCode changes, the stored state belongs to the previous park until the fetch lands.
-  if (state.code !== parkCode) {
-    const hit = cache.get(parkCode);
+  // When the place changes, the stored state belongs to the previous one until the fetch lands.
+  if (state.place !== place) {
+    const hit = cache.get(place);
     return hit ? { status: 'ready', data: hit } : { status: 'loading' };
   }
   return state.value;

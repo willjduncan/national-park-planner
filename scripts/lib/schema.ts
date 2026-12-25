@@ -28,6 +28,11 @@ export const CountrySchema = z.strictObject({
 /** Every country we support, with its regions. Add one in content/countries.json. */
 export const countries = z.array(CountrySchema).parse(countriesFile);
 
+/** The country a place's slug belongs to. Slugs outside the US start with the country code. */
+export function countryOf(placeSlug: string): string {
+  return countries.find((c) => c.code !== 'US' && placeSlug.startsWith(`${c.code.toLowerCase()}-`))?.code ?? 'US';
+}
+
 export const trailTypes = ['day-hike', 'overnight', 'multi-day', 'scramble', 'summit'] as const;
 
 const year = z.number().int().min(1990).max(2100);
@@ -47,6 +52,15 @@ export const PlaceSchema = z
     country: z.enum(countries.map((c) => c.code)),
     /** From that country's list in content/countries.json. */
     regions: z.array(z.string().min(1)).min(1),
+    /** DOC's IDs for a New Zealand park: its land parcel, and its name in the DOC API. */
+    docId: z.number().int().optional(),
+    docName: z.string().optional(),
+    /** The official page, when the source doesn't give one. */
+    website: z.url().optional(),
+    /** A Wikimedia Commons file, shown until the owner adds photos. */
+    commonsPhoto: z.string().optional(),
+    /** The photographer, when Commons doesn't list them in a readable way. */
+    photoCredit: z.string().optional(),
     established: z.number().int().optional(),
     acres: z.number().positive().optional(),
     visitors2024M: z.number().nonnegative().optional(),
@@ -64,6 +78,10 @@ export const PlaceSchema = z
   .refine((p) => p.country === 'US' || p.npsCode === undefined, {
     path: ['npsCode'],
     message: 'is only for US parks',
+  })
+  .refine((p) => (p.country === 'NZ') === (p.docId !== undefined && p.docName !== undefined), {
+    path: ['docId'],
+    message: 'and docName are needed for New Zealand parks, and only those',
   });
 
 export const TrailSchema = z.strictObject({

@@ -1,6 +1,6 @@
 # Checks every pull request, and deploys main to Azure Static Web Apps.
 # Needs the repository secret AZURE_STATIC_WEB_APPS_API_TOKEN.
-# The API also needs NPS_API_KEY, set in the Static Web App's environment variables.
+# The API also needs NPS_API_KEY and DOC_API_KEY, set in the Static Web App's environment variables.
 name: Build and deploy
 
 on:
@@ -36,7 +36,7 @@ jobs:
 
       - run: npm ci
       - run: npm --prefix web ci
-      # Builds content.json first: the tests and type check read it.
+      # Builds content.json first: the tests, type check and API read it.
       - run: npm run build
       - run: npm test
       - run: npm --prefix web run lint

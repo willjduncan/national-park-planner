@@ -20,7 +20,7 @@
     "units": "metric",
     "regions": ["Northland", "Auckland", "Waikato", "Bay of Plenty", "Gisborne", "Hawke's Bay", "Taranaki", "Manawatū-Whanganui", "Wellington", "Tasman", "Nelson", "Marlborough", "West Coast", "Canterbury", "Otago", "Southland"],
     "mapViews": [
-      {"label": "All", "bounds": [[166, -47.6], [179, -34.2]]},
+      {"label": "All of NZ", "bounds": [[166, -47.6], [179, -34.2]]},
       {"label": "North Island", "bounds": [[172.4, -41.8], [178.8, -34.2]]},
       {"label": "South Island", "bounds": [[166, -47.6], [174.6, -40.3]]}
     ]

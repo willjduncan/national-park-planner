@@ -1,7 +1,7 @@
 /** Reads and edits content/owner.json, the site owner's own history. */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ProfileSchema, type OwnerProfile } from './schema';
+import { countryOf, ProfileSchema, type OwnerProfile } from './schema';
 
 const ownerFile = join(import.meta.dirname, '../../content/owner.json');
 
@@ -15,14 +15,14 @@ export function saveOwner(owner: OwnerProfile): void {
 
 const withYear = (years: number[], year: number) => [...new Set([...years, year])].sort((a, b) => a - b);
 
-/** Adds the year to a visit. A first visit is ranked last. */
+/** Adds the year to a visit. A first visit is ranked last in its country. */
 export function recordVisit(owner: OwnerProfile, place: string, year: number): { first: boolean; rank: number } {
   const visit = owner.visits.find((v) => v.place === place);
   if (visit) {
     visit.years = withYear(visit.years, year);
     return { first: false, rank: visit.rank };
   }
-  const rank = Math.max(0, ...owner.visits.map((v) => v.rank)) + 1;
+  const rank = Math.max(0, ...owner.visits.filter((v) => countryOf(v.place) === countryOf(place)).map((v) => v.rank)) + 1;
   owner.visits.push({ place, rank, years: [year], photos: [] });
   return { first: true, rank };
 }

@@ -1,12 +1,14 @@
 # National Park Planner
 
-An adventure-first guide to national parks and beyond: hard hikes, long days, and first-hand notes from 38 parks.
+An adventure-first guide to national parks and beyond: hard hikes, long days, and first-hand notes from 38 US parks and all 13 in New Zealand.
 
 **Status:** rebuilding from scratch. See [docs/PLAN.md](docs/PLAN.md).
 
 ## Content
 Shared facts, the same for everyone:
 - `content/places/`: one file per place.
+- `content/countries.json`: countries, with their regions, units and map shortcuts.
+- `content/nps/` and `content/doc/`: saved data from the US National Park Service and New Zealand's Department of Conservation (DOC). Refresh with `npm run nps:snapshot` and `npm run doc:snapshot`.
 - `content/trails/`: one file per trail, with the listed distance and gain (see `_TEMPLATE.md`).
 
 My own history:
@@ -25,5 +27,7 @@ npm run photos:add -- olympic ~/Downloads/olympic --hike olympic--hurricane-hill
 
 npm run dev   # check it
 ```
+
+To see live conditions too, run `npm run api` in a second terminal. It needs `NPS_API_KEY` and `DOC_API_KEY` in `api/src/Api/local.settings.json`. Run `npm run content` before building the API any other way, because it reads the list of places from there.
 
 Then commit. `photos-src/` holds the originals and is not in git, so back it up separately.

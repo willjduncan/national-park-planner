@@ -3,9 +3,11 @@ import { EffortBadge } from '../components/EffortBadge';
 import { PartialBadge } from '../components/PartialBadge';
 import { PhotoGrid } from '../components/PhotoGrid';
 import { getPlace, hikes, hikesAt, photosForHike, thumbnailFor } from '../data/content';
+import { countryPath } from '../lib/countryUrl';
+import { distance, elevation } from '../lib/units';
+import { useCountry } from '../lib/useCountry';
 import { NotFound } from './NotFound';
 
-const number = new Intl.NumberFormat('en-US');
 const typeLabel: Record<string, string> = {
   'day-hike': 'Day hike',
   overnight: 'Overnight',
@@ -16,14 +18,15 @@ const typeLabel: Record<string, string> = {
 
 export function HikePage() {
   const { slug = '' } = useParams();
+  const { code, units } = useCountry();
   const hike = hikes.find((h) => h.slug === slug);
   if (!hike) return <NotFound />;
   const place = getPlace(hike.place);
   const others = hikesAt(hike.place).filter((h) => h.slug !== hike.slug);
 
   const stats: [string, React.ReactNode][] = [
-    ['Distance', `${hike.miles} mi`],
-    ['Elevation gain', hike.gainFt === undefined ? 'Unknown' : `${number.format(hike.gainFt)} ft`],
+    ['Distance', distance.format(hike.miles, units)],
+    ['Elevation gain', hike.gainFt === undefined ? 'Unknown' : elevation.format(hike.gainFt, units)],
     ['Effort', hike.effortBand ? <EffortBadge band={hike.effortBand} score={hike.effort} /> : 'Unknown'],
     ['Type', typeLabel[hike.type]],
     ...(hike.estHours ? [['Time', `about ${hike.estHours} hours`] as [string, string]] : []),
@@ -37,7 +40,7 @@ export function HikePage() {
 
   return (
     <article className="page hike-page">
-      <Link to="/hikes" className="back-link back-link--dark">← All hikes</Link>
+      <Link to={countryPath('/hikes', code)} className="back-link back-link--dark">← All hikes</Link>
       <h1>{hike.name}</h1>
       {hike.partial && (
         <p className="hike-page__partial">
@@ -85,7 +88,7 @@ export function HikePage() {
           <ul className="hike-list">
             {others.map((h) => (
               <li key={h.slug}>
-                <Link to={`/hikes/${h.slug}`}>{h.name}</Link> {h.partial && <PartialBadge />} · {h.miles} mi{' '}
+                <Link to={`/hikes/${h.slug}`}>{h.name}</Link> {h.partial && <PartialBadge />} · {distance.format(h.miles, units)}{' '}
                 <EffortBadge band={h.effortBand} score={h.effort} />
               </li>
             ))}

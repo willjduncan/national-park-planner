@@ -3,10 +3,11 @@ import { ConditionsPanel } from '../components/ConditionsPanel';
 import { EffortBadge } from '../components/EffortBadge';
 import { PartialBadge } from '../components/PartialBadge';
 import { PhotoGrid } from '../components/PhotoGrid';
-import { getCountry, getPlace, hikesAt, photosFor, places, visitedCount } from '../data/content';
+import { PhotoCredit } from '../components/PhotoCredit';
+import { getCountry, getPlace, hikesAt, photosFor, placesIn, visitedCountIn } from '../data/content';
+import { countryPath } from '../lib/countryUrl';
+import { area, distance, elevation } from '../lib/units';
 import { NotFound } from './NotFound';
-
-const number = new Intl.NumberFormat('en-US');
 
 function formatFee(n: number) {
   return n === 0 ? 'Free' : `$${n % 1 === 0 ? n : n.toFixed(2)}`;
@@ -17,21 +18,23 @@ export function PlacePage() {
   const place = getPlace(slug);
   if (!place) return <NotFound />;
 
+  const country = getCountry(place.country);
+  const { units } = country;
   const details = place.details;
   const [hero, ...gallery] = photosFor(place);
   const mine = place.photos.length > 0;
   const hikes = [...hikesAt(place.slug)].sort((a, b) => (b.effort ?? -1) - (a.effort ?? -1));
 
   // Previous and next by my ranking, so visited parks can be browsed in order.
-  const ranked = places.filter((p) => p.rank !== undefined).sort((a, b) => a.rank! - b.rank! || a.name.localeCompare(b.name));
+  const ranked = placesIn(country.code).filter((p) => p.rank !== undefined).sort((a, b) => a.rank! - b.rank! || a.name.localeCompare(b.name));
   const i = ranked.findIndex((p) => p.slug === place.slug);
   const prev = i > 0 ? ranked[i - 1] : undefined;
   const next = i >= 0 && i < ranked.length - 1 ? ranked[i + 1] : undefined;
 
   const stats: [string, string][] = [
-    [getCountry(place.country).regionLabel, place.regions.join(', ')],
+    [country.regionLabel, place.regions.join(', ')],
     ...(place.established ? [['Established', String(place.established)] as [string, string]] : []),
-    ...(place.acres ? [['Acres', number.format(place.acres)] as [string, string]] : []),
+    ...(place.acres ? [area(place.acres, units)] : []),
     ...(place.visitors2024M !== undefined
       ? [['Visitors (2024)', `${place.visitors2024M}M`] as [string, string]]
       : []),
@@ -46,19 +49,19 @@ export function PlacePage() {
         )}
         <div className="place-hero__shade" />
         <div className="place-hero__content">
-          <Link to="/" className="back-link">← All parks</Link>
+          <Link to={countryPath('/', country.code)} className="back-link">← All parks</Link>
           <h1>{place.name}</h1>
           <p className="place-hero__meta">
             {place.visited ? (
               <span className="rank-badge rank-badge--large">
-                #{place.rank} <small>of {visitedCount} visited</small>
+                #{place.rank} <small>of {visitedCountIn(country.code)} visited</small>
               </span>
             ) : (
               <span className="rank-badge rank-badge--todo rank-badge--large">On the list</span>
             )}
           </p>
         </div>
-        {hero?.credit && <p className="photo-credit">Photo: {hero.credit}</p>}
+        {hero?.credit && <p className="photo-credit">Photo: <PhotoCredit credit={hero.credit} url={hero.creditUrl} /></p>}
       </header>
 
       <div className="place__body">
@@ -84,10 +87,10 @@ export function PlacePage() {
               )}
             </section>
 
-            {place.npsCode && (
+            {details && (
               <section>
                 <h2>Conditions right now</h2>
-                <ConditionsPanel parkCode={place.npsCode} />
+                <ConditionsPanel place={place.slug} source={details.source} officialUrl={details.officialUrl} units={units} />
               </section>
             )}
 
@@ -100,8 +103,8 @@ export function PlacePage() {
                   {hikes.map((h) => (
                     <li key={h.slug}>
                       <Link to={`/hikes/${h.slug}`}><strong>{h.name}</strong></Link>
-                      {h.partial && <PartialBadge />} · {h.miles} mi
-                      {h.gainFt !== undefined && ` · ${number.format(h.gainFt)} ft gain`}
+                      {h.partial && <PartialBadge />} · {distance.format(h.miles, units)}
+                      {h.gainFt !== undefined && ` · ${elevation.format(h.gainFt, units)} gain`}
                       <EffortBadge band={h.effortBand} score={h.effort} />
                       {h.alltrails && (
                         <a className="external" href={h.alltrails} target="_blank" rel="noreferrer">AllTrails ↗</a>
@@ -151,6 +154,7 @@ export function PlacePage() {
                     </ul>
                   </>
                 )}
+                {details.attribution && <p className="attribution">{details.attribution}</p>}
               </section>
             </aside>
           )}
