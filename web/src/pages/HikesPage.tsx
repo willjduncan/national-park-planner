@@ -1,8 +1,9 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { EffortBadge } from '../components/EffortBadge';
 import { PartialBadge } from '../components/PartialBadge';
-import { getPlace, hikesIn, type EffortBand } from '../data/content';
+import type { EffortBand } from '../data/content';
+import { useData } from '../data/useData';
 import {
   filterHikes,
   hikeFiltersFromParams,
@@ -16,18 +17,19 @@ import { distance, elevation } from '../lib/units';
 import { useCountry } from '../lib/useCountry';
 
 const number = new Intl.NumberFormat('en-US');
-const placeName = (slug: string) => getPlace(slug)?.name ?? slug;
 const bands: EffortBand[] = ['Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
 const seasons: Season[] = ['spring', 'summer', 'fall', 'winter'];
 
 export function HikesPage() {
   const { code, units } = useCountry();
-  const hikes = useMemo(() => hikesIn(code), [code]);
+  const { getPlace, hikesIn } = useData();
+  const placeName = useCallback((slug: string) => getPlace(slug)?.name ?? slug, [getPlace]);
+  const hikes = useMemo(() => hikesIn(code), [hikesIn, code]);
   const hikePlaces = [...new Set(hikes.map((h) => h.place))].sort((a, b) => placeName(a).localeCompare(placeName(b)));
   const [params, setParams] = useSearchParams();
   const key = params.toString();
   const filters = useMemo(() => hikeFiltersFromParams(new URLSearchParams(key)), [key]);
-  const shown = useMemo(() => filterHikes(hikes, filters, placeName), [hikes, filters]);
+  const shown = useMemo(() => filterHikes(hikes, filters, placeName), [hikes, filters, placeName]);
   const update = (patch: Partial<HikeFilters>) =>
     setParams(withCountry(hikeFiltersToParams({ ...filters, ...patch }), code), { replace: true });
 

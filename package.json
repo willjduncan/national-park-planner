@@ -9,6 +9,7 @@
     "photos": "tsx scripts/photos.ts",
     "photos:add": "tsx scripts/photos-add.ts",
     "outing:new": "tsx scripts/outing-new.ts",
+    "profile:snapshot": "tsx scripts/profile-snapshot.ts",
     "storage:import": "tsx scripts/storage-import.ts",
     "test": "vitest run",
     "dev": "npm run content && npm --prefix web run dev",

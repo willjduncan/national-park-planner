@@ -1,4 +1,3 @@
-using Azure.Data.Tables;
 using Microsoft.Azure.Functions.Worker.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -27,15 +26,7 @@ builder.Services.AddHttpClient<IWeatherClient, OpenMeteoClient>(http =>
 
 builder.Services.AddTransient<ConditionsService>();
 
-builder.Services.AddSingleton<IProfileStore>(_ =>
-{
-    var connection = builder.Configuration["STORAGE_CONNECTION"];
-    if (string.IsNullOrWhiteSpace(connection)) return new TableProfileStore(null);
-    var options = new TableClientOptions();
-    options.Retry.MaxRetries = 2;
-    options.Retry.NetworkTimeout = TimeSpan.FromSeconds(5);
-    return new TableProfileStore(new TableServiceClient(connection.Trim(), options));
-});
+builder.Services.AddSingleton<IProfileStore>(_ => TableProfileStore.Connect(builder.Configuration["STORAGE_CONNECTION"]));
 builder.Services.AddSingleton<ProfileService>();
 
 builder.Build().Run();

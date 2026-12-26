@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { EffortBadge } from '../components/EffortBadge';
 import { PartialBadge } from '../components/PartialBadge';
 import { PhotoGrid } from '../components/PhotoGrid';
-import { getPlace, hikes, hikesAt, photosForHike, thumbnailFor } from '../data/content';
+import { useData } from '../data/useData';
 import { countryPath } from '../lib/countryUrl';
 import { distance, elevation } from '../lib/units';
 import { useCountry } from '../lib/useCountry';
@@ -19,7 +19,8 @@ const styleLabel: Record<string, string> = {
 export function HikePage() {
   const { slug = '' } = useParams();
   const { code, units } = useCountry();
-  const hike = hikes.find((h) => h.slug === slug);
+  const { getHike, getPlace, hikesAt, photosForHike, thumbnailFor } = useData();
+  const hike = getHike(slug);
   if (!hike) return <NotFound />;
   const place = getPlace(hike.place);
   const others = hikesAt(hike.place).filter((h) => h.slug !== hike.slug);

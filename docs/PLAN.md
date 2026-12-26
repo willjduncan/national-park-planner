@@ -22,7 +22,8 @@ content/
   places/<slug>.md             # shared facts about 64 parks
   excursions/<place>--<name>.md  # shared facts about each hike, tour or other excursion (see _TEMPLATE.md)
   excursion-types.json         # hike, tour, rafting and so on
-  owner.json                   # Will's visits, ranks, outings, notes and photo lists
+  owner.json                   # Will's visits, ranks, outings, notes and photo lists, copied to storage
+  profile.json                 # saved copy of what the API returns, built into the site
   nps/parks.json               # NPS snapshot, refreshed with npm run nps:snapshot
 web/                        # Vite app
 api/                        # Azure Functions (.NET 10 isolated)
@@ -46,7 +47,7 @@ staticwebapp.config.json
 - **Profile** (personal, `owner.json`):
   - Visits: `place`, `rank`, `years`, `hikingRank?`, `notes?`, `photos`
   - Outings, one for each time an excursion was done: `excursion`, `year`, `date?`, `partial?`, `miles?` and `gainFt?` when they differ from the listed route, `rating?`, `notes?`, `photos` (the first is the cover)
-- `web/src/lib/profile.ts` joins a profile to the shared facts. Every page reads the result.
+- `web/src/lib/profile.ts` joins a profile to the shared facts. Every page reads the result through `useData()`.
 - **Effort score**: computed as `√(gainFt × 2 × miles)`, the NPS Shenandoah difficulty formula.
   - Bands: <50 Easy, 50–100 Moderate, 100–150 Hard, 150–200 Very hard, 200+ Brutal.
   - The bands can be adjusted once real hikes are in.
@@ -230,14 +231,14 @@ Each step is its own pull request, and the live site keeps working throughout.
 1. **Split the content (done).** Shared places and trails on one side, and Will's history in one `content/owner.json` on the other. Pages read both through one profile layer. Nothing looks different.
 2. **Add country and regions (done)** to places. They replace `states`. Slugs outside the US must start with the country code.
 3. **Tongariro (done)**, as described under Beyond the US.
-4. **Excursions and outings (done)**, in `content/`. Then **storage (done)**: `npm run storage:import` copies `owner.json` and the photos, then reads them back and compares. **Read API (done):** `GET /api/users/{handle}`. Next, switch the site to `GET /api/users/{handle}`. Compare every park and hike before and after.
+4. **Excursions and outings (done)**, in `content/`. Then **storage (done)**: `npm run storage:import` copies `owner.json` and the photos, then reads them back and compares. **Read API (done):** `GET /api/users/{handle}`. **The site reads it (done):** it opens with `content/profile.json`, a saved copy, then shows anything newer from the API. Photos come from Blob Storage.
 5. **Outings on the site.** Photo cards on the Hikes page, galleries by park and region, and outings outside the parks.
 6. **Sign-in and logging outings**, then visits and ranking.
 7. **Photo upload.** Then remove photos from the repo.
 8. **Photos for the other New Zealand parks**, then **open it up** to other people.
 
 ### Decided
-- **First load:** the site ships with a build-time copy of the owner's profile, so pages appear instantly and still work if the API is down. The API then supplies anything newer.
+- **First load:** the site ships with a saved copy of the owner's profile (`content/profile.json`, from `npm run profile:snapshot`), so pages appear instantly and still work if the API is down. The API then supplies anything newer.
 - **`outing:new` and `photos:add`** keep working until step 7, then are removed.
 
 ## Later

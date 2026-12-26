@@ -63,9 +63,17 @@ public class ProfileServiceTests
         Assert.Equal(1, _store.HistoryReads);
     }
 
-    [Fact]
-    public async Task Says_so_when_storage_is_not_set_up() =>
-        await Assert.ThrowsAsync<StoreUnavailableException>(() => new TableProfileStore(null).FindUserAsync("will", default));
+    [Theory]
+    [InlineData(null, "not set")]
+    [InlineData(" ", "not set")]
+    [InlineData("abc123==", "not a valid")]
+    [InlineData("\"DefaultEndpointsProtocol=https;AccountName=example;AccountKey=eA==;EndpointSuffix=core.windows.net\"", "not a valid")]
+    public async Task Says_what_is_wrong_with_the_connection_string(string? connection, string expected)
+    {
+        var ex = await Assert.ThrowsAsync<StoreUnavailableException>(() => TableProfileStore.Connect(connection).FindUserAsync("will", default));
+        Assert.Contains(expected, ex.Message);
+        Assert.DoesNotContain("eA==", ex.Message);
+    }
 
     [Fact]
     public void Reads_whole_and_decimal_numbers_from_the_same_column()

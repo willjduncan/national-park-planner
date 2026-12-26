@@ -80,36 +80,56 @@ export interface Excursion {
   booking?: string;
 }
 
+/*
+ * One person's history, as GET /api/users/{handle} returns it (api/src/Api/Models/Profile.cs).
+ * content/profile.json is a saved copy.
+ */
+
 export interface Visit {
   place: string;
+  /** Place in line within its country. Parks can be tied. */
   rank: number;
   years: number[];
-  hikingRank?: number;
   notes?: string;
-  photos: string[];
+  coverPhotoId?: string;
 }
 
 /** One time a person did an excursion. */
 export interface Outing {
+  id: string;
   excursion: string;
   year: number;
   date?: string;
-  partial?: boolean;
+  partial: boolean;
   /** What the person did, when it differs from the listed route. */
   miles?: number;
   gainFt?: number;
   rating?: number;
   notes?: string;
-  /** The first is the cover. */
-  photos: string[];
+  coverPhotoId?: string;
 }
 
-/** One person's history. */
+export interface ProfilePhoto {
+  id: string;
+  place?: string;
+  /** Not set when the photo is just of the park. */
+  outing?: string;
+  /** Local time where it was taken. */
+  takenAt?: string;
+  caption?: string;
+  width: number;
+  height: number;
+}
+
 export interface Profile {
   handle: string;
   displayName: string;
+  /** Photos are at this address plus "<id>-<480, 1024 or 1600>.webp". */
+  photoBaseUrl: string;
   visits: Visit[];
   outings: Outing[];
+  /** In the order each park shows them. */
+  photos: ProfilePhoto[];
 }
 
 /** A place as one person sees it: shared facts plus their history there. */
@@ -117,8 +137,8 @@ export interface Place extends CatalogPlace {
   visited: boolean;
   rank?: number;
   yearsVisited: number[];
-  hikingRank?: number;
-  photos: string[];
+  /** The first is the cover. */
+  photos: ProfilePhoto[];
   notes: string;
 }
 
@@ -126,7 +146,8 @@ export interface Place extends CatalogPlace {
 export interface DoneExcursion extends Excursion {
   /** The years they did it, oldest first. */
   completed: number[];
-  photos: string[];
+  /** The first is the cover of the latest outing that has one. */
+  photos: ProfilePhoto[];
   notes: string;
 }
 
@@ -142,6 +163,9 @@ export interface Hike extends DoneExcursion {
   effortBand: EffortBand | null;
 }
 
+const coverFirst = (photos: ProfilePhoto[], cover: string | undefined) =>
+  [...photos].sort((a, b) => Number(b.id === cover) - Number(a.id === cover));
+
 export function placesFor(catalog: CatalogPlace[], profile: Profile): Place[] {
   const visits = new Map(profile.visits.map((v) => [v.place, v]));
   return catalog.map((place) => {
@@ -151,8 +175,7 @@ export function placesFor(catalog: CatalogPlace[], profile: Profile): Place[] {
       visited: v !== undefined,
       rank: v?.rank,
       yearsVisited: v?.years ?? [],
-      hikingRank: v?.hikingRank,
-      photos: v?.photos ?? [],
+      photos: coverFirst(profile.photos.filter((p) => p.place === place.slug), v?.coverPhotoId),
       notes: v?.notes ?? '',
     };
   });
@@ -165,10 +188,17 @@ function groupOutings(excursions: Excursion[], profile: Profile): [Excursion, Ou
     .filter(([, outings]) => outings.length > 0);
 }
 
-const done = (excursion: Excursion, outings: Outing[]): DoneExcursion => ({
+/** Oldest first after the cover. Photos with no time keep their order. */
+const photosOf = (outing: Outing, profile: Profile) =>
+  coverFirst(
+    profile.photos.filter((p) => p.outing === outing.id).sort((a, b) => (a.takenAt ?? '').localeCompare(b.takenAt ?? '')),
+    outing.coverPhotoId,
+  );
+
+const done = (excursion: Excursion, outings: Outing[], profile: Profile): DoneExcursion => ({
   ...excursion,
   completed: [...new Set(outings.map((o) => o.year))].reverse(),
-  photos: outings.flatMap((o) => o.photos),
+  photos: outings.flatMap((o) => photosOf(o, profile)),
   notes: outings.flatMap((o) => o.notes ?? []).join('\n\n'),
 });
 
@@ -183,7 +213,7 @@ export function hikesFor(excursions: Excursion[], profile: Profile): Hike[] {
     const { gainFt } = main.miles === undefined ? excursion : main;
     const effort = effortScore(milesOf(main), gainFt);
     return {
-      ...done(excursion, outings),
+      ...done(excursion, outings, profile),
       miles: milesOf(main),
       gainFt,
       partial: finished.length === 0,
@@ -197,5 +227,5 @@ export function hikesFor(excursions: Excursion[], profile: Profile): Hike[] {
 
 /** Everything else: tours, viewpoints, rafting and so on. */
 export function otherExcursionsFor(excursions: Excursion[], profile: Profile): DoneExcursion[] {
-  return groupOutings(excursions.filter((e) => e.type !== 'hike'), profile).map(([e, outings]) => done(e, outings));
+  return groupOutings(excursions.filter((e) => e.type !== 'hike'), profile).map(([e, outings]) => done(e, outings, profile));
 }
