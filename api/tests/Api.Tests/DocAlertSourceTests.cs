@@ -29,7 +29,7 @@ public class DocAlertSourceTests
     [Fact]
     public async Task Shows_a_repeated_notice_once_as_plain_text()
     {
-        var alerts = await _sut.GetAlertsAsync(new Place("nz-x", 0, 0, "DOC", ["a-1", "b-2"]), default);
+        var alerts = await _sut.GetAlertsAsync(new Place("nz-x", "NZ", 0, 0, "DOC", ["a-1", "b-2"]), default);
 
         Assert.Equal(
         [
@@ -41,15 +41,15 @@ public class DocAlertSourceTests
     [Fact]
     public async Task Does_not_repeat_the_track_name_in_the_title()
     {
-        var alerts = await _sut.GetAlertsAsync(new Place("nz-x", 0, 0, "DOC", ["d-4"]), default);
+        var alerts = await _sut.GetAlertsAsync(new Place("nz-x", "NZ", 0, 0, "DOC", ["d-4"]), default);
         Assert.Equal("Arthur's Walk bridge damage", Assert.Single(alerts).Title);
     }
 
     [Fact]
     public async Task Parks_share_one_request()
     {
-        await _sut.GetAlertsAsync(new Place("nz-x", 0, 0, "DOC", ["a-1"]), default);
-        Assert.Empty(await _sut.GetAlertsAsync(new Place("nz-y", 0, 0, "DOC", ["z-9"]), default));
+        await _sut.GetAlertsAsync(new Place("nz-x", "NZ", 0, 0, "DOC", ["a-1"]), default);
+        Assert.Empty(await _sut.GetAlertsAsync(new Place("nz-y", "NZ", 0, 0, "DOC", ["z-9"]), default));
         Assert.Equal(["/v1/tracks/alerts"], _http.Paths);
     }
 

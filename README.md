@@ -28,7 +28,7 @@ npm run photos:add -- olympic ~/Downloads/olympic --outing olympic--hurricane-hi
 npm run dev   # check it
 ```
 
-To see live conditions too, run `npm run api` in a second terminal. It needs `NPS_API_KEY` and `DOC_API_KEY` in `api/src/Api/local.settings.json`. Run `npm run content` before building the API any other way, because it reads the list of places from there.
+To see live conditions too, run `npm run api` in a second terminal. It needs `NPS_API_KEY`, `DOC_API_KEY` and `STORAGE_CONNECTION` in `api/src/Api/local.settings.json`. Run `npm run content` before building the API any other way, because it reads the list of places from there.
 
 To copy your history and photos to Azure Storage, run `npm run storage:import` for a dry run, then again with `-- --apply`. It needs `STORAGE_CONNECTION` in the same file.
 

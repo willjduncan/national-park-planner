@@ -20,6 +20,7 @@ public sealed record Conditions(
 public sealed record GeoPoint(double Latitude, double Longitude);
 
 /// <summary>What the API needs to know about a place. Written by scripts/build-content.ts.</summary>
+/// <param name="Country">A code from content/countries.json.</param>
 /// <param name="Source">Whose alerts to show, such as "NPS" or "DOC".</param>
 /// <param name="AlertIds">What to ask that source for: an NPS park code, or DOC track IDs.</param>
-public sealed record Place(string Slug, double Lat, double Lng, string Source, IReadOnlyList<string> AlertIds);
+public sealed record Place(string Slug, string Country, double Lat, double Lng, string Source, IReadOnlyList<string> AlertIds);

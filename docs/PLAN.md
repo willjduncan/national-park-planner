@@ -163,14 +163,14 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
 ### API
 | Endpoint | What |
 |---|---|
-| `GET /api/users/{handle}` | A public profile with its visits, outings and photos. Cached briefly. The site loads the owner's by default. |
+| `GET /api/users/{handle}` | A public profile with its visits, outings and photos. Cached for a minute. A private profile gets the same 404 as an unknown one. The site loads the owner's by default. |
 | `GET /api/me` | The signed-in user, or 401. |
 | `PUT /api/me/visits/{place}`, `DELETE` | Years, notes, photo order. |
 | `PUT /api/me/visits/{place}/rank` | Move a park between two others. |
 | `POST /api/me/outings`, `PUT /api/me/outings/{id}`, `DELETE` | Log, edit or remove an outing. |
 | `POST /api/me/photos`, `DELETE /api/me/photos/{id}` | Upload or remove one photo. |
 
-Storage sits behind interfaces (`IVisitStore`, `IPhotoStore`), like the NPS client, so tests don't need Azure and SQL could replace it.
+Storage sits behind an interface (`IProfileStore`), like the NPS client, so tests don't need Azure and SQL could replace it.
 
 ### Photos
 1. The browser reads the capture time, shrinks the photo to 1600 px and uploads it. That stays far below the 30 MB request limit and works on slow connections.
@@ -230,7 +230,7 @@ Each step is its own pull request, and the live site keeps working throughout.
 1. **Split the content (done).** Shared places and trails on one side, and Will's history in one `content/owner.json` on the other. Pages read both through one profile layer. Nothing looks different.
 2. **Add country and regions (done)** to places. They replace `states`. Slugs outside the US must start with the country code.
 3. **Tongariro (done)**, as described under Beyond the US.
-4. **Excursions and outings (done)**, in `content/`. Then **storage (done)**: `npm run storage:import` copies `owner.json` and the photos, then reads them back and compares. Next, the **read API:** switch the site to `GET /api/users/{handle}`. Compare every park and hike before and after.
+4. **Excursions and outings (done)**, in `content/`. Then **storage (done)**: `npm run storage:import` copies `owner.json` and the photos, then reads them back and compares. **Read API (done):** `GET /api/users/{handle}`. Next, switch the site to `GET /api/users/{handle}`. Compare every park and hike before and after.
 5. **Outings on the site.** Photo cards on the Hikes page, galleries by park and region, and outings outside the parks.
 6. **Sign-in and logging outings**, then visits and ranking.
 7. **Photo upload.** Then remove photos from the repo.
