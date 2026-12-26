@@ -9,12 +9,15 @@
     "photos": "tsx scripts/photos.ts",
     "photos:add": "tsx scripts/photos-add.ts",
     "outing:new": "tsx scripts/outing-new.ts",
+    "storage:import": "tsx scripts/storage-import.ts",
     "test": "vitest run",
     "dev": "npm run content && npm --prefix web run dev",
     "api": "bash scripts/api.sh",
     "build": "npm run content && npm --prefix web run build"
   },
   "devDependencies": {
+    "@azure/data-tables": "^13.3.2",
+    "@azure/storage-blob": "^12.34.0",
     "@types/node": "^26.6.11",
     "gray-matter": "^4.0.3",
     "sharp": "^0.35.6",

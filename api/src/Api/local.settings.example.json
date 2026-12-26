@@ -3,6 +3,7 @@
   "Values": {
     "AzureWebJobsStorage": "",
     "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
-    "NPS_API_KEY": "<your NPS key>"
+    "NPS_API_KEY": "<your NPS key>",
+    "STORAGE_CONNECTION": ""
   }
 }
