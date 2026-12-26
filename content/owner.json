@@ -821,6 +821,7 @@
       "date": "2026-05-31",
       "miles": 7.2,
       "gainFt": 954,
+      "notes": "Includes Wall Arch and Pine Tree Arch.",
       "photos": [
         "img-3702",
         "img-3691",
@@ -883,6 +884,7 @@
       "excursion": "black-canyon-of-the-gunnison--green-mountain",
       "year": 2021,
       "date": "2021-06-13",
+      "notes": "Includes Exclamation Point, on the way.",
       "photos": [
         "img-2120",
         "img-2127"
@@ -1144,7 +1146,7 @@
       "year": 2021,
       "date": "2021-07-18",
       "miles": 7.6,
-      "gainFt": 1600,
+      "gainFt": 380,
       "notes": "Part of the trail was closed for bear activity, so we improvised a loop instead of the usual route.",
       "photos": [
         "img-4532",
@@ -1712,6 +1714,7 @@
       "excursion": "rocky-mountain--emerald-haiyaha-mills-loop",
       "year": 2021,
       "date": "2021-06-09",
+      "notes": "One continuous loop that takes in Emerald Lake, Lake Haiyaha and Mills Lake, each also a hike on its own.",
       "photos": [
         "img-1841",
         "img-1848",
@@ -1725,24 +1728,16 @@
       "date": "2021-06-08",
       "miles": 9.4,
       "gainFt": 1788,
+      "notes": "To Sky Pond and back, passing The Loch on the way.",
       "photos": [
         "img-1796",
         "img-1712",
         "img-1726",
+        "img-1752",
         "img-1763",
         "img-1792",
         "img-1806",
         "img-1821"
-      ]
-    },
-    {
-      "excursion": "rocky-mountain--the-loch",
-      "year": 2021,
-      "date": "2021-06-08",
-      "miles": 5.4,
-      "gainFt": 1072,
-      "photos": [
-        "img-1752"
       ]
     },
     {
@@ -1933,6 +1928,7 @@
       "date": "2021-06-29",
       "miles": 14,
       "gainFt": 4176,
+      "notes": "Includes the Panorama Trail.",
       "photos": [
         "img-3803",
         "img-3770",

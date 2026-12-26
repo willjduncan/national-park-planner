@@ -13,7 +13,7 @@ Work from what the user said. Ask only for what is missing and can't be looked u
 3. Check that the match is the route they did: right park, and length close to what they said. If several fit, ask.
 4. Run `npm run outing:new -- --place ... --name ... --miles ... --gain ... --year ... --alltrails ...`. Options are listed at the top of `scripts/outing-new.ts`.
 5. Not a hike? Use `--type` with an id from `content/excursion-types.json`, and `--booking <url>` for tickets. Stops along a road are viewpoints or scenic drives, not hikes.
-6. Several trails walked as one continuous hike are one excursion. If two outings share part of a route, give one of them `--my-miles` with only the extra distance.
+6. Several trails walked as one continuous hike are one excursion. Name the hikes folded into it in the outing's `--note`. If two outings share part of a route, give one of them `--my-miles` with only the extra distance.
 
 Rules for the numbers:
 - `--miles` and `--gain` are the listed AllTrails route, shared by everyone. The user's own numbers go in `--my-miles` and `--my-gain`, only when they differ, and those are what the site shows. Tell them if the two differ a lot.
