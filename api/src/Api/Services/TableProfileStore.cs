@@ -6,9 +6,33 @@ using ParkPlanner.Api.Models;
 namespace ParkPlanner.Api.Services;
 
 /// <summary>Reads Azure Table Storage. The tables are described in docs/PLAN.md.</summary>
-/// <param name="tables">Null when STORAGE_CONNECTION isn't set. Only profiles need it, so the rest of the API still runs.</param>
-public sealed class TableProfileStore(TableServiceClient? tables) : IProfileStore
+public sealed class TableProfileStore : IProfileStore
 {
+    private readonly TableServiceClient? _tables;
+    private readonly string? _problem;
+
+    private TableProfileStore(TableServiceClient? tables, string? problem) => (_tables, _problem) = (tables, problem);
+
+    /// <summary>
+    /// A missing or malformed connection string is only reported when a profile is read,
+    /// because the rest of the API doesn't need it. The value itself is never logged.
+    /// </summary>
+    public static TableProfileStore Connect(string? connection)
+    {
+        if (string.IsNullOrWhiteSpace(connection)) return new(null, "STORAGE_CONNECTION is not set.");
+        var options = new TableClientOptions();
+        options.Retry.MaxRetries = 2;
+        options.Retry.NetworkTimeout = TimeSpan.FromSeconds(5);
+        try
+        {
+            return new(new TableServiceClient(connection.Trim(), options), null);
+        }
+        catch (Exception ex) when (ex is FormatException or ArgumentException or InvalidOperationException)
+        {
+            return new(null, "STORAGE_CONNECTION is not a valid connection string. It should start with DefaultEndpointsProtocol= and have no quotes.");
+        }
+    }
+
     public Task<StoredUser?> FindUserAsync(string handle, CancellationToken ct) => Guard(async client =>
     {
         var owner = await Get(client, "Handles", handle, "handle", ct);
@@ -88,10 +112,10 @@ public sealed class TableProfileStore(TableServiceClient? tables) : IProfileStor
 
     private async Task<T> Guard<T>(Func<TableServiceClient, Task<T>> read, CancellationToken ct)
     {
-        if (tables is null) throw new StoreUnavailableException("STORAGE_CONNECTION is not set.");
+        if (_tables is null) throw new StoreUnavailableException(_problem!);
         try
         {
-            return await read(tables);
+            return await read(_tables);
         }
         // The client gives up with an AggregateException after its retries.
         catch (Exception ex) when (ex is RequestFailedException or AggregateException
