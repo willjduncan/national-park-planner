@@ -33,7 +33,7 @@ Rules for the numbers:
 - Offer to add their take as `notes` on the visit, in their words.
 
 ## 4. Check
-Run `npm run content && npm test && npm --prefix web run lint && (cd web && npx tsc -b)`, then summarize what was added. Commit or push only when asked. Never put booking numbers, addresses or other people's names in the repo.
+Run `npm run content && npm test && npm --prefix web run lint && (cd web && npx tsc -b)`, then summarize what was added. The site shows the trip only after `npm run storage:import -- --apply` and `npm run profile:snapshot`. The first publishes to the live site right away, so do its dry run (no `--apply`), show the result, and ask first. Commit or push only when asked. Never put booking numbers, addresses or other people's names in the repo.
 
 ## Rechecking existing links
 When asked, look existing hikes up again on AllTrails and report trails that moved, closed or changed length. Show the differences before editing, and don't overwrite numbers the user supplied.

@@ -1,6 +1,7 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { placesIn, regionsIn, thumbnailFor, visitedCountIn } from '../data/content';
+import { regionsIn } from '../data/content';
+import { useData } from '../data/useData';
 import { withCountry } from '../lib/countryUrl';
 import {
   filterPlaces,
@@ -17,7 +18,8 @@ const ParkMap = lazy(() => import('../components/ParkMap').then((m) => ({ defaul
 
 export function Home() {
   const country = useCountry();
-  const places = useMemo(() => placesIn(country.code), [country]);
+  const { placesIn, thumbnailFor, visitedCountIn } = useData();
+  const places = useMemo(() => placesIn(country.code), [placesIn, country]);
   const regionLabel = country.regionLabel.toLowerCase();
   const [params, setParams] = useSearchParams();
   const key = params.toString();

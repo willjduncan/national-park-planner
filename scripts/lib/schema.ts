@@ -154,4 +154,14 @@ export const ProfileSchema = z.strictObject({
   outings: z.array(OutingSchema),
 });
 
+/** What GET /api/users/{handle} returns, as saved in content/profile.json. */
+export const PublicProfileSchema = z.object({
+  handle: slug,
+  displayName: z.string().min(1),
+  photoBaseUrl: z.url(),
+  visits: z.array(z.object({ place: slug, rank: z.number().int().positive(), years: z.array(year), coverPhotoId: z.string().optional() })),
+  outings: z.array(z.object({ id: z.string(), excursion: slug, year, partial: z.boolean() })),
+  photos: z.array(z.object({ id: z.string(), place: slug.optional(), outing: z.string().optional() })),
+});
+
 export type OwnerProfile = z.infer<typeof ProfileSchema>;

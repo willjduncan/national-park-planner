@@ -4,7 +4,8 @@ import { EffortBadge } from '../components/EffortBadge';
 import { PartialBadge } from '../components/PartialBadge';
 import { PhotoGrid } from '../components/PhotoGrid';
 import { PhotoCredit } from '../components/PhotoCredit';
-import { getCountry, getPlace, hikesAt, otherExcursionsAt, photosFor, placesIn, visitedCountIn } from '../data/content';
+import { getCountry } from '../data/content';
+import { useData } from '../data/useData';
 import { countryPath } from '../lib/countryUrl';
 import { area, distance, elevation } from '../lib/units';
 import { NotFound } from './NotFound';
@@ -15,6 +16,7 @@ function formatFee(n: number) {
 
 export function PlacePage() {
   const { slug = '' } = useParams();
+  const { getPlace, hikesAt, otherExcursionsAt, photosFor, placesIn, visitedCountIn } = useData();
   const place = getPlace(slug);
   if (!place) return <NotFound />;
 
@@ -169,8 +171,9 @@ export function PlacePage() {
                   <>
                     <h3>Entrance fees</h3>
                     <ul className="fees">
-                      {details.fees.map((f) => (
-                        <li key={f.title}>
+                      {details.fees.map((f, n) => (
+                        // Some parks list two fees with the same title.
+                        <li key={n}>
                           <span>{f.title}</span>
                           <strong>{formatFee(f.usd)}</strong>
                         </li>

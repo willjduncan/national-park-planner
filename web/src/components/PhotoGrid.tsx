@@ -39,7 +39,7 @@ export function PhotoGrid({ title, photos, firstIsBanner = false }: Readonly<Pro
           </figure>
         ))}
       </div>
-      {open !== null && <PhotoViewer photos={photos} index={open} onMove={setOpen} onClose={() => setOpen(null)} />}
+      {open !== null && photos[open] && <PhotoViewer photos={photos} index={open} onMove={setOpen} onClose={() => setOpen(null)} />}
     </section>
   );
 }
