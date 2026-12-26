@@ -2,10 +2,11 @@
  * Imports new photos for a place, then builds the web versions. macOS only (uses `sips`).
  *
  *   npm run photos:add -- olympic ~/Downloads/olympic-photos
- *   npm run photos:add -- olympic ~/Downloads/IMG_1234.HEIC --hike olympic--hurricane-hill
+ *   npm run photos:add -- olympic ~/Downloads/IMG_1234.HEIC --outing olympic--hurricane-hill
  *
  * Copies each photo to photos-src/<place>/ named by capture time (originals are never changed),
- * converts HEIC to JPEG, and with --hike also lists the photos on that hike.
+ * converts HEIC to JPEG, and with --outing also lists the photos on your outing there.
+ * Done it more than once? Add --year to say which outing.
  */
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
@@ -21,13 +22,19 @@ function fail(message: string): never {
   process.exit(1);
 }
 
-const { values, positionals } = parseArgs({ allowPositionals: true, options: { hike: { type: 'string' } } });
+const { values, positionals } = parseArgs({ allowPositionals: true, options: { outing: { type: 'string' }, year: { type: 'string' } } });
 const [place, ...inputs] = positionals;
-if (!place || !inputs.length) fail('usage: npm run photos:add -- <place-slug> <folder or files...> [--hike <hike-slug>]');
+if (!place || !inputs.length) fail('usage: npm run photos:add -- <place-slug> <folder or files...> [--outing <excursion-slug>] [--year <year>]');
 if (!existsSync(join(root, 'content/places', `${place}.md`))) fail(`no content/places/${place}.md`);
 const owner = loadOwner();
-if (values.hike && !owner.hikes.some((h) => h.trail === values.hike)) fail(`${values.hike} isn't logged yet. Run hike:new first.`);
-if (values.hike && !values.hike.startsWith(`${place}--`)) fail(`${values.hike} is not a hike in ${place}`);
+const matching = (o: { excursion: string; year: number }) =>
+  o.excursion === values.outing && (!values.year || o.year === Number(values.year));
+if (values.outing) {
+  if (!values.outing.startsWith(`${place}--`)) fail(`${values.outing} is not in ${place}`);
+  const matches = owner.outings.filter(matching).length;
+  if (!matches) fail(`${values.outing} isn't logged${values.year ? ` for ${values.year}` : ''} yet. Run outing:new first.`);
+  if (matches > 1) fail(`${values.outing} was done more than once. Add --year.`);
+}
 
 const files = inputs.flatMap((p) => {
   const path = resolve(p);
@@ -73,7 +80,7 @@ for (const file of files) {
 
 // Photos belong to a visit, so a first visit is logged from the dates they were taken.
 if (!owner.visits.some((v) => v.place === place)) {
-  if (!years.size) fail(`no visit to ${place} yet, and the photos have no dates. Log a hike there first.`);
+  if (!years.size) fail(`no visit to ${place} yet, and the photos have no dates. Log an outing there first.`);
   for (const y of years) recordVisit(owner, place, y);
   saveOwner(owner);
   console.log(`✔ Logged a first visit to ${place} (${[...years].join(', ')}), ranked last. Edit content/owner.json to move it.`);
@@ -82,10 +89,14 @@ if (!owner.visits.some((v) => v.place === place)) {
 const { count, made } = await processPlace(place);
 console.log(`✔ ${place}: ${copied} new, ${added.length - copied} already there, ${count} in total (${made} files written)`);
 
-if (values.hike) {
+if (values.outing) {
   const latest = loadOwner();
-  const log = latest.hikes.find((h) => h.trail === values.hike)!;
-  log.photos = [...new Set([...log.photos, ...added])];
+  // A photo belongs to one outing, so take it off any other in this park.
+  for (const o of latest.outings) {
+    if (o.excursion.startsWith(`${place}--`)) o.photos = o.photos.filter((id) => !added.includes(id));
+  }
+  const outing = latest.outings.find(matching)!;
+  outing.photos.push(...added);
   saveOwner(latest);
-  console.log(`✔ Listed ${added.length} photo(s) on ${values.hike}`);
+  console.log(`✔ Listed ${added.length} photo(s) on ${values.outing}`);
 }

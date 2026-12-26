@@ -8,7 +8,7 @@
     "doc:snapshot": "tsx --env-file-if-exists=.env.local scripts/doc-snapshot.ts",
     "photos": "tsx scripts/photos.ts",
     "photos:add": "tsx scripts/photos-add.ts",
-    "hike:new": "tsx scripts/hike-new.ts",
+    "outing:new": "tsx scripts/outing-new.ts",
     "test": "vitest run",
     "dev": "npm run content && npm --prefix web run dev",
     "api": "bash scripts/api.sh",

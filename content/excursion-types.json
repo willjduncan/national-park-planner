@@ -1,0 +1,12 @@
+[
+  { "id": "hike", "name": "Hike", "featured": true },
+  { "id": "tour", "name": "Tour" },
+  { "id": "viewpoint", "name": "Viewpoint" },
+  { "id": "scenic-drive", "name": "Scenic drive" },
+  { "id": "rafting", "name": "Rafting" },
+  { "id": "paddling", "name": "Paddling" },
+  { "id": "boat-trip", "name": "Boat trip" },
+  { "id": "cycling", "name": "Cycling" },
+  { "id": "climbing", "name": "Climbing" },
+  { "id": "wildlife", "name": "Wildlife watching" }
+]

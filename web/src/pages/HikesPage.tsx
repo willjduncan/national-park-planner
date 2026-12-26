@@ -32,7 +32,7 @@ export function HikesPage() {
     setParams(withCountry(hikeFiltersToParams({ ...filters, ...patch }), code), { replace: true });
 
   const partialCount = hikes.filter((h) => h.partial).length;
-  const totalMiles = hikes.filter((h) => h.completed.length && !h.partial).reduce((sum, h) => sum + h.miles, 0);
+  const totalMiles = hikes.reduce((sum, h) => sum + h.totalMiles, 0);
 
   return (
     <div className="page page--wide">

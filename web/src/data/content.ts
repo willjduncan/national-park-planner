@@ -1,10 +1,16 @@
 import raw from '../generated/content.json';
-import { hikesFor, placesFor, type CatalogPlace, type Country, type Hike, type Place, type Profile, type Trail } from '../lib/profile';
+import { hikesFor, otherExcursionsFor, placesFor, type CatalogPlace, type Country, type Excursion, type ExcursionType, type Hike, type Place, type Profile } from '../lib/profile';
 
 export type { EffortBand } from '../lib/effort';
 export type { Hike, Place } from '../lib/profile';
 
-const content = raw as unknown as { countries: Country[]; places: CatalogPlace[]; trails: Trail[]; owner: Profile };
+const content = raw as unknown as {
+  countries: Country[];
+  excursionTypes: ExcursionType[];
+  places: CatalogPlace[];
+  excursions: Excursion[];
+  owner: Profile;
+};
 
 export const countries = content.countries;
 
@@ -17,7 +23,9 @@ export function getCountry(code: string): Country {
 /** The site shows its owner's history. */
 export const places: Place[] = placesFor(content.places, content.owner);
 
-export const hikes: Hike[] = hikesFor(content.trails, content.owner);
+export const hikes: Hike[] = hikesFor(content.excursions, content.owner);
+
+const otherExcursions = otherExcursionsFor(content.excursions, content.owner);
 
 export function placesIn(country: string): Place[] {
   return places.filter((p) => p.country === country);
@@ -33,6 +41,13 @@ export function getPlace(slug: string): Place | undefined {
 
 export function hikesAt(slug: string): Hike[] {
   return hikes.filter((h) => h.place === slug);
+}
+
+/** Tours, viewpoints and anything else done here that isn't a hike. */
+export function otherExcursionsAt(slug: string) {
+  return otherExcursions
+    .filter((e) => e.place === slug)
+    .map((e) => ({ ...e, typeName: content.excursionTypes.find((t) => t.id === e.type)!.name }));
 }
 
 export function hikesIn(country: string): Hike[] {

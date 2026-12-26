@@ -20,8 +20,9 @@ National Park Planner is an adventure-first guide to national parks and beyond. 
 ```
 content/
   places/<slug>.md             # shared facts about 64 parks
-  trails/<place>--<trail>.md   # shared facts about each trail (see _TEMPLATE.md)
-  owner.json                   # Will's visits, ranks, hikes, notes and photo lists
+  excursions/<place>--<name>.md  # shared facts about each hike, tour or other excursion (see _TEMPLATE.md)
+  excursion-types.json         # hike, tour, rafting and so on
+  owner.json                   # Will's visits, ranks, outings, notes and photo lists
   nps/parks.json               # NPS snapshot, refreshed with npm run nps:snapshot
 web/                        # Vite app
 api/                        # Azure Functions (.NET 10 isolated)
@@ -39,18 +40,18 @@ staticwebapp.config.json
   - `slug`, `name`, `type`, `npsCode?`, `country`, `regions`, `established`, `acres`, `visitors2024M`
   - `type` is `national-park` for now, and later can be `wilderness`, `state-park`, `peak` or `international`. This keeps the door open beyond national parks.
   - Sequoia and Kings Canyon are separate places that share NPS code `seki`.
-- **Trail** (shared):
-  - `name`, `place`, `type` (`day-hike | overnight | multi-day | scramble | summit`)
-  - `miles`, `gainFt` (the listed route), `estHours?`, `permit?`, `bestSeason?`, `alltrails` (or `guide`)
+- **Excursion** (shared): something anyone could do.
+  - `name`, `place`, `type` (from `excursion-types.json`), `estHours?`, `permit?`, `bestSeason?`, `alltrails?`, `guide?`, `booking?`
+  - Hikes also have `style` (`day-hike | overnight | multi-day | scramble | summit`), `miles` and `gainFt?` for the listed route.
 - **Profile** (personal, `owner.json`):
   - Visits: `place`, `rank`, `years`, `hikingRank?`, `notes?`, `photos`
-  - Hikes: `trail`, `years`, `partial?`, `miles?` and `gainFt?` when they differ from the listed route, `rating?`, `notes?`, `photos`
+  - Outings, one for each time an excursion was done: `excursion`, `year`, `date?`, `partial?`, `miles?` and `gainFt?` when they differ from the listed route, `rating?`, `notes?`, `photos` (the first is the cover)
 - `web/src/lib/profile.ts` joins a profile to the shared facts. Every page reads the result.
 - **Effort score**: computed as `√(gainFt × 2 × miles)`, the NPS Shenandoah difficulty formula.
   - Bands: <50 Easy, 50–100 Moderate, 100–150 Hard, 150–200 Very hard, 200+ Brutal.
   - The bands can be adjusted once real hikes are in.
 
-The content build fails on invalid content: a personal field in a shared file, an unknown place or trail, a hike with no visit, a photo that isn't in its park, or a wrong type. A trail with no AllTrails or guide link is a warning.
+The content build fails on invalid content: a personal field in a shared file, an unknown place or excursion, an outing with no visit, a photo that isn't in its park or is on two outings, or a wrong type. A hike with no AllTrails or guide link is a warning.
 
 ## Phase 1: Explore
 
@@ -103,7 +104,7 @@ The content build fails on invalid content: a personal field in a shared file, a
 ### Where data lives
 | Data | Home | Why |
 |---|---|---|
-| Parks, trails, NPS snapshot | `content/` in git, built into the site | Changes rarely, reviewed in pull requests, free to serve |
+| Parks, excursions, countries, NPS snapshot | `content/` in git, built into the site | Changes rarely, reviewed in pull requests, free to serve. Moves to storage when the app can edit it (step 6); until then a second copy would only drift |
 | Visits, outings, ranks, notes, profile | Azure Table Storage | Very cheap, and nearly every read is "one user's records" |
 | Photos | Azure Blob Storage, same storage account | Made for files, and out of the repo and the 250 MB site limit |
 
@@ -113,11 +114,11 @@ Move to a SQL database only if features need to query across users, such as lead
 | Today | Shared (git) | Personal (storage) |
 |---|---|---|
 | `places/<slug>.md` | name, type, country, regions, established, acres, visitors, NPS code | visited, years, rank, hiking rank, notes, photos |
-| `hikes/<slug>.md` | becomes `trails/<slug>.md`: name, place, type, miles, gain, permit, season, link | years, partial, rating, notes, photos, own miles and gain |
+| `hikes/<slug>.md` | becomes `excursions/<slug>.md`: name, place, type, miles, gain, permit, season, link | outings: year, partial, rating, notes, photos, own miles and gain |
 
-- A trail's miles and gain are the listed route. A log can override them with what the person did.
-- Effort is computed from the log's numbers when it has them, else the trail's.
-- A hike with no matching trail is saved as a custom entry on the log. Good ones can be added to `trails/` later.
+- An excursion's miles and gain are the listed route. An outing can override them with what the person did.
+- Effort is computed from the outing's numbers when it has them, else the excursion's.
+- Someone can add a missing excursion. Only they see it until the owner approves it for everyone.
 
 ### Tables
 | Table | Partition key | Row key | Holds |
@@ -125,22 +126,27 @@ Move to a SQL database only if features need to query across users, such as lead
 | `Identities` | provider | provider's user ID | `userId` |
 | `Profiles` | `userId` | `profile` | handle, display name, public or private, units |
 | `Handles` | handle | `handle` | `userId`; keeps handles unique |
-| `Visits` | `userId` | place slug | years, sort key for rank, notes, photo order |
-| `Outings` | `userId` | outing ID | kind, title, country, regions, place (optional), location (optional), trail slug (hikes), years, partial, miles, gain, rating, notes, cover photo |
-| `Photos` | `userId` | photo ID | outing (optional), place (optional), country, regions, taken-at, width, height |
+| `Visits` | `userId` | place slug | years, sort key for rank, notes, cover photo |
+| `Outings` | `userId` | outing ID | excursion slug, year, date, partial, miles, gain, rating, notes, cover photo |
+| `Photos` | `userId` | photo ID | outing *or* place, taken-at, caption, sort key, width, height, original file name |
+
+Added when the app can edit them (step 6): `Countries`, `Places`, `ExcursionTypes` and `Excursions`.
 
 - **`userId` is our own random ID.** Google sign-in later means a custom provider, which turns off the built-in GitHub and Microsoft ones. With `Identities`, an account can be linked to a new provider without moving its data.
 - **Rank is a sort key, not a number.** Moving a park changes one record. The number shown is its position in the list.
 - Updates use ETags, so two open tabs can't silently overwrite each other.
 
-### Outings and their photos
-An **outing** is anything worth remembering: a hike, a paddle, or a sight. A hike is one kind of outing, with a trail, distance and gain.
-- **Outings don't need a park.** Each has a country and region, so Elephant Rocks, the Old Ghost Road and the Whanganui canoe trip all have a home. A park is optional.
+### Excursions, outings and photos
+An **excursion** is something anyone could do: a hike, a tour, a rafting trip. An **outing** is one time one person did it. Planning uses excursions, and history uses outings, so "what haven't I done here?" is one minus the other.
+- **The type belongs to the excursion.** Hikes are the featured type. New types are one entry in a list.
+- **Every outing points to one excursion,** which supplies its name, type and place. Doing it twice makes two outings.
+- **A combined route is its own excursion,** such as Four Mile, Panorama and Mist, so distance isn't counted twice.
+- **Excursions won't always need a park** (step 5). They will have a country and region instead, so Elephant Rocks, the Old Ghost Road and the Whanganui canoe trip have a home.
 - **A photo is stored once and belongs to an outing,** or to a park when it isn't from one. Nothing keeps a second list of the same photos.
 - **Galleries are looked up, not picked by hand.** A park shows its own photos plus those of every outing there. A region shows every outing in it.
 - **Choosing a cover** stays manual: one for each outing and one for each park.
 - **The Hikes page becomes photo cards,** with the table as a second view for sorting and comparing. An outing without photos shows its park's cover.
-- **Moving over:** each hike in `owner.json` becomes an outing. A photo listed on a hike goes to that outing, and the rest stay with the park.
+- **Moving over (done in `owner.json`):** each hike became an excursion with an outing per year. Will sorted every photo, and those from no outing stay with the park.
 
 ### Sign-in and permissions
 - Built-in GitHub sign-in, at `/.auth/login/github`. Free.
@@ -166,7 +172,7 @@ Storage sits behind interfaces (`IVisitStore`, `IPhotoStore`), like the NPS clie
 2. The API decodes it and writes new 480, 1024 and 1600 px files. Re-encoding drops all metadata, including GPS, and rejects files that aren't images.
 3. Blobs are named `<userId>/<photoId>-<width>` with random photo IDs, and served with long cache times.
 
-### Trail links
+### Excursion links
 The site can't use Claude's AllTrails connector, so the form offers existing trails in that park first. For a new one, paste the AllTrails link and type the miles and gain. Only `https://www.alltrails.com/trail/...` links are accepted there. `/log-trip` stays useful for looking links up.
 
 ### Screens
@@ -219,7 +225,7 @@ Each step is its own pull request, and the live site keeps working throughout.
 1. **Split the content (done).** Shared places and trails on one side, and Will's history in one `content/owner.json` on the other. Pages read both through one profile layer. Nothing looks different.
 2. **Add country and regions (done)** to places. They replace `states`. Slugs outside the US must start with the country code.
 3. **Tongariro (done)**, as described under Beyond the US.
-4. **Storage and read API.** Create the storage account, import `owner.json` and the photos, and switch the site to `GET /api/users/{handle}`. Compare every park and hike before and after.
+4. **Excursions and outings (done)**, in `content/`. Then **storage and read API:** import `owner.json` and the photos, and switch the site to `GET /api/users/{handle}`. Compare every park and hike before and after.
 5. **Outings on the site.** Photo cards on the Hikes page, galleries by park and region, and outings outside the parks.
 6. **Sign-in and logging outings**, then visits and ranking.
 7. **Photo upload.** Then remove photos from the repo.
@@ -227,7 +233,7 @@ Each step is its own pull request, and the live site keeps working throughout.
 
 ### Decided
 - **First load:** the site ships with a build-time copy of the owner's profile, so pages appear instantly and still work if the API is down. The API then supplies anything newer.
-- **`hike:new` and `photos:add`** keep working until step 7, then are removed.
+- **`outing:new` and `photos:add`** keep working until step 7, then are removed.
 
 ## Later
 - **Trip reports**: markdown posts tagged by place and hike, so they show up on those pages.
@@ -243,7 +249,7 @@ Each step is its own pull request, and the live site keeps working throughout.
 
 ## Inputs needed from Will
 - [x] A storage account in the same Azure subscription as the site (step 4)
-- [ ] Anonymous blob access allowed on it, and blob soft delete turned on
+- [x] Anonymous blob access allowed on it, and blob soft delete turned on
 - [x] A handle for the public profile: `willduncan`
 - [ ] A backup of `photos-src/`, which is not in git
 - [ ] Indiana Dunes visit year; the `hikingRank` column (optional)
