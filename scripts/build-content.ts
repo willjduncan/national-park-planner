@@ -113,9 +113,9 @@ if (missingLinks.length) console.warn(`⚠ ${missingLinks.length} hike(s) have n
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'content.json'), JSON.stringify({ countries, excursionTypes, places, excursions, owner }));
 
-const apiPlaces = places.flatMap(({ slug, npsCode, details }) =>
+const apiPlaces = places.flatMap(({ slug, country, npsCode, details }) =>
   details
-    ? [{ slug, ...details.location, source: details.source, alertIds: npsCode ? [npsCode] : (doc.parks[slug]?.trackIds ?? []) }]
+    ? [{ slug, country, ...details.location, source: details.source, alertIds: npsCode ? [npsCode] : (doc.parks[slug]?.trackIds ?? []) }]
     : [],
 );
 mkdirSync(apiOutDir, { recursive: true });

@@ -8,8 +8,8 @@ namespace ParkPlanner.Api.Tests;
 
 public class ConditionsServiceTests
 {
-    private static readonly Place Zion = new("zion", 37.3, -113.0, "NPS", ["zion"]);
-    private static readonly Place Tongariro = new("nz-tongariro", -39.2, 175.6, "DOC", ["t1"]);
+    private static readonly Place Zion = new("zion", "US", 37.3, -113.0, "NPS", ["zion"]);
+    private static readonly Place Tongariro = new("nz-tongariro", "NZ", -39.2, 175.6, "DOC", ["t1"]);
 
     private readonly FakeSource _nps = new("NPS");
     private readonly FakeSource _doc = new("DOC");

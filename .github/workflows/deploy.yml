@@ -1,6 +1,6 @@
 # Checks every pull request, and deploys main to Azure Static Web Apps.
 # Needs the repository secret AZURE_STATIC_WEB_APPS_API_TOKEN.
-# The API also needs NPS_API_KEY and DOC_API_KEY, set in the Static Web App's environment variables.
+# The API also needs NPS_API_KEY, DOC_API_KEY and STORAGE_CONNECTION, set in the Static Web App's environment variables.
 name: Build and deploy
 
 on:
