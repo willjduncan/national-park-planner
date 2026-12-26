@@ -8,6 +8,7 @@ obj
 .DS_Store
 *.local
 photos-src/
+photos-web/
 web/src/generated/
 api/src/Api/Generated/
 web/node_modules

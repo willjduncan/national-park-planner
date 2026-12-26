@@ -18,7 +18,7 @@ import sharp from 'sharp';
 import { loadOwner } from './lib/owner';
 import type { OwnerProfile } from './lib/schema';
 import { fromRows, tableNames, toRows, type PhotoFile, type Row, type Rows } from './lib/storage';
-import { isImage, photoId, srcRoot, WIDTHS } from './photos';
+import { isImage, photoId, srcRoot, webRoot, WIDTHS } from './photos';
 
 const root = join(import.meta.dirname, '..');
 const { values } = parseArgs({ options: { apply: { type: 'boolean', default: false } } });
@@ -65,12 +65,13 @@ async function readBlobs() {
 
 // What should be there.
 const owner = loadOwner();
-const webFile = (place: string, id: string, width: number) => join(root, 'web/public/photos', place, `${id}-${width}.webp`);
+const webFile = (place: string, id: string, width: number) => join(webRoot, place, `${id}-${width}.webp`);
 const files = new Map<string, PhotoFile>();
 await eachOf(owner.visits.filter((v) => v.photos.length), 8, async (v) => {
   const originals = new Map(readdirSync(join(srcRoot, v.place)).filter(isImage).map((f) => [photoId(f), f]));
   for (const id of v.photos) {
     const originalName = originals.get(id) ?? fail(`${v.place}: no original for ${id} in photos-src/`);
+    if (WIDTHS.some((w) => !existsSync(webFile(v.place, id, w)))) fail(`${v.place}/${id} hasn't been resized. Run \`npm run photos\`.`);
     const { width, height, exif, xmp, iptc } = await sharp(webFile(v.place, id, 1600)).metadata();
     if (exif || xmp || iptc) fail(`${v.place}/${id} still has metadata`);
     files.set(`${v.place}/${id}`, { width, height, originalName });
