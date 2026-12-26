@@ -121,19 +121,24 @@ Move to a SQL database only if features need to query across users, such as lead
 - Someone can add a missing excursion. Only they see it until the owner approves it for everyone.
 
 ### Tables
-| Table | Partition key | Row key | Holds |
+| Table | Partition key | Row key | Columns |
 |---|---|---|---|
-| `Identities` | provider | provider's user ID | `userId` |
-| `Profiles` | `userId` | `profile` | handle, display name, public or private, units |
-| `Handles` | handle | `handle` | `userId`; keeps handles unique |
-| `Visits` | `userId` | place slug | years, sort key for rank, notes, cover photo |
-| `Outings` | `userId` | outing ID | excursion slug, year, date, partial, miles, gain, rating, notes, cover photo |
-| `Photos` | `userId` | photo ID | outing *or* place, taken-at, caption, sort key, width, height, original file name |
+| `Users` | `userId` | `profile` | handle, displayName, role |
+| `UserSettings` | `userId` | `settings` | isPrivate |
+| `Handles` | handle | `handle` | userId; keeps handles unique |
+| `Identities` | provider | provider's user ID | userId |
+| `Visits` | `userId` | placeId | years, rankPosition, notes, coverPhotoId |
+| `Outings` | `userId` | outing ID | excursionId, year, date, isPartial, miles, gainFt, rating, notes, coverPhotoId |
+| `Photos` | `userId` | photo ID | placeId, outingId, position, takenAt, caption, width, height, originalName |
 
-Added when the app can edit them (step 6): `Countries`, `Places`, `ExcursionTypes` and `Excursions`.
+Added when the app can edit them (step 6): `Countries`, `Places`, `ExcursionTypes` and `Excursions`. Their keys are today's slugs, so nothing needs converting.
 
+- **Roles and settings are apart.** People can change their settings, never their role. The API checks the role. New people start private.
+- **Covers live on the visit or outing,** not on the photo: one photo can be the cover of both, and there can't be two covers by mistake.
+- **Table Storage doesn't check that IDs exist,** so the import and the API do.
+- **Private profiles need a private photo container** before other people join. The `photos` container is public, but can't be listed.
 - **`userId` is our own random ID.** Google sign-in later means a custom provider, which turns off the built-in GitHub and Microsoft ones. With `Identities`, an account can be linked to a new provider without moving its data.
-- **Rank is a sort key, not a number.** Moving a park changes one record. The number shown is its position in the list.
+- **Rank is a position with gaps, not a number.** Moving a park changes one record. The number shown is its place in the list, and parks at the same position are tied.
 - Updates use ETags, so two open tabs can't silently overwrite each other.
 
 ### Excursions, outings and photos
@@ -225,7 +230,7 @@ Each step is its own pull request, and the live site keeps working throughout.
 1. **Split the content (done).** Shared places and trails on one side, and Will's history in one `content/owner.json` on the other. Pages read both through one profile layer. Nothing looks different.
 2. **Add country and regions (done)** to places. They replace `states`. Slugs outside the US must start with the country code.
 3. **Tongariro (done)**, as described under Beyond the US.
-4. **Excursions and outings (done)**, in `content/`. Then **storage and read API:** import `owner.json` and the photos, and switch the site to `GET /api/users/{handle}`. Compare every park and hike before and after.
+4. **Excursions and outings (done)**, in `content/`. Then **storage (done)**: `npm run storage:import` copies `owner.json` and the photos, then reads them back and compares. Next, the **read API:** switch the site to `GET /api/users/{handle}`. Compare every park and hike before and after.
 5. **Outings on the site.** Photo cards on the Hikes page, galleries by park and region, and outings outside the parks.
 6. **Sign-in and logging outings**, then visits and ranking.
 7. **Photo upload.** Then remove photos from the repo.
