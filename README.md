@@ -9,21 +9,21 @@ Shared facts, the same for everyone:
 - `content/places/`: one file per place.
 - `content/countries.json`: countries, with their regions, units and map shortcuts.
 - `content/nps/` and `content/doc/`: saved data from the US National Park Service and New Zealand's Department of Conservation (DOC). Refresh with `npm run nps:snapshot` and `npm run doc:snapshot`.
-- `content/trails/`: one file per trail, with the listed distance and gain (see `_TEMPLATE.md`).
+- `content/excursions/`: one file per hike, tour or other thing to do, with the listed distance and gain (see `_TEMPLATE.md`). The kinds are in `content/excursion-types.json`.
 
 My own history:
-- `content/owner.json`: my visits, ranks, hikes, notes and photo lists. It will move to a database when the app gets sign-in (see the plan).
+- `content/owner.json`: my visits, ranks, outings (each time I did an excursion), notes and photo lists. It will move to a database when the app gets sign-in (see the plan).
 
 ## Adding a trip
 In Claude Code, run `/log-trip` and say where you went, which hikes you did and where the photos are. It finds the AllTrails links and does the rest. By hand:
 
 ```sh
-# Log a hike. Also marks the park visited. --miles and --gain are the listed route.
+# Log an outing. Also marks the park visited. --miles and --gain are the listed route.
 # Add --partial if you didn't finish it, or --my-miles and --my-gain if you did something different.
-npm run hike:new -- --place olympic --name "Hurricane Hill" --miles 3.2 --gain 650 --year 2027 --alltrails <url>
+npm run outing:new -- --place olympic --name "Hurricane Hill" --miles 3.2 --gain 650 --year 2027 --alltrails <url>
 
-# Add photos (a folder or files; HEIC is fine). --hike also shows them on that hike's page.
-npm run photos:add -- olympic ~/Downloads/olympic --hike olympic--hurricane-hill
+# Add photos (a folder or files; HEIC is fine). --outing also ties them to that outing.
+npm run photos:add -- olympic ~/Downloads/olympic --outing olympic--hurricane-hill
 
 npm run dev   # check it
 ```

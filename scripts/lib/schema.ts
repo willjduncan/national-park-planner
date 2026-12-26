@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import countriesFile from '../../content/countries.json';
+import excursionTypesFile from '../../content/excursion-types.json';
 
 export const placeTypes = [
   'national-park',
@@ -33,7 +34,17 @@ export function countryOf(placeSlug: string): string {
   return countries.find((c) => c.code !== 'US' && placeSlug.startsWith(`${c.code.toLowerCase()}-`))?.code ?? 'US';
 }
 
-export const trailTypes = ['day-hike', 'overnight', 'multi-day', 'scramble', 'summit'] as const;
+export const ExcursionTypeSchema = z.strictObject({
+  id: z.string().regex(/^[a-z-]+$/),
+  name: z.string().min(1),
+  /** Has its own page in the site's navigation. */
+  featured: z.boolean().optional(),
+});
+
+/** Every kind of excursion. Add one in content/excursion-types.json. */
+export const excursionTypes = z.array(ExcursionTypeSchema).min(1).parse(excursionTypesFile);
+
+export const hikeStyles = ['day-hike', 'overnight', 'multi-day', 'scramble', 'summit'] as const;
 
 const year = z.number().int().min(1990).max(2100);
 const slug = z.string().regex(/^[a-z0-9-]+$/);
@@ -84,19 +95,26 @@ export const PlaceSchema = z
     message: 'and docName are needed for New Zealand parks, and only those',
   });
 
-export const TrailSchema = z.strictObject({
-  name: z.string().min(1),
-  place: slug,
-  type: z.enum(trailTypes),
-  miles: z.number().positive(),
-  gainFt: z.number().nonnegative().optional(),
-  estHours: z.number().positive().optional(),
-  permit: z.string().optional(),
-  bestSeason: z.array(z.enum(['winter', 'spring', 'summer', 'fall'])).optional(),
-  alltrails: z.url().optional(),
-  /** A write-up elsewhere, for routes AllTrails doesn't list. */
-  guide: z.url().optional(),
-});
+/** Something anyone could do in a park. Miles and gain are the listed route. */
+export const ExcursionSchema = z
+  .strictObject({
+    name: z.string().min(1),
+    place: slug,
+    type: z.enum(excursionTypes.map((t) => t.id)),
+    style: z.enum(hikeStyles).optional(),
+    miles: z.number().positive().optional(),
+    gainFt: z.number().nonnegative().optional(),
+    estHours: z.number().positive().optional(),
+    permit: z.string().optional(),
+    bestSeason: z.array(z.enum(['winter', 'spring', 'summer', 'fall'])).optional(),
+    alltrails: z.url().optional(),
+    /** A write-up elsewhere, for routes AllTrails doesn't list. */
+    guide: z.url().optional(),
+    /** Where to buy tickets. */
+    booking: z.url().optional(),
+  })
+  .refine((e) => (e.type === 'hike') === (e.style !== undefined), { path: ['style'], message: 'is needed for hikes, and only those' })
+  .refine((e) => e.type !== 'hike' || e.miles !== undefined, { path: ['miles'], message: 'is needed for hikes' });
 
 /* One person's history. Today that is content/owner.json; later, records in storage. */
 
@@ -110,27 +128,30 @@ export const VisitSchema = z.strictObject({
   photos: z.array(z.string()),
 });
 
-export const HikeLogSchema = z
+/** One time a person did an excursion. */
+export const OutingSchema = z
   .strictObject({
-    trail: slug,
-    years: z.array(year),
-    /** Started this route but didn't finish it. */
+    excursion: slug,
+    year,
+    date: z.iso.date().optional(),
+    /** Started it but didn't finish. */
     partial: z.boolean().optional(),
     /** What the person actually did, when it differs from the listed route. */
     miles: z.number().positive().optional(),
     gainFt: z.number().nonnegative().optional(),
     rating: z.number().int().min(1).max(5).optional(),
     notes: z.string().optional(),
-    /** Ids from the park's photos. */
+    /** Ids from the park's photos. The first is the cover. */
     photos: z.array(z.string()),
   })
-  .refine((h) => h.gainFt === undefined || h.miles !== undefined, 'gainFt needs miles too');
+  .refine((o) => o.gainFt === undefined || o.miles !== undefined, 'gainFt needs miles too')
+  .refine((o) => !o.date || o.date.startsWith(`${o.year}-`), { path: ['date'], message: 'must be in the outing\'s year' });
 
 export const ProfileSchema = z.strictObject({
   handle: slug,
   displayName: z.string().min(1),
   visits: z.array(VisitSchema),
-  hikes: z.array(HikeLogSchema),
+  outings: z.array(OutingSchema),
 });
 
 export type OwnerProfile = z.infer<typeof ProfileSchema>;

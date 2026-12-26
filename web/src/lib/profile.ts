@@ -53,19 +53,31 @@ export interface CatalogPlace {
   details: PlaceDetails | null;
 }
 
-/** Shared facts about a trail. Miles and gain are the listed route. */
-export interface Trail {
+/** A kind of excursion, such as a hike or a tour. */
+export interface ExcursionType {
+  id: string;
+  name: string;
+  featured?: boolean;
+}
+
+/** Something anyone could do in a park. Miles and gain are the listed route. */
+export interface Excursion {
   slug: string;
   name: string;
   place: string;
-  type: 'day-hike' | 'overnight' | 'multi-day' | 'scramble' | 'summit';
-  miles: number;
+  /** An id from content/excursion-types.json. */
+  type: string;
+  /** Hikes only. */
+  style?: 'day-hike' | 'overnight' | 'multi-day' | 'scramble' | 'summit';
+  /** Always set for hikes. */
+  miles?: number;
   gainFt?: number;
   estHours?: number;
   permit?: string;
   bestSeason?: ('winter' | 'spring' | 'summer' | 'fall')[];
   alltrails?: string;
   guide?: string;
+  booking?: string;
 }
 
 export interface Visit {
@@ -77,15 +89,18 @@ export interface Visit {
   photos: string[];
 }
 
-export interface HikeLog {
-  trail: string;
-  years: number[];
+/** One time a person did an excursion. */
+export interface Outing {
+  excursion: string;
+  year: number;
+  date?: string;
   partial?: boolean;
   /** What the person did, when it differs from the listed route. */
   miles?: number;
   gainFt?: number;
   rating?: number;
   notes?: string;
+  /** The first is the cover. */
   photos: string[];
 }
 
@@ -94,7 +109,7 @@ export interface Profile {
   handle: string;
   displayName: string;
   visits: Visit[];
-  hikes: HikeLog[];
+  outings: Outing[];
 }
 
 /** A place as one person sees it: shared facts plus their history there. */
@@ -107,15 +122,24 @@ export interface Place extends CatalogPlace {
   notes: string;
 }
 
-/** A trail one person has hiked, with their numbers where they differ. */
-export interface Hike extends Trail {
-  partial: boolean;
+/** An excursion one person has done, with all their outings on it. */
+export interface DoneExcursion extends Excursion {
+  /** The years they did it, oldest first. */
   completed: number[];
-  myRating?: number;
   photos: string[];
+  notes: string;
+}
+
+/** A hike one person has done, with their numbers where they differ from the listed route. */
+export interface Hike extends DoneExcursion {
+  miles: number;
+  /** Never finished, on any outing. */
+  partial: boolean;
+  myRating?: number;
+  /** Miles over every outing they finished. */
+  totalMiles: number;
   effort: number | null;
   effortBand: EffortBand | null;
-  notes: string;
 }
 
 export function placesFor(catalog: CatalogPlace[], profile: Profile): Place[] {
@@ -134,28 +158,44 @@ export function placesFor(catalog: CatalogPlace[], profile: Profile): Place[] {
   });
 }
 
-export function hikesFor(trails: Trail[], profile: Profile): Hike[] {
-  const bySlug = new Map(trails.map((t) => [t.slug, t]));
-  return profile.hikes.flatMap((log) => {
-    const trail = bySlug.get(log.trail);
-    if (!trail) return [];
+/** Groups a person's outings by excursion, newest outing first. */
+function groupOutings(excursions: Excursion[], profile: Profile): [Excursion, Outing[]][] {
+  return excursions
+    .map((e): [Excursion, Outing[]] => [e, profile.outings.filter((o) => o.excursion === e.slug).sort((a, b) => b.year - a.year)])
+    .filter(([, outings]) => outings.length > 0);
+}
+
+const done = (excursion: Excursion, outings: Outing[]): DoneExcursion => ({
+  ...excursion,
+  completed: [...new Set(outings.map((o) => o.year))].reverse(),
+  photos: outings.flatMap((o) => o.photos),
+  notes: outings.flatMap((o) => o.notes ?? []).join('\n\n'),
+});
+
+export function hikesFor(excursions: Excursion[], profile: Profile): Hike[] {
+  return groupOutings(excursions.filter((e) => e.type === 'hike'), profile).map(([excursion, outings]) => {
+    const finished = outings.filter((o) => !o.partial);
+    const milesOf = (o: Outing) => o.miles ?? excursion.miles!;
+    // The latest finished outing speaks for the hike.
+    const main = finished[0] ?? outings[0];
     // Miles and gain go together: someone who walked 3 miles of a 30-mile trail
     // didn't climb the whole trail's gain, so an unknown gain stays unknown.
-    const { miles, gainFt } = log.miles === undefined ? trail : log;
-    const effort = effortScore(miles!, gainFt);
-    return [
-      {
-        ...trail,
-        miles: miles!,
-        gainFt,
-        partial: log.partial ?? false,
-        completed: log.years,
-        myRating: log.rating,
-        photos: log.photos,
-        effort,
-        effortBand: effortBand(effort),
-        notes: log.notes ?? '',
-      },
-    ];
+    const { gainFt } = main.miles === undefined ? excursion : main;
+    const effort = effortScore(milesOf(main), gainFt);
+    return {
+      ...done(excursion, outings),
+      miles: milesOf(main),
+      gainFt,
+      partial: finished.length === 0,
+      myRating: outings.find((o) => o.rating)?.rating,
+      totalMiles: finished.reduce((sum, o) => sum + milesOf(o), 0),
+      effort,
+      effortBand: effortBand(effort),
+    };
   });
+}
+
+/** Everything else: tours, viewpoints, rafting and so on. */
+export function otherExcursionsFor(excursions: Excursion[], profile: Profile): DoneExcursion[] {
+  return groupOutings(excursions.filter((e) => e.type !== 'hike'), profile).map(([e, outings]) => done(e, outings));
 }

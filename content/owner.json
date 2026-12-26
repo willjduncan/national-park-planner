@@ -760,588 +760,866 @@
       "photos": []
     }
   ],
-  "hikes": [
+  "outings": [
     {
-      "trail": "american-samoa--mount-alava",
-      "years": [
-        2025
-      ],
+      "excursion": "american-samoa--mount-alava",
+      "year": 2025,
+      "date": "2025-06-28",
       "miles": 7.3,
       "gainFt": 1804,
-      "photos": []
+      "photos": [
+        "img-5236",
+        "img-5203",
+        "img-5210",
+        "img-5227",
+        "img-5228",
+        "img-5242",
+        "img-5247"
+      ]
     },
     {
-      "trail": "american-samoa--pola-island",
-      "years": [
-        2025
-      ],
+      "excursion": "american-samoa--pola-island",
+      "year": 2025,
+      "date": "2025-06-28",
       "miles": 0.5,
       "gainFt": 134,
-      "photos": []
+      "photos": [
+        "img-5274"
+      ]
     },
     {
-      "trail": "american-samoa--tuafanua",
-      "years": [
-        2025
-      ],
+      "excursion": "american-samoa--tuafanua",
+      "year": 2025,
+      "date": "2025-06-28",
       "miles": 1.2,
       "gainFt": 449,
-      "photos": []
+      "photos": [
+        "img-5263"
+      ]
     },
     {
-      "trail": "arches--delicate-arch",
-      "years": [
-        2026
-      ],
+      "excursion": "arches--balanced-rock",
+      "year": 2026,
+      "date": "2026-05-29",
+      "photos": [
+        "img-3559"
+      ]
+    },
+    {
+      "excursion": "arches--delicate-arch",
+      "year": 2026,
+      "date": "2026-05-29",
       "miles": 3.3,
       "gainFt": 633,
-      "photos": []
+      "photos": [
+        "img-3530"
+      ]
     },
     {
-      "trail": "arches--devils-garden",
-      "years": [
-        2026
-      ],
+      "excursion": "arches--devils-garden",
+      "year": 2026,
+      "date": "2026-05-31",
       "miles": 7.2,
       "gainFt": 954,
-      "photos": []
+      "notes": "Includes Wall Arch and Pine Tree Arch.",
+      "photos": [
+        "img-3702",
+        "img-3691",
+        "img-3696",
+        "img-3704-1",
+        "img-3715-1"
+      ]
     },
     {
-      "trail": "arches--windows-double-arch",
-      "years": [
-        2026
-      ],
+      "excursion": "arches--windows-double-arch",
+      "year": 2026,
+      "date": "2026-05-29",
       "miles": 1.2,
       "gainFt": 150,
+      "photos": [
+        "img-3540",
+        "img-3539"
+      ]
+    },
+    {
+      "excursion": "badlands--cliff-shelf",
+      "year": 2021,
       "photos": []
     },
     {
-      "trail": "badlands--cliff-shelf",
-      "years": [
-        2021
-      ],
-      "photos": []
-    },
-    {
-      "trail": "badlands--door-trail",
-      "years": [
-        2021
-      ],
+      "excursion": "badlands--door-trail",
+      "year": 2021,
+      "date": "2021-08-01",
       "miles": 0.75,
       "gainFt": 19,
-      "photos": []
+      "photos": [
+        "img-5773"
+      ]
     },
     {
-      "trail": "badlands--notch-trail",
-      "years": [
-        2021
-      ],
+      "excursion": "badlands--notch-trail",
+      "year": 2021,
+      "date": "2021-08-01",
       "miles": 1.5,
       "gainFt": 108,
       "notes": "Includes the log ladder.",
-      "photos": []
+      "photos": [
+        "img-5782",
+        "img-5815",
+        "img-5826",
+        "img-5841"
+      ]
     },
     {
-      "trail": "bryce-canyon--fairyland-loop",
-      "years": [
-        2026
-      ],
+      "excursion": "badlands--saddle-pass-castle-loop",
+      "year": 2021,
+      "date": "2021-08-02",
+      "partial": true,
+      "photos": [
+        "img-5869",
+        "img-5867"
+      ]
+    },
+    {
+      "excursion": "black-canyon-of-the-gunnison--green-mountain",
+      "year": 2021,
+      "date": "2021-06-13",
+      "notes": "Includes Exclamation Point, on the way.",
+      "photos": [
+        "img-2120",
+        "img-2127"
+      ]
+    },
+    {
+      "excursion": "black-canyon-of-the-gunnison--painted-wall",
+      "year": 2021,
+      "date": "2021-06-13",
+      "photos": [
+        "img-2175",
+        "img-2190"
+      ]
+    },
+    {
+      "excursion": "bryce-canyon--fairyland-loop",
+      "year": 2021,
+      "date": "2021-06-20",
       "miles": 8.3,
       "gainFt": 1538,
-      "photos": []
+      "photos": [
+        "img-3013",
+        "img-3018"
+      ]
     },
     {
-      "trail": "bryce-canyon--figure-8",
-      "years": [
-        2021,
-        2026
-      ],
+      "excursion": "bryce-canyon--figure-8",
+      "year": 2021,
+      "date": "2021-06-19",
       "miles": 6.4,
       "gainFt": 1466,
-      "photos": []
+      "photos": [
+        "img-2799",
+        "img-2807",
+        "img-2840",
+        "img-2864",
+        "img-2865",
+        "img-2869",
+        "img-2879",
+        "img-2880",
+        "img-2898",
+        "img-2917",
+        "img-2973"
+      ]
     },
     {
-      "trail": "bryce-canyon--rim-trail",
-      "years": [
-        2021
-      ],
+      "excursion": "bryce-canyon--figure-8",
+      "year": 2026,
+      "date": "2026-05-25",
+      "miles": 6.4,
+      "gainFt": 1466,
+      "photos": [
+        "img-3318",
+        "img-3328",
+        "img-3331",
+        "img-3333"
+      ]
+    },
+    {
+      "excursion": "bryce-canyon--rim-trail",
+      "year": 2021,
       "miles": 5.5,
       "gainFt": 600,
       "notes": "One way, Fairyland Point to Bryce Point.",
       "photos": []
     },
     {
-      "trail": "canyonlands--chesler-park-loop",
-      "years": [
-        2026
-      ],
+      "excursion": "canyonlands--chesler-park-loop",
+      "year": 2026,
+      "date": "2026-05-30",
       "miles": 10.6,
       "gainFt": 1800,
-      "photos": []
+      "photos": [
+        "img-3584-1",
+        "img-3585",
+        "img-3586",
+        "img-3596",
+        "img-3614",
+        "img-3622",
+        "img-3625",
+        "img-3627",
+        "img-3628",
+        "img-3642",
+        "img-3652",
+        "img-3653",
+        "img-3654",
+        "img-3655",
+        "img-3656"
+      ]
     },
     {
-      "trail": "canyonlands--grand-view-point",
-      "years": [
-        2026
-      ],
+      "excursion": "canyonlands--grand-view-point",
+      "year": 2026,
+      "date": "2026-06-01",
       "miles": 2,
       "gainFt": 127,
-      "photos": []
+      "photos": [
+        "img-3728"
+      ]
     },
     {
-      "trail": "canyonlands--mesa-arch",
-      "years": [
-        2026
-      ],
+      "excursion": "canyonlands--mesa-arch",
+      "year": 2026,
+      "date": "2026-06-01",
       "miles": 0.5,
       "gainFt": 75,
-      "photos": []
+      "photos": [
+        "img-3726"
+      ]
     },
     {
-      "trail": "canyonlands--pothole-point",
-      "years": [
-        2026
-      ],
+      "excursion": "canyonlands--pothole-point",
+      "year": 2026,
       "miles": 0.6,
       "gainFt": 22,
       "photos": []
     },
     {
-      "trail": "canyonlands--upheaval-dome",
-      "years": [
-        2026
-      ],
+      "excursion": "canyonlands--upheaval-dome",
+      "year": 2026,
       "photos": []
     },
     {
-      "trail": "canyonlands--white-rim-overlook",
-      "years": [
-        2026
-      ],
+      "excursion": "canyonlands--white-rim-overlook",
+      "year": 2026,
       "photos": []
     },
     {
-      "trail": "capitol-reef--cassidy-arch",
-      "years": [
-        2026
-      ],
+      "excursion": "capitol-reef--cassidy-arch",
+      "year": 2026,
+      "date": "2026-05-27",
       "miles": 3.4,
       "gainFt": 660,
-      "photos": []
+      "photos": [
+        "img-3430",
+        "img-3434",
+        "img-3435",
+        "img-3439"
+      ]
     },
     {
-      "trail": "capitol-reef--grand-wash",
-      "years": [
-        2026
-      ],
+      "excursion": "capitol-reef--grand-wash",
+      "year": 2026,
+      "date": "2026-05-27",
       "miles": 4.5,
       "gainFt": 242,
-      "photos": []
+      "photos": [
+        "img-3395",
+        "img-3414",
+        "img-3416-1"
+      ]
     },
     {
-      "trail": "capitol-reef--hickman-bridge",
-      "years": [
-        2026
-      ],
-      "photos": []
+      "excursion": "capitol-reef--hickman-bridge",
+      "year": 2026,
+      "date": "2026-05-27",
+      "photos": [
+        "img-3457",
+        "img-3459"
+      ]
     },
     {
-      "trail": "capitol-reef--sunset-point",
-      "years": [
-        2026
-      ],
-      "photos": []
+      "excursion": "capitol-reef--sunset-point",
+      "year": 2026,
+      "date": "2026-05-27",
+      "photos": [
+        "img-3386-1",
+        "img-3389"
+      ]
     },
     {
-      "trail": "glacier--avalanche-lake",
-      "years": [
-        2021
-      ],
+      "excursion": "cuyahoga-valley--beaver-marsh",
+      "year": 2024,
+      "date": "2024-06-22",
+      "photos": [
+        "img-3785-1"
+      ]
+    },
+    {
+      "excursion": "cuyahoga-valley--brandywine-gorge",
+      "year": 2024,
+      "date": "2024-06-22",
+      "photos": [
+        "img-3791-1"
+      ]
+    },
+    {
+      "excursion": "cuyahoga-valley--ledges",
+      "year": 2024,
+      "date": "2024-06-22",
+      "photos": [
+        "img-3769",
+        "img-3771",
+        "img-3776",
+        "img-3780"
+      ]
+    },
+    {
+      "excursion": "death-valley--artists-drive",
+      "year": 2021,
+      "date": "2021-06-24",
+      "photos": [
+        "img-3402"
+      ]
+    },
+    {
+      "excursion": "death-valley--badwater-basin",
+      "year": 2021,
+      "date": "2021-06-24",
+      "photos": [
+        "img-3393",
+        "img-3394"
+      ]
+    },
+    {
+      "excursion": "death-valley--dantes-view",
+      "year": 2021,
+      "date": "2021-06-24",
+      "photos": [
+        "img-3376"
+      ]
+    },
+    {
+      "excursion": "death-valley--devils-golf-course",
+      "year": 2021,
+      "date": "2021-06-24",
+      "photos": [
+        "img-3388"
+      ]
+    },
+    {
+      "excursion": "death-valley--keane-wonder-mine",
+      "year": 2021,
+      "date": "2021-06-24",
+      "photos": [
+        "img-3408"
+      ]
+    },
+    {
+      "excursion": "death-valley--zabriskie-point",
+      "year": 2021,
+      "date": "2021-06-24",
+      "photos": [
+        "img-3386"
+      ]
+    },
+    {
+      "excursion": "glacier--avalanche-lake",
+      "year": 2021,
+      "date": "2021-07-20",
       "miles": 4.6,
       "gainFt": 500,
-      "photos": []
+      "photos": [
+        "img-4842"
+      ]
     },
     {
-      "trail": "glacier--grinnell-glacier",
-      "years": [
-        2021
-      ],
-      "partial": true,
+      "excursion": "glacier--grinnell-lake",
+      "year": 2021,
+      "date": "2021-07-18",
       "miles": 7.6,
-      "gainFt": 1600,
+      "gainFt": 380,
       "notes": "Part of the trail was closed for bear activity, so we improvised a loop instead of the usual route.",
-      "photos": []
+      "photos": [
+        "img-4532",
+        "img-4535",
+        "img-4562",
+        "img-4603"
+      ]
     },
     {
-      "trail": "glacier--highline-trail",
-      "years": [
-        2021
-      ],
+      "excursion": "glacier--hidden-lake-overlook",
+      "year": 2021,
+      "date": "2021-07-17",
+      "photos": [
+        "img-4508"
+      ]
+    },
+    {
+      "excursion": "glacier--highline-trail",
+      "year": 2021,
+      "date": "2021-07-17",
       "miles": 11.6,
       "gainFt": 1338,
       "notes": "Logan Pass to the Loop, one way.",
-      "photos": []
+      "photos": [
+        "img-4403",
+        "img-4409",
+        "img-4424",
+        "img-4451",
+        "img-4453",
+        "img-4477",
+        "img-4479"
+      ]
     },
     {
-      "trail": "glacier--iceberg-lake",
-      "years": [
-        2021
-      ],
+      "excursion": "glacier--iceberg-lake",
+      "year": 2021,
+      "date": "2021-07-19",
       "miles": 9.7,
       "gainFt": 1397,
+      "photos": [
+        "img-4703"
+      ]
+    },
+    {
+      "excursion": "glacier--ptarmigan-tunnel",
+      "year": 2021,
+      "date": "2021-07-19",
+      "miles": 5.5,
+      "gainFt": 1591,
+      "notes": "Same day as Iceberg Lake. The two share the first 2.6 miles, so this counts only the extra distance.",
+      "photos": [
+        "img-4755",
+        "img-4772"
+      ]
+    },
+    {
+      "excursion": "glacier--redrock-falls",
+      "year": 2021,
+      "date": "2021-07-19",
+      "photos": [
+        "img-4627"
+      ]
+    },
+    {
+      "excursion": "glacier--st-mary-virginia-falls",
+      "year": 2021,
       "photos": []
     },
     {
-      "trail": "glacier--st-mary-virginia-falls",
-      "years": [
-        2021
-      ],
-      "photos": []
-    },
-    {
-      "trail": "grand-canyon--rim-to-river-to-rim",
-      "years": [
-        2026
-      ],
+      "excursion": "grand-canyon--rim-to-river-to-rim",
+      "year": 2026,
+      "date": "2026-05-23",
       "miles": 17.5,
       "gainFt": 4737,
       "notes": "Rim to river to rim in a single day: down South Kaibab, across the river at Phantom Ranch, and back up Bright Angel. Needs a shuttle between the trailheads.",
-      "photos": []
+      "photos": [
+        "img-3161",
+        "img-3162",
+        "img-3167",
+        "img-3174",
+        "img-3178",
+        "img-3186",
+        "img-3187",
+        "img-3190",
+        "img-3191",
+        "img-3192",
+        "img-3195",
+        "img-3208",
+        "img-3212"
+      ]
     },
     {
-      "trail": "grand-teton--colter-bay-lakeshore",
-      "years": [
-        2021
-      ],
+      "excursion": "grand-teton--colter-bay-lakeshore",
+      "year": 2021,
       "miles": 2.1,
       "gainFt": 118,
       "photos": []
     },
     {
-      "trail": "grand-teton--paintbrush-cascade-loop",
-      "years": [
-        2021
-      ],
+      "excursion": "grand-teton--paintbrush-cascade-loop",
+      "year": 2021,
+      "date": "2021-07-27",
       "miles": 20,
       "gainFt": 4000,
       "notes": "Up Cascade Canyon to Lake Solitude, over Paintbrush Divide and down Paintbrush Canyon.",
-      "photos": []
+      "photos": [
+        "img-5226",
+        "img-5248",
+        "img-5252",
+        "img-5295",
+        "img-5298",
+        "img-5390",
+        "img-5399",
+        "img-5436",
+        "img-5446",
+        "img-5489",
+        "img-5551"
+      ]
     },
     {
-      "trail": "grand-teton--static-peak-divide",
-      "years": [
-        2021
-      ],
+      "excursion": "grand-teton--static-peak-divide",
+      "year": 2021,
+      "date": "2021-07-26",
       "miles": 16.3,
       "gainFt": 5000,
-      "photos": []
+      "photos": [
+        "img-5111",
+        "img-5125",
+        "img-5162",
+        "img-5177"
+      ]
     },
     {
-      "trail": "great-basin--alpine-lakes-loop",
-      "years": [
-        2026
-      ],
-      "photos": []
+      "excursion": "great-basin--alpine-lakes-loop",
+      "year": 2026,
+      "date": "2026-06-05",
+      "photos": [
+        "img-3787",
+        "img-3801",
+        "img-3806",
+        "img-3808"
+      ]
     },
     {
-      "trail": "great-basin--bristlecone-trail",
-      "years": [
-        2026
-      ],
+      "excursion": "great-basin--bristlecone-trail",
+      "year": 2026,
+      "date": "2026-06-05",
       "partial": true,
       "notes": "Went past the bristlecones toward the glacier, but not all the way.",
-      "photos": []
+      "photos": [
+        "img-3758",
+        "img-3765",
+        "img-3775",
+        "img-3778",
+        "img-3784",
+        "img-3785"
+      ]
     },
     {
-      "trail": "haleakala--pipiwai-trail",
-      "years": [
-        2025
-      ],
+      "excursion": "haleakala--pipiwai-trail",
+      "year": 2025,
+      "date": "2025-06-23",
       "notes": "1.8 miles each way from the Kīpahulu Visitor Center, through the bamboo forest.",
-      "photos": []
+      "photos": [
+        "img-4999",
+        "img-5004",
+        "img-5027"
+      ]
     },
     {
-      "trail": "haleakala--seven-sacred-pools",
-      "years": [
-        2025
-      ],
+      "excursion": "haleakala--seven-sacred-pools",
+      "year": 2025,
+      "date": "2025-06-23",
       "miles": 0.5,
       "gainFt": 85,
       "notes": "Get there before noon.",
-      "photos": []
+      "photos": [
+        "img-4995",
+        "img-4998"
+      ]
     },
     {
-      "trail": "hawaii-volcanoes--kilauea-iki",
-      "years": [
-        2025
-      ],
+      "excursion": "hawaii-volcanoes--crater-rim-trail",
+      "year": 2025,
+      "date": "2025-06-20",
+      "photos": [
+        "img-4894",
+        "img-4912",
+        "img-4944"
+      ]
+    },
+    {
+      "excursion": "hawaii-volcanoes--kilauea-iki",
+      "year": 2025,
       "miles": 4.3,
       "gainFt": 958,
-      "photos": []
+      "photos": [
+        "img-4939",
+        "img-4958",
+        "img-4963"
+      ]
     },
     {
-      "trail": "hawaii-volcanoes--nahuku-lava-tube",
-      "years": [
-        2025
-      ],
+      "excursion": "hawaii-volcanoes--nahuku-lava-tube",
+      "year": 2025,
+      "date": "2025-06-20",
       "miles": 0.3,
       "gainFt": 29,
+      "photos": [
+        "img-4933"
+      ]
+    },
+    {
+      "excursion": "joshua-tree--arch-rock-heart-rock",
+      "year": 2026,
+      "date": "2026-05-21",
+      "photos": [
+        "img-3109",
+        "img-3114"
+      ]
+    },
+    {
+      "excursion": "joshua-tree--barker-dam",
+      "year": 2026,
       "photos": []
     },
     {
-      "trail": "joshua-tree--arch-rock-heart-rock",
-      "years": [
-        2026
-      ],
-      "photos": []
+      "excursion": "joshua-tree--hidden-valley",
+      "year": 2026,
+      "date": "2026-05-21",
+      "photos": [
+        "img-3147",
+        "img-3150",
+        "img-3155"
+      ]
     },
     {
-      "trail": "joshua-tree--barker-dam",
-      "years": [
-        2026
-      ],
-      "photos": []
+      "excursion": "joshua-tree--split-rock-loop",
+      "year": 2026,
+      "date": "2026-05-21",
+      "photos": [
+        "img-3128",
+        "img-3134",
+        "img-3135"
+      ]
     },
     {
-      "trail": "joshua-tree--hidden-valley",
-      "years": [
-        2026
-      ],
-      "photos": []
-    },
-    {
-      "trail": "joshua-tree--split-rock-loop",
-      "years": [
-        2026
-      ],
-      "photos": []
-    },
-    {
-      "trail": "kings-canyon--copper-creek",
-      "years": [
-        2021
-      ],
+      "excursion": "kings-canyon--copper-creek",
+      "year": 2021,
       "partial": true,
       "miles": 15.7,
       "photos": []
     },
     {
-      "trail": "kings-canyon--general-grant-tree",
-      "years": [
-        2021
-      ],
+      "excursion": "kings-canyon--general-grant-tree",
+      "year": 2021,
+      "date": "2021-06-27",
       "miles": 0.3,
       "gainFt": 65,
-      "photos": []
+      "photos": [
+        "img-3672",
+        "img-3685"
+      ]
     },
     {
-      "trail": "mesa-verde--petroglyph-point",
-      "years": [
-        2021
-      ],
+      "excursion": "kings-canyon--mist-falls",
+      "year": 2021,
+      "date": "2021-06-27",
+      "photos": [
+        "img-3603",
+        "img-3643"
+      ]
+    },
+    {
+      "excursion": "kings-canyon--zumwalt-meadow",
+      "year": 2021,
+      "date": "2021-06-27",
+      "photos": [
+        "img-3591"
+      ]
+    },
+    {
+      "excursion": "mesa-verde--long-house-tour",
+      "year": 2021,
+      "date": "2021-06-15",
+      "photos": [
+        "img-2222",
+        "img-2250",
+        "img-2261",
+        "img-2295",
+        "img-2300"
+      ]
+    },
+    {
+      "excursion": "mesa-verde--petroglyph-point",
+      "year": 2021,
+      "date": "2021-06-16",
       "miles": 2.4,
       "gainFt": 298,
-      "photos": []
+      "photos": [
+        "img-2358",
+        "img-2366"
+      ]
     },
     {
-      "trail": "north-cascades--blue-lake",
-      "years": [
-        2021
-      ],
+      "excursion": "north-cascades--blue-lake",
+      "year": 2021,
+      "date": "2021-07-14",
       "miles": 4.4,
       "gainFt": 889,
-      "photos": []
+      "photos": [
+        "img-4254"
+      ]
     },
     {
-      "trail": "north-cascades--ladder-creek-falls",
-      "years": [
-        2021
-      ],
+      "excursion": "north-cascades--ladder-creek-falls",
+      "year": 2021,
+      "date": "2021-07-14",
       "miles": 0.4,
       "gainFt": 85,
-      "photos": []
+      "photos": [
+        "img-4286"
+      ]
     },
     {
-      "trail": "north-cascades--maple-pass-loop",
-      "years": [
-        2021
-      ],
+      "excursion": "north-cascades--maple-pass-loop",
+      "year": 2021,
+      "date": "2021-07-14",
       "miles": 7.2,
       "gainFt": 2125,
-      "photos": []
+      "photos": [
+        "img-4162",
+        "img-4170",
+        "img-4190",
+        "img-4208",
+        "img-4213",
+        "img-4221",
+        "img-4220",
+        "img-4227"
+      ]
     },
     {
-      "trail": "north-cascades--rainy-lake",
-      "years": [
-        2021
-      ],
-      "photos": []
+      "excursion": "north-cascades--rainy-lake",
+      "year": 2021,
+      "date": "2021-07-14",
+      "photos": [
+        "img-4233"
+      ]
     },
     {
-      "trail": "north-cascades--thornton-lakes",
-      "years": [
-        2021
-      ],
+      "excursion": "north-cascades--thornton-lakes",
+      "year": 2021,
+      "date": "2021-07-15",
       "miles": 10.4,
       "gainFt": 2933,
-      "photos": []
+      "photos": [
+        "img-4304"
+      ]
     },
     {
-      "trail": "north-cascades--thunder-knob",
-      "years": [
-        2021
-      ],
+      "excursion": "north-cascades--thunder-knob",
+      "year": 2021,
       "miles": 3.6,
       "gainFt": 666,
       "photos": []
     },
     {
-      "trail": "north-cascades--washington-pass-overlook",
-      "years": [
-        2021
-      ],
+      "excursion": "north-cascades--washington-pass-overlook",
+      "year": 2021,
       "miles": 0.5,
       "gainFt": 32,
       "photos": []
     },
     {
-      "trail": "nz-abel-tasman--abel-tasman-coast-track",
-      "years": [
-        2025
-      ],
+      "excursion": "nz-abel-tasman--abel-tasman-coast-track",
+      "year": 2025,
       "photos": []
     },
     {
-      "trail": "nz-aoraki-mount-cook--mueller-hut-route",
-      "years": [
-        2026
-      ],
+      "excursion": "nz-aoraki-mount-cook--mueller-hut-route",
+      "year": 2026,
       "photos": []
     },
     {
-      "trail": "nz-arthurs-pass--devils-punchbowl-walking-track",
-      "years": [
-        2025
-      ],
+      "excursion": "nz-arthurs-pass--devils-punchbowl-walking-track",
+      "year": 2025,
       "photos": []
     },
     {
-      "trail": "nz-fiordland--hump-ridge-track",
-      "years": [
-        2025
-      ],
+      "excursion": "nz-fiordland--hump-ridge-track",
+      "year": 2025,
       "photos": []
     },
     {
-      "trail": "nz-fiordland--kepler-track",
-      "years": [
-        2025
-      ],
+      "excursion": "nz-fiordland--kepler-track",
+      "year": 2025,
       "photos": []
     },
     {
-      "trail": "nz-fiordland--milford-track",
-      "years": [
-        2025
-      ],
+      "excursion": "nz-fiordland--milford-track",
+      "year": 2025,
       "photos": []
     },
     {
-      "trail": "nz-kahurangi--heaphy-track",
-      "years": [
-        2025
-      ],
+      "excursion": "nz-kahurangi--heaphy-track",
+      "year": 2025,
       "photos": []
     },
     {
-      "trail": "nz-mount-aspiring--blue-pools-track",
-      "years": [
-        2026
-      ],
+      "excursion": "nz-mount-aspiring--blue-pools-track",
+      "year": 2026,
       "photos": []
     },
     {
-      "trail": "nz-mount-aspiring--cascade-saddle-track",
-      "years": [
-        2026
-      ],
+      "excursion": "nz-mount-aspiring--cascade-saddle-track",
+      "year": 2026,
       "notes": "Went on from Dart Hut out through the Rees Valley, because a landslide had closed the way down the Dart.",
       "photos": []
     },
     {
-      "trail": "nz-mount-aspiring--crucible-lake",
-      "years": [
-        2026
-      ],
+      "excursion": "nz-mount-aspiring--crucible-lake",
+      "year": 2026,
       "photos": []
     },
     {
-      "trail": "nz-mount-aspiring--gillespie-pass-circuit",
-      "years": [
-        2026
-      ],
+      "excursion": "nz-mount-aspiring--gillespie-pass-circuit",
+      "year": 2026,
       "miles": 26.7,
       "gainFt": 6160,
       "notes": "Started at Blue Pools and took the speedboat out from Kerin Forks.",
       "photos": []
     },
     {
-      "trail": "nz-mount-aspiring--rees-valley-to-dart-hut",
-      "years": [
-        2026
-      ],
+      "excursion": "nz-mount-aspiring--rees-valley-to-dart-hut",
+      "year": 2026,
       "miles": 17.4,
       "notes": "Walked in the other direction, from Dart Hut out to the road, after crossing Cascade Saddle.",
       "photos": []
     },
     {
-      "trail": "nz-mount-aspiring--rob-roy-glacier-track",
-      "years": [
-        2026
-      ],
+      "excursion": "nz-mount-aspiring--rob-roy-glacier-track",
+      "year": 2026,
       "photos": []
     },
     {
-      "trail": "nz-mount-aspiring--routeburn-track",
-      "years": [
-        2025
-      ],
+      "excursion": "nz-mount-aspiring--routeburn-track",
+      "year": 2025,
       "photos": []
     },
     {
-      "trail": "nz-nelson-lakes--travers-sabine-circuit",
-      "years": [
-        2026
-      ],
+      "excursion": "nz-nelson-lakes--travers-sabine-circuit",
+      "year": 2026,
       "photos": []
     },
     {
-      "trail": "nz-paparoa--paparoa-track",
-      "years": [
-        2026
-      ],
+      "excursion": "nz-paparoa--paparoa-track",
+      "year": 2026,
       "photos": []
     },
     {
-      "trail": "nz-rakiura--rakiura-track",
-      "years": [
-        2025
-      ],
+      "excursion": "nz-rakiura--rakiura-track",
+      "year": 2025,
       "photos": []
     },
     {
-      "trail": "nz-te-papa-kura-o-taranaki--taranaki-maunga-summit-track",
-      "years": [
-        2026
-      ],
+      "excursion": "nz-te-papa-kura-o-taranaki--taranaki-maunga-summit-track",
+      "year": 2026,
       "notes": "Stayed at Holly Hut on the same trip.",
       "photos": []
     },
     {
-      "trail": "nz-tongariro--tongariro-northern-circuit",
-      "years": [
-        2025
-      ],
+      "excursion": "nz-tongariro--tongariro-northern-circuit",
+      "year": 2025,
       "photos": [
         "img-6755",
         "img-6899",
@@ -1357,333 +1635,401 @@
       ]
     },
     {
-      "trail": "nz-westland-tai-poutini--fox-glacier-south-side-walkway",
-      "years": [
-        2025
-      ],
+      "excursion": "nz-westland-tai-poutini--fox-glacier-south-side-walkway",
+      "year": 2025,
       "photos": []
     },
     {
-      "trail": "redwood--boy-scout-tree",
-      "years": [
-        2021
-      ],
+      "excursion": "petrified-forest--blue-mesa",
+      "year": 2017,
+      "date": "2017-03-16",
+      "photos": [
+        "img-3787-1",
+        "img-3788",
+        "img-3789",
+        "img-3791-2",
+        "img-3793"
+      ]
+    },
+    {
+      "excursion": "redwood--boy-scout-tree",
+      "year": 2021,
+      "date": "2021-07-11",
       "miles": 5.3,
       "gainFt": 1000,
-      "photos": []
+      "photos": [
+        "img-4101",
+        "img-4094"
+      ]
     },
     {
-      "trail": "redwood--fern-canyon",
-      "years": [
-        2021
-      ],
+      "excursion": "redwood--fern-canyon",
+      "year": 2021,
+      "date": "2021-07-03",
       "miles": 1,
       "gainFt": 124,
-      "photos": []
+      "photos": [
+        "img-3973"
+      ]
     },
     {
-      "trail": "redwood--lady-bird-johnson-grove",
-      "years": [
-        2021
-      ],
-      "photos": []
+      "excursion": "redwood--lady-bird-johnson-grove",
+      "year": 2021,
+      "date": "2021-07-03",
+      "photos": [
+        "img-4032",
+        "img-4028"
+      ]
     },
     {
-      "trail": "redwood--miners-ridge-james-irvine",
-      "years": [
-        2021
-      ],
+      "excursion": "redwood--miners-ridge-james-irvine",
+      "year": 2021,
+      "date": "2021-07-03",
       "miles": 11.6,
       "gainFt": 1519,
-      "photos": []
+      "photos": [
+        "img-3953",
+        "img-3951"
+      ]
     },
     {
-      "trail": "redwood--stout-grove",
-      "years": [
-        2021
-      ],
+      "excursion": "redwood--stout-grove",
+      "year": 2021,
       "miles": 0.5,
       "gainFt": 32,
       "photos": []
     },
     {
-      "trail": "rocky-mountain--chasm-lake",
-      "years": [
-        2021
-      ],
+      "excursion": "rocky-mountain--chasm-lake",
+      "year": 2021,
+      "date": "2021-06-10",
       "miles": 8.4,
       "gainFt": 2542,
-      "photos": []
+      "photos": [
+        "img-1905",
+        "img-1939"
+      ]
     },
     {
-      "trail": "rocky-mountain--emerald-lake",
-      "years": [
-        2021
-      ],
-      "miles": 3.2,
-      "gainFt": 666,
-      "photos": []
+      "excursion": "rocky-mountain--emerald-haiyaha-mills-loop",
+      "year": 2021,
+      "date": "2021-06-09",
+      "notes": "One continuous loop that takes in Emerald Lake, Lake Haiyaha and Mills Lake, each also a hike on its own.",
+      "photos": [
+        "img-1841",
+        "img-1848",
+        "img-1854",
+        "img-1868"
+      ]
     },
     {
-      "trail": "rocky-mountain--sky-pond",
-      "years": [
-        2021
-      ],
+      "excursion": "rocky-mountain--sky-pond",
+      "year": 2021,
+      "date": "2021-06-08",
       "miles": 9.4,
       "gainFt": 1788,
-      "photos": []
+      "notes": "To Sky Pond and back, passing The Loch on the way.",
+      "photos": [
+        "img-1796",
+        "img-1712",
+        "img-1726",
+        "img-1752",
+        "img-1763",
+        "img-1792",
+        "img-1806",
+        "img-1821"
+      ]
     },
     {
-      "trail": "rocky-mountain--the-loch",
-      "years": [
-        2021
-      ],
-      "miles": 5.4,
-      "gainFt": 1072,
-      "photos": []
-    },
-    {
-      "trail": "sequoia--big-trees-loop",
-      "years": [
-        2021
-      ],
+      "excursion": "sequoia--big-trees-loop",
+      "year": 2021,
+      "date": "2021-06-26",
       "miles": 0.6,
       "gainFt": 50,
-      "photos": []
+      "photos": [
+        "img-3474"
+      ]
     },
     {
-      "trail": "sequoia--congress-trail",
-      "years": [
-        2021
-      ],
+      "excursion": "sequoia--congress-trail",
+      "year": 2021,
+      "date": "2021-06-26",
       "miles": 3,
       "gainFt": 456,
-      "photos": []
+      "photos": [
+        "img-3492",
+        "img-3493"
+      ]
     },
     {
-      "trail": "sequoia--crescent-meadow-tharps-log",
-      "years": [
-        2021
-      ],
+      "excursion": "sequoia--crescent-meadow-tharps-log",
+      "year": 2021,
+      "date": "2021-06-26",
       "miles": 1.6,
       "gainFt": 193,
-      "photos": []
+      "photos": [
+        "img-3519"
+      ]
     },
     {
-      "trail": "sequoia--moro-rock",
-      "years": [
-        2021
-      ],
-      "photos": []
+      "excursion": "sequoia--moro-rock",
+      "year": 2021,
+      "date": "2021-06-26",
+      "photos": [
+        "img-3581"
+      ]
     },
     {
-      "trail": "sequoia--muir-grove",
-      "years": [
-        2021
-      ],
+      "excursion": "sequoia--muir-grove",
+      "year": 2021,
       "miles": 4.2,
       "gainFt": 534,
       "photos": []
     },
     {
-      "trail": "sequoia--trail-of-100-giants",
-      "years": [
-        2021
-      ],
+      "excursion": "sequoia--trail-of-100-giants",
+      "year": 2021,
+      "date": "2021-06-25",
       "notes": "Just south of the park, in Giant Sequoia National Monument.",
-      "photos": []
+      "photos": [
+        "img-3418"
+      ]
     },
     {
-      "trail": "sequoia--wolverton-cutoff-loop",
-      "years": [
-        2021
-      ],
-      "photos": []
+      "excursion": "sequoia--wolverton-cutoff-loop",
+      "year": 2021,
+      "date": "2021-06-26",
+      "photos": [
+        "img-3505",
+        "img-3528",
+        "img-3568"
+      ]
     },
     {
-      "trail": "theodore-roosevelt--buck-hill",
-      "years": [
-        2021
-      ],
+      "excursion": "theodore-roosevelt--buck-hill",
+      "year": 2021,
       "miles": 0.2,
       "gainFt": 72,
       "photos": []
     },
     {
-      "trail": "theodore-roosevelt--little-mo",
-      "years": [
-        2021
-      ],
+      "excursion": "theodore-roosevelt--little-mo",
+      "year": 2021,
       "miles": 0.7,
       "gainFt": 75,
       "photos": []
     },
     {
-      "trail": "theodore-roosevelt--painted-canyon",
-      "years": [
-        2021
-      ],
+      "excursion": "theodore-roosevelt--painted-canyon",
+      "year": 2021,
       "miles": 1,
       "gainFt": 246,
       "photos": []
     },
     {
-      "trail": "theodore-roosevelt--petrified-forest",
-      "years": [
-        2021
-      ],
+      "excursion": "theodore-roosevelt--petrified-forest",
+      "year": 2021,
+      "date": "2021-07-30",
       "partial": true,
+      "photos": [
+        "img-5648",
+        "img-5660",
+        "img-5669"
+      ]
+    },
+    {
+      "excursion": "theodore-roosevelt--sperati-point",
+      "year": 2021,
       "photos": []
     },
     {
-      "trail": "theodore-roosevelt--sperati-point",
-      "years": [
-        2021
-      ],
-      "photos": []
+      "excursion": "wind-cave--rankin-ridge",
+      "year": 2021,
+      "date": "2021-08-01",
+      "photos": [
+        "img-5732"
+      ]
     },
     {
-      "trail": "wind-cave--rankin-ridge",
-      "years": [
-        2021
-      ],
-      "photos": []
-    },
-    {
-      "trail": "yellowstone--fairy-falls-grand-prismatic",
-      "years": [
-        2021
-      ],
+      "excursion": "yellowstone--fairy-falls-grand-prismatic",
+      "year": 2021,
+      "date": "2021-07-23",
       "miles": 6,
       "gainFt": 200,
-      "photos": []
+      "photos": [
+        "img-4909"
+      ]
     },
     {
-      "trail": "yellowstone--lamar-river-trail",
-      "years": [
-        2021
-      ],
+      "excursion": "yellowstone--lamar-river-trail",
+      "year": 2021,
+      "date": "2021-07-24",
       "partial": true,
       "miles": 3,
       "notes": "Walked just a few miles of a much longer trail. It was full of animals.",
-      "photos": []
+      "photos": [
+        "img-5045",
+        "img-5010",
+        "img-5015"
+      ]
     },
     {
-      "trail": "yellowstone--mammoth-terraces",
-      "years": [
-        2021
-      ],
+      "excursion": "yellowstone--mammoth-terraces",
+      "year": 2021,
+      "date": "2021-07-23",
       "miles": 1.75,
       "gainFt": 300,
-      "photos": []
+      "photos": [
+        "img-4931",
+        "img-4950"
+      ]
     },
     {
-      "trail": "yellowstone--north-rim-trail",
-      "years": [
-        2021
-      ],
+      "excursion": "yellowstone--north-rim-trail",
+      "year": 2021,
+      "date": "2021-07-24",
       "miles": 3.8,
       "gainFt": 400,
-      "photos": []
+      "photos": [
+        "img-5068"
+      ]
     },
     {
-      "trail": "yellowstone--old-faithful-geyser-hill",
-      "years": [
-        2021
-      ],
+      "excursion": "yellowstone--old-faithful-geyser-hill",
+      "year": 2021,
+      "date": "2021-07-23",
       "miles": 1.3,
       "gainFt": 50,
-      "photos": []
+      "photos": [
+        "img-4898"
+      ]
     },
     {
-      "trail": "yellowstone--west-thumb",
-      "years": [
-        2021
-      ],
+      "excursion": "yellowstone--west-thumb",
+      "year": 2021,
       "miles": 0.6,
       "gainFt": 62,
       "photos": []
     },
     {
-      "trail": "yosemite--clouds-rest",
-      "years": [
-        2021
-      ],
+      "excursion": "yosemite--clouds-rest",
+      "year": 2021,
+      "date": "2021-07-01",
       "miles": 14.5,
       "gainFt": 3038,
-      "photos": []
+      "photos": [
+        "img-3925",
+        "img-3929"
+      ]
     },
     {
-      "trail": "yosemite--four-mile-panorama-mist",
-      "years": [
-        2021
-      ],
+      "excursion": "yosemite--four-mile-panorama-mist",
+      "year": 2021,
+      "date": "2021-06-29",
       "miles": 14,
       "gainFt": 4176,
-      "photos": []
+      "notes": "Includes the Panorama Trail.",
+      "photos": [
+        "img-3803",
+        "img-3770",
+        "img-3781",
+        "img-3791",
+        "img-3818"
+      ]
     },
     {
-      "trail": "yosemite--lembert-dome",
-      "years": [
-        2021
-      ],
+      "excursion": "yosemite--lembert-dome",
+      "year": 2021,
       "miles": 2.8,
       "gainFt": 850,
       "photos": []
     },
     {
-      "trail": "yosemite--lower-yosemite-fall",
-      "years": [
-        2021
-      ],
+      "excursion": "yosemite--lower-yosemite-fall",
+      "year": 2021,
       "miles": 1,
       "gainFt": 59,
-      "photos": []
+      "photos": [
+        "img-3704",
+        "img-3705",
+        "img-3934"
+      ]
     },
     {
-      "trail": "yosemite--mirror-lake",
-      "years": [
-        2021
-      ],
+      "excursion": "yosemite--mirror-lake",
+      "year": 2021,
       "miles": 2,
       "gainFt": 118,
       "photos": []
     },
     {
-      "trail": "zion--angels-landing",
-      "years": [
-        2021
-      ],
+      "excursion": "yosemite--tenaya-lake",
+      "year": 2021,
+      "date": "2021-06-30",
+      "photos": [
+        "img-3836"
+      ]
+    },
+    {
+      "excursion": "zion--angels-landing",
+      "year": 2021,
+      "date": "2021-06-21",
       "miles": 5.4,
       "gainFt": 1488,
-      "photos": []
+      "photos": [
+        "img-3137",
+        "img-3163",
+        "img-3184"
+      ]
     },
     {
-      "trail": "zion--emerald-pools",
-      "years": [
-        2021
-      ],
+      "excursion": "zion--canyon-overlook",
+      "year": 2021,
+      "date": "2021-06-20",
+      "photos": [
+        "img-3085"
+      ]
+    },
+    {
+      "excursion": "zion--emerald-pools",
+      "year": 2021,
+      "date": "2021-06-21",
       "miles": 2.2,
       "gainFt": 350,
-      "photos": []
+      "photos": [
+        "img-3222"
+      ]
     },
     {
-      "trail": "zion--parus-trail",
-      "years": [
-        2021
-      ],
+      "excursion": "zion--parus-trail",
+      "year": 2021,
       "miles": 3.4,
       "gainFt": 131,
-      "photos": []
+      "photos": [
+        "img-3197",
+        "img-3105"
+      ]
     },
     {
-      "trail": "zion--the-narrows",
-      "years": [
-        2021
-      ],
+      "excursion": "zion--parus-trail",
+      "year": 2026,
+      "date": "2026-05-24",
+      "miles": 3.4,
+      "gainFt": 131,
+      "photos": [
+        "img-3300"
+      ]
+    },
+    {
+      "excursion": "zion--the-narrows",
+      "year": 2021,
+      "date": "2021-06-22",
       "miles": 9.4,
       "gainFt": 600,
-      "photos": []
+      "photos": [
+        "img-3255",
+        "img-3268"
+      ]
     }
   ]
 }

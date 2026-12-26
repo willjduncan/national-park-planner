@@ -7,11 +7,13 @@ description: Log a park visit on this site - new hikes with AllTrails links, par
 
 Work from what the user said. Ask only for what is missing and can't be looked up: which hikes, which year, whether they finished each one, and where the photos are.
 
-## 1. Hikes
-1. Check `content/owner.json` for existing visits and hikes, and `content/trails/<place>--*.md` for trails already listed, so you don't duplicate one. For a listed trail, `hike:new --place ... --slug ... --year ...` is enough. If it's already logged, that just adds the year.
+## 1. Outings
+1. Check `content/owner.json` for existing visits and outings, and `content/excursions/<place>--*.md` for excursions already listed, so you don't duplicate one. For a listed one, `outing:new --place ... --slug ... --year ...` is enough. Each time they did it is its own outing.
 2. Look each hike up with the AllTrails connector (`search_trails_by_name` with the park's coordinates, then `find_trails_near_location` if the match is poor). If the connector isn't available, say so and ask for links. Never guess a URL.
 3. Check that the match is the route they did: right park, and length close to what they said. If several fit, ask.
-4. Run `npm run hike:new -- --place ... --name ... --miles ... --gain ... --year ... --alltrails ...`. Options are listed at the top of `scripts/hike-new.ts`.
+4. Run `npm run outing:new -- --place ... --name ... --miles ... --gain ... --year ... --alltrails ...`. Options are listed at the top of `scripts/outing-new.ts`.
+5. Not a hike? Use `--type` with an id from `content/excursion-types.json`, and `--booking <url>` for tickets. Stops along a road are viewpoints or scenic drives, not hikes.
+6. Several trails walked as one continuous hike are one excursion. Name the hikes folded into it in the outing's `--note`. If two outings share part of a route, give one of them `--my-miles` with only the extra distance.
 
 Rules for the numbers:
 - `--miles` and `--gain` are the listed AllTrails route, shared by everyone. The user's own numbers go in `--my-miles` and `--my-gain`, only when they differ, and those are what the site shows. Tell them if the two differ a lot.
@@ -21,7 +23,7 @@ Rules for the numbers:
 - No AllTrails page: use `--guide <url>`.
 
 ## 2. Photos
-- `npm run photos:add -- <place> <folder or files> [--hike <hike-slug>]`. It copies, so originals stay put. It strips all metadata, including GPS.
+- `npm run photos:add -- <place> <folder or files> [--outing <excursion-slug>] [--year <year>]`. It copies, so originals stay put. It strips all metadata, including GPS.
 - Look at the photos before importing. Leave out near-duplicates and anything private (documents, tickets, screens), and tell the user what you skipped. Aim for about 10 per park.
 - The first id in the visit's `photos` list in `content/owner.json` is the hero image.
 

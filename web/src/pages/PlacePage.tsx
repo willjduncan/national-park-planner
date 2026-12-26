@@ -4,7 +4,7 @@ import { EffortBadge } from '../components/EffortBadge';
 import { PartialBadge } from '../components/PartialBadge';
 import { PhotoGrid } from '../components/PhotoGrid';
 import { PhotoCredit } from '../components/PhotoCredit';
-import { getCountry, getPlace, hikesAt, photosFor, placesIn, visitedCountIn } from '../data/content';
+import { getCountry, getPlace, hikesAt, otherExcursionsAt, photosFor, placesIn, visitedCountIn } from '../data/content';
 import { countryPath } from '../lib/countryUrl';
 import { area, distance, elevation } from '../lib/units';
 import { NotFound } from './NotFound';
@@ -25,6 +25,8 @@ export function PlacePage() {
   const hero = photos.at(0);
   const mine = place.photos.length > 0;
   const hikes = [...hikesAt(place.slug)].sort((a, b) => (b.effort ?? -1) - (a.effort ?? -1));
+
+  const others = otherExcursionsAt(place.slug);
 
   // Previous and next by my ranking, so visited parks can be browsed in order.
   const ranked = placesIn(country.code).filter((p) => p.rank !== undefined).sort((a, b) => a.rank! - b.rank! || a.name.localeCompare(b.name));
@@ -115,6 +117,27 @@ export function PlacePage() {
                 </ul>
               )}
             </section>
+
+            {others.length > 0 && (
+              <section>
+                <h2>Also did here</h2>
+                <ul className="hike-list">
+                  {others.map((e) => {
+                    const link = e.booking ?? e.alltrails ?? e.guide;
+                    return (
+                      <li key={e.slug}>
+                        <strong>{e.name}</strong> · {e.typeName} · {e.completed.join(', ')}
+                        {link && (
+                          <a className="external" href={link} target="_blank" rel="noreferrer">
+                            {e.booking ? 'Tickets' : e.alltrails ? 'AllTrails' : 'Guide'} ↗
+                          </a>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
 
             {details?.description && (
               <section>

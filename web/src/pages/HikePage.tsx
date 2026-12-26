@@ -8,7 +8,7 @@ import { distance, elevation } from '../lib/units';
 import { useCountry } from '../lib/useCountry';
 import { NotFound } from './NotFound';
 
-const typeLabel: Record<string, string> = {
+const styleLabel: Record<string, string> = {
   'day-hike': 'Day hike',
   overnight: 'Overnight',
   'multi-day': 'Multi-day',
@@ -28,7 +28,7 @@ export function HikePage() {
     ['Distance', distance.format(hike.miles, units)],
     ['Elevation gain', hike.gainFt === undefined ? 'Unknown' : elevation.format(hike.gainFt, units)],
     ['Effort', hike.effortBand ? <EffortBadge band={hike.effortBand} score={hike.effort} /> : 'Unknown'],
-    ['Type', typeLabel[hike.type]],
+    ['Type', styleLabel[hike.style!]],
     ...(hike.estHours ? [['Time', `about ${hike.estHours} hours`] as [string, string]] : []),
     ...(hike.bestSeason ? [['Best season', hike.bestSeason.join(', ')] as [string, string]] : []),
     ...(hike.permit ? [['Permit', hike.permit] as [string, string]] : []),

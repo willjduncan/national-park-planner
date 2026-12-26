@@ -27,20 +27,16 @@ export function recordVisit(owner: OwnerProfile, place: string, year: number): {
   return { first: true, rank };
 }
 
-/** Logs a trail, or adds the year if it is already logged. Details only apply to a new log. */
-export function logHike(
+/** Logs one time doing an excursion. Returns false, changing nothing, if that year is already logged. */
+export function logOuting(
   owner: OwnerProfile,
-  trail: string,
+  excursion: string,
   year: number,
-  details: Partial<Omit<OwnerProfile['hikes'][number], 'trail' | 'years' | 'photos'>> = {},
+  details: Partial<Omit<OwnerProfile['outings'][number], 'excursion' | 'year' | 'photos'>> = {},
 ): boolean {
-  const log = owner.hikes.find((h) => h.trail === trail);
-  if (log) {
-    log.years = withYear(log.years, year);
-    return false;
-  }
-  owner.hikes.push({ trail, years: [year], ...details, photos: [] });
-  owner.hikes.sort((a, b) => a.trail.localeCompare(b.trail));
+  if (owner.outings.some((o) => o.excursion === excursion && o.year === year)) return false;
+  owner.outings.push({ excursion, year, ...details, photos: [] });
+  owner.outings.sort((a, b) => a.excursion.localeCompare(b.excursion) || a.year - b.year);
   return true;
 }
 

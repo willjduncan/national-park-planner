@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { logHike, recordVisit, slugify } from './owner';
-import { HikeLogSchema, PlaceSchema, type OwnerProfile } from './schema';
+import { logOuting, recordVisit, slugify } from './owner';
+import { ExcursionSchema, OutingSchema, PlaceSchema, type OwnerProfile } from './schema';
 
 const owner = (): OwnerProfile => ({
   handle: 'will',
   displayName: 'Will',
   visits: [{ place: 'zion', rank: 4, years: [2021], photos: ['img-1'] }],
-  hikes: [],
+  outings: [],
 });
 
 describe('recordVisit', () => {
@@ -31,12 +31,16 @@ describe('recordVisit', () => {
   });
 });
 
-describe('logHike', () => {
-  it('logs once, then only adds years', () => {
+describe('logOuting', () => {
+  it('logs each year separately, and once', () => {
     const o = owner();
-    expect(logHike(o, 'zion--narrows', 2021, { partial: true })).toBe(true);
-    expect(logHike(o, 'zion--narrows', 2026)).toBe(false);
-    expect(o.hikes).toEqual([{ trail: 'zion--narrows', years: [2021, 2026], partial: true, photos: [] }]);
+    expect(logOuting(o, 'zion--narrows', 2026)).toBe(true);
+    expect(logOuting(o, 'zion--narrows', 2021, { partial: true })).toBe(true);
+    expect(logOuting(o, 'zion--narrows', 2021, { rating: 5 })).toBe(false);
+    expect(o.outings).toEqual([
+      { excursion: 'zion--narrows', year: 2021, partial: true, photos: [] },
+      { excursion: 'zion--narrows', year: 2026, photos: [] },
+    ]);
   });
 });
 
@@ -58,7 +62,23 @@ describe('schemas', () => {
   });
 
   it('rejects a gain without the miles it goes with', () => {
-    expect(HikeLogSchema.safeParse({ trail: 'a', years: [2021], gainFt: 10, photos: [] }).success).toBe(false);
+    expect(OutingSchema.safeParse({ excursion: 'a', year: 2021, gainFt: 10, photos: [] }).success).toBe(false);
+  });
+
+  it('rejects a date outside the outing’s year', () => {
+    const outing = { excursion: 'a', year: 2021, photos: [] };
+    expect(OutingSchema.safeParse({ ...outing, date: '2021-06-15' }).success).toBe(true);
+    expect(OutingSchema.safeParse({ ...outing, date: '2022-06-15' }).success).toBe(false);
+  });
+
+  it('needs a style and miles for hikes only', () => {
+    const base = { name: 'A', place: 'zion' };
+    expect(ExcursionSchema.safeParse({ ...base, type: 'hike', style: 'day-hike', miles: 3 }).success).toBe(true);
+    expect(ExcursionSchema.safeParse({ ...base, type: 'hike', style: 'day-hike' }).success).toBe(false);
+    expect(ExcursionSchema.safeParse({ ...base, type: 'hike', miles: 3 }).success).toBe(false);
+    expect(ExcursionSchema.safeParse({ ...base, type: 'tour' }).success).toBe(true);
+    expect(ExcursionSchema.safeParse({ ...base, type: 'tour', style: 'day-hike' }).success).toBe(false);
+    expect(ExcursionSchema.safeParse({ ...base, type: 'juggling' }).success).toBe(false);
   });
 });
 
