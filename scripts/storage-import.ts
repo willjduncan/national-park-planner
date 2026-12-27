@@ -4,7 +4,8 @@
  *   npm run storage:import             # dry run: shows what would change
  *   npm run storage:import -- --apply  # does it, then reads everything back and compares
  *
- * Safe to run again: ids are kept, and photos already there are skipped. It never deletes.
+ * Safe to run again: ids are kept, and photos already there are skipped. It never deletes, except that
+ * `--remove-outings` takes out outings that are no longer in owner.json. The dry run names them.
  * It does replace rows with what's in owner.json, so stop using it once the app can edit them.
  * Reads STORAGE_CONNECTION from the environment, or from api/src/Api/local.settings.json.
  */
@@ -21,7 +22,7 @@ import { fromRows, tableNames, toRows, type PhotoFile, type Row, type Rows } fro
 import { isImage, photoId, srcRoot, webRoot, WIDTHS } from './photos';
 
 const root = join(import.meta.dirname, '..');
-const { values } = parseArgs({ options: { apply: { type: 'boolean', default: false } } });
+const { values } = parseArgs({ options: { apply: { type: 'boolean', default: false }, 'remove-outings': { type: 'boolean', default: false } } });
 
 function fail(message: string): never {
   console.error(`✖ ${message}`);
@@ -97,7 +98,12 @@ for (const name of tableNames) {
     return o && !isDeepStrictEqual({ ...o }, r);
   }).length;
   const extra = before[name].length - (rows[name].length - added);
-  console.log(`  ${name}: ${existingTables.has(name) ? '' : 'new table, '}${added} to add, ${changed} to change${extra ? `, ${extra} in storage but not in owner.json (left alone)` : ''}`);
+  console.log(`  ${name}: ${existingTables.has(name) ? '' : 'new table, '}${added} to add, ${changed} to change${extra ? `, ${extra} in storage but not in owner.json${name === 'Outings' ? '' : ' (left alone)'}` : ''}`);
+}
+const keptOutings = new Set(rows.Outings.map((r) => r.rowKey));
+const oldOutings = before.Outings.filter((r) => r.partitionKey === userId && !keptOutings.has(r.rowKey));
+for (const o of oldOutings) {
+  console.log(`  ${values['remove-outings'] ? 'remove' : 'not in owner.json (--remove-outings takes it out)'}: ${o.excursionId} ${o.date ?? o.year}`);
 }
 const mb = toUpload.reduce((sum, u) => sum + u.size, 0) / 1e6;
 console.log(`  photos: ${toUpload.length} of ${uploads.length} files to upload (${mb.toFixed(0)} MB)`);
@@ -122,6 +128,11 @@ for (const name of tableNames) {
   existingTables.add(name);
   const table = TableClient.fromConnectionString(connection, name);
   await eachOf(rows[name], 12, async (r) => void (await table.upsertEntity(r, 'Replace')));
+}
+
+if (values['remove-outings']) {
+  const table = TableClient.fromConnectionString(connection, 'Outings');
+  for (const o of oldOutings) await table.deleteEntity(o.partitionKey, o.rowKey);
 }
 
 // Read it all back and compare.
