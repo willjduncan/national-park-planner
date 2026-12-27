@@ -141,11 +141,16 @@ export const OutingSchema = z
     gainFt: z.number().nonnegative().optional(),
     rating: z.number().int().min(1).max(5).optional(),
     notes: z.string().optional(),
-    /** Ids from the park's photos. The first is the cover. */
+    /** Ids from the park's photos, the cover first. For one filed under another park, "<park>/<id>". */
     photos: z.array(z.string()),
   })
   .refine((o) => o.gainFt === undefined || o.miles !== undefined, 'gainFt needs miles too')
   .refine((o) => !o.date || o.date.startsWith(`${o.year}-`), { path: ['date'], message: 'must be in the outing\'s year' });
+
+/** The place and id of a photo listed on an outing. A hike can cross into another park, as Routeburn does. */
+export function photoRef(excursion: string, photo: string): string {
+  return photo.includes('/') ? photo : `${excursion.split('--')[0]}/${photo}`;
+}
 
 export const ProfileSchema = z.strictObject({
   handle: slug,

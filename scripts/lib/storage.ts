@@ -2,7 +2,8 @@
  * Converts between content/owner.json and the rows in Azure Table Storage.
  * Pure functions, so they can be tested without Azure. The tables are described in docs/PLAN.md.
  */
-import { countryOf, type OwnerProfile } from './schema';
+import { photoId } from '../photos';
+import { countryOf, photoRef, type OwnerProfile } from './schema';
 
 export const tableNames = ['Users', 'UserSettings', 'Handles', 'Identities', 'Visits', 'Outings', 'Photos'] as const;
 export type TableName = (typeof tableNames)[number];
@@ -35,7 +36,8 @@ const row = (partitionKey: string, rowKey: string, columns: Record<string, strin
   ) as Row;
 
 const outingKey = (excursionId: unknown, year: unknown, date: unknown) => `${excursionId}|${year}|${date ?? ''}`;
-const photoKey = (placeId: unknown, name: unknown) => `${placeId}|${name}`;
+/** Leaves out the capture time in the name, so correcting it keeps the photo's id. */
+const photoKey = (placeId: unknown, name: unknown) => `${placeId}|${photoId(String(name))}`;
 
 /**
  * @param file looks up a photo by its place and its id in owner.json
@@ -61,7 +63,7 @@ export function toRows(
   const outingOf = new Map<string, string>();
   const outings = owner.outings.map((o) => {
     const id = outingIds.get(outingKey(o.excursion, o.year, o.date)) ?? newId();
-    const keys = o.photos.map((p) => `${placeOf(o.excursion)}/${p}`);
+    const keys = o.photos.map((p) => photoRef(o.excursion, p));
     for (const k of keys) outingOf.set(k, id);
     return row(userId, id, {
       excursionId: o.excursion,
@@ -111,9 +113,10 @@ export function toRows(
 /** Puts the rows back into the shape of owner.json, to check that nothing was lost. */
 export function fromRows(rows: Rows, photoName: (originalName: string) => string): OwnerProfile {
   const user = rows.Users[0];
-  const name = (p: Row) => photoName(p.originalName as string);
-  const coverFirst = (photos: Row[], cover: unknown) =>
-    [...photos].sort((a, b) => Number(b.rowKey === cover) - Number(a.rowKey === cover)).map(name);
+  const coverFirst = (photos: Row[], cover: unknown, place: string) =>
+    [...photos]
+      .sort((a, b) => Number(b.rowKey === cover) - Number(a.rowKey === cover))
+      .map((p) => (p.placeId === place ? '' : `${p.placeId}/`) + photoName(p.originalName as string));
   const byPosition = rows.Photos.toSorted((a, b) => (a.position as number) - (b.position as number));
   const byTime = byPosition.toSorted((a, b) => String(a.takenAt ?? '').localeCompare(String(b.takenAt ?? '')));
 
@@ -133,14 +136,14 @@ export function fromRows(rows: Rows, photoName: (originalName: string) => string
       rank: rankOf(v),
       years: JSON.parse(v.years as string),
       ...optional(v, 'notes'),
-      photos: coverFirst(byPosition.filter((p) => p.placeId === v.rowKey), v.coverPhotoId),
+      photos: coverFirst(byPosition.filter((p) => p.placeId === v.rowKey), v.coverPhotoId, v.rowKey),
     })),
     outings: rows.Outings.map((o) => ({
       excursion: o.excursionId as string,
       year: o.year as number,
       ...(o.isPartial === true && { partial: true }),
       ...optional(o, 'date', 'miles', 'gainFt', 'rating', 'notes'),
-      photos: coverFirst(byTime.filter((p) => p.outingId === o.rowKey), o.coverPhotoId),
+      photos: coverFirst(byTime.filter((p) => p.outingId === o.rowKey), o.coverPhotoId, placeOf(o.excursionId as string)),
     })),
   };
 }

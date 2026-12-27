@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { basename, join } from 'node:path';
 import matter from 'gray-matter';
 import type { ZodError } from 'zod';
-import { countries, excursionTypes, ExcursionSchema, PlaceSchema, ProfileSchema, PublicProfileSchema } from './lib/schema';
+import { countries, excursionTypes, ExcursionSchema, photoRef, PlaceSchema, ProfileSchema, PublicProfileSchema } from './lib/schema';
 import { detailsFromDoc, type DocSnapshot } from './lib/doc';
 import { detailsFromNps, type NpsPark } from './lib/nps';
 
@@ -97,8 +97,9 @@ for (const o of owner?.outings ?? []) {
   const visit = visits.get(excursion.place);
   if (!visit) errors.push(`owner.json: ${label} has no visit to ${excursion.place}`);
   for (const id of o.photos) {
-    if (visit && !visit.photos.includes(id)) errors.push(`owner.json: ${label} photo "${id}" is not in ${excursion.place}'s photos`);
-    const key = `${excursion.place}/${id}`;
+    const key = photoRef(o.excursion, id);
+    const [place, photo] = key.split('/');
+    if (!visits.get(place)?.photos.includes(photo)) errors.push(`owner.json: ${label} photo "${photo}" is not in ${place}'s photos`);
     if (photoOuting.has(key)) errors.push(`owner.json: photo "${key}" is on both ${photoOuting.get(key)} and ${label}`);
     photoOuting.set(key, label);
   }

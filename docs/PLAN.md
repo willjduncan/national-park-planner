@@ -150,6 +150,8 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
 - **Excursions won't always need a park** (step 5). They will have a country and region instead, so Elephant Rocks, the Old Ghost Road and the Whanganui canoe trip have a home.
 - **A photo is stored once and belongs to an outing,** or to a park when it isn't from one. Nothing keeps a second list of the same photos.
 - **Galleries are looked up, not picked by hand.** A park shows its own photos plus those of every outing there. A region shows every outing in it.
+- **A photo can be filed under one park and belong to a hike listed in another.** Routeburn starts in Fiordland and ends in Mount Aspiring.
+- **Tour companies (planned):** an outing can name the company used, with a link. It belongs to the outing, because the same trip can be done with different companies.
 - **Choosing a cover** stays manual: one for each outing and one for each park.
 - **The Hikes page becomes photo cards,** with the table as a second view for sorting and comparing. An outing without photos shows its park's cover.
 - **Moving over (done in `owner.json`):** each hike became an excursion with an outing per year. Will sorted every photo, and those from no outing stay with the park.

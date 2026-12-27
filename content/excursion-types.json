@@ -8,5 +8,6 @@
   { "id": "boat-trip", "name": "Boat trip" },
   { "id": "cycling", "name": "Cycling" },
   { "id": "climbing", "name": "Climbing" },
-  { "id": "wildlife", "name": "Wildlife watching" }
+  { "id": "wildlife", "name": "Wildlife watching" },
+  { "id": "stargazing", "name": "Stargazing" }
 ]

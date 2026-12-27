@@ -8,14 +8,14 @@ const owner: OwnerProfile = {
   displayName: 'Will',
   visits: [
     { place: 'zion', rank: 1, years: [2009, 2021], notes: 'Go', photos: ['img-2', 'img-1', 'img-3'] },
-    { place: 'nz-fiordland', rank: 1, years: [2025], photos: [] },
+    { place: 'nz-fiordland', rank: 1, years: [2025], photos: ['img-7'] },
     { place: 'arches', rank: 2, years: [], photos: [] },
     { place: 'kings-canyon', rank: 2, years: [2021], photos: [] },
     { place: 'yosemite', rank: 3, years: [2021], photos: [] },
   ],
   outings: [
     { excursion: 'zion--narrows', year: 2021, date: '2021-06-20', partial: true, miles: 3, gainFt: 0, photos: ['img-3', 'img-1'] },
-    { excursion: 'zion--narrows', year: 2026, photos: [] },
+    { excursion: 'zion--narrows', year: 2026, photos: ['nz-fiordland/img-7'] },
   ],
 };
 const file = (_place: string, id: string) => ({ width: 1600, height: 1200, originalName: `20210620-090${id.at(-1)}_${id.toUpperCase().replace('-', '_')}.jpeg` });
@@ -39,6 +39,12 @@ describe('storage rows', () => {
       throw new Error('made a new id');
     });
     expect(again).toEqual(first);
+  });
+
+  it('keeps a photo’s id when its capture time is corrected', () => {
+    const first = convert();
+    const untimed = { ...first, Photos: first.Photos.map((p) => ({ ...p, originalName: String(p.originalName).replace(/^[\d-]+_/, '') })) };
+    expect(convert(untimed).Photos).toEqual(first.Photos);
   });
 
   it('ties a photo to its place and its outing, and only one outing', () => {

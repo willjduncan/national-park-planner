@@ -310,7 +310,8 @@
    "years": [
     2025,
     2026
-   ]
+   ],
+   "coverPhotoId": "8c8e89c4-315a-4021-8e62-63914a6a40ac"
   },
   {
    "place": "nz-mount-aspiring",
@@ -318,20 +319,23 @@
    "years": [
     2025,
     2026
-   ]
+   ],
+   "coverPhotoId": "95e823c1-4697-4a73-9155-0159bdf92dbb"
   },
   {
    "place": "nz-aoraki-mount-cook",
    "rank": 3,
    "years": [
     2026
-   ]
+   ],
+   "coverPhotoId": "b2cd912c-b86a-4416-bcb4-2f9639bda174"
   },
   {
    "place": "nz-tongariro",
    "rank": 4,
    "years": [
-    2025
+    2025,
+    2026
    ],
    "coverPhotoId": "63d6ffdc-5b18-4ed1-8df0-2d9342c64f1c"
   },
@@ -340,28 +344,32 @@
    "rank": 5,
    "years": [
     2026
-   ]
+   ],
+   "coverPhotoId": "850e5227-077f-4a2c-a2f3-ef103c445c41"
   },
   {
    "place": "nz-abel-tasman",
    "rank": 6,
    "years": [
     2025
-   ]
+   ],
+   "coverPhotoId": "e6b2f157-10e7-4111-99fb-31d229761ae7"
   },
   {
    "place": "nz-kahurangi",
    "rank": 7,
    "years": [
     2025
-   ]
+   ],
+   "coverPhotoId": "f0c73e98-d5f4-4cab-9ff7-7833746ee84c"
   },
   {
    "place": "nz-te-papa-kura-o-taranaki",
    "rank": 8,
    "years": [
     2026
-   ]
+   ],
+   "coverPhotoId": "9b4ae5b6-c46a-4c16-ab13-4dbb91632c8c"
   },
   {
    "place": "nz-arthurs-pass",
@@ -369,21 +377,24 @@
    "years": [
     2025,
     2026
-   ]
+   ],
+   "coverPhotoId": "3b9ee2f8-1f0a-463f-98d0-53341f154aaa"
   },
   {
    "place": "nz-westland-tai-poutini",
    "rank": 10,
    "years": [
     2025
-   ]
+   ],
+   "coverPhotoId": "6b17bdf5-f100-4c1a-9cbb-25b299b7e89a"
   },
   {
    "place": "nz-rakiura",
    "rank": 11,
    "years": [
     2025
-   ]
+   ],
+   "coverPhotoId": "88f54193-530c-47c7-83ad-ae4934ca00b3"
   },
   {
    "place": "nz-whanganui",
@@ -391,14 +402,16 @@
    "years": [
     2025
    ],
-   "notes": "I paddled the Whanganui River by canoe over four days in October 2025."
+   "notes": "I paddled the Whanganui River by canoe over four days in October 2025.",
+   "coverPhotoId": "aa4fec79-8112-42cb-8b9a-2ecc8f8f1f32"
   },
   {
    "place": "nz-paparoa",
    "rank": 13,
    "years": [
     2026
-   ]
+   ],
+   "coverPhotoId": "eaf374ed-8a9e-49fe-8d4e-412e5762fcc0"
   }
  ],
  "outings": [
@@ -1048,43 +1061,98 @@
    "id": "e97bd33a-6db8-4834-9cff-d9d3635e9bc9",
    "excursion": "nz-abel-tasman--abel-tasman-coast-track",
    "year": 2025,
-   "partial": false
+   "partial": false,
+   "coverPhotoId": "5e9ee9e2-83b4-458c-a557-11688df51b43"
+  },
+  {
+   "id": "37ab5c3b-cfc6-46fe-8811-24b23d45d8f1",
+   "excursion": "nz-aoraki-mount-cook--dark-sky-stargazing",
+   "year": 2026,
+   "date": "2026-02-24",
+   "partial": false,
+   "coverPhotoId": "939d2a33-f74c-4493-8361-35dea5ab9881"
+  },
+  {
+   "id": "3afb6ef4-0d6a-49a2-939a-88e2c0b36b89",
+   "excursion": "nz-aoraki-mount-cook--hooker-valley-track",
+   "year": 2026,
+   "date": "2026-02-24",
+   "partial": true,
+   "coverPhotoId": "cc74de80-716b-4c81-ab08-0c52cce9d765"
   },
   {
    "id": "99011904-b06b-41eb-bd09-f14db9059b56",
    "excursion": "nz-aoraki-mount-cook--mueller-hut-route",
    "year": 2026,
-   "partial": false
+   "partial": false,
+   "coverPhotoId": "8721de9e-98a7-4a56-b8c1-b0b2ffa1025c"
+  },
+  {
+   "id": "07422194-fb1e-4b2a-ab21-d59901b8eeda",
+   "excursion": "nz-aoraki-mount-cook--tasman-glacier-view-track",
+   "year": 2026,
+   "date": "2026-02-24",
+   "partial": false,
+   "coverPhotoId": "4f7f86dd-2b75-42a6-acea-74af158f2c40"
   },
   {
    "id": "04b55b1d-b7ef-4c6e-90b5-243505938523",
    "excursion": "nz-arthurs-pass--devils-punchbowl-walking-track",
    "year": 2025,
-   "partial": false
+   "partial": false,
+   "coverPhotoId": "62638d35-a054-4716-bebf-fa7bfd0625b8"
+  },
+  {
+   "id": "1b99a1dc-53e8-4aa4-8cba-86233625d2ed",
+   "excursion": "nz-fiordland--gertrude-saddle-route",
+   "year": 2025,
+   "date": "2025-11-22",
+   "partial": false,
+   "coverPhotoId": "33597f88-cf75-4d06-8dd9-4d803c5ca0d3"
   },
   {
    "id": "cc7436a9-5c18-46a1-a095-465bff94806c",
    "excursion": "nz-fiordland--hump-ridge-track",
    "year": 2025,
-   "partial": false
+   "partial": false,
+   "coverPhotoId": "8ddc8f65-3717-4b8c-9422-9379df01f674"
   },
   {
    "id": "d6461e20-4e06-445e-bedc-61b28b058f39",
    "excursion": "nz-fiordland--kepler-track",
    "year": 2025,
-   "partial": false
+   "partial": false,
+   "coverPhotoId": "479c4ecb-abf9-4b58-a184-826231aae42d"
+  },
+  {
+   "id": "c46e534b-effd-4490-8f2e-5036a110f561",
+   "excursion": "nz-fiordland--lake-marian-track",
+   "year": 2025,
+   "date": "2025-11-19",
+   "partial": false,
+   "coverPhotoId": "9491e997-461a-43e9-8cb6-917d6acfc490"
+  },
+  {
+   "id": "efaf92cf-5e03-4eaa-aaf4-3b7d663ff93f",
+   "excursion": "nz-fiordland--milford-sound-boat-ride",
+   "year": 2025,
+   "date": "2025-11-05",
+   "partial": false,
+   "coverPhotoId": "8c8e89c4-315a-4021-8e62-63914a6a40ac"
   },
   {
    "id": "16651fd2-7a58-47eb-8e6f-9541e5aa8ee7",
    "excursion": "nz-fiordland--milford-track",
    "year": 2025,
-   "partial": false
+   "partial": false,
+   "coverPhotoId": "f0a4a640-2649-4f0a-898f-c92dbf74307e"
   },
   {
    "id": "7a479821-1de4-42f3-822a-d9e2ba9e5923",
    "excursion": "nz-kahurangi--heaphy-track",
    "year": 2025,
-   "partial": false
+   "partial": false,
+   "coverPhotoId": "d3e3c865-c4c7-4afd-b873-9d73b806e523"
   },
   {
    "id": "2c8a035c-77c2-4642-b122-b06eba6c12d3",
@@ -1093,17 +1161,35 @@
    "partial": false
   },
   {
+   "id": "16ae1681-eccc-48d4-bbfa-a15e6742801a",
+   "excursion": "nz-mount-aspiring--brewster-lake",
+   "year": 2025,
+   "date": "2025-12-14",
+   "partial": false,
+   "coverPhotoId": "43507962-0bae-43dc-a834-cf5c92c70d9d"
+  },
+  {
    "id": "f1eda3c0-2b11-4e71-bf1b-7e131d4058b7",
    "excursion": "nz-mount-aspiring--cascade-saddle-track",
    "year": 2026,
    "partial": false,
-   "notes": "Went on from Dart Hut out through the Rees Valley, because a landslide had closed the way down the Dart."
+   "notes": "Went on from Dart Hut out through the Rees Valley, because a landslide had closed the way down the Dart.",
+   "coverPhotoId": "4863ec73-3cbf-4e40-8c46-bad1e9dc1e04"
   },
   {
    "id": "3abccbff-13a2-4f11-944a-19dbc8b63f11",
    "excursion": "nz-mount-aspiring--crucible-lake",
    "year": 2026,
-   "partial": false
+   "partial": false,
+   "coverPhotoId": "f05eee5e-e9bb-487c-9b03-07cdfe247313"
+  },
+  {
+   "id": "181c2d3e-72c0-4284-8b90-8020af89053c",
+   "excursion": "nz-mount-aspiring--earnslaw-burn-track",
+   "year": 2026,
+   "date": "2026-03-08",
+   "partial": false,
+   "coverPhotoId": "73a7518a-9bd8-49b2-b1c7-a2714d2e4bb9"
   },
   {
    "id": "fec793c0-2abf-4353-9265-ee911efc2b2b",
@@ -1112,7 +1198,8 @@
    "partial": false,
    "miles": 26.7,
    "gainFt": 6160,
-   "notes": "Started at Blue Pools and took the speedboat out from Kerin Forks."
+   "notes": "Started at Blue Pools and took the speedboat out from Kerin Forks.",
+   "coverPhotoId": "be4befc0-e71c-4212-bca7-2778277c428d"
   },
   {
    "id": "9e45a6f6-a8a5-4885-90c2-7f033f5c10a2",
@@ -1120,44 +1207,75 @@
    "year": 2026,
    "partial": false,
    "miles": 17.4,
-   "notes": "Walked in the other direction, from Dart Hut out to the road, after crossing Cascade Saddle."
+   "notes": "Walked in the other direction, from Dart Hut out to the road, after crossing Cascade Saddle.",
+   "coverPhotoId": "91020035-435e-4f0d-b1bc-c7e9a2bc174f"
   },
   {
    "id": "5e568963-0c63-44f7-83b9-31c0417cc156",
    "excursion": "nz-mount-aspiring--rob-roy-glacier-track",
    "year": 2026,
-   "partial": false
+   "partial": false,
+   "coverPhotoId": "e2e99bf5-0e97-4ec4-ac67-fddef89f0705"
   },
   {
    "id": "a7193ae3-2c85-4237-90fb-ea3d3b019429",
    "excursion": "nz-mount-aspiring--routeburn-track",
    "year": 2025,
-   "partial": false
+   "partial": false,
+   "coverPhotoId": "25ac7673-d3a5-4b01-9f42-917bbf5563c0"
   },
   {
    "id": "3801e001-53dc-47f8-b385-bfe1a453f952",
    "excursion": "nz-nelson-lakes--travers-sabine-circuit",
    "year": 2026,
-   "partial": false
+   "partial": false,
+   "coverPhotoId": "3c265b14-8775-46b7-8a22-035623cb753c"
   },
   {
    "id": "96e0b97d-46a1-4a8f-b73a-45d7b7b1334f",
    "excursion": "nz-paparoa--paparoa-track",
    "year": 2026,
-   "partial": false
+   "partial": false,
+   "coverPhotoId": "38727ffb-60bd-48b9-8709-4e7cd77019c6"
+  },
+  {
+   "id": "bf75818b-c194-4675-8da9-f91db8f73aa9",
+   "excursion": "nz-rakiura--kiwi-spotting-tour",
+   "year": 2025,
+   "date": "2025-12-09",
+   "partial": false,
+   "coverPhotoId": "841c3a6e-179f-4733-ace3-fc479164ff1e"
   },
   {
    "id": "d2619687-f86f-4088-a413-b8f53ea356ba",
    "excursion": "nz-rakiura--rakiura-track",
    "year": 2025,
-   "partial": false
+   "partial": false,
+   "coverPhotoId": "57e1c80c-4090-400c-a5cf-9597d6e2e10d"
   },
   {
-   "id": "8a93f16b-a3f4-491d-9035-e3ab0e0dccac",
-   "excursion": "nz-te-papa-kura-o-taranaki--taranaki-maunga-summit-track",
+   "id": "3d60ed89-f555-4306-aef6-feb6eec6c9d3",
+   "excursion": "nz-te-papa-kura-o-taranaki--holly-hut-to-bell-falls",
    "year": 2026,
+   "date": "2026-01-11",
    "partial": false,
-   "notes": "Stayed at Holly Hut on the same trip."
+   "notes": "A side trip from Holly Hut on the second morning of the summit and Pouakai loop.",
+   "coverPhotoId": "4e51ae07-4495-413d-8df5-9f3cd9f28e6c"
+  },
+  {
+   "id": "8370b7c0-c668-4c54-bd04-3e4ba6c372a8",
+   "excursion": "nz-te-papa-kura-o-taranaki--summit-and-pouakai-loop",
+   "year": 2026,
+   "date": "2026-01-10",
+   "partial": false,
+   "notes": "Includes the Taranaki Maunga Summit Track. Stayed the night at Holly Hut.",
+   "coverPhotoId": "42089f3a-86d6-477e-9b28-fa6e3d794e05"
+  },
+  {
+   "id": "0935870c-5e98-4a9f-bfbe-4189f28f6af1",
+   "excursion": "nz-tongariro--tawhai-falls",
+   "year": 2026,
+   "partial": false
   },
   {
    "id": "6e5cc109-8dd0-4896-b279-18cab682ef44",
@@ -1170,7 +1288,34 @@
    "id": "098b7abc-9ec5-4460-bd9b-648afe4c5cd0",
    "excursion": "nz-westland-tai-poutini--fox-glacier-south-side-walkway",
    "year": 2025,
-   "partial": false
+   "partial": false,
+   "coverPhotoId": "5558f911-0c55-4b6a-976e-911aca9b9a32"
+  },
+  {
+   "id": "2bef117b-c0ac-44e2-80ef-c7bb6f101ba2",
+   "excursion": "nz-westland-tai-poutini--franz-josef-glacier-walk",
+   "year": 2025,
+   "date": "2025-12-15",
+   "partial": false,
+   "coverPhotoId": "6b17bdf5-f100-4c1a-9cbb-25b299b7e89a"
+  },
+  {
+   "id": "d2aa245d-88ba-4bee-8fa5-dc094107e79e",
+   "excursion": "nz-westland-tai-poutini--peters-pool-walk",
+   "year": 2025,
+   "date": "2025-12-15",
+   "partial": false,
+   "coverPhotoId": "72b32205-8086-483b-b199-31e7684e22e8"
+  },
+  {
+   "id": "c9ec46f7-3558-4522-a9de-3fa2f3279dd4",
+   "excursion": "nz-whanganui--whanganui-journey",
+   "year": 2025,
+   "date": "2025-10-04",
+   "partial": false,
+   "miles": 54.7,
+   "notes": "Whakahoro to Pipiriki.",
+   "coverPhotoId": "ab0d87c7-3067-41c5-be79-a33234318a8a"
   },
   {
    "id": "7e7c14a5-2e7d-4581-b374-c5cb04693264",
@@ -3256,9 +3401,1061 @@
    "height": 1027
   },
   {
+   "id": "e6b2f157-10e7-4111-99fb-31d229761ae7",
+   "place": "nz-abel-tasman",
+   "outing": "e97bd33a-6db8-4834-9cff-d9d3635e9bc9",
+   "takenAt": "2025-12-21T11:16",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "0bc30e0a-ed9f-4211-bab2-91427841decb",
+   "place": "nz-abel-tasman",
+   "outing": "e97bd33a-6db8-4834-9cff-d9d3635e9bc9",
+   "takenAt": "2025-12-20T13:40",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "6e0ace4c-df9f-4b0c-957d-6b70b5248fb8",
+   "place": "nz-abel-tasman",
+   "outing": "e97bd33a-6db8-4834-9cff-d9d3635e9bc9",
+   "takenAt": "2025-12-21T10:57",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "bd395696-4b9e-48c5-895c-3aa8beccccb0",
+   "place": "nz-abel-tasman",
+   "outing": "e97bd33a-6db8-4834-9cff-d9d3635e9bc9",
+   "takenAt": "2025-12-21T11:36",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "5e9ee9e2-83b4-458c-a557-11688df51b43",
+   "place": "nz-abel-tasman",
+   "outing": "e97bd33a-6db8-4834-9cff-d9d3635e9bc9",
+   "takenAt": "2025-12-21T17:25",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "2133c6a0-e0f7-4e59-b284-5393a77c1798",
+   "place": "nz-abel-tasman",
+   "outing": "e97bd33a-6db8-4834-9cff-d9d3635e9bc9",
+   "takenAt": "2025-12-22T05:32",
+   "width": 1600,
+   "height": 818
+  },
+  {
+   "id": "d92712ff-c66b-46b0-9699-e6c9b1b571da",
+   "place": "nz-abel-tasman",
+   "outing": "e97bd33a-6db8-4834-9cff-d9d3635e9bc9",
+   "takenAt": "2025-12-22T05:54",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "5264b727-a8f5-49a7-aad5-f39c13864380",
+   "place": "nz-abel-tasman",
+   "outing": "e97bd33a-6db8-4834-9cff-d9d3635e9bc9",
+   "takenAt": "2025-12-22T06:38",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "f52bf8ac-1df9-46e2-95fb-e1f3b7627f1f",
+   "place": "nz-abel-tasman",
+   "outing": "e97bd33a-6db8-4834-9cff-d9d3635e9bc9",
+   "takenAt": "2025-12-22T07:17",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "9987b313-317d-438d-b57a-29cbd55f9898",
+   "place": "nz-abel-tasman",
+   "outing": "e97bd33a-6db8-4834-9cff-d9d3635e9bc9",
+   "takenAt": "2025-12-22T09:00",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "b2cd912c-b86a-4416-bcb4-2f9639bda174",
+   "place": "nz-aoraki-mount-cook",
+   "outing": "99011904-b06b-41eb-bd09-f14db9059b56",
+   "takenAt": "2026-03-21T13:31",
+   "width": 1600,
+   "height": 442
+  },
+  {
+   "id": "971f0252-8a5c-42ea-bd10-0ab7c9306bf4",
+   "place": "nz-aoraki-mount-cook",
+   "outing": "3afb6ef4-0d6a-49a2-939a-88e2c0b36b89",
+   "takenAt": "2026-02-24T13:45",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "5426fda3-ddee-4146-a5a6-2ab6fb6e04a1",
+   "place": "nz-aoraki-mount-cook",
+   "outing": "3afb6ef4-0d6a-49a2-939a-88e2c0b36b89",
+   "takenAt": "2026-02-24T13:58",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "90cb7bb9-89f1-4d71-aa5b-1699dabed5cc",
+   "place": "nz-aoraki-mount-cook",
+   "outing": "3afb6ef4-0d6a-49a2-939a-88e2c0b36b89",
+   "takenAt": "2026-02-24T14:03",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "cc74de80-716b-4c81-ab08-0c52cce9d765",
+   "place": "nz-aoraki-mount-cook",
+   "outing": "3afb6ef4-0d6a-49a2-939a-88e2c0b36b89",
+   "takenAt": "2026-02-24T14:36",
+   "width": 1600,
+   "height": 701
+  },
+  {
+   "id": "4f7f86dd-2b75-42a6-acea-74af158f2c40",
+   "place": "nz-aoraki-mount-cook",
+   "outing": "07422194-fb1e-4b2a-ab21-d59901b8eeda",
+   "takenAt": "2026-02-24T16:29",
+   "width": 1600,
+   "height": 669
+  },
+  {
+   "id": "9d23395c-44cf-452e-bf12-2543e616bf9c",
+   "place": "nz-aoraki-mount-cook",
+   "takenAt": "2026-02-24T16:48",
+   "width": 1600,
+   "height": 675
+  },
+  {
+   "id": "939d2a33-f74c-4493-8361-35dea5ab9881",
+   "place": "nz-aoraki-mount-cook",
+   "outing": "37ab5c3b-cfc6-46fe-8811-24b23d45d8f1",
+   "takenAt": "2026-02-24T23:32",
+   "width": 1600,
+   "height": 2133
+  },
+  {
+   "id": "8721de9e-98a7-4a56-b8c1-b0b2ffa1025c",
+   "place": "nz-aoraki-mount-cook",
+   "outing": "99011904-b06b-41eb-bd09-f14db9059b56",
+   "takenAt": "2026-03-21T14:57",
+   "width": 1600,
+   "height": 608
+  },
+  {
+   "id": "f76d8323-f16d-45ed-815b-4fdcb342a151",
+   "place": "nz-aoraki-mount-cook",
+   "outing": "99011904-b06b-41eb-bd09-f14db9059b56",
+   "takenAt": "2026-03-21T15:10",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "3b9ee2f8-1f0a-463f-98d0-53341f154aaa",
+   "place": "nz-arthurs-pass",
+   "takenAt": "2025-12-16T14:20",
+   "width": 1600,
+   "height": 540
+  },
+  {
+   "id": "62638d35-a054-4716-bebf-fa7bfd0625b8",
+   "place": "nz-arthurs-pass",
+   "outing": "04b55b1d-b7ef-4c6e-90b5-243505938523",
+   "takenAt": "2025-12-16T13:29",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "c5f64eb5-07b5-4240-828d-2787a9640bf8",
+   "place": "nz-arthurs-pass",
+   "outing": "04b55b1d-b7ef-4c6e-90b5-243505938523",
+   "takenAt": "2025-12-16T13:43",
+   "width": 1600,
+   "height": 2133
+  },
+  {
+   "id": "d39f2771-844e-4b6f-a7b7-e68c61fc8138",
+   "place": "nz-arthurs-pass",
+   "takenAt": "2025-12-16T14:24",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "0f7386e4-9407-4440-acdb-28878943ac6f",
+   "place": "nz-arthurs-pass",
+   "takenAt": "2025-12-16T14:27",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "8c8e89c4-315a-4021-8e62-63914a6a40ac",
+   "place": "nz-fiordland",
+   "outing": "efaf92cf-5e03-4eaa-aaf4-3b7d663ff93f",
+   "takenAt": "2025-11-05T10:31",
+   "width": 1600,
+   "height": 828
+  },
+  {
+   "id": "96d056e6-2b5d-4eaf-ac35-336e3e483078",
+   "place": "nz-fiordland",
+   "outing": "16651fd2-7a58-47eb-8e6f-9541e5aa8ee7",
+   "takenAt": "2025-11-02T11:16",
+   "width": 1600,
+   "height": 715
+  },
+  {
+   "id": "4f660ea8-34cc-461b-a47c-ca834f251418",
+   "place": "nz-fiordland",
+   "outing": "16651fd2-7a58-47eb-8e6f-9541e5aa8ee7",
+   "takenAt": "2025-11-02T11:29",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "7e7e905a-48fd-4e06-8365-090c9f425568",
+   "place": "nz-fiordland",
+   "outing": "16651fd2-7a58-47eb-8e6f-9541e5aa8ee7",
+   "takenAt": "2025-11-03T08:52",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "f0a4a640-2649-4f0a-898f-c92dbf74307e",
+   "place": "nz-fiordland",
+   "outing": "16651fd2-7a58-47eb-8e6f-9541e5aa8ee7",
+   "takenAt": "2025-11-03T15:18",
+   "width": 1600,
+   "height": 711
+  },
+  {
+   "id": "a24f02fb-b868-4ea3-9f06-47b5c73224ad",
+   "place": "nz-fiordland",
+   "outing": "16651fd2-7a58-47eb-8e6f-9541e5aa8ee7",
+   "takenAt": "2025-11-03T17:25",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "806f6162-0abe-4984-bf2f-c45333039ccd",
+   "place": "nz-fiordland",
+   "outing": "16651fd2-7a58-47eb-8e6f-9541e5aa8ee7",
+   "takenAt": "2025-11-04T12:54",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "7e911197-bff8-47f7-9573-6064c0ed4ffe",
+   "place": "nz-fiordland",
+   "outing": "16651fd2-7a58-47eb-8e6f-9541e5aa8ee7",
+   "takenAt": "2025-11-04T20:37",
+   "width": 1600,
+   "height": 890
+  },
+  {
+   "id": "08fade13-9175-41b5-95c3-32c9ab05e4d2",
+   "place": "nz-fiordland",
+   "outing": "efaf92cf-5e03-4eaa-aaf4-3b7d663ff93f",
+   "takenAt": "2025-11-05T09:55",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "9610f140-7d72-4bfd-8b1a-4dec493c861c",
+   "place": "nz-fiordland",
+   "outing": "efaf92cf-5e03-4eaa-aaf4-3b7d663ff93f",
+   "takenAt": "2025-11-05T10:00",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "5352d1ac-6b67-439e-b4f9-8438496b0dd9",
+   "place": "nz-fiordland",
+   "outing": "a7193ae3-2c85-4237-90fb-ea3d3b019429",
+   "takenAt": "2025-11-06T12:05",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "853b1d81-5f08-4788-9120-f151e5f26c79",
+   "place": "nz-fiordland",
+   "outing": "a7193ae3-2c85-4237-90fb-ea3d3b019429",
+   "takenAt": "2025-11-06T13:51",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "25ac7673-d3a5-4b01-9f42-917bbf5563c0",
+   "place": "nz-fiordland",
+   "outing": "a7193ae3-2c85-4237-90fb-ea3d3b019429",
+   "takenAt": "2025-11-06T16:51",
+   "width": 1600,
+   "height": 630
+  },
+  {
+   "id": "cb25b347-7b6e-450f-a270-d8ddf53a4ff2",
+   "place": "nz-fiordland",
+   "outing": "a7193ae3-2c85-4237-90fb-ea3d3b019429",
+   "takenAt": "2025-11-07T11:58",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "a5af5376-b8f3-42f6-b004-98c88e1afcf9",
+   "place": "nz-fiordland",
+   "outing": "a7193ae3-2c85-4237-90fb-ea3d3b019429",
+   "takenAt": "2025-11-07T13:01",
+   "width": 1600,
+   "height": 653
+  },
+  {
+   "id": "b8b7d575-5971-4bca-9cf1-d2b752b5e69b",
+   "place": "nz-fiordland",
+   "outing": "a7193ae3-2c85-4237-90fb-ea3d3b019429",
+   "takenAt": "2025-11-07T14:26",
+   "width": 1600,
+   "height": 953
+  },
+  {
+   "id": "069f80ac-20fc-4a38-a1d7-6a3caef77fda",
+   "place": "nz-fiordland",
+   "outing": "a7193ae3-2c85-4237-90fb-ea3d3b019429",
+   "takenAt": "2025-11-08T09:20",
+   "width": 1600,
+   "height": 950
+  },
+  {
+   "id": "9491e997-461a-43e9-8cb6-917d6acfc490",
+   "place": "nz-fiordland",
+   "outing": "c46e534b-effd-4490-8f2e-5036a110f561",
+   "takenAt": "2025-11-19T15:33",
+   "width": 1600,
+   "height": 547
+  },
+  {
+   "id": "b4b0c523-131b-4ef1-87cf-da26dd3ae3c5",
+   "place": "nz-fiordland",
+   "takenAt": "2025-11-19T17:29",
+   "width": 1600,
+   "height": 727
+  },
+  {
+   "id": "33597f88-cf75-4d06-8dd9-4d803c5ca0d3",
+   "place": "nz-fiordland",
+   "outing": "1b99a1dc-53e8-4aa4-8cba-86233625d2ed",
+   "takenAt": "2025-11-22T15:01",
+   "width": 1600,
+   "height": 835
+  },
+  {
+   "id": "089168e3-9014-44db-8360-53eafaf5d71f",
+   "place": "nz-fiordland",
+   "outing": "d6461e20-4e06-445e-bedc-61b28b058f39",
+   "takenAt": "2025-11-23T12:11",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "479c4ecb-abf9-4b58-a184-826231aae42d",
+   "place": "nz-fiordland",
+   "outing": "d6461e20-4e06-445e-bedc-61b28b058f39",
+   "takenAt": "2025-11-23T12:55",
+   "width": 1600,
+   "height": 626
+  },
+  {
+   "id": "d261db4e-b616-4dd9-a2b0-d6fce2659f43",
+   "place": "nz-fiordland",
+   "outing": "d6461e20-4e06-445e-bedc-61b28b058f39",
+   "takenAt": "2025-11-23T14:22",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "a5b3a294-931b-4d3a-9791-dfd7321220bd",
+   "place": "nz-fiordland",
+   "outing": "d6461e20-4e06-445e-bedc-61b28b058f39",
+   "takenAt": "2025-11-23T15:02",
+   "width": 1600,
+   "height": 879
+  },
+  {
+   "id": "b86c4aeb-2ac0-4c95-9d8d-0b003020e07a",
+   "place": "nz-fiordland",
+   "outing": "d6461e20-4e06-445e-bedc-61b28b058f39",
+   "takenAt": "2025-11-23T15:04",
+   "width": 1600,
+   "height": 2133
+  },
+  {
+   "id": "1564c2f0-1444-4db5-aa9a-f0f2e7ed352f",
+   "place": "nz-fiordland",
+   "outing": "d6461e20-4e06-445e-bedc-61b28b058f39",
+   "takenAt": "2025-11-24T08:37",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "e2a4320a-cdeb-49a6-aabf-577b3f7fcd5d",
+   "place": "nz-fiordland",
+   "outing": "d6461e20-4e06-445e-bedc-61b28b058f39",
+   "takenAt": "2025-11-25T05:21",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "d628d6b4-74c9-4566-9331-2b81e6f66227",
+   "place": "nz-fiordland",
+   "outing": "d6461e20-4e06-445e-bedc-61b28b058f39",
+   "takenAt": "2025-11-25T06:01",
+   "width": 1600,
+   "height": 562
+  },
+  {
+   "id": "9b49bd5c-b204-4c56-bb42-090bc63f6ac7",
+   "place": "nz-fiordland",
+   "outing": "cc7436a9-5c18-46a1-a095-465bff94806c",
+   "takenAt": "2025-11-28T14:44",
+   "width": 1600,
+   "height": 694
+  },
+  {
+   "id": "8ddc8f65-3717-4b8c-9422-9379df01f674",
+   "place": "nz-fiordland",
+   "outing": "cc7436a9-5c18-46a1-a095-465bff94806c",
+   "takenAt": "2025-11-28T14:45",
+   "width": 1600,
+   "height": 644
+  },
+  {
+   "id": "a7e01a2b-f77e-4c44-b40d-16f620508653",
+   "place": "nz-fiordland",
+   "outing": "cc7436a9-5c18-46a1-a095-465bff94806c",
+   "takenAt": "2025-11-29T08:40",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "98383c8f-aa28-4124-9637-0b0c55de7333",
+   "place": "nz-fiordland",
+   "outing": "cc7436a9-5c18-46a1-a095-465bff94806c",
+   "takenAt": "2025-11-29T13:24",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "f0c73e98-d5f4-4cab-9ff7-7833746ee84c",
+   "place": "nz-kahurangi",
+   "outing": "7a479821-1de4-42f3-822a-d9e2ba9e5923",
+   "takenAt": "2025-12-28T13:19",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "4809d060-18ca-4c93-94ab-c6841e87dbc3",
+   "place": "nz-kahurangi",
+   "outing": "7a479821-1de4-42f3-822a-d9e2ba9e5923",
+   "takenAt": "2025-12-27T09:23",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "bce356a2-74e6-45c5-980f-4f22860f3cca",
+   "place": "nz-kahurangi",
+   "outing": "7a479821-1de4-42f3-822a-d9e2ba9e5923",
+   "takenAt": "2025-12-27T11:14",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "8d3bf139-e7d7-43bc-8a9d-356d03819a04",
+   "place": "nz-kahurangi",
+   "outing": "7a479821-1de4-42f3-822a-d9e2ba9e5923",
+   "takenAt": "2025-12-27T12:00",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "2db58008-a5da-4c76-9542-5597ba9d059c",
+   "place": "nz-kahurangi",
+   "outing": "7a479821-1de4-42f3-822a-d9e2ba9e5923",
+   "takenAt": "2025-12-28T07:36",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "bc7e5de3-5c36-450d-946c-b736f2d452f5",
+   "place": "nz-kahurangi",
+   "outing": "7a479821-1de4-42f3-822a-d9e2ba9e5923",
+   "takenAt": "2025-12-28T12:45",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "d3e3c865-c4c7-4afd-b873-9d73b806e523",
+   "place": "nz-kahurangi",
+   "outing": "7a479821-1de4-42f3-822a-d9e2ba9e5923",
+   "takenAt": "2025-12-28T13:17",
+   "width": 1600,
+   "height": 991
+  },
+  {
+   "id": "3d1a4e5a-2d9f-469a-9aee-7971d8d8de11",
+   "place": "nz-kahurangi",
+   "outing": "7a479821-1de4-42f3-822a-d9e2ba9e5923",
+   "takenAt": "2025-12-29T07:10",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "fb06fce2-8f53-454a-9e4d-e447f4306c32",
+   "place": "nz-kahurangi",
+   "outing": "7a479821-1de4-42f3-822a-d9e2ba9e5923",
+   "takenAt": "2025-12-29T08:41",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "b9797488-feec-4fe8-8efd-6fdf6dfbd508",
+   "place": "nz-kahurangi",
+   "outing": "7a479821-1de4-42f3-822a-d9e2ba9e5923",
+   "takenAt": "2025-12-29T09:39",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "95e823c1-4697-4a73-9155-0159bdf92dbb",
+   "place": "nz-mount-aspiring",
+   "outing": "f1eda3c0-2b11-4e71-bf1b-7e131d4058b7",
+   "takenAt": "2026-03-01T08:05",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "43507962-0bae-43dc-a834-cf5c92c70d9d",
+   "place": "nz-mount-aspiring",
+   "outing": "16ae1681-eccc-48d4-bbfa-a15e6742801a",
+   "takenAt": "2025-12-14T13:00",
+   "width": 1600,
+   "height": 685
+  },
+  {
+   "id": "45352e13-e970-4129-8f02-47e6f52cab7d",
+   "place": "nz-mount-aspiring",
+   "outing": "16ae1681-eccc-48d4-bbfa-a15e6742801a",
+   "takenAt": "2025-12-14T13:36",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "70fa0bd6-6b8d-45c0-a3e3-afea6c293258",
+   "place": "nz-mount-aspiring",
+   "outing": "16ae1681-eccc-48d4-bbfa-a15e6742801a",
+   "takenAt": "2025-12-14T14:17",
+   "width": 1600,
+   "height": 529
+  },
+  {
+   "id": "b9f9dc3d-4c86-480d-acf4-7d454d1aa4a4",
+   "place": "nz-mount-aspiring",
+   "outing": "5e568963-0c63-44f7-83b9-31c0417cc156",
+   "takenAt": "2026-02-28T08:08",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "03a0f9a1-a139-4a07-8018-7bdb7f22559b",
+   "place": "nz-mount-aspiring",
+   "outing": "5e568963-0c63-44f7-83b9-31c0417cc156",
+   "takenAt": "2026-02-28T08:58",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "e2e99bf5-0e97-4ec4-ac67-fddef89f0705",
+   "place": "nz-mount-aspiring",
+   "outing": "5e568963-0c63-44f7-83b9-31c0417cc156",
+   "takenAt": "2026-02-28T10:36",
+   "width": 1600,
+   "height": 698
+  },
+  {
+   "id": "19c204d6-f9bd-4d87-b62c-1e30b963b124",
+   "place": "nz-mount-aspiring",
+   "outing": "f1eda3c0-2b11-4e71-bf1b-7e131d4058b7",
+   "takenAt": "2026-02-28T11:42",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "02d45f2b-e522-48dc-9f02-ce677fe864d3",
+   "place": "nz-mount-aspiring",
+   "outing": "f1eda3c0-2b11-4e71-bf1b-7e131d4058b7",
+   "takenAt": "2026-03-01T07:56",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "71e67d35-5e6d-494b-a3bb-a0564584224d",
+   "place": "nz-mount-aspiring",
+   "outing": "f1eda3c0-2b11-4e71-bf1b-7e131d4058b7",
+   "takenAt": "2026-03-01T10:44",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "4863ec73-3cbf-4e40-8c46-bad1e9dc1e04",
+   "place": "nz-mount-aspiring",
+   "outing": "f1eda3c0-2b11-4e71-bf1b-7e131d4058b7",
+   "takenAt": "2026-03-01T11:42",
+   "width": 1600,
+   "height": 615
+  },
+  {
+   "id": "e3b10519-a269-43a7-8ca0-deadc46a1722",
+   "place": "nz-mount-aspiring",
+   "outing": "f1eda3c0-2b11-4e71-bf1b-7e131d4058b7",
+   "takenAt": "2026-03-01T13:00",
+   "width": 1600,
+   "height": 799
+  },
+  {
+   "id": "4fa2c867-b833-4c10-91f8-2ebedf61f9d9",
+   "place": "nz-mount-aspiring",
+   "outing": "9e45a6f6-a8a5-4885-90c2-7f033f5c10a2",
+   "takenAt": "2026-03-01T16:15",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "d1e95b80-f3eb-4588-a1f3-3bb6dcbfdbd9",
+   "place": "nz-mount-aspiring",
+   "outing": "9e45a6f6-a8a5-4885-90c2-7f033f5c10a2",
+   "takenAt": "2026-03-01T16:28",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "47bc5cdb-d5a4-4ff7-94a7-7a859103038a",
+   "place": "nz-mount-aspiring",
+   "outing": "9e45a6f6-a8a5-4885-90c2-7f033f5c10a2",
+   "takenAt": "2026-03-01T16:52",
+   "width": 1600,
+   "height": 2133
+  },
+  {
+   "id": "8dea4895-2086-49c0-b198-4b96db6260f9",
+   "place": "nz-mount-aspiring",
+   "outing": "9e45a6f6-a8a5-4885-90c2-7f033f5c10a2",
+   "takenAt": "2026-03-02T08:47",
+   "width": 1600,
+   "height": 900
+  },
+  {
+   "id": "91020035-435e-4f0d-b1bc-c7e9a2bc174f",
+   "place": "nz-mount-aspiring",
+   "outing": "9e45a6f6-a8a5-4885-90c2-7f033f5c10a2",
+   "takenAt": "2026-03-02T09:05",
+   "width": 1600,
+   "height": 768
+  },
+  {
+   "id": "6bae844c-851b-4d97-b810-fe15908712b8",
+   "place": "nz-mount-aspiring",
+   "outing": "181c2d3e-72c0-4284-8b90-8020af89053c",
+   "takenAt": "2026-03-08T13:05",
+   "width": 1600,
+   "height": 586
+  },
+  {
+   "id": "73a7518a-9bd8-49b2-b1c7-a2714d2e4bb9",
+   "place": "nz-mount-aspiring",
+   "outing": "181c2d3e-72c0-4284-8b90-8020af89053c",
+   "takenAt": "2026-03-08T14:40",
+   "width": 1600,
+   "height": 812
+  },
+  {
+   "id": "be4befc0-e71c-4212-bca7-2778277c428d",
+   "place": "nz-mount-aspiring",
+   "outing": "fec793c0-2abf-4353-9265-ee911efc2b2b",
+   "takenAt": "2026-03-15T07:51",
+   "width": 1600,
+   "height": 495
+  },
+  {
+   "id": "14d4e363-0ec8-451c-9a51-92cf1d1fae30",
+   "place": "nz-mount-aspiring",
+   "outing": "fec793c0-2abf-4353-9265-ee911efc2b2b",
+   "takenAt": "2026-03-15T09:49",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "80b19973-d7a0-4348-8399-5451e330f9a4",
+   "place": "nz-mount-aspiring",
+   "outing": "fec793c0-2abf-4353-9265-ee911efc2b2b",
+   "takenAt": "2026-03-15T11:42",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "f05eee5e-e9bb-487c-9b03-07cdfe247313",
+   "place": "nz-mount-aspiring",
+   "outing": "3abccbff-13a2-4f11-944a-19dbc8b63f11",
+   "takenAt": "2026-03-15T14:29",
+   "width": 1600,
+   "height": 564
+  },
+  {
+   "id": "f7980a19-766e-4315-99fb-7fd04660300a",
+   "place": "nz-mount-aspiring",
+   "outing": "3abccbff-13a2-4f11-944a-19dbc8b63f11",
+   "takenAt": "2026-03-15T14:30",
+   "width": 1600,
+   "height": 595
+  },
+  {
+   "id": "850e5227-077f-4a2c-a2f3-ef103c445c41",
+   "place": "nz-nelson-lakes",
+   "outing": "3801e001-53dc-47f8-b385-bfe1a453f952",
+   "takenAt": "2026-04-04T09:03",
+   "width": 1600,
+   "height": 530
+  },
+  {
+   "id": "2f307727-0ac2-480a-871a-3085daa2fb83",
+   "place": "nz-nelson-lakes",
+   "outing": "3801e001-53dc-47f8-b385-bfe1a453f952",
+   "takenAt": "2026-04-04T11:16",
+   "width": 1600,
+   "height": 583
+  },
+  {
+   "id": "401fcacf-8690-4ab2-9063-c97768d553f4",
+   "place": "nz-nelson-lakes",
+   "outing": "3801e001-53dc-47f8-b385-bfe1a453f952",
+   "takenAt": "2026-04-04T11:58",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "53de3b07-aae9-4e5d-92e4-a085dbf951c8",
+   "place": "nz-nelson-lakes",
+   "outing": "3801e001-53dc-47f8-b385-bfe1a453f952",
+   "takenAt": "2026-04-04T13:29",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "f7f715ad-bea4-40e6-bb76-aca1c577c8cc",
+   "place": "nz-nelson-lakes",
+   "outing": "3801e001-53dc-47f8-b385-bfe1a453f952",
+   "takenAt": "2026-04-04T15:28",
+   "width": 1600,
+   "height": 574
+  },
+  {
+   "id": "cece33f3-a998-4ba8-ab72-5610a0b859bf",
+   "place": "nz-nelson-lakes",
+   "outing": "3801e001-53dc-47f8-b385-bfe1a453f952",
+   "takenAt": "2026-04-04T16:57",
+   "width": 1600,
+   "height": 639
+  },
+  {
+   "id": "3c265b14-8775-46b7-8a22-035623cb753c",
+   "place": "nz-nelson-lakes",
+   "outing": "3801e001-53dc-47f8-b385-bfe1a453f952",
+   "takenAt": "2026-04-05T08:14",
+   "width": 1600,
+   "height": 530
+  },
+  {
+   "id": "185a503f-19d2-4438-8d4b-11499db73533",
+   "place": "nz-nelson-lakes",
+   "outing": "3801e001-53dc-47f8-b385-bfe1a453f952",
+   "takenAt": "2026-04-05T13:37",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "c16deb69-28d7-413f-a731-b9d5008f3291",
+   "place": "nz-nelson-lakes",
+   "outing": "3801e001-53dc-47f8-b385-bfe1a453f952",
+   "takenAt": "2026-04-06T06:42",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "bb6f52e0-c761-44b9-b11d-e3b344baa946",
+   "place": "nz-nelson-lakes",
+   "outing": "3801e001-53dc-47f8-b385-bfe1a453f952",
+   "takenAt": "2026-04-06T10:03",
+   "width": 1600,
+   "height": 827
+  },
+  {
+   "id": "eaf374ed-8a9e-49fe-8d4e-412e5762fcc0",
+   "place": "nz-paparoa",
+   "outing": "96e0b97d-46a1-4a8f-b73a-45d7b7b1334f",
+   "takenAt": "2026-03-29T08:46",
+   "width": 1600,
+   "height": 544
+  },
+  {
+   "id": "1eca7592-4655-46fd-84be-cc1b7cc2f1bd",
+   "place": "nz-paparoa",
+   "outing": "96e0b97d-46a1-4a8f-b73a-45d7b7b1334f",
+   "takenAt": "2026-03-28T12:05",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "c907c3cf-83b8-4c40-9945-a63c423dce5c",
+   "place": "nz-paparoa",
+   "outing": "96e0b97d-46a1-4a8f-b73a-45d7b7b1334f",
+   "takenAt": "2026-03-29T07:08",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "c7fb75ab-16bc-42c0-bf4b-5d487b1614a8",
+   "place": "nz-paparoa",
+   "outing": "96e0b97d-46a1-4a8f-b73a-45d7b7b1334f",
+   "takenAt": "2026-03-29T08:05",
+   "width": 1600,
+   "height": 627
+  },
+  {
+   "id": "20f740a8-a719-497e-b20c-e0ea87b25fd7",
+   "place": "nz-paparoa",
+   "outing": "96e0b97d-46a1-4a8f-b73a-45d7b7b1334f",
+   "takenAt": "2026-03-29T09:09",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "feb7cc4e-674c-4155-a4a4-fbd24848d216",
+   "place": "nz-paparoa",
+   "outing": "96e0b97d-46a1-4a8f-b73a-45d7b7b1334f",
+   "takenAt": "2026-03-29T09:51",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "2c1ab686-668d-4199-81f6-5b9cf7f9368f",
+   "place": "nz-paparoa",
+   "outing": "96e0b97d-46a1-4a8f-b73a-45d7b7b1334f",
+   "takenAt": "2026-03-29T11:47",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "3d0b9059-476b-42c5-8ec2-4c73206e243d",
+   "place": "nz-paparoa",
+   "outing": "96e0b97d-46a1-4a8f-b73a-45d7b7b1334f",
+   "takenAt": "2026-03-30T08:18",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "69e12f4c-52bb-4f12-8d59-00d6285252e6",
+   "place": "nz-paparoa",
+   "outing": "96e0b97d-46a1-4a8f-b73a-45d7b7b1334f",
+   "takenAt": "2026-03-30T08:21",
+   "width": 1600,
+   "height": 2133
+  },
+  {
+   "id": "38727ffb-60bd-48b9-8709-4e7cd77019c6",
+   "place": "nz-paparoa",
+   "outing": "96e0b97d-46a1-4a8f-b73a-45d7b7b1334f",
+   "takenAt": "2026-03-30T10:23",
+   "width": 1600,
+   "height": 804
+  },
+  {
+   "id": "88f54193-530c-47c7-83ad-ae4934ca00b3",
+   "place": "nz-rakiura",
+   "outing": "d2619687-f86f-4088-a413-b8f53ea356ba",
+   "takenAt": "2025-12-08T10:11",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "19b2ec2f-2599-4c6e-b315-e02501e87137",
+   "place": "nz-rakiura",
+   "outing": "d2619687-f86f-4088-a413-b8f53ea356ba",
+   "takenAt": "2025-12-06T12:03",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "b68c8341-40b7-4202-882a-7039fabdfee5",
+   "place": "nz-rakiura",
+   "outing": "d2619687-f86f-4088-a413-b8f53ea356ba",
+   "takenAt": "2025-12-06T12:04",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "d6eb8bb8-6009-4d37-bed0-5710fa70b3cc",
+   "place": "nz-rakiura",
+   "outing": "d2619687-f86f-4088-a413-b8f53ea356ba",
+   "takenAt": "2025-12-06T12:24",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "57e1c80c-4090-400c-a5cf-9597d6e2e10d",
+   "place": "nz-rakiura",
+   "outing": "d2619687-f86f-4088-a413-b8f53ea356ba",
+   "takenAt": "2025-12-06T12:41",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "e8109faa-0fb7-4d26-8010-af34feab4881",
+   "place": "nz-rakiura",
+   "outing": "d2619687-f86f-4088-a413-b8f53ea356ba",
+   "takenAt": "2025-12-07T09:16",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "80667c14-ae85-45a0-af19-0f6013c2c530",
+   "place": "nz-rakiura",
+   "outing": "d2619687-f86f-4088-a413-b8f53ea356ba",
+   "takenAt": "2025-12-07T09:59",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "1b06c1f1-e1fd-4ff4-b36e-f501af395286",
+   "place": "nz-rakiura",
+   "outing": "d2619687-f86f-4088-a413-b8f53ea356ba",
+   "takenAt": "2025-12-07T17:27",
+   "width": 1600,
+   "height": 562
+  },
+  {
+   "id": "b60d229e-0af8-4ce8-b842-8163282e9a23",
+   "place": "nz-rakiura",
+   "outing": "d2619687-f86f-4088-a413-b8f53ea356ba",
+   "takenAt": "2025-12-08T07:41",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "841c3a6e-179f-4733-ace3-fc479164ff1e",
+   "place": "nz-rakiura",
+   "outing": "bf75818b-c194-4675-8da9-f91db8f73aa9",
+   "takenAt": "2025-12-09T00:39",
+   "width": 1080,
+   "height": 1920
+  },
+  {
+   "id": "df15ead5-fc69-438e-bde1-2c8ff19d2bb3",
+   "place": "nz-rakiura",
+   "outing": "bf75818b-c194-4675-8da9-f91db8f73aa9",
+   "takenAt": "2025-12-09T00:42",
+   "width": 1080,
+   "height": 1920
+  },
+  {
+   "id": "9b4ae5b6-c46a-4c16-ab13-4dbb91632c8c",
+   "place": "nz-te-papa-kura-o-taranaki",
+   "outing": "8370b7c0-c668-4c54-bd04-3e4ba6c372a8",
+   "takenAt": "2026-01-11T09:58",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "93945c94-92f8-4b75-b93a-64bbce4ec190",
+   "place": "nz-te-papa-kura-o-taranaki",
+   "outing": "8370b7c0-c668-4c54-bd04-3e4ba6c372a8",
+   "takenAt": "2026-01-10T13:32",
+   "width": 1600,
+   "height": 798
+  },
+  {
+   "id": "42089f3a-86d6-477e-9b28-fa6e3d794e05",
+   "place": "nz-te-papa-kura-o-taranaki",
+   "outing": "8370b7c0-c668-4c54-bd04-3e4ba6c372a8",
+   "takenAt": "2026-01-10T17:41",
+   "width": 1600,
+   "height": 550
+  },
+  {
+   "id": "ccc107db-ad80-4873-8e4f-e14fd9dfa4fd",
+   "place": "nz-te-papa-kura-o-taranaki",
+   "outing": "8370b7c0-c668-4c54-bd04-3e4ba6c372a8",
+   "takenAt": "2026-01-10T18:11",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "43fdf6d2-7990-442f-a420-ddb6e79a1467",
+   "place": "nz-te-papa-kura-o-taranaki",
+   "outing": "8370b7c0-c668-4c54-bd04-3e4ba6c372a8",
+   "takenAt": "2026-01-10T18:20",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "766c7155-7364-40d3-a7a4-1015df1414c8",
+   "place": "nz-te-papa-kura-o-taranaki",
+   "outing": "8370b7c0-c668-4c54-bd04-3e4ba6c372a8",
+   "takenAt": "2026-01-10T18:42",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "4e51ae07-4495-413d-8df5-9f3cd9f28e6c",
+   "place": "nz-te-papa-kura-o-taranaki",
+   "outing": "3d60ed89-f555-4306-aef6-feb6eec6c9d3",
+   "takenAt": "2026-01-11T08:54",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "566d2a53-1433-46e7-a99e-5081710ea00f",
+   "place": "nz-te-papa-kura-o-taranaki",
+   "outing": "8370b7c0-c668-4c54-bd04-3e4ba6c372a8",
+   "takenAt": "2026-01-11T10:04",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "4e2aeb76-089f-4fb1-892e-6b6096d30596",
+   "place": "nz-te-papa-kura-o-taranaki",
+   "outing": "8370b7c0-c668-4c54-bd04-3e4ba6c372a8",
+   "takenAt": "2026-01-11T10:09",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "ac586807-ab1c-4227-a71f-be2cc588d0b9",
+   "place": "nz-te-papa-kura-o-taranaki",
+   "outing": "8370b7c0-c668-4c54-bd04-3e4ba6c372a8",
+   "takenAt": "2026-01-11T11:02",
+   "width": 1600,
+   "height": 1199
+  },
+  {
    "id": "63d6ffdc-5b18-4ed1-8df0-2d9342c64f1c",
    "place": "nz-tongariro",
    "outing": "6e5cc109-8dd0-4896-b279-18cab682ef44",
+   "takenAt": "2025-10-26T09:43",
    "width": 1600,
    "height": 636
   },
@@ -3266,6 +4463,7 @@
    "id": "baaa7445-afca-49e4-a057-2ffe45868181",
    "place": "nz-tongariro",
    "outing": "6e5cc109-8dd0-4896-b279-18cab682ef44",
+   "takenAt": "2025-10-26T12:52",
    "width": 1600,
    "height": 925
   },
@@ -3273,6 +4471,7 @@
    "id": "bb2ab253-b530-4d40-9a94-5093c12b8169",
    "place": "nz-tongariro",
    "outing": "6e5cc109-8dd0-4896-b279-18cab682ef44",
+   "takenAt": "2025-10-25T10:13",
    "width": 1600,
    "height": 1200
   },
@@ -3280,6 +4479,7 @@
    "id": "ba5870f9-d24e-477a-a35c-3b83149c5589",
    "place": "nz-tongariro",
    "outing": "6e5cc109-8dd0-4896-b279-18cab682ef44",
+   "takenAt": "2025-10-25T10:18",
    "width": 1600,
    "height": 1200
   },
@@ -3287,6 +4487,7 @@
    "id": "7c2ad37e-5341-424b-a1ef-2a6c98d7cc85",
    "place": "nz-tongariro",
    "outing": "6e5cc109-8dd0-4896-b279-18cab682ef44",
+   "takenAt": "2025-10-25T11:43",
    "width": 1600,
    "height": 1200
   },
@@ -3294,6 +4495,7 @@
    "id": "a5000865-e623-4cf1-b54e-711a293106c4",
    "place": "nz-tongariro",
    "outing": "6e5cc109-8dd0-4896-b279-18cab682ef44",
+   "takenAt": "2025-10-25T11:44",
    "width": 1600,
    "height": 822
   },
@@ -3301,6 +4503,7 @@
    "id": "09900f79-af5d-49cc-b5db-12ce31fec925",
    "place": "nz-tongariro",
    "outing": "6e5cc109-8dd0-4896-b279-18cab682ef44",
+   "takenAt": "2025-10-25T13:14",
    "width": 1600,
    "height": 1200
   },
@@ -3308,6 +4511,7 @@
    "id": "f6a5f41c-698b-460c-954f-7d362f931b78",
    "place": "nz-tongariro",
    "outing": "6e5cc109-8dd0-4896-b279-18cab682ef44",
+   "takenAt": "2025-10-25T14:03",
    "width": 1600,
    "height": 1200
   },
@@ -3315,6 +4519,7 @@
    "id": "ed85c1ee-d938-442b-b33a-131bbcd78557",
    "place": "nz-tongariro",
    "outing": "6e5cc109-8dd0-4896-b279-18cab682ef44",
+   "takenAt": "2025-10-26T10:48",
    "width": 1600,
    "height": 1001
   },
@@ -3322,6 +4527,7 @@
    "id": "215aadb2-05ed-441c-a3fd-d37f75452966",
    "place": "nz-tongariro",
    "outing": "6e5cc109-8dd0-4896-b279-18cab682ef44",
+   "takenAt": "2025-10-26T11:01",
    "width": 1600,
    "height": 1200
   },
@@ -3329,6 +4535,126 @@
    "id": "31477ee8-a010-4aee-bb49-0053ae411995",
    "place": "nz-tongariro",
    "outing": "6e5cc109-8dd0-4896-b279-18cab682ef44",
+   "takenAt": "2025-10-26T11:07",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "6b17bdf5-f100-4c1a-9cbb-25b299b7e89a",
+   "place": "nz-westland-tai-poutini",
+   "outing": "2bef117b-c0ac-44e2-80ef-c7bb6f101ba2",
+   "takenAt": "2025-12-15T09:01",
+   "width": 1600,
+   "height": 809
+  },
+  {
+   "id": "5558f911-0c55-4b6a-976e-911aca9b9a32",
+   "place": "nz-westland-tai-poutini",
+   "outing": "098b7abc-9ec5-4460-bd9b-648afe4c5cd0",
+   "takenAt": "2025-12-14T18:35",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "1851e2f8-47c8-4935-953a-8b4f07c0b074",
+   "place": "nz-westland-tai-poutini",
+   "outing": "098b7abc-9ec5-4460-bd9b-648afe4c5cd0",
+   "takenAt": "2025-12-14T18:51",
+   "width": 1600,
+   "height": 2133
+  },
+  {
+   "id": "921da2af-7e9f-467f-a365-fda1e7fe919b",
+   "place": "nz-westland-tai-poutini",
+   "outing": "098b7abc-9ec5-4460-bd9b-648afe4c5cd0",
+   "takenAt": "2025-12-14T19:08",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "a7aaee91-2c4d-43a3-a6bc-0689bb53db86",
+   "place": "nz-westland-tai-poutini",
+   "takenAt": "2025-12-14T20:21",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "72b32205-8086-483b-b199-31e7684e22e8",
+   "place": "nz-westland-tai-poutini",
+   "outing": "d2aa245d-88ba-4bee-8fa5-dc094107e79e",
+   "takenAt": "2025-12-15T09:30",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "aa4fec79-8112-42cb-8b9a-2ecc8f8f1f32",
+   "place": "nz-whanganui",
+   "outing": "c9ec46f7-3558-4522-a9de-3fa2f3279dd4",
+   "takenAt": "2025-10-07T10:07",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "f711907a-6ef7-4f51-ad4d-b61e674fddae",
+   "place": "nz-whanganui",
+   "outing": "c9ec46f7-3558-4522-a9de-3fa2f3279dd4",
+   "takenAt": "2025-10-06T12:42",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "ab6c9d54-bd6a-4fd7-bcda-1d6ddcd9bab7",
+   "place": "nz-whanganui",
+   "outing": "c9ec46f7-3558-4522-a9de-3fa2f3279dd4",
+   "takenAt": "2025-10-07T09:22",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "0c5c9e3b-c9d6-43c8-9351-6b1f2a876fc9",
+   "place": "nz-whanganui",
+   "outing": "c9ec46f7-3558-4522-a9de-3fa2f3279dd4",
+   "takenAt": "2025-10-07T09:25",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "1014b5f8-26f2-4d82-a565-6ed8135a4641",
+   "place": "nz-whanganui",
+   "outing": "c9ec46f7-3558-4522-a9de-3fa2f3279dd4",
+   "takenAt": "2025-10-07T09:31",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "dcd10b9f-cf26-4af5-9b5d-b05f134a518e",
+   "place": "nz-whanganui",
+   "outing": "c9ec46f7-3558-4522-a9de-3fa2f3279dd4",
+   "takenAt": "2025-10-07T09:31",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "5f90175b-51c5-48b3-a541-d4f9b8b03577",
+   "place": "nz-whanganui",
+   "outing": "c9ec46f7-3558-4522-a9de-3fa2f3279dd4",
+   "takenAt": "2025-10-07T09:53",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "ab0d87c7-3067-41c5-be79-a33234318a8a",
+   "place": "nz-whanganui",
+   "outing": "c9ec46f7-3558-4522-a9de-3fa2f3279dd4",
+   "takenAt": "2025-10-07T10:45",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "a0d5616a-6209-41cd-ba9b-e4ffabb18ce2",
+   "place": "nz-whanganui",
+   "outing": "c9ec46f7-3558-4522-a9de-3fa2f3279dd4",
+   "takenAt": "2025-10-07T11:56",
    "width": 1600,
    "height": 1200
   },

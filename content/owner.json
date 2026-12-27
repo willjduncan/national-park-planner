@@ -646,7 +646,40 @@
         2025,
         2026
       ],
-      "photos": []
+      "photos": [
+        "img-7497",
+        "img-7111",
+        "img-7117",
+        "img-7161",
+        "img-7175",
+        "img-7253",
+        "img-7294",
+        "img-7329",
+        "img-7411",
+        "img-7413",
+        "img-7552",
+        "img-7603",
+        "img-7659",
+        "img-7717",
+        "img-7745",
+        "img-7763",
+        "img-7811",
+        "img-8157",
+        "img-8185",
+        "img-8216",
+        "img-8310",
+        "img-8341",
+        "img-8395",
+        "img-8421",
+        "img-8422",
+        "img-8461",
+        "img-8498",
+        "img-8506",
+        "img-8612",
+        "img-8613",
+        "img-8636",
+        "img-8674"
+      ]
     },
     {
       "place": "nz-mount-aspiring",
@@ -655,7 +688,32 @@
         2025,
         2026
       ],
-      "photos": []
+      "photos": [
+        "img-0688",
+        "img-9063",
+        "img-9076",
+        "img-9087",
+        "img-0633",
+        "img-0636",
+        "img-0648",
+        "img-0664",
+        "img-0687",
+        "img-0714",
+        "img-0735",
+        "img-0750",
+        "img-0772",
+        "img-0773",
+        "img-0775",
+        "img-0795-still",
+        "img-0801",
+        "img-0871",
+        "img-0890",
+        "img-1001",
+        "img-1055",
+        "img-1073",
+        "img-1088",
+        "img-1090"
+      ]
     },
     {
       "place": "nz-aoraki-mount-cook",
@@ -663,13 +721,25 @@
       "years": [
         2026
       ],
-      "photos": []
+      "photos": [
+        "img-1151",
+        "img-0435",
+        "img-0442",
+        "img-0452",
+        "img-0480",
+        "img-0507",
+        "img-0513",
+        "img-0518",
+        "img-1159",
+        "img-1166"
+      ]
     },
     {
       "place": "nz-tongariro",
       "rank": 4,
       "years": [
-        2025
+        2025,
+        2026
       ],
       "photos": [
         "img-6755",
@@ -691,7 +761,18 @@
       "years": [
         2026
       ],
-      "photos": []
+      "photos": [
+        "img-1460",
+        "img-1481",
+        "img-1487",
+        "img-1508",
+        "img-1521",
+        "img-1533",
+        "img-1576",
+        "img-1620",
+        "img-1639",
+        "img-1658"
+      ]
     },
     {
       "place": "nz-abel-tasman",
@@ -699,7 +780,18 @@
       "years": [
         2025
       ],
-      "photos": []
+      "photos": [
+        "img-9260",
+        "img-9232",
+        "img-9256",
+        "img-9264",
+        "img-9298",
+        "img-9307",
+        "img-9311",
+        "img-9315",
+        "img-9317",
+        "img-9332"
+      ]
     },
     {
       "place": "nz-kahurangi",
@@ -707,7 +799,18 @@
       "years": [
         2025
       ],
-      "photos": []
+      "photos": [
+        "img-9478",
+        "img-9397",
+        "img-9414",
+        "img-9422",
+        "img-9444",
+        "img-9466",
+        "img-9476",
+        "img-9497",
+        "img-9524",
+        "img-9534"
+      ]
     },
     {
       "place": "nz-te-papa-kura-o-taranaki",
@@ -715,7 +818,18 @@
       "years": [
         2026
       ],
-      "photos": []
+      "photos": [
+        "img-9719",
+        "img-9636",
+        "img-9692",
+        "img-9701",
+        "img-9707",
+        "img-9710",
+        "img-9716",
+        "img-9721",
+        "img-9722",
+        "img-9727"
+      ]
     },
     {
       "place": "nz-arthurs-pass",
@@ -724,7 +838,13 @@
         2025,
         2026
       ],
-      "photos": []
+      "photos": [
+        "img-9157",
+        "img-9148",
+        "img-9150",
+        "img-9158",
+        "img-9160"
+      ]
     },
     {
       "place": "nz-westland-tai-poutini",
@@ -732,7 +852,14 @@
       "years": [
         2025
       ],
-      "photos": []
+      "photos": [
+        "img-9118",
+        "img-9109",
+        "img-9113",
+        "img-9114",
+        "img-9115",
+        "img-9124"
+      ]
     },
     {
       "place": "nz-rakiura",
@@ -740,7 +867,19 @@
       "years": [
         2025
       ],
-      "photos": []
+      "photos": [
+        "img-8848",
+        "img-8784",
+        "img-8786",
+        "img-8790",
+        "img-8794",
+        "img-8823",
+        "img-8828",
+        "img-8831",
+        "img-8838",
+        "img-8875-still",
+        "img-8877-still"
+      ]
     },
     {
       "place": "nz-whanganui",
@@ -749,7 +888,17 @@
         2025
       ],
       "notes": "I paddled the Whanganui River by canoe over four days in October 2025.",
-      "photos": []
+      "photos": [
+        "img-6293",
+        "img-6248",
+        "img-6273",
+        "img-6281",
+        "img-6282",
+        "img-6284",
+        "img-6286",
+        "img-6304",
+        "img-6312"
+      ]
     },
     {
       "place": "nz-paparoa",
@@ -757,7 +906,18 @@
       "years": [
         2026
       ],
-      "photos": []
+      "photos": [
+        "img-1305",
+        "img-1249",
+        "img-1258",
+        "img-1285",
+        "img-1313",
+        "img-1323",
+        "img-1357",
+        "img-1400",
+        "img-1402",
+        "img-1417"
+      ]
     }
   ],
   "outings": [
@@ -1523,37 +1683,142 @@
     {
       "excursion": "nz-abel-tasman--abel-tasman-coast-track",
       "year": 2025,
-      "photos": []
+      "photos": [
+        "img-9298",
+        "img-9232",
+        "img-9256",
+        "img-9260",
+        "img-9264",
+        "img-9307",
+        "img-9311",
+        "img-9315",
+        "img-9317",
+        "img-9332"
+      ]
+    },
+    {
+      "excursion": "nz-aoraki-mount-cook--dark-sky-stargazing",
+      "year": 2026,
+      "date": "2026-02-24",
+      "photos": [
+        "img-0518"
+      ]
+    },
+    {
+      "excursion": "nz-aoraki-mount-cook--hooker-valley-track",
+      "year": 2026,
+      "date": "2026-02-24",
+      "partial": true,
+      "photos": [
+        "img-0480",
+        "img-0435",
+        "img-0442",
+        "img-0452"
+      ]
     },
     {
       "excursion": "nz-aoraki-mount-cook--mueller-hut-route",
       "year": 2026,
-      "photos": []
+      "photos": [
+        "img-1159",
+        "img-1151",
+        "img-1166"
+      ]
+    },
+    {
+      "excursion": "nz-aoraki-mount-cook--tasman-glacier-view-track",
+      "year": 2026,
+      "date": "2026-02-24",
+      "photos": [
+        "img-0507"
+      ]
     },
     {
       "excursion": "nz-arthurs-pass--devils-punchbowl-walking-track",
       "year": 2025,
-      "photos": []
+      "photos": [
+        "img-9148",
+        "img-9150"
+      ]
+    },
+    {
+      "excursion": "nz-fiordland--gertrude-saddle-route",
+      "year": 2025,
+      "date": "2025-11-22",
+      "photos": [
+        "img-8216"
+      ]
     },
     {
       "excursion": "nz-fiordland--hump-ridge-track",
       "year": 2025,
-      "photos": []
+      "photos": [
+        "img-8613",
+        "img-8612",
+        "img-8636",
+        "img-8674"
+      ]
     },
     {
       "excursion": "nz-fiordland--kepler-track",
       "year": 2025,
-      "photos": []
+      "photos": [
+        "img-8341",
+        "img-8310",
+        "img-8395",
+        "img-8421",
+        "img-8422",
+        "img-8461",
+        "img-8498",
+        "img-8506"
+      ]
+    },
+    {
+      "excursion": "nz-fiordland--lake-marian-track",
+      "year": 2025,
+      "date": "2025-11-19",
+      "photos": [
+        "img-8157"
+      ]
+    },
+    {
+      "excursion": "nz-fiordland--milford-sound-boat-ride",
+      "year": 2025,
+      "date": "2025-11-05",
+      "photos": [
+        "img-7497",
+        "img-7411",
+        "img-7413"
+      ]
     },
     {
       "excursion": "nz-fiordland--milford-track",
       "year": 2025,
-      "photos": []
+      "photos": [
+        "img-7175",
+        "img-7111",
+        "img-7117",
+        "img-7161",
+        "img-7253",
+        "img-7294",
+        "img-7329"
+      ]
     },
     {
       "excursion": "nz-kahurangi--heaphy-track",
       "year": 2025,
-      "photos": []
+      "photos": [
+        "img-9476",
+        "img-9397",
+        "img-9414",
+        "img-9422",
+        "img-9444",
+        "img-9466",
+        "img-9478",
+        "img-9497",
+        "img-9524",
+        "img-9534"
+      ]
     },
     {
       "excursion": "nz-mount-aspiring--blue-pools-track",
@@ -1561,15 +1826,44 @@
       "photos": []
     },
     {
+      "excursion": "nz-mount-aspiring--brewster-lake",
+      "year": 2025,
+      "date": "2025-12-14",
+      "photos": [
+        "img-9063",
+        "img-9076",
+        "img-9087"
+      ]
+    },
+    {
       "excursion": "nz-mount-aspiring--cascade-saddle-track",
       "year": 2026,
       "notes": "Went on from Dart Hut out through the Rees Valley, because a landslide had closed the way down the Dart.",
-      "photos": []
+      "photos": [
+        "img-0735",
+        "img-0664",
+        "img-0687",
+        "img-0688",
+        "img-0714",
+        "img-0750"
+      ]
     },
     {
       "excursion": "nz-mount-aspiring--crucible-lake",
       "year": 2026,
-      "photos": []
+      "photos": [
+        "img-1088",
+        "img-1090"
+      ]
+    },
+    {
+      "excursion": "nz-mount-aspiring--earnslaw-burn-track",
+      "year": 2026,
+      "date": "2026-03-08",
+      "photos": [
+        "img-0890",
+        "img-0871"
+      ]
     },
     {
       "excursion": "nz-mount-aspiring--gillespie-pass-circuit",
@@ -1577,44 +1871,132 @@
       "miles": 26.7,
       "gainFt": 6160,
       "notes": "Started at Blue Pools and took the speedboat out from Kerin Forks.",
-      "photos": []
+      "photos": [
+        "img-1001",
+        "img-1055",
+        "img-1073"
+      ]
     },
     {
       "excursion": "nz-mount-aspiring--rees-valley-to-dart-hut",
       "year": 2026,
       "miles": 17.4,
       "notes": "Walked in the other direction, from Dart Hut out to the road, after crossing Cascade Saddle.",
-      "photos": []
+      "photos": [
+        "img-0801",
+        "img-0772",
+        "img-0773",
+        "img-0775",
+        "img-0795-still"
+      ]
     },
     {
       "excursion": "nz-mount-aspiring--rob-roy-glacier-track",
       "year": 2026,
-      "photos": []
+      "photos": [
+        "img-0648",
+        "img-0633",
+        "img-0636"
+      ]
     },
     {
       "excursion": "nz-mount-aspiring--routeburn-track",
       "year": 2025,
-      "photos": []
+      "photos": [
+        "nz-fiordland/img-7659",
+        "nz-fiordland/img-7552",
+        "nz-fiordland/img-7603",
+        "nz-fiordland/img-7717",
+        "nz-fiordland/img-7745",
+        "nz-fiordland/img-7763",
+        "nz-fiordland/img-7811"
+      ]
     },
     {
       "excursion": "nz-nelson-lakes--travers-sabine-circuit",
       "year": 2026,
-      "photos": []
+      "photos": [
+        "img-1576",
+        "img-1460",
+        "img-1481",
+        "img-1487",
+        "img-1508",
+        "img-1521",
+        "img-1533",
+        "img-1620",
+        "img-1639",
+        "img-1658"
+      ]
     },
     {
       "excursion": "nz-paparoa--paparoa-track",
       "year": 2026,
-      "photos": []
+      "photos": [
+        "img-1417",
+        "img-1249",
+        "img-1258",
+        "img-1285",
+        "img-1305",
+        "img-1313",
+        "img-1323",
+        "img-1357",
+        "img-1400",
+        "img-1402"
+      ]
+    },
+    {
+      "excursion": "nz-rakiura--kiwi-spotting-tour",
+      "year": 2025,
+      "date": "2025-12-09",
+      "photos": [
+        "img-8875-still",
+        "img-8877-still"
+      ]
     },
     {
       "excursion": "nz-rakiura--rakiura-track",
       "year": 2025,
-      "photos": []
+      "photos": [
+        "img-8794",
+        "img-8784",
+        "img-8786",
+        "img-8790",
+        "img-8823",
+        "img-8828",
+        "img-8831",
+        "img-8838",
+        "img-8848"
+      ]
     },
     {
-      "excursion": "nz-te-papa-kura-o-taranaki--taranaki-maunga-summit-track",
+      "excursion": "nz-te-papa-kura-o-taranaki--holly-hut-to-bell-falls",
       "year": 2026,
-      "notes": "Stayed at Holly Hut on the same trip.",
+      "date": "2026-01-11",
+      "notes": "A side trip from Holly Hut on the second morning of the summit and Pouakai loop.",
+      "photos": [
+        "img-9716"
+      ]
+    },
+    {
+      "excursion": "nz-te-papa-kura-o-taranaki--summit-and-pouakai-loop",
+      "year": 2026,
+      "date": "2026-01-10",
+      "notes": "Includes the Taranaki Maunga Summit Track. Stayed the night at Holly Hut.",
+      "photos": [
+        "img-9692",
+        "img-9636",
+        "img-9701",
+        "img-9707",
+        "img-9710",
+        "img-9719",
+        "img-9721",
+        "img-9722",
+        "img-9727"
+      ]
+    },
+    {
+      "excursion": "nz-tongariro--tawhai-falls",
+      "year": 2026,
       "photos": []
     },
     {
@@ -1622,7 +2004,6 @@
       "year": 2025,
       "photos": [
         "img-6755",
-        "img-6899",
         "img-6671",
         "img-6677",
         "img-6696",
@@ -1631,13 +2012,52 @@
         "img-6710",
         "img-6787",
         "img-6795",
-        "img-6800"
+        "img-6800",
+        "img-6899"
       ]
     },
     {
       "excursion": "nz-westland-tai-poutini--fox-glacier-south-side-walkway",
       "year": 2025,
-      "photos": []
+      "photos": [
+        "img-9109",
+        "img-9113",
+        "img-9114"
+      ]
+    },
+    {
+      "excursion": "nz-westland-tai-poutini--franz-josef-glacier-walk",
+      "year": 2025,
+      "date": "2025-12-15",
+      "photos": [
+        "img-9118"
+      ]
+    },
+    {
+      "excursion": "nz-westland-tai-poutini--peters-pool-walk",
+      "year": 2025,
+      "date": "2025-12-15",
+      "photos": [
+        "img-9124"
+      ]
+    },
+    {
+      "excursion": "nz-whanganui--whanganui-journey",
+      "year": 2025,
+      "date": "2025-10-04",
+      "miles": 54.7,
+      "notes": "Whakahoro to Pipiriki.",
+      "photos": [
+        "img-6304",
+        "img-6248",
+        "img-6273",
+        "img-6281",
+        "img-6282",
+        "img-6284",
+        "img-6286",
+        "img-6293",
+        "img-6312"
+      ]
     },
     {
       "excursion": "petrified-forest--blue-mesa",
