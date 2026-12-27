@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hikesFor, otherExcursionsFor, placesFor, type CatalogPlace, type Excursion, type Profile, type ProfilePhoto } from './profile';
+import { excursionPath, hikesFor, otherExcursionsFor, placesFor, type CatalogPlace, type Excursion, type Profile, type ProfilePhoto } from './profile';
 
 const place = (slug: string): CatalogPlace => ({ slug, name: slug, type: 'national-park', country: 'US', regions: ['Utah'], details: null });
 const trail: Excursion = { slug: 'zion--x', name: 'X', place: 'zion', type: 'hike', style: 'day-hike', miles: 30, gainFt: 3000 };
@@ -57,6 +57,17 @@ describe('hikesFor', () => {
     const p = profile({ outings: [log, { ...log, id: 'o2', excursion: 'zion--tour' }] });
     expect(hikesFor([trail, tour], p).map((h) => h.slug)).toEqual(['zion--x']);
     expect(otherExcursionsFor([trail, tour], p).map((e) => e.slug)).toEqual(['zion--tour']);
+  });
+
+  it('shows what the person did on a tour, and with whom', () => {
+    const company = { name: 'River Co', url: 'https://example.com' };
+    const trip = { ...log, excursion: 'zion--tour', miles: 54.7 };
+    const [e] = otherExcursionsFor([tour], profile({ outings: [{ ...trip, company }, { ...trip, id: 'o2', year: 2026, company }] }));
+    expect(e).toMatchObject({ miles: 54.7, partial: false, completed: [2021, 2026], companies: [company] });
+  });
+
+  it('gives hikes and other excursions their own addresses', () => {
+    expect([trail, tour].map(excursionPath)).toEqual(['/hikes/zion--x', '/excursions/zion--tour']);
   });
 
   it('lists only trails the person has logged', () => {

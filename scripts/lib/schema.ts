@@ -141,6 +141,8 @@ export const OutingSchema = z
     gainFt: z.number().nonnegative().optional(),
     rating: z.number().int().min(1).max(5).optional(),
     notes: z.string().optional(),
+    /** The tour company used. It's on the outing because others may do the same trip with another one. */
+    company: z.strictObject({ name: z.string().min(1), url: z.url({ protocol: /^https?$/ }).optional() }).optional(),
     /** Ids from the park's photos, the cover first. For one filed under another park, "<park>/<id>". */
     photos: z.array(z.string()),
   })

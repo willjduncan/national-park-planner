@@ -4,7 +4,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { DataProvider } from './data/DataProvider';
 import './index.css';
-import { HikePage } from './pages/HikePage';
+import { ExcursionPage } from './pages/ExcursionPage';
 import { HikesPage } from './pages/HikesPage';
 import { Home } from './pages/Home';
 import { NotFound } from './pages/NotFound';
@@ -17,7 +17,8 @@ const router = createBrowserRouter([
       { path: '/', element: <Home /> },
       { path: '/places/:slug', element: <PlacePage /> },
       { path: '/hikes', element: <HikesPage /> },
-      { path: '/hikes/:slug', element: <HikePage /> },
+      { path: '/hikes/:slug', element: <ExcursionPage /> },
+      { path: '/excursions/:slug', element: <ExcursionPage /> },
       { path: '*', element: <NotFound /> },
     ],
   },

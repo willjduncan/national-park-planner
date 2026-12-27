@@ -17,6 +17,7 @@ const hike = (slug: string, over: Partial<Hike>): Hike => ({
   totalMiles: 1,
   partial: false,
   completed: [],
+  companies: [],
   photos: [],
   effort: null,
   effortBand: null,
@@ -54,13 +55,13 @@ describe('filterHikes', () => {
 
 describe('hike filter URL params', () => {
   it('round-trips and omits defaults', () => {
-    const f = { ...defaultHikeFilters, place: 'zion', sort: 'miles' as const };
+    const f = { ...defaultHikeFilters, place: 'zion', sort: 'miles' as const, view: 'table' as const };
     const params = hikeFiltersToParams(f);
-    expect(params.toString()).toBe('park=zion&sort=miles');
+    expect(params.toString()).toBe('park=zion&sort=miles&view=table');
     expect(hikeFiltersFromParams(params)).toEqual(f);
   });
 
-  it('ignores an unknown sort', () => {
-    expect(hikeFiltersFromParams(new URLSearchParams('sort=bogus')).sort).toBe('effort');
+  it('ignores an unknown sort or view', () => {
+    expect(hikeFiltersFromParams(new URLSearchParams('sort=bogus&view=bogus'))).toEqual(defaultHikeFilters);
   });
 });

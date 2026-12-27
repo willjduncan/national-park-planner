@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { EffortBadge } from '../components/EffortBadge';
+import { ExcursionCards } from '../components/ExcursionCards';
 import { PartialBadge } from '../components/PartialBadge';
 import type { EffortBand } from '../data/content';
 import { useData } from '../data/useData';
@@ -22,7 +23,7 @@ const seasons: Season[] = ['spring', 'summer', 'fall', 'winter'];
 
 export function HikesPage() {
   const { code, units } = useCountry();
-  const { getPlace, hikesIn } = useData();
+  const { getPlace, hikesIn, otherExcursionsIn } = useData();
   const placeName = useCallback((slug: string) => getPlace(slug)?.name ?? slug, [getPlace]);
   const hikes = useMemo(() => hikesIn(code), [hikesIn, code]);
   const hikePlaces = [...new Set(hikes.map((h) => h.place))].sort((a, b) => placeName(a).localeCompare(placeName(b)));
@@ -30,8 +31,13 @@ export function HikesPage() {
   const key = params.toString();
   const filters = useMemo(() => hikeFiltersFromParams(new URLSearchParams(key)), [key]);
   const shown = useMemo(() => filterHikes(hikes, filters, placeName), [hikes, filters, placeName]);
+  // flushSync, or on slow devices the change waits behind loading photos and typing loses letters.
   const update = (patch: Partial<HikeFilters>) =>
-    setParams(withCountry(hikeFiltersToParams({ ...filters, ...patch }), code), { replace: true });
+    setParams(withCountry(hikeFiltersToParams({ ...filters, ...patch }), code), { replace: true, flushSync: true });
+
+  // The filters are about hikes, so the rest shows only when none is set.
+  const filtering = Boolean(filters.query || filters.place || filters.effort || filters.season);
+  const others = filtering ? [] : otherExcursionsIn(code);
 
   const partialCount = hikes.filter((h) => h.partial).length;
   const totalMiles = hikes.reduce((sum, h) => sum + h.totalMiles, 0);
@@ -84,41 +90,59 @@ export function HikesPage() {
         </select>
       </div>
 
-      <p className="explore__count" aria-live="polite">
-        {shown.length === hikes.length ? `${shown.length} ${shown.length === 1 ? 'hike' : 'hikes'}` : `${shown.length} of ${hikes.length} hikes`}
-      </p>
-
-      <div className="table-wrap">
-        <table className="hike-table">
-          <thead>
-            <tr>
-              <th>Hike</th>
-              <th>Park</th>
-              <th className="num">{units === 'metric' ? 'Km' : 'Miles'}</th>
-              <th className="num">Gain ({elevation.unit(units)})</th>
-              <th>Effort</th>
-              <th>Done</th>
-            </tr>
-          </thead>
-          <tbody>
-            {shown.map((h) => (
-              <tr key={h.slug}>
-                <td>
-                  <Link to={`/hikes/${h.slug}`} className="hike-table__name">{h.name}</Link>
-                  {h.partial && <PartialBadge />}
-                  {h.permit && <span className="tag">Permit</span>}
-                </td>
-                <td><Link to={`/places/${h.place}`}>{placeName(h.place)}</Link></td>
-                <td className="num">{distance.value(h.miles, units)}</td>
-                <td className="num">{h.gainFt === undefined ? '–' : elevation.value(h.gainFt, units)}</td>
-                <td><EffortBadge band={h.effortBand} score={h.effort} /></td>
-                <td>{h.completed.join(', ')}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="view-bar">
+        <p className="explore__count" aria-live="polite">
+          {shown.length === hikes.length ? `${shown.length} ${shown.length === 1 ? 'hike' : 'hikes'}` : `${shown.length} of ${hikes.length} hikes`}
+        </p>
+        <div className="segmented" role="group" aria-label="Show hikes as">
+          {(['cards', 'table'] as const).map((v) => (
+            <button key={v} type="button" aria-pressed={filters.view === v} onClick={() => update({ view: v })}>
+              {v === 'cards' ? 'Photos' : 'Table'}
+            </button>
+          ))}
+        </div>
       </div>
+
+      {filters.view === 'cards' ? <ExcursionCards excursions={shown} /> : (
+        <div className="table-wrap">
+          <table className="hike-table">
+            <thead>
+              <tr>
+                <th>Hike</th>
+                <th>Park</th>
+                <th className="num">{units === 'metric' ? 'Km' : 'Miles'}</th>
+                <th className="num">Gain ({elevation.unit(units)})</th>
+                <th>Effort</th>
+                <th>Done</th>
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map((h) => (
+                <tr key={h.slug}>
+                  <td>
+                    <Link to={`/hikes/${h.slug}`} className="hike-table__name">{h.name}</Link>
+                    {h.partial && <PartialBadge />}
+                    {h.permit && <span className="tag">Permit</span>}
+                  </td>
+                  <td><Link to={`/places/${h.place}`}>{placeName(h.place)}</Link></td>
+                  <td className="num">{distance.value(h.miles, units)}</td>
+                  <td className="num">{h.gainFt === undefined ? '–' : elevation.value(h.gainFt, units)}</td>
+                  <td><EffortBadge band={h.effortBand} score={h.effort} /></td>
+                  <td>{h.completed.join(', ')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
       {shown.length === 0 && <p className="empty">No hikes match those filters.</p>}
+
+      {others.length > 0 && (
+        <section className="more-excursions">
+          <h2>More than hikes</h2>
+          <ExcursionCards excursions={others} />
+        </section>
+      )}
     </div>
   );
 }

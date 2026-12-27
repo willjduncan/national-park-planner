@@ -15,7 +15,7 @@ import {
 } from '../lib/profile';
 
 export type { EffortBand } from '../lib/effort';
-export type { Hike, Place } from '../lib/profile';
+export type { DoneExcursion, Hike, Place } from '../lib/profile';
 
 /* Shared facts, the same for everyone and fixed when the site is built. */
 
@@ -38,6 +38,9 @@ export function getCountry(code: string): Country {
 export function countryOfPlace(slug: string): string | undefined {
   return content.places.find((p) => p.slug === slug)?.country;
 }
+
+/** Such as "Boat trip". */
+export const typeName = (id: string) => content.excursionTypes.find((t) => t.id === id)?.name ?? id;
 
 /** Regions with at least one park, for the filter. */
 export function regionsIn(country: string): string[] {
@@ -66,6 +69,7 @@ export function dataFor(profile: Profile) {
   const placeBySlug = new Map(places.map((p) => [p.slug, p]));
   const hikes: Hike[] = hikesFor(content.excursions, profile);
   const otherExcursions: DoneExcursion[] = otherExcursionsFor(content.excursions, profile);
+  const excursionBySlug = new Map<string, DoneExcursion>([...hikes, ...otherExcursions].map((e) => [e.slug, e]));
 
   const placesIn = (country: string) => places.filter((p) => p.country === country);
   const getPlace = (slug: string) => placeBySlug.get(slug);
@@ -78,34 +82,41 @@ export function dataFor(profile: Profile) {
     caption: p.caption,
   });
 
+  /** My photos first (the first one is the hero); the source's images only when I have none. */
+  const photosFor = (place: Place): Photo[] => {
+    if (place.photos.length) return place.photos.map((p) => toPhoto(p, place.name));
+    return (place.details?.images ?? []).map((img) => ({
+      src: img.url,
+      alt: img.alt,
+      caption: img.title,
+      credit: img.credit,
+      creditUrl: img.creditUrl,
+    }));
+  };
+
   return {
     placesIn,
     visitedCountIn: (country: string) => placesIn(country).filter((p) => p.visited).length,
     getPlace,
 
-    getHike: (slug: string) => hikes.find((h) => h.slug === slug),
+    /** A hike or anything else I've done. */
+    getExcursion: (slug: string) => excursionBySlug.get(slug),
     hikesAt: (slug: string) => hikes.filter((h) => h.place === slug),
     hikesIn: (country: string) => hikes.filter((h) => getPlace(h.place)?.country === country),
 
     /** Tours, viewpoints and anything else done here that isn't a hike. */
-    otherExcursionsAt: (slug: string) =>
-      otherExcursions
-        .filter((e) => e.place === slug)
-        .map((e) => ({ ...e, typeName: content.excursionTypes.find((t) => t.id === e.type)!.name })),
+    otherExcursionsAt: (slug: string) => otherExcursions.filter((e) => e.place === slug),
+    otherExcursionsIn: (country: string) => otherExcursions.filter((e) => getPlace(e.place)?.country === country),
 
-    /** My photos first (the first one is the hero); the source's images only when I have none. */
-    photosFor(place: Place): Photo[] {
-      if (place.photos.length) return place.photos.map((p) => toPhoto(p, place.name));
-      return (place.details?.images ?? []).map((img) => ({
-        src: img.url,
-        alt: img.alt,
-        caption: img.title,
-        credit: img.credit,
-        creditUrl: img.creditUrl,
-      }));
+    photosFor,
+    photosForExcursion: (e: DoneExcursion) => e.photos.map((p) => toPhoto(p, e.name)),
+
+    /** An excursion's cover, or its park's when it has no photos. */
+    coverFor(e: DoneExcursion): Photo | undefined {
+      if (e.photos.length) return toPhoto(e.photos[0], e.name);
+      const place = getPlace(e.place);
+      return place && photosFor(place).at(0);
     },
-
-    photosForHike: (hike: Hike) => hike.photos.map((p) => toPhoto(p, hike.name)),
 
     /** A small image for list rows. */
     thumbnailFor(place: Place): string | undefined {

@@ -639,6 +639,43 @@ select {
 .effort--very-hard { background: var(--canyon-soft); color: var(--canyon); }
 .effort--brutal { background: #a32020; color: #fff; }
 
+/* ---------- Excursion cards ---------- */
+
+.view-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1rem 0; }
+.view-bar .explore__count { margin: 0; }
+.view-bar .segmented { grid-template-columns: 1fr 1fr; min-width: 170px; }
+.more-excursions { margin-top: 3.5rem; }
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.25rem;
+}
+.excursion-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: inherit;
+  text-decoration: none;
+}
+.excursion-card:hover { border-color: var(--pine); color: inherit; }
+.excursion-card__photo { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--line); }
+.excursion-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.25s; }
+.excursion-card:hover img { scale: 1.03; }
+.excursion-card__photo .effort { position: absolute; top: 0.6rem; right: 0.6rem; margin: 0; }
+.excursion-card__body { display: grid; gap: 0.15rem; padding: 0.8rem 1rem 1rem; }
+.excursion-card__name { font-weight: 600; line-height: 1.3; }
+.excursion-card__place { color: var(--pine); font-size: 0.9rem; }
+.excursion-card__facts { color: var(--muted); font-size: 0.85rem; }
+
 /* ---------- Gallery and pager ---------- */
 
 .gallery__grid {
@@ -757,4 +794,6 @@ html:has(.viewer[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .skeleton { animation: none; }
+  .excursion-card__photo img { transition: none; }
+  .excursion-card:hover img { scale: none; }
 }
