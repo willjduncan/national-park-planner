@@ -39,4 +39,4 @@ npm run storage:import -- --apply   # visible on the live site within a minute o
 npm run profile:snapshot            # updates content/profile.json from the live site
 ```
 
-Then commit. `photos-src/` holds the originals and is not in git, so back it up separately.
+Then commit. Photos are never in git: `photos-src/` holds the originals, so back it up separately, and `photos-web/` holds the resized copies, which `npm run photos` can remake.

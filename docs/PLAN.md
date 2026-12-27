@@ -79,7 +79,7 @@ The content build fails on invalid content: a personal field in a shared file, a
   - It commits only when something changed.
 - **Photos.**
   - Exports go into `photos-src/<slug>/`, which is gitignored.
-  - `scripts/photos.ts` produces WebP images at 3 widths. It **removes EXIF and GPS data** and updates the visit's photo list in `owner.json`.
+  - `scripts/photos.ts` produces WebP images at 3 widths in `photos-web/`, also gitignored. `npm run storage:import` uploads them. It **removes EXIF and GPS data** and updates the visit's photo list in `owner.json`.
   - Start by committing the optimized images, at roughly 150–250 KB each.
   - They move to Azure Blob Storage in Phase 3.
 - **Fallback images.** Parks without good photos of your own use NPS images, with credit.
@@ -187,7 +187,7 @@ The site can't use Claude's AllTrails connector, so the form offers existing tra
 - **Rank parks** by dragging, with up and down buttons for keyboards. This replaces the planned `/lists`.
 
 ### Beyond the US
-**First: Tongariro, New Zealand.** One park from data to screen, then storage (step 4), then hikes and photos for the other 12 parks. Those wait because the photos in the repo are already about 150 MB of the site's 250 MB limit.
+**First: Tongariro, New Zealand.** One park from data to screen, then storage (step 4), then hikes and photos for the other 12 parks. Those waited because the photos took up about 150 MB of the site's 250 MB limit. They are now only in Blob Storage, and the site is about 2 MB.
 
 - **Countries** live in one list, `content/countries.json`: name, regions, units and map shortcuts. The build rejects a region that isn't on its country's list. It's plain data, so it can be loaded into the database later.
 - **Slugs:** US ones stay as they are. Others get a prefix, such as `nz-tongariro`, so names never clash.
@@ -234,7 +234,7 @@ Each step is its own pull request, and the live site keeps working throughout.
 4. **Excursions and outings (done)**, in `content/`. Then **storage (done)**: `npm run storage:import` copies `owner.json` and the photos, then reads them back and compares. **Read API (done):** `GET /api/users/{handle}`. **The site reads it (done):** it opens with `content/profile.json`, a saved copy, then shows anything newer from the API. Photos come from Blob Storage.
 5. **Outings on the site.** Photo cards on the Hikes page, galleries by park and region, and outings outside the parks.
 6. **Sign-in and logging outings**, then visits and ranking.
-7. **Photo upload.** Then remove photos from the repo.
+7. **Photo upload** from the app. (The photos are already out of the repo and the site.)
 8. **Photos for the other New Zealand parks**, then **open it up** to other people.
 
 ### Decided

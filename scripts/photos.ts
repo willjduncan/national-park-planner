@@ -1,6 +1,6 @@
 /**
  * Turns originals in photos-src/<place-slug>/ (gitignored) into web-ready WebP images in
- * web/public/photos/<place-slug>/<id>-<width>.webp, and lists them on that place's visit in content/owner.json.
+ * photos-web/<place-slug>/<id>-<width>.webp (gitignored), and lists them on that place's visit in content/owner.json.
  *
  * - Every output is stripped of all metadata (EXIF, GPS, camera) and the script verifies it.
  * - Orientation is baked in from EXIF before stripping, so photos stay upright.
@@ -19,7 +19,8 @@ const QUALITY = 74;
 
 const root = join(import.meta.dirname, '..');
 export const srcRoot = join(root, 'photos-src');
-const outRoot = join(root, 'web/public/photos');
+/** Resized photos, ready for `npm run storage:import` to upload. */
+export const webRoot = join(root, 'photos-web');
 
 export const isImage = (f: string) => /\.(jpe?g|png|hei[cf]|webp|tiff?)$/i.test(f);
 
@@ -41,7 +42,7 @@ export async function processPlace(slug: string) {
   if (!visit) throw new Error(`photos-src/${slug}: no visit to ${slug} in content/owner.json`);
 
   const files = readdirSync(join(srcRoot, slug)).filter(isImage).sort();
-  const outDir = join(outRoot, slug);
+  const outDir = join(webRoot, slug);
   mkdirSync(outDir, { recursive: true });
 
   const ids: string[] = [];

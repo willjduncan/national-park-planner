@@ -44,7 +44,7 @@ jobs:
       - run: dotnet publish api/src/Api/Api.csproj -c Release -o api-publish
       - run: cp staticwebapp.config.json web/dist/
 
-      # Only main deploys. A preview per pull request would upload all the photos again.
+      # Only main deploys.
       - name: Deploy
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: Azure/static-web-apps-deploy@v1
