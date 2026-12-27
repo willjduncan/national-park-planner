@@ -12,7 +12,7 @@ Work from what the user said. Ask only for what is missing and can't be looked u
 2. Look each hike up with the AllTrails connector (`search_trails_by_name` with the park's coordinates, then `find_trails_near_location` if the match is poor). If the connector isn't available, say so and ask for links. Never guess a URL.
 3. Check that the match is the route they did: right park, and length close to what they said. If several fit, ask.
 4. Run `npm run outing:new -- --place ... --name ... --miles ... --gain ... --year ... --alltrails ...`. Options are listed at the top of `scripts/outing-new.ts`.
-5. Not a hike? Use `--type` with an id from `content/excursion-types.json`, `--booking <url>` for tickets, and `--company` and `--company-url` for the tour company used. Stops along a road are viewpoints or scenic drives, not hikes.
+5. Not a hike? Use `--type` with an id from `content/excursion-types.json`, `--booking <url>` for tickets, and `--company` and `--company-url` for the tour company used. Shuttles and other transport go under `logistics` in the excursion's file (see `_TEMPLATE.md`). Stops along a road are viewpoints or scenic drives, not hikes.
 6. Several trails walked as one continuous hike are one excursion. Name the hikes folded into it in the outing's `--note`. If two outings share part of a route, give one of them `--my-miles` with only the extra distance.
 
 Rules for the numbers:

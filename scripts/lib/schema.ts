@@ -95,6 +95,8 @@ export const PlaceSchema = z
     message: 'and docName are needed for New Zealand parks, and only those',
   });
 
+const CompanySchema = z.strictObject({ name: z.string().min(1), url: z.url({ protocol: /^https?$/ }).optional() });
+
 /** Something anyone could do in a park. Miles and gain are the listed route. */
 export const ExcursionSchema = z
   .strictObject({
@@ -112,6 +114,8 @@ export const ExcursionSchema = z
     guide: z.url().optional(),
     /** Where to buy tickets. */
     booking: z.url().optional(),
+    /** Shuttles, boats and other ways to get to the start or back from the end. */
+    logistics: z.array(CompanySchema.extend({ note: z.string().min(1) })).min(1).optional(),
   })
   .refine((e) => (e.type === 'hike') === (e.style !== undefined), { path: ['style'], message: 'is needed for hikes, and only those' })
   .refine((e) => e.type !== 'hike' || e.miles !== undefined, { path: ['miles'], message: 'is needed for hikes' });
@@ -142,7 +146,7 @@ export const OutingSchema = z
     rating: z.number().int().min(1).max(5).optional(),
     notes: z.string().optional(),
     /** The tour company used. It's on the outing because others may do the same trip with another one. */
-    company: z.strictObject({ name: z.string().min(1), url: z.url({ protocol: /^https?$/ }).optional() }).optional(),
+    company: CompanySchema.optional(),
     /** Ids from the park's photos, the cover first. For one filed under another park, "<park>/<id>". */
     photos: z.array(z.string()),
   })

@@ -5,7 +5,7 @@ import { PhotoGrid } from '../components/PhotoGrid';
 import { typeName } from '../data/content';
 import { useData } from '../data/useData';
 import { countryPath } from '../lib/countryUrl';
-import { excursionPath, isHike } from '../lib/profile';
+import { excursionPath, isHike, type Company } from '../lib/profile';
 import { distance, elevation } from '../lib/units';
 import { useCountry } from '../lib/useCountry';
 import { NotFound } from './NotFound';
@@ -17,6 +17,10 @@ const styleLabel: Record<string, string> = {
   scramble: 'Scramble',
   summit: 'Summit',
 };
+
+function CompanyLink({ company: { name, url } }: Readonly<{ company: Company }>) {
+  return url ? <a href={url} target="_blank" rel="noreferrer">{name} ↗</a> : name;
+}
 
 /** A hike, tour or anything else I've done. */
 export function ExcursionPage() {
@@ -45,7 +49,7 @@ export function ExcursionPage() {
     ...(excursion.myRating ? [['My rating', '★'.repeat(excursion.myRating) + '☆'.repeat(5 - excursion.myRating)] as [string, string]] : []),
     ...(excursion.companies.length
       ? [['Went with', excursion.companies.map((c, n) => (
-          <span key={c.name}>{n > 0 && ', '}{c.url ? <a href={c.url} target="_blank" rel="noreferrer">{c.name} ↗</a> : c.name}</span>
+          <span key={c.name}>{n > 0 && ', '}<CompanyLink company={c} /></span>
         ))] as [string, React.ReactNode]]
       : []),
   ];
@@ -83,6 +87,17 @@ export function ExcursionPage() {
         <p>
           <a className="button" href={link} target="_blank" rel="noreferrer">{linkLabel} ↗</a>
         </p>
+      )}
+
+      {excursion.logistics && (
+        <section>
+          <h2>Logistics</h2>
+          <ul className="hike-list">
+            {excursion.logistics.map((l) => (
+              <li key={l.name}><CompanyLink company={l} />: {l.note}</li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <section>

@@ -42,7 +42,7 @@ staticwebapp.config.json
   - `type` is `national-park` for now, and later can be `wilderness`, `state-park`, `peak` or `international`. This keeps the door open beyond national parks.
   - Sequoia and Kings Canyon are separate places that share NPS code `seki`.
 - **Excursion** (shared): something anyone could do.
-  - `name`, `place`, `type` (from `excursion-types.json`), `estHours?`, `permit?`, `bestSeason?`, `alltrails?`, `guide?`, `booking?`
+  - `name`, `place`, `type` (from `excursion-types.json`), `estHours?`, `permit?`, `bestSeason?`, `alltrails?`, `guide?`, `booking?`, `logistics?`
   - Hikes also have `style` (`day-hike | overnight | multi-day | scramble | summit`), `miles` and `gainFt?` for the listed route.
 - **Profile** (personal, `owner.json`):
   - Visits: `place`, `rank`, `years`, `hikingRank?`, `notes?`, `photos`
@@ -153,6 +153,7 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
 - **Galleries are looked up, not picked by hand.** A park shows its own photos plus those of every outing there. A region shows every outing in it.
 - **A photo can be filed under one park and belong to a hike listed in another.** Routeburn starts in Fiordland and ends in Mount Aspiring.
 - **Tour companies:** an outing can name the company used, with a link. It belongs to the outing, because the same trip can be done with different companies.
+- **Logistics:** shuttles, jet boats and other transport belong to the excursion, because they're the same for everyone.
 - **Choosing a cover** stays manual: one for each outing and one for each park.
 - **The Hikes page is photo cards,** with the table as a second view for sorting and comparing. An outing without photos shows its park's cover.
 - **Moving over (done in `owner.json`):** each hike became an excursion with an outing per year. Will sorted every photo, and those from no outing stay with the park.

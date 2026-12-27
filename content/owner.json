@@ -1700,6 +1700,10 @@
       "excursion": "nz-aoraki-mount-cook--dark-sky-stargazing",
       "year": 2026,
       "date": "2026-02-24",
+      "company": {
+        "name": "Mt Cook Lakeside Retreat",
+        "url": "https://www.mtcookretreat.nz/stargazing"
+      },
       "photos": [
         "img-0518"
       ]
@@ -1785,6 +1789,11 @@
       "excursion": "nz-fiordland--milford-sound-boat-ride",
       "year": 2025,
       "date": "2025-11-05",
+      "notes": "Part of a guided trip that also included the Milford and Routeburn tracks.",
+      "company": {
+        "name": "Ultimate Hikes",
+        "url": "https://www.ultimatehikes.co.nz/"
+      },
       "photos": [
         "img-7497",
         "img-7411",
@@ -1794,6 +1803,10 @@
     {
       "excursion": "nz-fiordland--milford-track",
       "year": 2025,
+      "company": {
+        "name": "Ultimate Hikes",
+        "url": "https://www.ultimatehikes.co.nz/"
+      },
       "photos": [
         "img-7175",
         "img-7111",
@@ -1902,6 +1915,10 @@
     {
       "excursion": "nz-mount-aspiring--routeburn-track",
       "year": 2025,
+      "company": {
+        "name": "Ultimate Hikes",
+        "url": "https://www.ultimatehikes.co.nz/"
+      },
       "photos": [
         "nz-fiordland/img-7659",
         "nz-fiordland/img-7552",
@@ -1948,6 +1965,10 @@
       "excursion": "nz-rakiura--kiwi-spotting-tour",
       "year": 2025,
       "date": "2025-12-09",
+      "company": {
+        "name": "RealNZ",
+        "url": "https://www.realnz.com/en/experiences/nature-experiences/rakiura-wild-kiwi-encounters/"
+      },
       "photos": [
         "img-8875-still",
         "img-8877-still"
@@ -2047,6 +2068,10 @@
       "date": "2025-10-04",
       "miles": 54.7,
       "notes": "Whakahoro to Pipiriki.",
+      "company": {
+        "name": "Canoe Safaris",
+        "url": "https://www.canoesafaris.co.nz/whanganui-river/4-day-guided-whanganui-guided-tour"
+      },
       "photos": [
         "img-6304",
         "img-6248",

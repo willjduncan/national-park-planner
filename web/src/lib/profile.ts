@@ -78,6 +78,8 @@ export interface Excursion {
   alltrails?: string;
   guide?: string;
   booking?: string;
+  /** Shuttles, boats and other ways to get to the start or back from the end. */
+  logistics?: (Company & { note: string })[];
 }
 
 /*
@@ -110,7 +112,7 @@ export interface Outing {
   company?: Company;
 }
 
-/** A tour company. */
+/** A tour or transport company. */
 export interface Company {
   name: string;
   url?: string;
