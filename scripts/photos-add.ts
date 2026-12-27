@@ -13,6 +13,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node
 import { basename, extname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { loadOwner, recordVisit, saveOwner } from './lib/owner';
+import { photoRef } from './lib/schema';
 import { isImage, photoId, processPlace, srcRoot } from './photos';
 
 const root = join(import.meta.dirname, '..');
@@ -30,7 +31,6 @@ const owner = loadOwner();
 const matching = (o: { excursion: string; year: number }) =>
   o.excursion === values.outing && (!values.year || o.year === Number(values.year));
 if (values.outing) {
-  if (!values.outing.startsWith(`${place}--`)) fail(`${values.outing} is not in ${place}`);
   const matches = owner.outings.filter(matching).length;
   if (!matches) fail(`${values.outing} isn't logged${values.year ? ` for ${values.year}` : ''} yet. Run outing:new first.`);
   if (matches > 1) fail(`${values.outing} was done more than once. Add --year.`);
@@ -91,12 +91,11 @@ console.log(`✔ ${place}: ${copied} new, ${added.length - copied} already there
 
 if (values.outing) {
   const latest = loadOwner();
-  // A photo belongs to one outing, so take it off any other in this park.
-  for (const o of latest.outings) {
-    if (o.excursion.startsWith(`${place}--`)) o.photos = o.photos.filter((id) => !added.includes(id));
-  }
+  // A photo belongs to one outing, so take it off any other.
+  const refs = added.map((id) => `${place}/${id}`);
+  for (const o of latest.outings) o.photos = o.photos.filter((id) => !refs.includes(photoRef(o.excursion, id)));
   const outing = latest.outings.find(matching)!;
-  outing.photos.push(...added);
+  outing.photos.push(...(outing.excursion.startsWith(`${place}--`) ? added : refs));
   saveOwner(latest);
   console.log(`✔ Listed ${added.length} photo(s) on ${values.outing}`);
 }
