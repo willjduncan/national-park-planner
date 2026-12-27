@@ -738,7 +738,8 @@
       "place": "nz-tongariro",
       "rank": 4,
       "years": [
-        2025
+        2025,
+        2026
       ],
       "photos": [
         "img-6755",
@@ -1707,6 +1708,7 @@
       "excursion": "nz-aoraki-mount-cook--hooker-valley-track",
       "year": 2026,
       "date": "2026-02-24",
+      "partial": true,
       "photos": [
         "img-0480",
         "img-0435",
@@ -1994,7 +1996,7 @@
     },
     {
       "excursion": "nz-tongariro--tawhai-falls",
-      "year": 2025,
+      "year": 2026,
       "photos": []
     },
     {
@@ -2002,7 +2004,6 @@
       "year": 2025,
       "photos": [
         "img-6755",
-        "img-6899",
         "img-6671",
         "img-6677",
         "img-6696",
@@ -2011,7 +2012,8 @@
         "img-6710",
         "img-6787",
         "img-6795",
-        "img-6800"
+        "img-6800",
+        "img-6899"
       ]
     },
     {
