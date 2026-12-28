@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { photoId } from '../photos';
 import type { OwnerProfile } from './schema';
-import { fromRows, takenAt, toRows, type Rows } from './storage';
+import { fromRows, keepEdits, pullEdits, takenAt, toRows, type Rows } from './storage';
 
 const owner: OwnerProfile = {
   handle: 'will',
@@ -53,6 +53,45 @@ describe('storage rows', () => {
     expect(byName('img-1')).toMatchObject({ placeId: 'zion', outingId: Outings[0].rowKey, takenAt: '2021-06-20T09:01' });
     expect(byName('img-2').outingId).toBeUndefined();
     expect(Outings[0].coverPhotoId).toBe(byName('img-3').rowKey);
+  });
+});
+
+describe('edits made in the app', () => {
+  const edited = () => {
+    const rows = convert();
+    Object.assign(rows.Visits[0], { notes: 'Edited', editedAt: '2026-12-28T09:00:00Z' });
+    Object.assign(rows.Outings[0], { rating: 5, editedAt: '2026-12-28T09:01:00Z' });
+    delete rows.Outings[0].notes;
+    return rows;
+  };
+
+  it('are not written over by an older owner.json', () => {
+    expect(keepEdits(convert(edited()), edited())).toEqual(['zion', 'zion--narrows 2021-06-20']);
+  });
+
+  it('can be pulled into owner.json, and are then safe to import', () => {
+    const mine = structuredClone(owner);
+    expect(pullEdits(mine, edited())).toEqual(['zion', 'zion--narrows 2021-06-20']);
+    expect(mine.visits[0]).toEqual({ ...owner.visits[0], notes: 'Edited' });
+    expect(mine.outings).toEqual([{ ...owner.outings[0], rating: 5 }, owner.outings[1]]);
+    expect(pullEdits(mine, edited())).toEqual([]);
+
+    const rows = toRows(mine, file, edited(), counter());
+    expect(keepEdits(rows, edited())).toEqual([]);
+    expect(rows).toEqual(edited());
+  });
+
+  it('can be a cleared note', () => {
+    const rows = edited();
+    delete rows.Visits[0].notes;
+    const mine = structuredClone(owner);
+    pullEdits(mine, rows);
+    expect(mine.visits[0]).not.toHaveProperty('notes');
+  });
+
+  it('do not stop changes to rows the app never touched', () => {
+    const mine = { ...owner, visits: owner.visits.map((v) => ({ ...v, notes: 'From the file' })) };
+    expect(keepEdits(toRows(mine, file, convert(), counter()), convert())).toEqual([]);
   });
 });
 

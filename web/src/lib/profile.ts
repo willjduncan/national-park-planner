@@ -153,6 +153,8 @@ export interface Place extends CatalogPlace {
 
 /** An excursion one person has done, with all their outings on it, and their numbers where they differ from the listed route. */
 export interface DoneExcursion extends Excursion {
+  /** Each time they did it, latest first. */
+  outings: Outing[];
   /** The years they did it, oldest first. */
   completed: number[];
   /** Never finished, on any outing. */
@@ -215,6 +217,7 @@ function done(excursion: Excursion, outings: Outing[], profile: Profile): DoneEx
     // Miles and gain go together: someone who walked 3 miles of a 30-mile trail
     // didn't climb the whole trail's gain, so an unknown gain stays unknown.
     gainFt: main.miles === undefined ? excursion.gainFt : main.gainFt,
+    outings,
     completed: [...new Set(outings.map((o) => o.year))].reverse(),
     partial: outings.every((o) => o.partial),
     myRating: outings.find((o) => o.rating)?.rating,

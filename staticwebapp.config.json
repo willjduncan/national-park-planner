@@ -2,6 +2,12 @@
   "platform": {
     "apiRuntime": "dotnet-isolated:10.0"
   },
+  "routes": [
+    { "route": "/api/me", "allowedRoles": ["authenticated"] },
+    { "route": "/api/me/*", "allowedRoles": ["authenticated"] },
+    { "route": "/.auth/login/aad", "statusCode": 404 },
+    { "route": "/.auth/login/google", "statusCode": 404 }
+  ],
   "navigationFallback": {
     "rewrite": "/index.html",
     "exclude": [

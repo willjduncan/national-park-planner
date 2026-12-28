@@ -15,6 +15,11 @@ My own history:
 - `content/owner.json`: my visits, ranks, outings (each time I did an excursion), notes and photo lists. Copied to Azure Storage, which the site reads through its API.
 - `content/profile.json`: a saved copy of what the API returns, built into the site so pages open instantly and work if the API is down. Don't edit it by hand.
 
+## Editing on the site
+Sign in with GitHub from the link at the bottom of any page. Parks then have an Edit button for notes, and hikes and other outings have one for notes and a rating. Edits go live without a commit. Azure runs the sign-in, so it only works on the deployed site, not with `npm run dev`.
+
+Only a linked account can edit. To link one, sign in, copy the ID shown at the bottom of the page, and run `npm run identity:link -- <ID>` (a dry run until you add `--apply`).
+
 ## Adding a trip
 In Claude Code, run `/log-trip` and say where you went, which hikes you did and where the photos are. It finds the AllTrails links and does the rest. By hand:
 
@@ -31,9 +36,10 @@ npm run content   # check it
 
 To see live conditions too, run `npm run api` in a second terminal. It needs `NPS_API_KEY`, `DOC_API_KEY` and `STORAGE_CONNECTION` in `api/src/Api/local.settings.json`. Run `npm run content` before building the API any other way, because it reads the list of places from there.
 
-To publish the trip, copy it to Azure Storage and refresh the saved copy. The first command is a dry run. They need `STORAGE_CONNECTION` in the same file.
+To publish the trip, copy it to Azure Storage and refresh the saved copy. The import is a dry run until you add `--apply`. They need `STORAGE_CONNECTION` in the same file.
 
 ```sh
+npm run storage:pull                # copies notes and ratings edited on the site into owner.json
 npm run storage:import
 npm run storage:import -- --apply   # visible on the live site within a minute or so
 npm run profile:snapshot            # updates content/profile.json from the live site

@@ -5,6 +5,8 @@ description: Log a park visit on this site - new hikes with AllTrails links, par
 
 # Log a trip
 
+Start with `npm run storage:pull`. It copies notes and ratings the user edited on the site into `content/owner.json`, so you don't work from old ones.
+
 Work from what the user said. Ask only for what is missing and can't be looked up: which hikes, which year, whether they finished each one, and where the photos are.
 
 ## 1. Outings
@@ -30,7 +32,7 @@ Rules for the numbers:
 ## 3. The park
 - Each country has its own ranking. New Zealand slugs start with `nz-`. `--miles` and `--gain` are always miles and feet, and the site converts them.
 - A first visit is ranked last in its country. Ask where it belongs, then renumber the `rank` values in `content/owner.json`.
-- Offer to add their take as `notes` on the visit, in their words.
+- Offer to add their take as `notes` on the visit, in their words. If a note was already edited on the site, change it there instead: the import won't write over it.
 
 ## 4. Check
 Run `npm run content && npm test && npm --prefix web run lint && (cd web && npx tsc -b)`, then summarize what was added. The site shows the trip only after `npm run storage:import -- --apply` and `npm run profile:snapshot`. The first publishes to the live site right away, so do its dry run (no `--apply`), show the result, and ask first. If you replaced an outing with another, such as a longer route that includes it, add `--remove-outings`, or the old one stays on the site. Commit or push only when asked. Never put booking numbers, addresses or other people's names in the repo.

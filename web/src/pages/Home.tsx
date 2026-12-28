@@ -1,6 +1,7 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { regionsIn } from '../data/content';
+import { SiteFooter } from '../components/SiteFooter';
 import { useData } from '../data/useData';
 import { withCountry } from '../lib/countryUrl';
 import {
@@ -122,6 +123,7 @@ export function Home() {
           ))}
         </ol>
         {shown.length === 0 && <p className="empty">No parks match those filters.</p>}
+        <SiteFooter />
       </aside>
 
       <section className="explore__map" aria-label="Map of parks">

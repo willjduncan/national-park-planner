@@ -65,6 +65,25 @@ select {
 
 .muted { color: var(--muted); }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.link-button {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--pine);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.link-button:hover { color: var(--canyon); }
+
 /* ---------- Header ---------- */
 
 .site-header {
@@ -370,8 +389,9 @@ select {
 }
 
 .stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  /* Not a grid, so that a short last row still fills the width. */
+  display: flex;
+  flex-wrap: wrap;
   gap: 1px;
   margin: -1.6rem 0 2.5rem;
   position: relative;
@@ -381,7 +401,7 @@ select {
   overflow: hidden;
   box-shadow: var(--shadow);
 }
-.stats div { background: var(--surface); padding: 0.9rem 1.1rem; }
+.stats div { flex: 1 1 140px; background: var(--surface); padding: 0.9rem 1.1rem; }
 .stats dt {
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -767,6 +787,48 @@ html:has(.viewer[open]) { overflow: hidden; }
 .empty-state p:last-child { margin: 0; }
 
 /* ---------- Small screens ---------- */
+
+/* ---------- Signing in and editing ---------- */
+
+.site-footer {
+  padding: 1.5rem 1.25rem 2rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.site-footer a { color: inherit; }
+.site-footer code { overflow-wrap: anywhere; user-select: all; }
+
+/* A line break in a note stays a line break. */
+.notes { white-space: pre-line; overflow-wrap: anywhere; }
+.outing + .outing { margin-top: 1.5rem; }
+
+.editor { display: grid; gap: 0.9rem; }
+.editor textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+  /* At least 16px, or iPhones zoom in on it. */
+  font: inherit;
+  resize: vertical;
+}
+.editor__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 0; }
+.editor__actions .button { border: 0; cursor: pointer; }
+.editor__actions .button:disabled { opacity: 0.5; cursor: default; }
+.editor__problem { margin: 0; padding: 0.8rem 1rem; border-left: 4px solid var(--canyon); background: var(--canyon-soft); }
+.editor__problem p:last-child { margin: 0; }
+.editor__problem blockquote { margin: 0 0 1em; white-space: pre-line; }
+
+.stars { display: flex; align-items: center; gap: 0.1rem; margin: 0; padding: 0; border: 0; }
+.stars legend { float: left; margin-right: 0.6rem; }
+.stars label { position: relative; padding: 0 0.2rem; font-size: 1.7rem; line-height: 1.3; color: var(--sand); cursor: pointer; }
+.stars label.is-on { color: var(--canyon); }
+.stars input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.stars label:focus-within { outline: 2px solid var(--canyon); border-radius: 4px; }
+.stars .link-button { margin-left: 0.6rem; }
 
 @media (max-width: 560px) {
   .viewer { padding: 3.75rem 0.5rem 1rem; }

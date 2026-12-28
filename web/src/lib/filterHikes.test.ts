@@ -16,7 +16,7 @@ const hike = (slug: string, over: Partial<Hike>): Hike => ({
   miles: 1,
   totalMiles: 1,
   partial: false,
-  completed: [],
+  outings: [], completed: [],
   companies: [],
   photos: [],
   effort: null,

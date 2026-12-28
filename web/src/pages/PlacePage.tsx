@@ -1,11 +1,15 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ConditionsPanel } from '../components/ConditionsPanel';
 import { EffortBadge } from '../components/EffortBadge';
 import { ExcursionCards } from '../components/ExcursionCards';
+import { Notes } from '../components/Notes';
+import { NotesEditor } from '../components/NotesEditor';
 import { PartialBadge } from '../components/PartialBadge';
 import { PhotoGrid } from '../components/PhotoGrid';
 import { PhotoCredit } from '../components/PhotoCredit';
 import { getCountry } from '../data/content';
+import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
 import { countryPath } from '../lib/countryUrl';
 import { area, distance, elevation } from '../lib/units';
@@ -18,6 +22,8 @@ function formatFee(n: number) {
 export function PlacePage() {
   const { slug = '' } = useParams();
   const { getPlace, hikesAt, otherExcursionsAt, photosFor, placesIn, visitedCountIn } = useData();
+  const { canEdit, save } = useAccount();
+  const [editing, setEditing] = useState<string>();
   const place = getPlace(slug);
   if (!place) return <NotFound />;
 
@@ -84,12 +90,25 @@ export function PlacePage() {
           <div className="place__main">
             <section>
               <h2>My take</h2>
-              {place.notes ? (
-                place.notes.split(/\n{2,}/).map((para, n) => <p key={n}>{para}</p>)
+              {editing === place.slug ? (
+                <NotesEditor
+                  key={place.slug}
+                  value={{ notes: place.notes || undefined }}
+                  about={place.name}
+                  onSave={(before, after) => save('visits', place.slug, before, after)}
+                  onClose={() => setEditing(undefined)}
+                />
+              ) : place.notes ? (
+                <Notes text={place.notes} />
               ) : (
                 <p className="muted">
                   {place.visited ? 'Notes on this park are coming soon.' : "I haven't been here yet."}
                 </p>
+              )}
+              {canEdit && place.visited && editing !== place.slug && (
+                <button type="button" className="link-button" onClick={() => setEditing(place.slug)}>
+                  {place.notes ? 'Edit' : 'Add notes'}
+                </button>
               )}
             </section>
 
