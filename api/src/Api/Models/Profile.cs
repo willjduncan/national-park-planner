@@ -25,7 +25,11 @@ public sealed record Outing(
     double? GainFt,
     int? Rating,
     string? Notes,
-    string? CoverPhotoId);
+    string? CoverPhotoId,
+    Company? Company);
+
+/// <summary>The tour company used on an outing.</summary>
+public sealed record Company(string Name, string? Url);
 
 /// <param name="Outing">Null when the photo is just of the park.</param>
 /// <param name="TakenAt">Local time where it was taken, such as "2021-06-15T11:53".</param>

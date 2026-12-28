@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { ConditionsPanel } from '../components/ConditionsPanel';
 import { EffortBadge } from '../components/EffortBadge';
+import { ExcursionCards } from '../components/ExcursionCards';
 import { PartialBadge } from '../components/PartialBadge';
 import { PhotoGrid } from '../components/PhotoGrid';
 import { PhotoCredit } from '../components/PhotoCredit';
@@ -123,21 +124,7 @@ export function PlacePage() {
             {others.length > 0 && (
               <section>
                 <h2>Also did here</h2>
-                <ul className="hike-list">
-                  {others.map((e) => {
-                    const link = e.booking ?? e.alltrails ?? e.guide;
-                    return (
-                      <li key={e.slug}>
-                        <strong>{e.name}</strong> · {e.typeName} · {e.completed.join(', ')}
-                        {link && (
-                          <a className="external" href={link} target="_blank" rel="noreferrer">
-                            {e.booking ? 'Tickets' : e.alltrails ? 'AllTrails' : 'Guide'} ↗
-                          </a>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
+                <ExcursionCards excursions={others} showPlace={false} />
               </section>
             )}
 

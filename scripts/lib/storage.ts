@@ -74,6 +74,8 @@ export function toRows(
       gainFt: o.gainFt,
       rating: o.rating,
       notes: o.notes,
+      companyName: o.company?.name,
+      companyUrl: o.company?.url,
       coverPhotoId: idOf.get(keys[0]),
     });
   });
@@ -143,6 +145,7 @@ export function fromRows(rows: Rows, photoName: (originalName: string) => string
       year: o.year as number,
       ...(o.isPartial === true && { partial: true }),
       ...optional(o, 'date', 'miles', 'gainFt', 'rating', 'notes'),
+      ...('companyName' in o && { company: { name: o.companyName as string, ...('companyUrl' in o && { url: o.companyUrl as string }) } }),
       photos: coverFirst(byTime.filter((p) => p.outingId === o.rowKey), o.coverPhotoId, placeOf(o.excursionId as string)),
     })),
   };

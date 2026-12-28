@@ -82,6 +82,14 @@ public class ProfileServiceTests
         var outing = TableProfileStore.ToOuting(e);
         Assert.Equal((3d, 131.5, false), (outing.Miles, outing.GainFt, outing.Partial));
         Assert.Null(outing.Rating);
+        Assert.Null(outing.Company);
+    }
+
+    [Fact]
+    public void Reads_the_tour_company()
+    {
+        var e = new TableEntity("u", "o1") { ["excursionId"] = "zion--tour", ["year"] = 2026, ["companyName"] = "River Co" };
+        Assert.Equal(new Company("River Co", null), TableProfileStore.ToOuting(e).Company);
     }
 
     [Fact]

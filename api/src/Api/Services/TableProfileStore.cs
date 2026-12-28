@@ -78,7 +78,8 @@ public sealed class TableProfileStore : IProfileStore
         Number(e, "gainFt"),
         (int?)Number(e, "rating"),
         e.GetString("notes"),
-        e.GetString("coverPhotoId"));
+        e.GetString("coverPhotoId"),
+        e.GetString("companyName") is { } company ? new Company(company, e.GetString("companyUrl")) : null);
 
     public static StoredPhoto ToPhoto(TableEntity e) => new(
         new Photo(

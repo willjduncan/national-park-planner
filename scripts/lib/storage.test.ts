@@ -15,7 +15,7 @@ const owner: OwnerProfile = {
   ],
   outings: [
     { excursion: 'zion--narrows', year: 2021, date: '2021-06-20', partial: true, miles: 3, gainFt: 0, photos: ['img-3', 'img-1'] },
-    { excursion: 'zion--narrows', year: 2026, photos: ['nz-fiordland/img-7'] },
+    { excursion: 'zion--narrows', year: 2026, company: { name: 'River Co', url: 'https://example.com' }, photos: ['nz-fiordland/img-7'] },
   ],
 };
 const file = (_place: string, id: string) => ({ width: 1600, height: 1200, originalName: `20210620-090${id.at(-1)}_${id.toUpperCase().replace('-', '_')}.jpeg` });

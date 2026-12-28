@@ -1070,7 +1070,11 @@
    "year": 2026,
    "date": "2026-02-24",
    "partial": false,
-   "coverPhotoId": "939d2a33-f74c-4493-8361-35dea5ab9881"
+   "coverPhotoId": "939d2a33-f74c-4493-8361-35dea5ab9881",
+   "company": {
+    "name": "Mt Cook Lakeside Retreat",
+    "url": "https://www.mtcookretreat.nz/stargazing"
+   }
   },
   {
    "id": "3afb6ef4-0d6a-49a2-939a-88e2c0b36b89",
@@ -1138,14 +1142,23 @@
    "year": 2025,
    "date": "2025-11-05",
    "partial": false,
-   "coverPhotoId": "8c8e89c4-315a-4021-8e62-63914a6a40ac"
+   "notes": "Part of a guided trip that also included the Milford and Routeburn tracks.",
+   "coverPhotoId": "8c8e89c4-315a-4021-8e62-63914a6a40ac",
+   "company": {
+    "name": "Ultimate Hikes",
+    "url": "https://www.ultimatehikes.co.nz/"
+   }
   },
   {
    "id": "16651fd2-7a58-47eb-8e6f-9541e5aa8ee7",
    "excursion": "nz-fiordland--milford-track",
    "year": 2025,
    "partial": false,
-   "coverPhotoId": "f0a4a640-2649-4f0a-898f-c92dbf74307e"
+   "coverPhotoId": "f0a4a640-2649-4f0a-898f-c92dbf74307e",
+   "company": {
+    "name": "Ultimate Hikes",
+    "url": "https://www.ultimatehikes.co.nz/"
+   }
   },
   {
    "id": "7a479821-1de4-42f3-822a-d9e2ba9e5923",
@@ -1222,7 +1235,11 @@
    "excursion": "nz-mount-aspiring--routeburn-track",
    "year": 2025,
    "partial": false,
-   "coverPhotoId": "25ac7673-d3a5-4b01-9f42-917bbf5563c0"
+   "coverPhotoId": "25ac7673-d3a5-4b01-9f42-917bbf5563c0",
+   "company": {
+    "name": "Ultimate Hikes",
+    "url": "https://www.ultimatehikes.co.nz/"
+   }
   },
   {
    "id": "3801e001-53dc-47f8-b385-bfe1a453f952",
@@ -1244,7 +1261,11 @@
    "year": 2025,
    "date": "2025-12-09",
    "partial": false,
-   "coverPhotoId": "841c3a6e-179f-4733-ace3-fc479164ff1e"
+   "coverPhotoId": "841c3a6e-179f-4733-ace3-fc479164ff1e",
+   "company": {
+    "name": "RealNZ",
+    "url": "https://www.realnz.com/en/experiences/nature-experiences/rakiura-wild-kiwi-encounters/"
+   }
   },
   {
    "id": "d2619687-f86f-4088-a413-b8f53ea356ba",
@@ -1315,7 +1336,11 @@
    "partial": false,
    "miles": 54.7,
    "notes": "Whakahoro to Pipiriki.",
-   "coverPhotoId": "ab0d87c7-3067-41c5-be79-a33234318a8a"
+   "coverPhotoId": "ab0d87c7-3067-41c5-be79-a33234318a8a",
+   "company": {
+    "name": "Canoe Safaris",
+    "url": "https://www.canoesafaris.co.nz/whanganui-river/4-day-guided-whanganui-guided-tour"
+   }
   },
   {
    "id": "7e7c14a5-2e7d-4581-b374-c5cb04693264",

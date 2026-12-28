@@ -9,7 +9,7 @@
  * --my-miles (and --my-gain if you know it).
  * About the excursion: --slug, --type (default hike), --style (default day-hike), --season "summer,fall",
  *   --permit, --hours, --guide <url>, --booking <url>
- * About your outing: --date 2027-07-04, --partial, --rating, --note "..."
+ * About your outing: --date 2027-07-04, --partial, --rating, --note "...", --company "..." (the tour company), --company-url <url>
  */
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -29,13 +29,14 @@ const str = { type: 'string' } as const;
 const { values: v } = parseArgs({
   options: {
     place: str, name: str, slug: str, miles: str, gain: str, year: str, type: str, style: str, date: str, alltrails: str, guide: str, booking: str,
-    season: str, permit: str, hours: str, rating: str, note: str, 'my-miles': str, 'my-gain': str,
+    season: str, permit: str, hours: str, rating: str, note: str, company: str, 'company-url': str, 'my-miles': str, 'my-gain': str,
     partial: { type: 'boolean', default: false },
   },
 });
 const num = (s: string | undefined) => (s === undefined ? undefined : Number(s));
 
 if (!v.place || !(v.name || v.slug) || !v.year) fail('--place, --name and --year are required');
+if (v['company-url'] && !v.company) fail('--company-url needs --company');
 if (!existsSync(join(root, 'content/places', `${v.place}.md`))) fail(`no content/places/${v.place}.md`);
 const year = Number(v.year);
 if (!(Number.isInteger(year) && year >= 1990 && year <= 2100)) fail(`bad --year "${v.year}"`);
@@ -78,6 +79,7 @@ const added = logOuting(owner, slug, year, {
   ...(v['my-gain'] && { gainFt: num(v['my-gain']) }),
   ...(v.rating && { rating: num(v.rating) }),
   ...(v.note && { notes: v.note }),
+  ...(v.company && { company: { name: v.company, ...(v['company-url'] && { url: v['company-url'] }) } }),
 });
 const visit = recordVisit(owner, v.place, year);
 try {

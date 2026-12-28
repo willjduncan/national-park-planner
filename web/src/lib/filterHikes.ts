@@ -9,9 +9,10 @@ export interface HikeFilters {
   effort: EffortBand | '';
   season: Season | '';
   sort: HikeSort;
+  view: 'cards' | 'table';
 }
 
-export const defaultHikeFilters: HikeFilters = { query: '', place: '', effort: '', season: '', sort: 'effort' };
+export const defaultHikeFilters: HikeFilters = { query: '', place: '', effort: '', season: '', sort: 'effort', view: 'cards' };
 
 const desc = (a: number | undefined | null, b: number | undefined | null) => (b ?? -1) - (a ?? -1);
 
@@ -38,7 +39,7 @@ export function filterHikes(hikes: Hike[], f: HikeFilters, placeName: (slug: str
     .sort((a, b) => sorters[f.sort](a, b) || a.name.localeCompare(b.name));
 }
 
-const keys = { query: 'q', place: 'park', effort: 'effort', season: 'season', sort: 'sort' } as const;
+const keys = { query: 'q', place: 'park', effort: 'effort', season: 'season', sort: 'sort', view: 'view' } as const;
 
 export function hikeFiltersFromParams(params: URLSearchParams): HikeFilters {
   const f = { ...defaultHikeFilters };
@@ -47,6 +48,7 @@ export function hikeFiltersFromParams(params: URLSearchParams): HikeFilters {
     if (v !== null) (f as Record<string, string>)[field] = v;
   }
   if (!(f.sort in sorters)) f.sort = 'effort';
+  if (f.view !== 'table') f.view = 'cards';
   return f;
 }
 

@@ -42,7 +42,7 @@ staticwebapp.config.json
   - `type` is `national-park` for now, and later can be `wilderness`, `state-park`, `peak` or `international`. This keeps the door open beyond national parks.
   - Sequoia and Kings Canyon are separate places that share NPS code `seki`.
 - **Excursion** (shared): something anyone could do.
-  - `name`, `place`, `type` (from `excursion-types.json`), `estHours?`, `permit?`, `bestSeason?`, `alltrails?`, `guide?`, `booking?`
+  - `name`, `place`, `type` (from `excursion-types.json`), `estHours?`, `permit?`, `bestSeason?`, `alltrails?`, `guide?`, `booking?`, `logistics?`
   - Hikes also have `style` (`day-hike | overnight | multi-day | scramble | summit`), `miles` and `gainFt?` for the listed route.
 - **Profile** (personal, `owner.json`):
   - Visits: `place`, `rank`, `years`, `hikingRank?`, `notes?`, `photos`
@@ -60,9 +60,10 @@ The content build fails on invalid content: a personal field in a shared file, a
 | Route | What |
 |---|---|
 | `/` | Full-width map of all places with a synced, filterable list. Visited places are highlighted. Clicking a pin or a list row opens the place page. |
-| `/places/:slug` | Hero photo, Will's rank and take, hikes done here (with effort and AllTrails links), live conditions, and NPS details (fees, directions, official links). |
-| `/hikes` | The core of the site: every hike, sortable and filterable by effort, miles, gain, type, permit and season. |
+| `/places/:slug` | Hero photo, Will's rank and take, hikes and other outings done here, live conditions, and NPS details (fees, directions, official links). |
+| `/hikes` | The core of the site: every hike as photo cards or a table, sortable and filterable by effort, miles, gain, type, permit and season. |
 | `/hikes/:slug` | Stats, effort band, notes, photos, AllTrails link, and its place. |
+| `/excursions/:slug` | The same page for anything that isn't a hike, with the tour company used. |
 | `/lists` | Not built. Ranking and visits move into Phase 3. |
 | `/about` | Who's behind it, and how difficulty is rated. |
 
@@ -129,7 +130,7 @@ Move to a SQL database only if features need to query across users, such as lead
 | `Handles` | handle | `handle` | userId; keeps handles unique |
 | `Identities` | provider | provider's user ID | userId |
 | `Visits` | `userId` | placeId | years, rankPosition, notes, coverPhotoId |
-| `Outings` | `userId` | outing ID | excursionId, year, date, isPartial, miles, gainFt, rating, notes, coverPhotoId |
+| `Outings` | `userId` | outing ID | excursionId, year, date, isPartial, miles, gainFt, rating, notes, coverPhotoId, companyName, companyUrl |
 | `Photos` | `userId` | photo ID | placeId, outingId, position, takenAt, caption, width, height, originalName |
 
 Added when the app can edit them (step 6): `Countries`, `Places`, `ExcursionTypes` and `Excursions`. Their keys are today's slugs, so nothing needs converting.
@@ -151,9 +152,10 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
 - **A photo is stored once and belongs to an outing,** or to a park when it isn't from one. Nothing keeps a second list of the same photos.
 - **Galleries are looked up, not picked by hand.** A park shows its own photos plus those of every outing there. A region shows every outing in it.
 - **A photo can be filed under one park and belong to a hike listed in another.** Routeburn starts in Fiordland and ends in Mount Aspiring.
-- **Tour companies (planned):** an outing can name the company used, with a link. It belongs to the outing, because the same trip can be done with different companies.
+- **Tour companies:** an outing can name the company used, with a link. It belongs to the outing, because the same trip can be done with different companies.
+- **Logistics:** shuttles, jet boats and other transport belong to the excursion, because they're the same for everyone.
 - **Choosing a cover** stays manual: one for each outing and one for each park.
-- **The Hikes page becomes photo cards,** with the table as a second view for sorting and comparing. An outing without photos shows its park's cover.
+- **The Hikes page is photo cards,** with the table as a second view for sorting and comparing. An outing without photos shows its park's cover.
 - **Moving over (done in `owner.json`):** each hike became an excursion with an outing per year. Will sorted every photo, and those from no outing stay with the park.
 
 ### Sign-in and permissions
@@ -234,7 +236,7 @@ Each step is its own pull request, and the live site keeps working throughout.
 2. **Add country and regions (done)** to places. They replace `states`. Slugs outside the US must start with the country code.
 3. **Tongariro (done)**, as described under Beyond the US.
 4. **Excursions and outings (done)**, in `content/`. Then **storage (done)**: `npm run storage:import` copies `owner.json` and the photos, then reads them back and compares. **Read API (done):** `GET /api/users/{handle}`. **The site reads it (done):** it opens with `content/profile.json`, a saved copy, then shows anything newer from the API. Photos come from Blob Storage.
-5. **Outings on the site.** Photo cards on the Hikes page, galleries by park and region, and outings outside the parks.
+5. **Outings on the site.** Photo cards on the Hikes page, a page for every outing, and tour companies (done). Still to do: galleries by park and region, and outings outside the parks.
 6. **Sign-in and logging outings**, then visits and ranking.
 7. **Photo upload** from the app. (The photos are already out of the repo and the site.)
 8. **Photos for the other New Zealand parks**, then **open it up** to other people.
