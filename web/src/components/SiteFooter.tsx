@@ -7,7 +7,10 @@ export function SiteFooter() {
   const { pathname, search } = useLocation();
   return (
     <footer className="site-footer">
-      {account.status === 'signed-out' ? (
+      {import.meta.env.DEV ? (
+        // Azure Static Web Apps runs the sign-in, so `npm run dev` doesn't have it.
+        <span>Sign-in only works on the deployed site.</span>
+      ) : account.status === 'signed-out' ? (
         <a href={signInUrl(pathname + search)}>Sign in</a>
       ) : (
         <>
