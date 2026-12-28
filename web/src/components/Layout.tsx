@@ -1,10 +1,12 @@
-import { NavLink, Outlet, ScrollRestoration } from 'react-router-dom';
+import { NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
 import { countryPath } from '../lib/countryUrl';
 import { useCountry } from '../lib/useCountry';
 import { CountrySwitch } from './CountrySwitch';
+import { SiteFooter } from './SiteFooter';
 
 export function Layout() {
   const { code } = useCountry();
+  const { pathname } = useLocation();
   return (
     <>
       <header className="site-header">
@@ -23,6 +25,8 @@ export function Layout() {
       <main>
         <Outlet />
       </main>
+      {/* The home page fills the window, so it has the footer in its side panel. */}
+      {pathname !== '/' && <SiteFooter />}
       <ScrollRestoration />
     </>
   );

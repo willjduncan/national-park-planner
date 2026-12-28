@@ -6,34 +6,24 @@
  *
  * Safe to run again: ids are kept, and photos already there are skipped. It never deletes, except that
  * `--remove-outings` takes out outings that are no longer in owner.json. The dry run names them.
- * It does replace rows with what's in owner.json, so stop using it once the app can edit them.
- * Reads STORAGE_CONNECTION from the environment, or from api/src/Api/local.settings.json.
+ * It stops if notes or ratings edited in the app aren't in owner.json yet. `npm run storage:pull` copies them there.
  */
 import { randomUUID } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
-import { TableClient, TableServiceClient } from '@azure/data-tables';
+import { TableClient } from '@azure/data-tables';
 import { BlobServiceClient } from '@azure/storage-blob';
 import sharp from 'sharp';
+import { connectionString, existingTables, fail, readTables, tableOptions } from './lib/azure';
 import { loadOwner } from './lib/owner';
 import type { OwnerProfile } from './lib/schema';
-import { fromRows, tableNames, toRows, type PhotoFile, type Row, type Rows } from './lib/storage';
+import { fromRows, keepEdits, tableNames, toRows, type PhotoFile } from './lib/storage';
 import { isImage, photoId, srcRoot, webRoot, WIDTHS } from './photos';
 
-const root = join(import.meta.dirname, '..');
 const { values } = parseArgs({ options: { apply: { type: 'boolean', default: false }, 'remove-outings': { type: 'boolean', default: false } } });
 
-function fail(message: string): never {
-  console.error(`✖ ${message}`);
-  process.exit(1);
-}
-
-const settingsFile = join(root, 'api/src/Api/local.settings.json');
-const connection: string | undefined =
-  process.env.STORAGE_CONNECTION ??
-  (existsSync(settingsFile) ? JSON.parse(readFileSync(settingsFile, 'utf8')).Values?.STORAGE_CONNECTION : undefined);
-if (!connection) fail('STORAGE_CONNECTION is not set');
+const connection = connectionString();
 
 async function eachOf<T>(items: T[], atOnce: number, work: (item: T) => Promise<void>) {
   const queue = [...items];
@@ -42,21 +32,8 @@ async function eachOf<T>(items: T[], atOnce: number, work: (item: T) => Promise<
   }));
 }
 
-const service = TableServiceClient.fromConnectionString(connection);
 const container = BlobServiceClient.fromConnectionString(connection).getContainerClient('photos');
-const existingTables = new Set<string>();
-for await (const t of service.listTables()) existingTables.add(t.name!);
-
-async function readRows(name: string): Promise<Row[]> {
-  if (!existingTables.has(name)) return [];
-  const found: Row[] = [];
-  for await (const e of TableClient.fromConnectionString(connection!, name).listEntities()) {
-    const { etag: _, timestamp: __, ...columns } = e;
-    found.push(columns as Row);
-  }
-  return found;
-}
-const readAll = async () => Object.fromEntries(await Promise.all(tableNames.map(async (n) => [n, await readRows(n)]))) as Rows;
+const tables = await existingTables(connection);
 
 async function readBlobs() {
   const sizes = new Map<string, number>();
@@ -79,8 +56,10 @@ await eachOf(owner.visits.filter((v) => v.photos.length), 8, async (v) => {
   }
 });
 
-const [before, blobsBefore] = await Promise.all([readAll(), readBlobs()]);
+const [before, blobsBefore] = await Promise.all([readTables(connection), readBlobs()]);
 const rows = toRows(owner, (place, id) => files.get(`${place}/${id}`)!, before, randomUUID);
+const lost = keepEdits(rows, before);
+if (lost.length) fail(`These were edited in the app, and owner.json doesn't have the edits. Run \`npm run storage:pull\` first.\n  ${lost.join('\n  ')}`);
 const userId = rows.Handles[0].userId as string;
 const uploads = rows.Photos.flatMap((p) =>
   WIDTHS.map((w) => {
@@ -91,6 +70,8 @@ const uploads = rows.Photos.flatMap((p) =>
 const toUpload = uploads.filter((u) => blobsBefore.get(u.blob) !== u.size);
 
 for (const name of tableNames) {
+  // Accounts are linked with `npm run identity:link`.
+  if (name === 'Identities') continue;
   const old = new Map(before[name].map((r) => [`${r.partitionKey}|${r.rowKey}`, r]));
   const added = rows[name].filter((r) => !old.has(`${r.partitionKey}|${r.rowKey}`)).length;
   const changed = rows[name].filter((r) => {
@@ -98,7 +79,7 @@ for (const name of tableNames) {
     return o && !isDeepStrictEqual({ ...o }, r);
   }).length;
   const extra = before[name].length - (rows[name].length - added);
-  console.log(`  ${name}: ${existingTables.has(name) ? '' : 'new table, '}${added} to add, ${changed} to change${extra ? `, ${extra} in storage but not in owner.json${name === 'Outings' ? '' : ' (left alone)'}` : ''}`);
+  console.log(`  ${name}: ${tables.has(name) ? '' : 'new table, '}${added} to add, ${changed} to change${extra ? `, ${extra} in storage but not in owner.json${name === 'Outings' ? '' : ' (left alone)'}` : ''}`);
 }
 const keptOutings = new Set(rows.Outings.map((r) => r.rowKey));
 const oldOutings = before.Outings.filter((r) => r.partitionKey === userId && !keptOutings.has(r.rowKey));
@@ -124,19 +105,18 @@ await eachOf(toUpload, 12, async ({ path, blob }) => {
 });
 
 for (const name of tableNames) {
-  if (!existingTables.has(name)) await service.createTable(name);
-  existingTables.add(name);
-  const table = TableClient.fromConnectionString(connection, name);
+  const table = TableClient.fromConnectionString(connection, name, tableOptions(connection));
+  if (!tables.has(name)) await table.createTable();
   await eachOf(rows[name], 12, async (r) => void (await table.upsertEntity(r, 'Replace')));
 }
 
 if (values['remove-outings']) {
-  const table = TableClient.fromConnectionString(connection, 'Outings');
+  const table = TableClient.fromConnectionString(connection, 'Outings', tableOptions(connection));
   for (const o of oldOutings) await table.deleteEntity(o.partitionKey, o.rowKey);
 }
 
 // Read it all back and compare.
-const [after, blobsAfter] = await Promise.all([readAll(), readBlobs()]);
+const [after, blobsAfter] = await Promise.all([readTables(connection), readBlobs()]);
 const sorted = (o: OwnerProfile) => ({
   ...o,
   visits: o.visits.toSorted((a, b) => a.place.localeCompare(b.place)),

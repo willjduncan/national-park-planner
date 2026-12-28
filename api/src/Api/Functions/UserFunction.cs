@@ -1,5 +1,3 @@
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Functions.Worker;
@@ -10,10 +8,6 @@ namespace ParkPlanner.Api.Functions;
 
 public sealed class UserFunction(ProfileService profiles, ILogger<UserFunction> log)
 {
-    /// <summary>Leaves out empty fields, which the site reads as "not set".</summary>
-    private static readonly JsonSerializerOptions Json =
-        new(JsonSerializerDefaults.Web) { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull };
-
     [Function("User")]
     public async Task<IActionResult> Run(
         [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "users/{handle}")] HttpRequest req,
@@ -26,7 +20,7 @@ public sealed class UserFunction(ProfileService profiles, ILogger<UserFunction> 
             if (profile is null) return new NotFoundObjectResult(new { error = "Unknown user." });
 
             req.HttpContext.Response.Headers.CacheControl = $"public, max-age={(int)ProfileService.Ttl.TotalSeconds}";
-            return new JsonResult(profile, Json);
+            return new JsonResult(profile, ApiJson.Options);
         }
         catch (StoreUnavailableException ex)
         {

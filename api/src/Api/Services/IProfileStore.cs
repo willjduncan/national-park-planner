@@ -2,13 +2,22 @@ using ParkPlanner.Api.Models;
 
 namespace ParkPlanner.Api.Services;
 
-/// <summary>Reads people's records. Behind an interface so tests don't need Azure, and SQL could replace it.</summary>
+/// <summary>Reads and changes people's records. Behind an interface so tests don't need Azure, and SQL could replace it.</summary>
 public interface IProfileStore
 {
     /// <returns>Null when no one has that handle.</returns>
     Task<StoredUser?> FindUserAsync(string handle, CancellationToken ct);
 
+    /// <returns>Null when the sign-in isn't linked to anyone.</returns>
+    Task<StoredUser?> FindUserAsync(SignIn signIn, CancellationToken ct);
+
     Task<StoredHistory> GetHistoryAsync(string userId, CancellationToken ct);
+
+    /// <summary>Saves only if the record still says <paramref name="before"/>.</summary>
+    Task<EditResult> EditVisitAsync(string userId, string place, Editable before, Editable after, CancellationToken ct);
+
+    /// <inheritdoc cref="EditVisitAsync"/>
+    Task<EditResult> EditOutingAsync(string userId, string outingId, Editable before, Editable after, CancellationToken ct);
 }
 
 public sealed record StoredUser(string Id, string Handle, string DisplayName, bool IsPrivate, string PhotoBaseUrl);

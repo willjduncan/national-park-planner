@@ -5,7 +5,7 @@ using ParkPlanner.Api.Models;
 
 namespace ParkPlanner.Api.Services;
 
-/// <summary>Reads Azure Table Storage. The tables are described in docs/PLAN.md.</summary>
+/// <summary>Reads and changes Azure Table Storage. The tables are described in docs/PLAN.md.</summary>
 public sealed class TableProfileStore : IProfileStore
 {
     private readonly TableServiceClient? _tables;
@@ -36,8 +36,17 @@ public sealed class TableProfileStore : IProfileStore
     public Task<StoredUser?> FindUserAsync(string handle, CancellationToken ct) => Guard(async client =>
     {
         var owner = await Get(client, "Handles", handle, "handle", ct);
-        if (owner?.GetString("userId") is not { } userId) return null;
+        return owner?.GetString("userId") is { } userId ? await GetUser(client, userId, ct) : null;
+    }, ct);
 
+    public Task<StoredUser?> FindUserAsync(SignIn signIn, CancellationToken ct) => Guard(async client =>
+    {
+        var identity = await Get(client, "Identities", signIn.Provider, signIn.Id, ct);
+        return identity?.GetString("userId") is { } userId ? await GetUser(client, userId, ct) : null;
+    }, ct);
+
+    private static async Task<StoredUser?> GetUser(TableServiceClient client, string userId, CancellationToken ct)
+    {
         var userTask = Get(client, "Users", userId, "profile", ct);
         var settingsTask = Get(client, "UserSettings", userId, "settings", ct);
         await Task.WhenAll(userTask, settingsTask);
@@ -50,7 +59,7 @@ public sealed class TableProfileStore : IProfileStore
             // Without a clear answer, keep it private.
             settingsTask.Result?.GetBoolean("isPrivate") ?? true,
             $"https://{client.AccountName}.blob.core.windows.net/photos/{userId}/");
-    }, ct);
+    }
 
     public Task<StoredHistory> GetHistoryAsync(string userId, CancellationToken ct) => Guard(async client =>
     {
@@ -60,6 +69,52 @@ public sealed class TableProfileStore : IProfileStore
         await Task.WhenAll(visits, outings, photos);
         return new StoredHistory(visits.Result, outings.Result, photos.Result);
     }, ct);
+
+    public Task<EditResult> EditVisitAsync(string userId, string place, Editable before, Editable after, CancellationToken ct) =>
+        Edit("Visits", userId, place, before, after, ct);
+
+    public Task<EditResult> EditOutingAsync(string userId, string outingId, Editable before, Editable after, CancellationToken ct) =>
+        Edit("Outings", userId, outingId, before, after, ct);
+
+    private Task<EditResult> Edit(string table, string userId, string row, Editable before, Editable after, CancellationToken ct) => Guard(async client =>
+    {
+        // A second try covers a change that lands between the read and the write.
+        for (var attempt = 1; ; attempt++)
+        {
+            if (await Get(client, table, userId, row, ct) is not { } e) return new EditResult(EditStatus.NotFound, null);
+            var current = ToEditable(e);
+            // Already saying it is also fine: the reply to an earlier try may have been lost.
+            if (current == after) return new EditResult(EditStatus.Saved, after);
+            if (current != before) return new EditResult(EditStatus.Conflict, current);
+
+            Apply(e, after, DateTimeOffset.UtcNow);
+            try
+            {
+                // Replace, because merging can't remove a column.
+                await client.GetTableClient(table).UpdateEntityAsync(e, e.ETag, TableUpdateMode.Replace, ct);
+                return new EditResult(EditStatus.Saved, after);
+            }
+            catch (RequestFailedException ex) when (ex.Status == 412 && attempt == 1)
+            {
+            }
+        }
+    }, ct);
+
+    public static Editable ToEditable(TableEntity e) => new Editable(e.GetString("notes"), (int?)Number(e, "rating")).Tidy();
+
+    /// <summary>Marks the row as edited in the app, so scripts/storage-import.ts won't write over it.</summary>
+    public static void Apply(TableEntity e, Editable edit, DateTimeOffset now)
+    {
+        Set("notes", edit.Notes);
+        Set("rating", edit.Rating);
+        e["editedAt"] = now.ToString("O");
+
+        void Set(string column, object? value)
+        {
+            if (value is null) e.Remove(column);
+            else e[column] = value;
+        }
+    }
 
     public static StoredVisit ToVisit(TableEntity e) => new(
         e.RowKey,
@@ -111,18 +166,18 @@ public sealed class TableProfileStore : IProfileStore
         return rows;
     }
 
-    private async Task<T> Guard<T>(Func<TableServiceClient, Task<T>> read, CancellationToken ct)
+    private async Task<T> Guard<T>(Func<TableServiceClient, Task<T>> action, CancellationToken ct)
     {
         if (_tables is null) throw new StoreUnavailableException(_problem!);
         try
         {
-            return await read(_tables);
+            return await action(_tables);
         }
         // The client gives up with an AggregateException after its retries.
         catch (Exception ex) when (ex is RequestFailedException or AggregateException
                                    || (ex is OperationCanceledException && !ct.IsCancellationRequested))
         {
-            throw new StoreUnavailableException("Could not read Azure Table Storage.", ex);
+            throw new StoreUnavailableException("Could not reach Azure Table Storage.", ex);
         }
     }
 }

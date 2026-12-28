@@ -112,6 +112,46 @@ export function toRows(
   };
 }
 
+/** What the app can edit. Rows it has changed have an `editedAt`. */
+const EDITABLE = ['notes', 'rating'] as const;
+
+/**
+ * Keeps `editedAt` on rows about to be written over, and names those whose edits
+ * aren't in owner.json yet, because writing them would undo the edits.
+ */
+export function keepEdits(rows: Rows, existing: Rows): string[] {
+  const lost: string[] = [];
+  for (const table of ['Visits', 'Outings'] as const) {
+    const edited = new Map(existing[table].filter((r) => r.editedAt).map((r) => [`${r.partitionKey}|${r.rowKey}`, r]));
+    for (const r of rows[table]) {
+      const old = edited.get(`${r.partitionKey}|${r.rowKey}`);
+      if (!old) continue;
+      r.editedAt = old.editedAt;
+      if (EDITABLE.some((c) => old[c] !== r[c])) lost.push(table === 'Visits' ? r.rowKey : `${r.excursionId} ${r.date ?? r.year}`);
+    }
+  }
+  return lost;
+}
+
+/** Copies edits made in the app into `owner`, and returns what changed. */
+export function pullEdits(owner: OwnerProfile, rows: Pick<Rows, 'Visits' | 'Outings'>): string[] {
+  const changed: string[] = [];
+  const pull = (target: { notes?: string; rating?: number } | undefined, r: Row, label: string) => {
+    if (!target) throw new Error(`${label} was edited in the app but isn't in owner.json`);
+    if (EDITABLE.every((c) => target[c] === r[c])) return;
+    delete target.notes;
+    delete target.rating;
+    Object.assign(target, Object.fromEntries(EDITABLE.filter((c) => c in r).map((c) => [c, r[c]])));
+    changed.push(label);
+  };
+  for (const r of rows.Visits.filter((v) => v.editedAt)) pull(owner.visits.find((v) => v.place === r.rowKey), r, r.rowKey);
+  const outings = new Map(owner.outings.map((o) => [outingKey(o.excursion, o.year, o.date), o]));
+  for (const r of rows.Outings.filter((o) => o.editedAt)) {
+    pull(outings.get(outingKey(r.excursionId, r.year, r.date)), r, `${r.excursionId} ${r.date ?? r.year}`);
+  }
+  return changed;
+}
+
 /** Puts the rows back into the shape of owner.json, to check that nothing was lost. */
 export function fromRows(rows: Rows, photoName: (originalName: string) => string): OwnerProfile {
   const user = rows.Users[0];

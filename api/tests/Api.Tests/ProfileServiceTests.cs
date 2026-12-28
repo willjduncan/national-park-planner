@@ -103,20 +103,4 @@ public class ProfileServiceTests
     private static StoredVisit Visited(string place, double position) => new(place, position, [2021], null, null);
 
     private static StoredPhoto Taken(string id, double position) => new(new Photo(id, "zion", null, null, null, 1600, 1200), position);
-
-    private sealed class FakeStore : IProfileStore
-    {
-        public bool IsPrivate { get; set; }
-        public StoredHistory History { get; set; } = new([], [], []);
-        public int HistoryReads { get; private set; }
-
-        public Task<StoredUser?> FindUserAsync(string handle, CancellationToken ct) =>
-            Task.FromResult(handle == "will" ? new StoredUser("u1", "will", "Will", IsPrivate, "https://photos/u1/") : null);
-
-        public Task<StoredHistory> GetHistoryAsync(string userId, CancellationToken ct)
-        {
-            HistoryReads++;
-            return Task.FromResult(History);
-        }
-    }
 }

@@ -129,8 +129,8 @@ Move to a SQL database only if features need to query across users, such as lead
 | `UserSettings` | `userId` | `settings` | isPrivate |
 | `Handles` | handle | `handle` | userId; keeps handles unique |
 | `Identities` | provider | provider's user ID | userId |
-| `Visits` | `userId` | placeId | years, rankPosition, notes, coverPhotoId |
-| `Outings` | `userId` | outing ID | excursionId, year, date, isPartial, miles, gainFt, rating, notes, coverPhotoId, companyName, companyUrl |
+| `Visits` | `userId` | placeId | years, rankPosition, notes, coverPhotoId, editedAt |
+| `Outings` | `userId` | outing ID | excursionId, year, date, isPartial, miles, gainFt, rating, notes, coverPhotoId, companyName, companyUrl, editedAt |
 | `Photos` | `userId` | photo ID | placeId, outingId, position, takenAt, caption, width, height, originalName |
 
 Added when the app can edit them (step 6): `Countries`, `Places`, `ExcursionTypes` and `Excursions`. Their keys are today's slugs, so nothing needs converting.
@@ -141,7 +141,8 @@ Added when the app can edit them (step 6): `Countries`, `Places`, `ExcursionType
 - **Private profiles need a private photo container** before other people join. The `photos` container is public, but can't be listed.
 - **`userId` is our own random ID.** Google sign-in later means a custom provider, which turns off the built-in GitHub and Microsoft ones. With `Identities`, an account can be linked to a new provider without moving its data.
 - **Rank is a position with gaps, not a number.** Moving a park changes one record. The number shown is its place in the list, and parks at the same position are tied.
-- Updates use ETags, so two open tabs can't silently overwrite each other.
+- **Edits say what they replace.** The app sends what the note said when editing began, and the API answers 409 if it says something else now. ETags cover the moment between its read and its write.
+- **`editedAt` marks rows edited in the app.** `storage:import` stops if `owner.json` doesn't have those edits. `storage:pull` copies them there.
 
 ### Excursions, outings and photos
 An **excursion** is something anyone could do: a hike, a tour, a rafting trip. An **outing** is one time one person did it. Planning uses excursions, and history uses outings, so "what haven't I done here?" is one minus the other.
@@ -160,20 +161,22 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
 
 ### Sign-in and permissions
 - Built-in GitHub sign-in, at `/.auth/login/github`. Free.
-- Anyone can sign in, but only the `owner` role can write. Will gets it through a Static Web Apps invitation.
-- `/api/me/*` requires `owner` in `staticwebapp.config.json`, and the API checks it again.
-- Opening up later means changing that role to `authenticated`, plus the work listed under "Before other people can join".
-- Writes accept only JSON or image bodies with a custom header, so another site can't submit a form as the user.
+- Anyone can sign in, but only a sign-in linked in the `Identities` table can edit, and only its own profile. This replaced the planned `owner` role and invitation: it does the same job, and works for more people later.
+- To link one: sign in, copy the ID in the page footer, then run `npm run identity:link -- <ID>` (a dry run until `--apply`).
+- `/api/me` and `/api/me/*` require `authenticated` in `staticwebapp.config.json`, and the API checks the sign-in again.
+- Opening up later means creating a profile at first sign-in, plus the work listed under "Before other people can join".
+- Edits use PUT with JSON, which browsers don't let another site send. Photo uploads will need a custom header for the same protection.
 
 ### API
 | Endpoint | What |
 |---|---|
 | `GET /api/users/{handle}` | A public profile with its visits, outings and photos. Cached for a minute. A private profile gets the same 404 as an unknown one. The site loads the owner's by default. |
-| `GET /api/me` | The signed-in user, or 401. |
-| `PUT /api/me/visits/{place}`, `DELETE` | Years, notes, photo order. |
-| `PUT /api/me/visits/{place}/rank` | Move a park between two others. |
-| `POST /api/me/outings`, `PUT /api/me/outings/{id}`, `DELETE` | Log, edit or remove an outing. |
-| `POST /api/me/photos`, `DELETE /api/me/photos/{id}` | Upload or remove one photo. |
+| `GET /api/me` | The signed-in person's own profile, never cached. 401 when signed out, and 403 with the sign-in ID when it isn't linked. |
+| `PUT /api/me/visits/{place}` | Notes. Later: years and photo order, and `DELETE`. |
+| `PUT /api/me/visits/{place}/rank` | Not built. Move a park between two others. |
+| `PUT /api/me/outings/{id}` | Notes and rating. |
+| `POST /api/me/outings`, `DELETE /api/me/outings/{id}` | Not built. Log or remove an outing. |
+| `POST /api/me/photos`, `DELETE /api/me/photos/{id}` | Not built. Upload or remove one photo. |
 
 Storage sits behind an interface (`IProfileStore`), like the NPS client, so tests don't need Azure and SQL could replace it.
 
@@ -237,7 +240,7 @@ Each step is its own pull request, and the live site keeps working throughout.
 3. **Tongariro (done)**, as described under Beyond the US.
 4. **Excursions and outings (done)**, in `content/`. Then **storage (done)**: `npm run storage:import` copies `owner.json` and the photos, then reads them back and compares. **Read API (done):** `GET /api/users/{handle}`. **The site reads it (done):** it opens with `content/profile.json`, a saved copy, then shows anything newer from the API. Photos come from Blob Storage.
 5. **Outings on the site.** Photo cards on the Hikes page, a page for every outing, and tour companies (done). Still to do: galleries by park and region, and outings outside the parks.
-6. **Sign-in and logging outings**, then visits and ranking.
+6. **Sign-in and editing notes and ratings (done)**. Then logging outings, visits and ranking.
 7. **Photo upload** from the app. (The photos are already out of the repo and the site.)
 8. **Photos for the other New Zealand parks**, then **open it up** to other people.
 
