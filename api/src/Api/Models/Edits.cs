@@ -13,7 +13,7 @@ public sealed record Editable(string? Notes, int? Rating)
 /// <param name="Before">What the person saw when they started, so a save can't undo a change they never saw.</param>
 public sealed record EditRequest(string? Notes, int? Rating, Editable? Before);
 
-public enum EditStatus { Saved, NotFound, Conflict, TooLong }
+public enum EditStatus { Saved, NotFound, Conflict }
 
 /// <param name="Current">What is stored now. Null when the record doesn't exist.</param>
 public sealed record EditResult(EditStatus Status, Editable? Current);

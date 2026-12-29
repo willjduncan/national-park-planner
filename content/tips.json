@@ -1,0 +1,92 @@
+{
+  "mesa-verde--long-house-tour": [
+    {
+      "category": "booking",
+      "text": "Tickets.",
+      "link": {
+        "name": "Recreation.gov",
+        "url": "https://www.recreation.gov/ticket/233362/ticket/501"
+      }
+    }
+  ],
+  "nz-abel-tasman--abel-tasman-coast-track": [
+    {
+      "category": "getting-there",
+      "text": "Shuttles between Nelson and both ends of the track, Mārahau and Wainui Bay, and flights to Tākaka.",
+      "link": {
+        "name": "Golden Bay Air",
+        "url": "https://goldenbayair.co.nz/abel-tasman/abel-tasman-for-walkers"
+      }
+    }
+  ],
+  "nz-fiordland--milford-sound-boat-ride": [
+    {
+      "category": "booking",
+      "text": "Tickets.",
+      "link": {
+        "name": "RealNZ",
+        "url": "https://www.realnz.com/en/destinations/milford-sound-experiences/"
+      }
+    }
+  ],
+  "nz-kahurangi--heaphy-track": [
+    {
+      "category": "getting-there",
+      "text": "Flights and shuttles between Nelson and both ends of the track, Brown Hut and Kohaihai.",
+      "link": {
+        "name": "Golden Bay Air",
+        "url": "https://goldenbayair.co.nz/heaphy-track/heaphy-track-walk/heaphy-walk-nelson"
+      }
+    }
+  ],
+  "nz-mount-aspiring--cascade-saddle-track": [
+    {
+      "category": "getting-there",
+      "text": "Arranges drop-offs at the trailhead from Wānaka.",
+      "link": {
+        "name": "Wanaka Transfers",
+        "url": "https://wanakatransfers.co.nz/"
+      }
+    }
+  ],
+  "nz-mount-aspiring--gillespie-pass-circuit": [
+    {
+      "category": "getting-there",
+      "text": "Jet boat between Makarora and Kerin Forks, which skips the river crossings. Book ahead.",
+      "link": {
+        "name": "Wilkin River Jets",
+        "url": "https://www.wilkinriverjets.co.nz/"
+      }
+    }
+  ],
+  "nz-mount-aspiring--rees-valley-to-dart-hut": [
+    {
+      "category": "getting-there",
+      "text": "Scheduled shuttles between Queenstown, Glenorchy and the Rees trailhead at Muddy Creek.",
+      "link": {
+        "name": "Info & Track",
+        "url": "https://www.infotrack.co.nz/rees-dart-track-transport/"
+      }
+    }
+  ],
+  "nz-nelson-lakes--travers-sabine-circuit": [
+    {
+      "category": "getting-there",
+      "text": "Shuttles to Nelson Lakes trailheads.",
+      "link": {
+        "name": "Trips & Transfers",
+        "url": "https://www.tripsandtransfers.co.nz/"
+      }
+    }
+  ],
+  "nz-paparoa--paparoa-track": [
+    {
+      "category": "getting-there",
+      "text": "Shuttles from Greymouth to the Smoke-ho start and back from Punakaiki. They can also move your car to the finish.",
+      "link": {
+        "name": "GoTracks",
+        "url": "https://gotracks.co.nz/tracks-trails/paparoa-track/shuttle-timetable/"
+      }
+    }
+  ]
+}

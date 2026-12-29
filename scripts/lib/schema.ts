@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import countriesFile from '../../content/countries.json';
 import excursionTypesFile from '../../content/excursion-types.json';
-import guideTypesFile from '../../content/guide-types.json';
+import tipCategoriesFile from '../../content/tip-categories.json';
 
 export const placeTypes = [
   'national-park',
@@ -117,28 +117,27 @@ export const ExcursionSchema = z
   .refine((e) => (e.type === 'hike') === (e.style !== undefined), { path: ['style'], message: 'is needed for hikes, and only those' })
   .refine((e) => e.type !== 'hike' || e.miles !== undefined, { path: ['miles'], message: 'is needed for hikes' });
 
-/** What a guide section can be about, in the order pages show them. "other" is for one with its own title. */
-export const guideTypes = z.array(z.strictObject({ id: slug.refine((id) => id !== 'other'), name: z.string().min(1) })).parse(guideTypesFile);
+/** What a tip can be about, in the order pages show them. "other" is for one with its own heading. */
+export const tipCategories = z.array(z.strictObject({ id: slug.refine((id) => id !== 'other'), name: z.string().min(1) })).parse(tipCategoriesFile);
 
-/** Practical advice on one part of a trip. The API checks the same rules (api/src/Api/Models/Guide.cs). */
-const GuideSectionSchema = z
+/** One piece of advice about a park or an excursion. The API checks the same rules (api/src/Api/Models/Tip.cs). */
+const TipSchema = z
   .strictObject({
-    type: z.enum(['other', ...guideTypes.map((t) => t.id)]),
+    /** Set once it's in storage. */
+    id: z.uuid().optional(),
+    category: z.enum(['other', ...tipCategories.map((c) => c.id)]),
     /** Only for "other". */
-    title: z.string().min(1).optional(),
-    text: z.string().min(1).optional(),
+    heading: z.string().min(1).max(60).optional(),
+    text: z.string().min(1).max(2000).optional(),
     /** Such as a hut's booking page, or a shuttle company. */
-    links: z.array(CompanySchema.extend({ note: z.string().min(1).optional() })).min(1).optional(),
+    link: z.strictObject({ name: z.string().min(1).max(120), url: z.url({ protocol: /^https?$/ }) }).optional(),
   })
-  .refine((s) => (s.type === 'other') === (s.title !== undefined), { path: ['title'], message: 'is needed for "other", and only that' })
-  .refine((s) => s.text || s.links, 'needs text or links');
+  .refine((t) => (t.category === 'other') === (t.heading !== undefined), { path: ['heading'], message: 'is needed for "other", and only that' })
+  .refine((t) => t.text || t.link, 'needs text or a link');
 
-/** Guides by the slug of the park or excursion they're about. */
-export const GuidesSchema = z.record(
-  slug,
-  z.array(GuideSectionSchema).refine((all) => new Set(all.map((s) => s.title?.toLowerCase() ?? s.type)).size === all.length, 'has two of the same section'),
-);
-export type Guides = z.infer<typeof GuidesSchema>;
+/** Tips by the slug of the park or excursion they're about. */
+export const TipsSchema = z.record(slug, z.array(TipSchema));
+export type Tips = z.infer<typeof TipsSchema>;
 
 /* One person's history. Today that is content/owner.json; later, records in storage. */
 

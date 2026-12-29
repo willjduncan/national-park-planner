@@ -5,7 +5,7 @@ description: Log a park visit on this site - new hikes with AllTrails links, par
 
 # Log a trip
 
-Start with `npm run backup`. It copies what the user edited on the site (notes, ratings and guides) into `content/`, so you don't work from old versions.
+Start with `npm run backup`. It copies what the user edited on the site (notes, ratings and tips) into `content/`, so you don't work from old versions.
 
 Work from what the user said. Ask only for what is missing and can't be looked up: which hikes, which year, whether they finished each one, and where the photos are.
 
@@ -14,7 +14,7 @@ Work from what the user said. Ask only for what is missing and can't be looked u
 2. Look each hike up with the AllTrails connector (`search_trails_by_name` with the park's coordinates, then `find_trails_near_location` if the match is poor). If the connector isn't available, say so and ask for links. Never guess a URL.
 3. Check that the match is the route they did: right park, and length close to what they said. If several fit, ask.
 4. Run `npm run outing:new -- --place ... --name ... --miles ... --gain ... --year ... --alltrails ...`. Options are listed at the top of `scripts/outing-new.ts`.
-5. Not a hike? Use `--type` with an id from `content/excursion-types.json`, `--booking <url>` for tickets, and `--company` and `--company-url` for the tour company used. Shuttles, huts, booking pages and other advice go in the guide. For a new excursion, add it to `content/guides.json`, which the import adds to the site. Once a guide is on the site, it can only be changed there, so give the user the text and links to add. Stops along a road are viewpoints or scenic drives, not hikes.
+5. Not a hike? Use `--type` with an id from `content/excursion-types.json`, `--booking <url>` for tickets, and `--company` and `--company-url` for the tour company used. Shuttles, huts, booking pages and other advice are tips. Add each one to `content/tips.json` without an `id`, and the import adds it to the site. A tip with an `id` is already on the site and can only be changed there. Stops along a road are viewpoints or scenic drives, not hikes.
 6. Several trails walked as one continuous hike are one excursion. Name the hikes folded into it in the outing's `--note`. If two outings share part of a route, give one of them `--my-miles` with only the extra distance.
 
 Rules for the numbers:

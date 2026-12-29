@@ -13,5 +13,5 @@ permit: Seasonal lottery        # optional: what it takes to get it
 bestSeason: [spring, fall]      # optional
 alltrails: https://www.alltrails.com/trail/us/utah/angels-landing-trail
 # guide: https://example.com    # optional: a write-up, for routes AllTrails doesn't list
-# Getting there, booking, camping and other advice go in the guide: edit it on the site, or in content/guides.json before it's published.
+# Getting there, booking, camping and other advice are tips: add them on the site, or in content/tips.json.
 ---

@@ -28,7 +28,7 @@ builder.Services.AddTransient<ConditionsService>();
 
 builder.Services.AddSingleton(TableStorage.Connect(builder.Configuration["STORAGE_CONNECTION"]));
 builder.Services.AddSingleton<IProfileStore, TableProfileStore>();
-builder.Services.AddSingleton<IGuideStore, TableGuideStore>();
+builder.Services.AddSingleton<ITipStore, TableTipStore>();
 builder.Services.AddSingleton<SignedInRequests>();
 builder.Services.AddSingleton<ProfileService>();
 

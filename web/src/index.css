@@ -805,6 +805,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 
 .editor { display: grid; gap: 0.9rem; }
 .editor textarea,
+.editor select,
 .editor input:not([type]) {
   display: block;
   width: 100%;
@@ -820,30 +821,17 @@ html:has(.viewer[open]) { overflow: hidden; }
 .editor__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 0; }
 .editor__actions .button { border: 0; cursor: pointer; }
 .editor__actions .button:disabled { opacity: 0.5; cursor: default; }
-/* A fieldset, to switch everything off while saving. */
-.editor__fields { display: grid; justify-items: start; gap: 0.9rem; min-width: 0; margin: 0; padding: 0; border: 0; }
-.editor__fields > label { width: 100%; }
-.link-fields {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.7rem 1rem;
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 0.9rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-}
-.link-fields label { font-size: 0.9rem; }
-.link-fields input:not([type]) { font-size: 1rem; }
-.link-fields__note { grid-column: 1 / -1; }
-.link-fields .link-button { justify-self: start; }
+/* Two fields a row. */
+.editor__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem 1rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.editor__fields label { font-size: 0.9rem; }
+.editor__fields :is(input, select, textarea) { font-size: 1rem; }
+.editor__wide { grid-column: 1 / -1; }
 
-.add-section { padding: 0.45rem 0.8rem; border: 1px dashed var(--sand); border-radius: 8px; background: none; color: var(--pine); cursor: pointer; }
-
-.guide-links { margin: 0 0 1em; padding-left: 1.1rem; }
-.guide-links li + li { margin-top: 0.5rem; }
-.guide-links__note { display: block; color: var(--muted); overflow-wrap: anywhere; }
+.tips { margin-bottom: 1.4rem; }
+.tips h3 { margin-bottom: 0.4rem; }
+.tips ul { margin: 0; padding-left: 1.1rem; }
+.tips li + li { margin-top: 0.7rem; }
+.tips li p { margin: 0 0 0.3rem; }
 
 .editor__problem { margin: 0; padding: 0.8rem 1rem; border-left: 4px solid var(--canyon); background: var(--canyon-soft); }
 .editor__problem p:last-child { margin: 0; }
@@ -858,7 +846,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 .stars .link-button { margin-left: 0.6rem; }
 
 @media (max-width: 560px) {
-  .link-fields { grid-template-columns: 1fr; }
+  .editor__fields { grid-template-columns: 1fr; }
 
   .viewer { padding: 3.75rem 0.5rem 1rem; }
   .viewer__prev { left: 0.5rem; }

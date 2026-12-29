@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { EffortBadge } from '../components/EffortBadge';
-import { Guide } from '../components/Guide';
 import { Notes } from '../components/Notes';
 import { NotesEditor } from '../components/NotesEditor';
 import { PartialBadge } from '../components/PartialBadge';
 import { PhotoGrid } from '../components/PhotoGrid';
+import { Tips } from '../components/Tips';
 import { typeName } from '../data/content';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
@@ -51,9 +51,12 @@ function EditableOutings({ excursion }: Readonly<{ excursion: DoneExcursion }>) 
         <>
           {o.rating && <p role="img" aria-label={`${o.rating} of 5 stars`}>{stars(o.rating)}</p>}
           {o.notes ? <Notes text={o.notes} /> : <p className="muted">Not reviewed yet.</p>}
-          <button type="button" className="link-button" onClick={() => setEditing(o.id)}>
-            {o.notes || o.rating ? 'Edit' : 'Add a review'}
-          </button>
+          {/* One at a time: opening another would drop what's been typed. */}
+          {!editing && (
+            <button type="button" className="link-button" onClick={() => setEditing(o.id)}>
+              {o.notes || o.rating ? 'Edit' : 'Add a review'}
+            </button>
+          )}
         </>
       )}
     </div>
@@ -139,7 +142,7 @@ export function ExcursionPage() {
         )}
       </section>
 
-      <Guide key={slug} slug={slug} name={excursion.name} />
+      <Tips key={slug} slug={slug} />
 
       <PhotoGrid title="My photos" photos={photosForExcursion(excursion)} />
 

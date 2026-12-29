@@ -1,6 +1,6 @@
 /**
- * Copies content/owner.json and the web photos into Azure Storage, and adds guides from content/guides.json that
- * storage doesn't have. It never changes a guide already there: those are edited on the site.
+ * Copies content/owner.json and the web photos into Azure Storage, and adds tips written by hand in
+ * content/tips.json, giving each an id there. It never changes a tip already in storage: those are edited on the site.
  *
  *   npm run storage:import             # dry run: shows what would change
  *   npm run storage:import -- --apply  # does it, then reads everything back and compares
@@ -17,10 +17,10 @@ import { TableClient } from '@azure/data-tables';
 import { BlobServiceClient } from '@azure/storage-blob';
 import sharp from 'sharp';
 import { connectionString, existingTables, fail, readTable, readTables, tableOptions } from './lib/azure';
-import { GUIDES_TABLE, loadGuides, newGuideRows } from './lib/guides';
 import { loadOwner } from './lib/owner';
-import type { OwnerProfile } from './lib/schema';
+import type { OwnerProfile, Tips } from './lib/schema';
 import { fromRows, keepEdits, tableNames, toRows, type PhotoFile } from './lib/storage';
+import { addIds, dropIds, fromTipRows, loadTips, saveTips, TIPS_TABLE, toTipRows } from './lib/tips';
 import { isImage, photoId, srcRoot, webRoot, WIDTHS } from './photos';
 
 const { values } = parseArgs({ options: { apply: { type: 'boolean', default: false }, 'remove-outings': { type: 'boolean', default: false } } });
@@ -83,8 +83,11 @@ for (const name of tableNames) {
   const extra = before[name].length - (rows[name].length - added);
   console.log(`  ${name}: ${tables.has(name) ? '' : 'new table, '}${added} to add, ${changed} to change${extra ? `, ${extra} in storage but not in owner.json${name === 'Outings' ? '' : ' (left alone)'}` : ''}`);
 }
-const newGuides = newGuideRows(loadGuides(), await readTable(connection, GUIDES_TABLE, tables));
-console.log(`  ${GUIDES_TABLE}: ${tables.has(GUIDES_TABLE) ? '' : 'new table, '}${newGuides.length} to add${newGuides.length ? `: ${newGuides.map((g) => g.rowKey).join(', ')}` : ''}`);
+const tipRowsBefore = await readTable(connection, TIPS_TABLE, tables);
+const tips = addIds(loadTips(), randomUUID);
+const newTips = toTipRows(tips.tips, tips.added, tipRowsBefore, userId, new Date().toISOString());
+console.log(`  ${TIPS_TABLE}: ${tables.has(TIPS_TABLE) ? '' : 'new table, '}${newTips.length} to add`);
+for (const t of newTips) console.log(`    ${t.partitionKey}: ${t.category}, ${t.linkName ?? t.text}`);
 const keptOutings = new Set(rows.Outings.map((r) => r.rowKey));
 const oldOutings = before.Outings.filter((r) => r.partitionKey === userId && !keptOutings.has(r.rowKey));
 for (const o of oldOutings) {
@@ -114,10 +117,18 @@ for (const name of tableNames) {
   await eachOf(rows[name], 12, async (r) => void (await table.upsertEntity(r, 'Replace')));
 }
 
-const guidesTable = TableClient.fromConnectionString(connection, GUIDES_TABLE, tableOptions(connection));
-if (!tables.has(GUIDES_TABLE)) await guidesTable.createTable();
-// Create, not upsert: if one was added on the site just now, keep that one.
-await eachOf(newGuides, 12, async (g) => void (await guidesTable.createEntity(g)));
+const tipsTable = TableClient.fromConnectionString(connection, TIPS_TABLE, tableOptions(connection));
+if (!tables.has(TIPS_TABLE)) await tipsTable.createTable();
+const created = new Set<string>();
+try {
+  await eachOf(newTips, 12, async (t) => {
+    await tipsTable.createEntity(t);
+    created.add(t.rowKey);
+  });
+} finally {
+  // If it stopped halfway, only the ones that made it keep their id, so the next run adds the rest.
+  if (created.size) saveTips(dropIds(tips.tips, new Set(tips.added.filter((id) => !created.has(id)))));
+}
 
 if (values['remove-outings']) {
   const table = TableClient.fromConnectionString(connection, 'Outings', tableOptions(connection));
@@ -126,7 +137,7 @@ if (values['remove-outings']) {
 
 // Read it all back and compare.
 const [after, blobsAfter] = await Promise.all([readTables(connection), readBlobs()]);
-const guidesAfter = new Map((await readTable(connection, GUIDES_TABLE)).map((g) => [g.rowKey, g.sections]));
+const tipsAfter = fromTipRows(await readTable(connection, TIPS_TABLE));
 const sorted = (o: OwnerProfile) => ({
   ...o,
   visits: o.visits.toSorted((a, b) => a.place.localeCompare(b.place)),
@@ -138,7 +149,10 @@ if (want.handle !== got.handle || want.displayName !== got.displayName) problems
 if (want.visits.length !== got.visits.length || want.outings.length !== got.outings.length) problems.push('a visit or outing is missing or extra');
 want.visits.forEach((v, i) => isDeepStrictEqual(v, got.visits[i]) || problems.push(`visit ${v.place} differs`));
 want.outings.forEach((o, i) => isDeepStrictEqual(o, got.outings[i]) || problems.push(`outing ${o.excursion} ${o.year} differs`));
-for (const g of newGuides) if (guidesAfter.get(g.rowKey) !== g.sections) problems.push(`the guide to ${g.rowKey} differs`);
+for (const t of newTips) {
+  const find = (all: Tips) => all[t.partitionKey]?.find((x) => x.id === t.rowKey);
+  if (!isDeepStrictEqual(find(tipsAfter), find(tips.tips))) problems.push(`a tip on ${t.partitionKey} differs`);
+}
 for (const u of uploads) if (blobsAfter.get(u.blob) !== u.size) problems.push(`${u.blob} is missing or the wrong size`);
 if (problems.length) fail(`${problems.length} problem(s):\n  ${problems.slice(0, 20).join('\n  ')}`);
 console.log(`✔ Storage matches owner.json: ${got.visits.length} visits, ${got.outings.length} outings, ${after.Photos.length} photos, ${blobsAfter.size} files`);

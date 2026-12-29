@@ -3,12 +3,12 @@ import { Link, useParams } from 'react-router-dom';
 import { ConditionsPanel } from '../components/ConditionsPanel';
 import { EffortBadge } from '../components/EffortBadge';
 import { ExcursionCards } from '../components/ExcursionCards';
-import { Guide } from '../components/Guide';
 import { Notes } from '../components/Notes';
 import { NotesEditor } from '../components/NotesEditor';
 import { PartialBadge } from '../components/PartialBadge';
 import { PhotoGrid } from '../components/PhotoGrid';
 import { PhotoCredit } from '../components/PhotoCredit';
+import { Tips } from '../components/Tips';
 import { getCountry } from '../data/content';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
@@ -113,7 +113,7 @@ export function PlacePage() {
               )}
             </section>
 
-            <Guide key={place.slug} slug={place.slug} name={place.name} />
+            <Tips key={place.slug} slug={place.slug} />
 
             {details && (
               <section>

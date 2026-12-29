@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { loadAccount, saveEdit, saveGuideSection, withEdit } from './account';
+import { loadAccount, saveEdit, saveTipEdit, withEdit } from './account';
 import type { Profile } from './profile';
 
 const profile: Profile = {
@@ -75,15 +75,17 @@ describe('saveEdit', () => {
   });
 });
 
-describe('saveGuideSection', () => {
-  it('replies with the whole guide', async () => {
-    answer({ '/api/guides/zion': [200, [{ type: 'camping', text: 'New' }]] });
-    expect(await saveGuideSection('zion', null, { type: 'camping', text: 'New' })).toEqual({ status: 'saved', reply: [{ type: 'camping', text: 'New' }] });
+describe('saveTipEdit', () => {
+  const tip = { category: 'camping', text: 'New' };
+
+  it('replies with the saved tip', async () => {
+    answer({ '/api/tips/zion/t1': [200, { tip }] });
+    expect(await saveTipEdit('zion', 't1', null, tip)).toEqual({ status: 'saved', reply: { tip } });
   });
 
-  it('says when the section was removed meanwhile', async () => {
-    answer({ '/api/guides/zion': [409, { error: 'changed' }] });
-    expect(await saveGuideSection('zion', { type: 'camping', text: 'Old' }, null)).toEqual({ status: 'conflict', current: null });
+  it('says when the tip was removed meanwhile', async () => {
+    answer({ '/api/tips/zion/t1': [409, { error: 'changed' }] });
+    expect(await saveTipEdit('zion', 't1', tip, null)).toEqual({ status: 'conflict', current: null });
   });
 });
 

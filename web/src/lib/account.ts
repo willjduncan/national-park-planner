@@ -1,5 +1,5 @@
-import type { GuideSection } from './guide';
 import type { Outing, Profile, Visit } from './profile';
+import type { TipContent } from './tips';
 
 /** Who is signed in, and whether they can edit. Most readers are signed out. */
 export type Account =
@@ -69,10 +69,10 @@ async function put<T, R>(path: string, body: unknown): Promise<{ status: 'saved'
 export const saveEdit = (kind: 'visits' | 'outings', id: string, before: Editable, after: Editable) =>
   put<Editable, Editable>(`/api/me/${kind}/${encodeURIComponent(id)}`, { ...after, before });
 
-/** Adds a section (no before), changes it, or removes it (no after). Replies with the whole guide. */
-export const saveGuideSection = (slug: string, before: GuideSection | null, after: GuideSection | null) =>
-  put<GuideSection | null, GuideSection[]>(`/api/guides/${encodeURIComponent(slug)}`, { before, after }).then((result) =>
-    // The API leaves out empty fields, so a section that's gone arrives as undefined.
+/** Adds a tip (no before), changes it, or removes it (no after). */
+export const saveTipEdit = (slug: string, id: string, before: TipContent | null, after: TipContent | null) =>
+  put<TipContent | null, { tip?: TipContent }>(`/api/tips/${encodeURIComponent(slug)}/${id}`, { before, after }).then((result) =>
+    // The API leaves out empty fields, so a tip that's gone arrives as undefined.
     result.status === 'conflict' ? { ...result, current: result.current ?? null } : result,
   );
 
