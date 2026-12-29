@@ -1,12 +1,13 @@
 /**
- * Copies content/owner.json and the web photos into Azure Storage.
+ * Copies content/owner.json and the web photos into Azure Storage, and adds guides from content/guides.json that
+ * storage doesn't have. It never changes a guide already there: those are edited on the site.
  *
  *   npm run storage:import             # dry run: shows what would change
  *   npm run storage:import -- --apply  # does it, then reads everything back and compares
  *
  * Safe to run again: ids are kept, and photos already there are skipped. It never deletes, except that
  * `--remove-outings` takes out outings that are no longer in owner.json. The dry run names them.
- * It stops if notes or ratings edited in the app aren't in owner.json yet. `npm run storage:pull` copies them there.
+ * It stops if notes or ratings edited on the site aren't in owner.json yet. `npm run backup` copies them there.
  */
 import { randomUUID } from 'node:crypto';
 import { existsSync, readdirSync, statSync } from 'node:fs';
@@ -15,7 +16,8 @@ import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { TableClient } from '@azure/data-tables';
 import { BlobServiceClient } from '@azure/storage-blob';
 import sharp from 'sharp';
-import { connectionString, existingTables, fail, readTables, tableOptions } from './lib/azure';
+import { connectionString, existingTables, fail, readTable, readTables, tableOptions } from './lib/azure';
+import { GUIDES_TABLE, loadGuides, newGuideRows } from './lib/guides';
 import { loadOwner } from './lib/owner';
 import type { OwnerProfile } from './lib/schema';
 import { fromRows, keepEdits, tableNames, toRows, type PhotoFile } from './lib/storage';
@@ -59,7 +61,7 @@ await eachOf(owner.visits.filter((v) => v.photos.length), 8, async (v) => {
 const [before, blobsBefore] = await Promise.all([readTables(connection), readBlobs()]);
 const rows = toRows(owner, (place, id) => files.get(`${place}/${id}`)!, before, randomUUID);
 const lost = keepEdits(rows, before);
-if (lost.length) fail(`These were edited in the app, and owner.json doesn't have the edits. Run \`npm run storage:pull\` first.\n  ${lost.join('\n  ')}`);
+if (lost.length) fail(`These were edited on the site, and owner.json doesn't have the edits. Run \`npm run backup\` first.\n  ${lost.join('\n  ')}`);
 const userId = rows.Handles[0].userId as string;
 const uploads = rows.Photos.flatMap((p) =>
   WIDTHS.map((w) => {
@@ -81,6 +83,8 @@ for (const name of tableNames) {
   const extra = before[name].length - (rows[name].length - added);
   console.log(`  ${name}: ${tables.has(name) ? '' : 'new table, '}${added} to add, ${changed} to change${extra ? `, ${extra} in storage but not in owner.json${name === 'Outings' ? '' : ' (left alone)'}` : ''}`);
 }
+const newGuides = newGuideRows(loadGuides(), await readTable(connection, GUIDES_TABLE, tables));
+console.log(`  ${GUIDES_TABLE}: ${tables.has(GUIDES_TABLE) ? '' : 'new table, '}${newGuides.length} to add${newGuides.length ? `: ${newGuides.map((g) => g.rowKey).join(', ')}` : ''}`);
 const keptOutings = new Set(rows.Outings.map((r) => r.rowKey));
 const oldOutings = before.Outings.filter((r) => r.partitionKey === userId && !keptOutings.has(r.rowKey));
 for (const o of oldOutings) {
@@ -110,6 +114,11 @@ for (const name of tableNames) {
   await eachOf(rows[name], 12, async (r) => void (await table.upsertEntity(r, 'Replace')));
 }
 
+const guidesTable = TableClient.fromConnectionString(connection, GUIDES_TABLE, tableOptions(connection));
+if (!tables.has(GUIDES_TABLE)) await guidesTable.createTable();
+// Create, not upsert: if one was added on the site just now, keep that one.
+await eachOf(newGuides, 12, async (g) => void (await guidesTable.createEntity(g)));
+
 if (values['remove-outings']) {
   const table = TableClient.fromConnectionString(connection, 'Outings', tableOptions(connection));
   for (const o of oldOutings) await table.deleteEntity(o.partitionKey, o.rowKey);
@@ -117,6 +126,7 @@ if (values['remove-outings']) {
 
 // Read it all back and compare.
 const [after, blobsAfter] = await Promise.all([readTables(connection), readBlobs()]);
+const guidesAfter = new Map((await readTable(connection, GUIDES_TABLE)).map((g) => [g.rowKey, g.sections]));
 const sorted = (o: OwnerProfile) => ({
   ...o,
   visits: o.visits.toSorted((a, b) => a.place.localeCompare(b.place)),
@@ -128,6 +138,7 @@ if (want.handle !== got.handle || want.displayName !== got.displayName) problems
 if (want.visits.length !== got.visits.length || want.outings.length !== got.outings.length) problems.push('a visit or outing is missing or extra');
 want.visits.forEach((v, i) => isDeepStrictEqual(v, got.visits[i]) || problems.push(`visit ${v.place} differs`));
 want.outings.forEach((o, i) => isDeepStrictEqual(o, got.outings[i]) || problems.push(`outing ${o.excursion} ${o.year} differs`));
+for (const g of newGuides) if (guidesAfter.get(g.rowKey) !== g.sections) problems.push(`the guide to ${g.rowKey} differs`);
 for (const u of uploads) if (blobsAfter.get(u.blob) !== u.size) problems.push(`${u.blob} is missing or the wrong size`);
 if (problems.length) fail(`${problems.length} problem(s):\n  ${problems.slice(0, 20).join('\n  ')}`);
 console.log(`✔ Storage matches owner.json: ${got.visits.length} visits, ${got.outings.length} outings, ${after.Photos.length} photos, ${blobsAfter.size} files`);

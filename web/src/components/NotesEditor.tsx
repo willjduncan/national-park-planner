@@ -1,44 +1,33 @@
-import { useEffect, useId, useState, type SubmitEvent } from 'react';
-import { useBlocker, useLocation } from 'react-router-dom';
-import { signInUrl, type Editable, type SaveResult } from '../lib/account';
+import { useId, useState, type SubmitEvent } from 'react';
+import type { Editable, SaveProblem as Problem, SaveResult } from '../lib/account';
+import { useUnsaved } from '../lib/unsaved';
+import { SaveProblem } from './SaveProblem';
 
 const MAX_LENGTH = 10_000;
 const same = (a: Editable, b: Editable) => (a.notes ?? '') === (b.notes ?? '') && a.rating === b.rating;
 
 interface Props {
   value: Editable;
-  /** What the notes are about, for screen readers. */
-  about: string;
+  /** For screen readers, such as "Review of Angels Landing". */
+  label: string;
   withRating?: boolean;
-  onSave: (before: Editable, after: Editable) => Promise<SaveResult>;
+  onSave: (before: Editable, after: Editable) => Promise<SaveResult<Editable>>;
   onClose: () => void;
 }
 
-/** Edits the notes, and maybe the rating, of a visit or an outing. Show one at a time: only one can guard unsaved changes. */
-export function NotesEditor({ value, about, withRating = false, onSave, onClose }: Readonly<Props>) {
+/** Edits the notes, and maybe the rating, of a visit or an outing. */
+export function NotesEditor({ value, label, withRating = false, onSave, onClose }: Readonly<Props>) {
   const id = useId();
-  const { pathname, search } = useLocation();
   // Kept from when editing started, even if newer data arrives meanwhile.
   const [before, setBefore] = useState(value);
   const [notes, setNotes] = useState(value.notes ?? '');
   const [rating, setRating] = useState(value.rating);
   const [saving, setSaving] = useState(false);
-  const [problem, setProblem] = useState<Exclude<SaveResult, { status: 'saved' }>>();
+  const [problem, setProblem] = useState<Problem<Editable>>();
   const draft: Editable = { notes, rating };
   const dirty = !same(draft, before);
 
-  const blocker = useBlocker(dirty);
-  useEffect(() => {
-    if (blocker.state !== 'blocked') return;
-    if (window.confirm('Leave without saving your changes?')) blocker.proceed();
-    else blocker.reset();
-  }, [blocker]);
-  useEffect(() => {
-    if (!dirty) return;
-    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
-    window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
-  }, [dirty]);
+  useUnsaved(dirty);
 
   async function submit(e: SubmitEvent) {
     e.preventDefault();
@@ -54,7 +43,7 @@ export function NotesEditor({ value, about, withRating = false, onSave, onClose 
 
   return (
     <form className="editor" onSubmit={submit}>
-      <label htmlFor={id} className="visually-hidden">Notes on {about}</label>
+      <label htmlFor={id} className="visually-hidden">{label}</label>
       <textarea id={id} rows={8} maxLength={MAX_LENGTH} value={notes} disabled={saving} autoFocus onChange={(e) => setNotes(e.target.value)} />
 
       {withRating && (
@@ -70,22 +59,15 @@ export function NotesEditor({ value, about, withRating = false, onSave, onClose 
         </fieldset>
       )}
 
-      <div role="alert">
-        {problem?.status === 'failed' && <p className="editor__problem">{problem.message}</p>}
-        {problem?.status === 'signed-out' && (
-          <p className="editor__problem">
-            Your sign-in has expired. <a href={signInUrl(pathname + search)} target="_blank" rel="noreferrer">Sign in again in a new tab</a>, then save here.
-          </p>
+      <SaveProblem
+        problem={problem}
+        showCurrent={(current) => (
+          <>
+            <blockquote>{current.notes ?? 'Nothing'}</blockquote>
+            {withRating && <p>Rating: {current.rating ?? 'none'}</p>}
+          </>
         )}
-        {problem?.status === 'conflict' && (
-          <div className="editor__problem">
-            <p>This was changed somewhere else. It now says:</p>
-            <blockquote>{problem.current.notes ?? 'No notes'}</blockquote>
-            {withRating && <p>Rating: {problem.current.rating ?? 'none'}</p>}
-            <p>Saving again replaces that with your version.</p>
-          </div>
-        )}
-      </div>
+      />
 
       <p className="editor__actions">
         <button type="submit" className="button" disabled={saving || !dirty}>{saving ? 'Saving…' : 'Save'}</button>

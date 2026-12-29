@@ -9,6 +9,7 @@ Shared facts, the same for everyone:
 - `content/places/`: one file per place.
 - `content/countries.json`: countries, with their regions, units and map shortcuts.
 - `content/nps/` and `content/doc/`: saved data from the US National Park Service and New Zealand's Department of Conservation (DOC). Refresh with `npm run nps:snapshot` and `npm run doc:snapshot`.
+- `content/guides.json`: practical advice on parks and excursions, such as getting there and booking huts. Edited on the site, so this is a saved copy. The kinds of section are in `content/guide-types.json`.
 - `content/excursions/`: one file per hike, tour or other thing to do, with the listed distance and gain (see `_TEMPLATE.md`). The kinds are in `content/excursion-types.json`.
 
 My own history:
@@ -16,9 +17,11 @@ My own history:
 - `content/profile.json`: a saved copy of what the API returns, built into the site so pages open instantly and work if the API is down. Don't edit it by hand.
 
 ## Editing on the site
-Sign in with GitHub from the link at the bottom of any page. Parks then have an Edit button for notes, and hikes and other outings have one for notes and a rating. Edits go live without a commit. Azure runs the sign-in, so it only works on the deployed site, not with `npm run dev`.
+Sign in with GitHub from the link at the bottom of any page. You can then edit your take on a park, your review and rating of a hike or other outing, and the guide to either. A guide has only the sections you add, such as Getting there or Camping and huts, each with text and links. Edits go live without a commit. Azure runs the sign-in, so it only works on the deployed site, not with `npm run dev`.
 
 Only a linked account can edit. To link one, sign in, copy the ID shown at the bottom of the page, and run `npm run identity:link -- <ID>` (a dry run until you add `--apply`).
+
+To back up what you've edited, run `npm run backup` and commit the changes in `content/`. It also updates the copy that's built into the site.
 
 ## Adding a trip
 In Claude Code, run `/log-trip` and say where you went, which hikes you did and where the photos are. It finds the AllTrails links and does the rest. By hand:
@@ -39,7 +42,7 @@ To see live conditions too, run `npm run api` in a second terminal. It needs `NP
 To publish the trip, copy it to Azure Storage and refresh the saved copy. The import is a dry run until you add `--apply`. They need `STORAGE_CONNECTION` in the same file.
 
 ```sh
-npm run storage:pull                # copies notes and ratings edited on the site into owner.json
+npm run backup                      # copies what was edited on the site into content/
 npm run storage:import
 npm run storage:import -- --apply   # visible on the live site within a minute or so
 npm run profile:snapshot            # updates content/profile.json from the live site

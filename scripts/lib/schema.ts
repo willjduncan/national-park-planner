@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import countriesFile from '../../content/countries.json';
 import excursionTypesFile from '../../content/excursion-types.json';
+import guideTypesFile from '../../content/guide-types.json';
 
 export const placeTypes = [
   'national-park',
@@ -112,13 +113,32 @@ export const ExcursionSchema = z
     alltrails: z.url().optional(),
     /** A write-up elsewhere, for routes AllTrails doesn't list. */
     guide: z.url().optional(),
-    /** Where to buy tickets. */
-    booking: z.url().optional(),
-    /** Shuttles, boats and other ways to get to the start or back from the end. */
-    logistics: z.array(CompanySchema.extend({ note: z.string().min(1) })).min(1).optional(),
   })
   .refine((e) => (e.type === 'hike') === (e.style !== undefined), { path: ['style'], message: 'is needed for hikes, and only those' })
   .refine((e) => e.type !== 'hike' || e.miles !== undefined, { path: ['miles'], message: 'is needed for hikes' });
+
+/** What a guide section can be about, in the order pages show them. "other" is for one with its own title. */
+export const guideTypes = z.array(z.strictObject({ id: slug.refine((id) => id !== 'other'), name: z.string().min(1) })).parse(guideTypesFile);
+
+/** Practical advice on one part of a trip. The API checks the same rules (api/src/Api/Models/Guide.cs). */
+const GuideSectionSchema = z
+  .strictObject({
+    type: z.enum(['other', ...guideTypes.map((t) => t.id)]),
+    /** Only for "other". */
+    title: z.string().min(1).optional(),
+    text: z.string().min(1).optional(),
+    /** Such as a hut's booking page, or a shuttle company. */
+    links: z.array(CompanySchema.extend({ note: z.string().min(1).optional() })).min(1).optional(),
+  })
+  .refine((s) => (s.type === 'other') === (s.title !== undefined), { path: ['title'], message: 'is needed for "other", and only that' })
+  .refine((s) => s.text || s.links, 'needs text or links');
+
+/** Guides by the slug of the park or excursion they're about. */
+export const GuidesSchema = z.record(
+  slug,
+  z.array(GuideSectionSchema).refine((all) => new Set(all.map((s) => s.title?.toLowerCase() ?? s.type)).size === all.length, 'has two of the same section'),
+);
+export type Guides = z.infer<typeof GuidesSchema>;
 
 /* One person's history. Today that is content/owner.json; later, records in storage. */
 

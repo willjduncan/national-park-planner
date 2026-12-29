@@ -1,3 +1,4 @@
+import type { GuideSection } from './guide';
 import type { Outing, Profile, Visit } from './profile';
 
 /** Who is signed in, and whether they can edit. Most readers are signed out. */
@@ -15,10 +16,11 @@ export interface Editable {
   rating?: number;
 }
 
-export type SaveResult =
-  | { status: 'saved'; current: Editable }
+/** `T` is what was edited, as it is now. */
+export type SaveResult<T> = { status: 'saved' } | SaveProblem<T>;
+export type SaveProblem<T> =
   /** It was changed somewhere else since the page loaded. */
-  | { status: 'conflict'; current: Editable }
+  | { status: 'conflict'; current: T }
   | { status: 'signed-out' }
   | { status: 'failed'; message: string };
 
@@ -46,23 +48,33 @@ export async function loadAccount(signal?: AbortSignal): Promise<Account> {
   return { status: 'unavailable', name };
 }
 
-/** @param before what the person saw when they started editing */
-export async function saveEdit(kind: 'visits' | 'outings', id: string, before: Editable, after: Editable): Promise<SaveResult> {
+/**
+ * Sends an edit, with what it replaces so that it can't undo a change the person never saw.
+ * @typeParam T what was edited
+ * @typeParam R what the API answers once it's saved
+ */
+async function put<T, R>(path: string, body: unknown): Promise<{ status: 'saved'; reply: R } | SaveProblem<T>> {
   try {
-    const res = await fetch(`/api/me/${kind}/${encodeURIComponent(id)}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...after, before }),
-    });
+    const res = await fetch(path, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     if (res.status === 401) return { status: 'signed-out' };
-    const body = await res.json();
-    if (res.ok) return { status: 'saved', current: body };
-    if (res.status === 409) return { status: 'conflict', current: body.current };
-    return { status: 'failed', message: body.error ?? "That didn't save." };
+    const reply = await res.json();
+    if (res.ok) return { status: 'saved', reply };
+    if (res.status === 409) return { status: 'conflict', current: reply.current };
+    return { status: 'failed', message: reply.error ?? "That didn't save." };
   } catch {
     return { status: 'failed', message: "That didn't save. Check your connection and try again." };
   }
 }
+
+export const saveEdit = (kind: 'visits' | 'outings', id: string, before: Editable, after: Editable) =>
+  put<Editable, Editable>(`/api/me/${kind}/${encodeURIComponent(id)}`, { ...after, before });
+
+/** Adds a section (no before), changes it, or removes it (no after). Replies with the whole guide. */
+export const saveGuideSection = (slug: string, before: GuideSection | null, after: GuideSection | null) =>
+  put<GuideSection | null, GuideSection[]>(`/api/guides/${encodeURIComponent(slug)}`, { before, after }).then((result) =>
+    // The API leaves out empty fields, so a section that's gone arrives as undefined.
+    result.status === 'conflict' ? { ...result, current: result.current ?? null } : result,
+  );
 
 const replaceEditable = <T extends Visit | Outing>(record: T, { notes, rating }: Editable): T => ({ ...record, notes, rating });
 

@@ -10,6 +10,7 @@
     "photos:add": "tsx scripts/photos-add.ts",
     "outing:new": "tsx scripts/outing-new.ts",
     "profile:snapshot": "tsx scripts/profile-snapshot.ts",
+    "backup": "npm run storage:pull && npm run profile:snapshot",
     "storage:pull": "tsx scripts/storage-pull.ts",
     "storage:import": "tsx scripts/storage-import.ts",
     "identity:link": "tsx scripts/identity-link.ts",

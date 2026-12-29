@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { basename, join } from 'node:path';
 import matter from 'gray-matter';
 import type { ZodError } from 'zod';
-import { countries, excursionTypes, ExcursionSchema, photoRef, PlaceSchema, ProfileSchema, PublicProfileSchema } from './lib/schema';
+import { countries, excursionTypes, ExcursionSchema, GuidesSchema, guideTypes, photoRef, PlaceSchema, ProfileSchema, PublicProfileSchema } from './lib/schema';
 import { detailsFromDoc, type DocSnapshot } from './lib/doc';
 import { detailsFromNps, type NpsPark } from './lib/nps';
 
@@ -16,6 +16,7 @@ const root = join(import.meta.dirname, '..');
 const placesDir = join(root, 'content/places');
 const excursionsDir = join(root, 'content/excursions');
 const ownerFile = join(root, 'content/owner.json');
+const guidesFile = join(root, 'content/guides.json');
 const profileFile = join(root, 'content/profile.json');
 const npsFile = join(root, 'content/nps/parks.json');
 const docFile = join(root, 'content/doc/parks.json');
@@ -73,6 +74,13 @@ const excursions = readMarkdown(excursionsDir).flatMap(({ file, data }) => {
 });
 const excursionBySlug = new Map(excursions.map((e) => [e.slug, e]));
 
+// A saved copy of what the API returns, like profile.json.
+const guides = GuidesSchema.safeParse(JSON.parse(readFileSync(guidesFile, 'utf8')));
+if (!guides.success) errors.push(`guides.json: ${issues(guides.error)}`);
+for (const slug of Object.keys(guides.data ?? {})) {
+  if (!placeSlugs.has(slug) && !excursionBySlug.has(slug)) errors.push(`guides.json: unknown park or excursion "${slug}"`);
+}
+
 const ownerResult = ProfileSchema.safeParse(JSON.parse(readFileSync(ownerFile, 'utf8')));
 if (!ownerResult.success) errors.push(`owner.json: ${issues(ownerResult.error)}`);
 const owner = ownerResult.data;
@@ -124,7 +132,7 @@ if (errors.length) {
 if (missingLinks.length) console.warn(`⚠ ${missingLinks.length} hike(s) have no alltrails or guide link: ${missingLinks.join(', ')}`);
 
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, 'content.json'), JSON.stringify({ countries, excursionTypes, places, excursions, profile }));
+writeFileSync(join(outDir, 'content.json'), JSON.stringify({ countries, excursionTypes, guideTypes, places, excursions, guides: guides.data, profile }));
 
 const apiPlaces = places.flatMap(({ slug, country, npsCode, details }) =>
   details

@@ -20,7 +20,8 @@ public interface IProfileStore
     Task<EditResult> EditOutingAsync(string userId, string outingId, Editable before, Editable after, CancellationToken ct);
 }
 
-public sealed record StoredUser(string Id, string Handle, string DisplayName, bool IsPrivate, string PhotoBaseUrl);
+/// <param name="IsOwner">Runs the site, so can change what everyone shares.</param>
+public sealed record StoredUser(string Id, string Handle, string DisplayName, bool IsPrivate, string PhotoBaseUrl, bool IsOwner);
 
 /// <summary>Visits and photos carry the position they are sorted by. Nothing is in a set order.</summary>
 public sealed record StoredHistory(
@@ -31,6 +32,3 @@ public sealed record StoredHistory(
 public sealed record StoredVisit(string Place, double RankPosition, IReadOnlyList<int> Years, string? Notes, string? CoverPhotoId);
 
 public sealed record StoredPhoto(Photo Photo, double Position);
-
-/// <summary>The storage account can't be reached or isn't set up.</summary>
-public sealed class StoreUnavailableException(string message, Exception? inner = null) : Exception(message, inner);

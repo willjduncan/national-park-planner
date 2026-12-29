@@ -1,0 +1,8 @@
+[
+  { "id": "getting-there", "name": "Getting there" },
+  { "id": "booking", "name": "Booking and permits" },
+  { "id": "camping", "name": "Camping and huts" },
+  { "id": "trail-notes", "name": "Trail notes" },
+  { "id": "food-and-water", "name": "Food and water" },
+  { "id": "gear", "name": "What to bring" }
+]

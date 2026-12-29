@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { EffortBadge } from '../components/EffortBadge';
+import { Guide } from '../components/Guide';
 import { Notes } from '../components/Notes';
 import { NotesEditor } from '../components/NotesEditor';
 import { PartialBadge } from '../components/PartialBadge';
@@ -31,7 +32,7 @@ const when = (o: Outing) => (o.date ? dateFormat.format(new Date(o.date)) : Stri
 
 const stars = (rating: number) => '★'.repeat(rating) + '☆'.repeat(5 - rating);
 
-/** Notes and a rating for each time, with a button to edit them. Readers see them joined together instead. */
+/** A review of each time, with a button to edit them. Readers see them joined together instead. */
 function EditableOutings({ excursion }: Readonly<{ excursion: DoneExcursion }>) {
   const { save } = useAccount();
   const [editing, setEditing] = useState<string>();
@@ -41,7 +42,7 @@ function EditableOutings({ excursion }: Readonly<{ excursion: DoneExcursion }>) 
       {editing === o.id ? (
         <NotesEditor
           value={{ notes: o.notes, rating: o.rating }}
-          about={`${excursion.name}, ${when(o)}`}
+          label={`Review of ${excursion.name}, ${when(o)}`}
           withRating
           onSave={(before, after) => save('outings', o.id, before, after)}
           onClose={() => setEditing(undefined)}
@@ -49,9 +50,9 @@ function EditableOutings({ excursion }: Readonly<{ excursion: DoneExcursion }>) 
       ) : (
         <>
           {o.rating && <p role="img" aria-label={`${o.rating} of 5 stars`}>{stars(o.rating)}</p>}
-          {o.notes ? <Notes text={o.notes} /> : <p className="muted">No notes yet.</p>}
+          {o.notes ? <Notes text={o.notes} /> : <p className="muted">Not reviewed yet.</p>}
           <button type="button" className="link-button" onClick={() => setEditing(o.id)}>
-            {o.notes || o.rating ? 'Edit' : 'Add notes and a rating'}
+            {o.notes || o.rating ? 'Edit' : 'Add a review'}
           </button>
         </>
       )}
@@ -93,8 +94,8 @@ export function ExcursionPage() {
   ];
 
   const thumb = place && thumbnailFor(place);
-  const link = excursion.alltrails ?? excursion.booking ?? excursion.guide;
-  const linkLabel = excursion.alltrails ? 'View on AllTrails' : excursion.booking ? 'Tickets' : hike ? 'Read the trail guide' : 'Read the guide';
+  const link = excursion.alltrails ?? excursion.guide;
+  const linkLabel = excursion.alltrails ? 'View on AllTrails' : hike ? 'Read the trail guide' : 'Read the guide';
 
   return (
     <article className="page hike-page">
@@ -127,27 +128,18 @@ export function ExcursionPage() {
         </p>
       )}
 
-      {excursion.logistics && (
-        <section>
-          <h2>Logistics</h2>
-          <ul className="hike-list">
-            {excursion.logistics.map((l) => (
-              <li key={l.name}><CompanyLink company={l} />: {l.note}</li>
-            ))}
-          </ul>
-        </section>
-      )}
-
       <section>
-        <h2>My notes</h2>
+        <h2>My review</h2>
         {canEdit ? (
           <EditableOutings key={slug} excursion={excursion} />
         ) : excursion.notes ? (
           <Notes text={excursion.notes} />
         ) : (
-          <p className="muted">Notes coming soon.</p>
+          <p className="muted">Review coming soon.</p>
         )}
       </section>
+
+      <Guide key={slug} slug={slug} name={excursion.name} />
 
       <PhotoGrid title="My photos" photos={photosForExcursion(excursion)} />
 

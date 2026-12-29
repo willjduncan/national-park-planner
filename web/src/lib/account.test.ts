@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { loadAccount, saveEdit, withEdit } from './account';
+import { loadAccount, saveEdit, saveGuideSection, withEdit } from './account';
 import type { Profile } from './profile';
 
 const profile: Profile = {
@@ -53,7 +53,7 @@ describe('saveEdit', () => {
 
   it('sends the edit with what it replaces', async () => {
     answer({ '/api/me/outings/o1': [200, { notes: 'New', rating: 5 }] });
-    expect(await save()).toEqual({ status: 'saved', current: { notes: 'New', rating: 5 } });
+    expect(await save()).toEqual({ status: 'saved', reply: { notes: 'New', rating: 5 } });
     const [, init] = vi.mocked(fetch).mock.calls[0];
     expect(init?.method).toBe('PUT');
     expect(JSON.parse(init!.body as string)).toEqual({ notes: 'New', rating: 5, before: { notes: 'Old' } });
@@ -72,6 +72,18 @@ describe('saveEdit', () => {
   it('says when it is offline', async () => {
     answer({});
     expect(await save()).toMatchObject({ status: 'failed' });
+  });
+});
+
+describe('saveGuideSection', () => {
+  it('replies with the whole guide', async () => {
+    answer({ '/api/guides/zion': [200, [{ type: 'camping', text: 'New' }]] });
+    expect(await saveGuideSection('zion', null, { type: 'camping', text: 'New' })).toEqual({ status: 'saved', reply: [{ type: 'camping', text: 'New' }] });
+  });
+
+  it('says when the section was removed meanwhile', async () => {
+    answer({ '/api/guides/zion': [409, { error: 'changed' }] });
+    expect(await saveGuideSection('zion', { type: 'camping', text: 'Old' }, null)).toEqual({ status: 'conflict', current: null });
   });
 });
 

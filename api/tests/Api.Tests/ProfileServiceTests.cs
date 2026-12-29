@@ -70,7 +70,7 @@ public class ProfileServiceTests
     [InlineData("\"DefaultEndpointsProtocol=https;AccountName=example;AccountKey=eA==;EndpointSuffix=core.windows.net\"", "not a valid")]
     public async Task Says_what_is_wrong_with_the_connection_string(string? connection, string expected)
     {
-        var ex = await Assert.ThrowsAsync<StoreUnavailableException>(() => TableProfileStore.Connect(connection).FindUserAsync("will", default));
+        var ex = await Assert.ThrowsAsync<StoreUnavailableException>(() => new TableProfileStore(TableStorage.Connect(connection)).FindUserAsync("will", default));
         Assert.Contains(expected, ex.Message);
         Assert.DoesNotContain("eA==", ex.Message);
     }

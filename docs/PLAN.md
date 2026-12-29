@@ -42,7 +42,7 @@ staticwebapp.config.json
   - `type` is `national-park` for now, and later can be `wilderness`, `state-park`, `peak` or `international`. This keeps the door open beyond national parks.
   - Sequoia and Kings Canyon are separate places that share NPS code `seki`.
 - **Excursion** (shared): something anyone could do.
-  - `name`, `place`, `type` (from `excursion-types.json`), `estHours?`, `permit?`, `bestSeason?`, `alltrails?`, `guide?`, `booking?`, `logistics?`
+  - `name`, `place`, `type` (from `excursion-types.json`), `estHours?`, `permit?`, `bestSeason?`, `alltrails?`, `guide?` (a write-up elsewhere)
   - Hikes also have `style` (`day-hike | overnight | multi-day | scramble | summit`), `miles` and `gainFt?` for the listed route.
 - **Profile** (personal, `owner.json`):
   - Visits: `place`, `rank`, `years`, `hikingRank?`, `notes?`, `photos`
@@ -131,6 +131,7 @@ Move to a SQL database only if features need to query across users, such as lead
 | `Identities` | provider | provider's user ID | userId |
 | `Visits` | `userId` | placeId | years, rankPosition, notes, coverPhotoId, editedAt |
 | `Outings` | `userId` | outing ID | excursionId, year, date, isPartial, miles, gainFt, rating, notes, coverPhotoId, companyName, companyUrl, editedAt |
+| `Guides` | `guide` | place or excursion slug | sections (JSON), editedAt, editedBy |
 | `Photos` | `userId` | photo ID | placeId, outingId, position, takenAt, caption, width, height, originalName |
 
 Added when the app can edit them (step 6): `Countries`, `Places`, `ExcursionTypes` and `Excursions`. Their keys are today's slugs, so nothing needs converting.
@@ -142,7 +143,7 @@ Added when the app can edit them (step 6): `Countries`, `Places`, `ExcursionType
 - **`userId` is our own random ID.** Google sign-in later means a custom provider, which turns off the built-in GitHub and Microsoft ones. With `Identities`, an account can be linked to a new provider without moving its data.
 - **Rank is a position with gaps, not a number.** Moving a park changes one record. The number shown is its place in the list, and parks at the same position are tied.
 - **Edits say what they replace.** The app sends what the note said when editing began, and the API answers 409 if it says something else now. ETags cover the moment between its read and its write.
-- **`editedAt` marks rows edited in the app.** `storage:import` stops if `owner.json` doesn't have those edits. `storage:pull` copies them there.
+- **`editedAt` marks rows edited in the app.** `storage:import` stops if `owner.json` doesn't have those edits. `npm run backup` copies them there.
 
 ### Excursions, outings and photos
 An **excursion** is something anyone could do: a hike, a tour, a rafting trip. An **outing** is one time one person did it. Planning uses excursions, and history uses outings, so "what haven't I done here?" is one minus the other.
@@ -154,7 +155,10 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
 - **Galleries are looked up, not picked by hand.** A park shows its own photos plus those of every outing there. A region shows every outing in it.
 - **A photo can be filed under one park and belong to a hike listed in another.** Routeburn starts in Fiordland and ends in Mount Aspiring.
 - **Tour companies:** an outing can name the company used, with a link. It belongs to the outing, because the same trip can be done with different companies.
-- **Logistics:** shuttles, jet boats and other transport belong to the excursion, because they're the same for everyone.
+- **Guides:** advice anyone could use, such as shuttles, hut bookings and tide times, belongs to the park or excursion. How it went belongs to the outing, as a **review** with a rating (`notes` in storage).
+  - A guide has only the sections someone adds. Their kinds are in `content/guide-types.json`, so they have the same names and order everywhere. "Other" has a title of its own. If one keeps coming up, add it to the list.
+  - Each section has text, links or both. Only http and https links are accepted.
+  - Guides are shared, so only a user with the `owner` role can edit them.
 - **Choosing a cover** stays manual: one for each outing and one for each park.
 - **The Hikes page is photo cards,** with the table as a second view for sorting and comparing. An outing without photos shows its park's cover.
 - **Moving over (done in `owner.json`):** each hike became an excursion with an outing per year. Will sorted every photo, and those from no outing stay with the park.
@@ -175,6 +179,8 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
 | `PUT /api/me/visits/{place}` | Notes. Later: years and photo order, and `DELETE`. |
 | `PUT /api/me/visits/{place}/rank` | Not built. Move a park between two others. |
 | `PUT /api/me/outings/{id}` | Notes and rating. |
+| `GET /api/guides` | Every guide. Cached for a minute, except for someone signed in. |
+| `PUT /api/guides/{slug}` | Add, change or remove one section. Owner only. Changes to other sections don't conflict. |
 | `POST /api/me/outings`, `DELETE /api/me/outings/{id}` | Not built. Log or remove an outing. |
 | `POST /api/me/photos`, `DELETE /api/me/photos/{id}` | Not built. Upload or remove one photo. |
 
@@ -240,7 +246,11 @@ Each step is its own pull request, and the live site keeps working throughout.
 3. **Tongariro (done)**, as described under Beyond the US.
 4. **Excursions and outings (done)**, in `content/`. Then **storage (done)**: `npm run storage:import` copies `owner.json` and the photos, then reads them back and compares. **Read API (done):** `GET /api/users/{handle}`. **The site reads it (done):** it opens with `content/profile.json`, a saved copy, then shows anything newer from the API. Photos come from Blob Storage.
 5. **Outings on the site.** Photo cards on the Hikes page, a page for every outing, and tour companies (done). Still to do: galleries by park and region, and outings outside the parks.
-6. **Sign-in and editing notes and ratings (done)**. Then logging outings, visits and ranking.
+6. **Sign-in and editing.**
+   1. Sign-in, notes and ratings (done).
+   2. Guides (done). `storage:import` adds the ones in `content/guides.json` that storage doesn't have, and never changes one that's there.
+   3. Logging, editing and deleting outings and visits, and adding excursions, which move to storage.
+   4. Ranking.
 7. **Photo upload** from the app. (The photos are already out of the repo and the site.)
 8. **Photos for the other New Zealand parks**, then **open it up** to other people.
 

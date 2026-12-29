@@ -7,13 +7,14 @@ namespace ParkPlanner.Api.Tests;
 internal sealed class FakeStore : IProfileStore
 {
     public bool IsPrivate { get; set; }
+    public bool IsOwner { get; set; } = true;
     public bool IsDown { get; set; }
     public StoredHistory History { get; set; } = new([], [], []);
     public int HistoryReads { get; private set; }
     public EditResult NextEdit { get; set; } = new(EditStatus.Saved, null);
     public List<(string User, string Record, Editable Before, Editable After)> Edits { get; } = [];
 
-    private StoredUser Will => new("u1", "will", "Will", IsPrivate, "https://photos/u1/");
+    private StoredUser Will => new("u1", "will", "Will", IsPrivate, "https://photos/u1/", IsOwner);
 
     public Task<StoredUser?> FindUserAsync(string handle, CancellationToken ct) =>
         Task.FromResult(handle == "will" ? Will : null);

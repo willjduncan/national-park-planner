@@ -1,4 +1,4 @@
-using System.Text;
+using static ParkPlanner.Api.Tests.Requests;
 using Azure.Data.Tables;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -22,7 +22,7 @@ public class MeFunctionTests
     public MeFunctionTests()
     {
         _profiles = new ProfileService(_store, new PlaceDirectory([]), new MemoryCache(new MemoryCacheOptions()));
-        _sut = new MeFunction(_store, _profiles, NullLogger<MeFunction>.Instance);
+        _sut = new MeFunction(_store, _profiles, new SignedInRequests(_store, NullLogger<SignedInRequests>.Instance));
     }
 
     public static TheoryData<string?> NotSignedIn => new()
@@ -144,23 +144,4 @@ public class MeFunctionTests
         Assert.Equal((3.5, "zion--x"), (e.GetDouble("miles"), e.GetString("excursionId")));
         Assert.StartsWith("2026-12-28T09:00", e.GetString("editedAt"));
     }
-
-    private static string Encode(string json) => Convert.ToBase64String(Encoding.UTF8.GetBytes(json));
-
-    private static HttpRequest Request(string? principal, string? body = null, string type = "application/json")
-    {
-        var req = new DefaultHttpContext().Request;
-        if (principal is not null) req.Headers["x-ms-client-principal"] = principal;
-        if (body is null) return req;
-        var bytes = Encoding.UTF8.GetBytes(body);
-        (req.Method, req.ContentType, req.ContentLength, req.Body) = ("PUT", type, bytes.Length, new MemoryStream(bytes));
-        return req;
-    }
-
-    private static int Status(IActionResult result) => result switch
-    {
-        ObjectResult o => o.StatusCode ?? 200,
-        JsonResult j => j.StatusCode ?? 200,
-        _ => throw new ArgumentException($"Unexpected {result.GetType().Name}"),
-    };
 }

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ConditionsPanel } from '../components/ConditionsPanel';
 import { EffortBadge } from '../components/EffortBadge';
 import { ExcursionCards } from '../components/ExcursionCards';
+import { Guide } from '../components/Guide';
 import { Notes } from '../components/Notes';
 import { NotesEditor } from '../components/NotesEditor';
 import { PartialBadge } from '../components/PartialBadge';
@@ -94,7 +95,7 @@ export function PlacePage() {
                 <NotesEditor
                   key={place.slug}
                   value={{ notes: place.notes || undefined }}
-                  about={place.name}
+                  label={`My take on ${place.name}`}
                   onSave={(before, after) => save('visits', place.slug, before, after)}
                   onClose={() => setEditing(undefined)}
                 />
@@ -111,6 +112,8 @@ export function PlacePage() {
                 </button>
               )}
             </section>
+
+            <Guide key={place.slug} slug={place.slug} name={place.name} />
 
             {details && (
               <section>

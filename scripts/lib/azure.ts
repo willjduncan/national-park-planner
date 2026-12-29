@@ -30,17 +30,19 @@ export async function existingTables(connection: string): Promise<Set<string>> {
   return names;
 }
 
-/** Every row of every table. A table that doesn't exist yet has none. */
+/** Every row of a table, or none if it doesn't exist yet. */
+export async function readTable(connection: string, name: string, existing?: Set<string>): Promise<Row[]> {
+  if (!(existing ?? (await existingTables(connection))).has(name)) return [];
+  const found: Row[] = [];
+  for await (const e of TableClient.fromConnectionString(connection, name, tableOptions(connection)).listEntities()) {
+    const { etag: _, timestamp: __, ...columns } = e;
+    found.push(columns as Row);
+  }
+  return found;
+}
+
+/** The owner's profile, history and photos. */
 export async function readTables(connection: string): Promise<Rows> {
   const existing = await existingTables(connection);
-  const read = async (name: string): Promise<Row[]> => {
-    if (!existing.has(name)) return [];
-    const found: Row[] = [];
-    for await (const e of TableClient.fromConnectionString(connection, name, tableOptions(connection)).listEntities()) {
-      const { etag: _, timestamp: __, ...columns } = e;
-      found.push(columns as Row);
-    }
-    return found;
-  };
-  return Object.fromEntries(await Promise.all(tableNames.map(async (n) => [n, await read(n)]))) as Rows;
+  return Object.fromEntries(await Promise.all(tableNames.map(async (n) => [n, await readTable(connection, n, existing)]))) as Rows;
 }
