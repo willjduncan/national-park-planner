@@ -12,7 +12,7 @@ namespace ParkPlanner.Api.Tests;
 public class TipTests
 {
     private const string OwnerSignIn = """{"identityProvider":"github","userId":"123","userRoles":["authenticated"]}""";
-    private const string Add = """{"after":{"category":"camping","text":"Book early","link":{"name":"DOC","url":"https://example.com"}}}""";
+    private const string Add = """{"after":{"kind":"tip","category":"camping","text":"Book early","link":{"name":"DOC","url":"https://example.com"}}}""";
 
     private static readonly Guid Id = Guid.Parse("7f3c0000-0000-4000-8000-000000000001");
     private static readonly DateTimeOffset Now = new(2026, 12, 29, 9, 0, 0, TimeSpan.Zero);
@@ -33,9 +33,9 @@ public class TipTests
     {
         foreach (var tip in new TipContent[]
                  {
-                     new("camping", null, "Book early", new TipLink("DOC", "https://example.com")),
-                     new("other", "Tides", "Low tide only", null),
-                     new("booking", null, null, new TipLink("DOC", "https://example.com")),
+                     new("tip", "camping", null, "Book early", new TipLink("DOC", "https://example.com")),
+                     new("tip", "other", "Tides", "Low tide only", null),
+                     new("link", "booking", null, null, new TipLink("DOC", "https://example.com")),
                  })
             Assert.Equal(tip, TableTipStore.ToTip(TableTipStore.ToRow("zion", Id, tip, null, 1000, "u1", Now)).Content);
     }
@@ -43,10 +43,10 @@ public class TipTests
     [Fact]
     public void Keeps_the_author_when_someone_else_edits()
     {
-        var old = TableTipStore.ToRow("zion", Id, new("camping", null, "Old", new TipLink("DOC", "https://example.com")), null, 3000, "u1", Now);
+        var old = TableTipStore.ToRow("zion", Id, new("tip", "camping", null, "Old", new TipLink("DOC", "https://example.com")), null, 3000, "u1", Now);
         Assert.False(old.ContainsKey("editedAt"));
 
-        var edited = TableTipStore.ToRow("zion", Id, new("camping", null, "New", null), old, null, "u2", Now.AddDays(1));
+        var edited = TableTipStore.ToRow("zion", Id, new("tip", "camping", null, "New", null), old, null, "u2", Now.AddDays(1));
         Assert.Equal(("u1", Now.ToString("O"), Now.AddDays(1).ToString("O")), (edited.GetString("createdBy"), edited.GetString("createdAt"), edited.GetString("editedAt")));
         Assert.Equal(3000, edited.GetDouble("position"));
         Assert.False(edited.ContainsKey("linkUrl"));
@@ -55,30 +55,42 @@ public class TipTests
     [Fact]
     public void Orders_tips_by_park_then_position()
     {
-        TableEntity Row(string slug, string id, object position) => new(slug, id) { ["category"] = "gear", ["text"] = id, ["position"] = position };
+        TableEntity Row(string slug, string id, object position) => new(slug, id) { ["kind"] = "tip", ["category"] = "gear", ["text"] = id, ["position"] = position };
         var all = TableTipStore.InOrder([Row("zion", "c", 2000d), Row("arches", "x", 1000d), Row("zion", "b", 1500.5), Row("zion", "a", 1000)]);
         Assert.Equal(["arches", "zion"], all.Keys);
         Assert.Equal(["a", "b", "c"], all["zion"].Select(t => t.Id));
     }
 
     [Theory]
-    [InlineData("""{"text":"x"}""")]
-    [InlineData("""{"category":"Not An Id","text":"x"}""")]
-    [InlineData("""{"category":"camping"}""")]
-    [InlineData("""{"category":"camping","text":"  ","link":{}}""")]
-    [InlineData("""{"category":"other","text":"x"}""")]
-    [InlineData("""{"category":"camping","heading":"Mine","text":"x"}""")]
-    [InlineData("""{"category":"camping","link":{"url":"https://example.com"}}""")]
-    [InlineData("""{"category":"camping","link":{"name":"x"}}""")]
-    [InlineData("""{"category":"camping","link":{"name":"x","url":"javascript:alert(1)"}}""")]
-    [InlineData("""{"category":"camping","link":{"name":"x","url":"data:text/html,x"}}""")]
-    [InlineData("""{"category":"camping","link":{"name":"x","url":"example.com"}}""")]
-    [InlineData("""{"category":"camping","link":"x"}""")]
+    [InlineData("""{"kind":"tip","text":"x"}""")]
+    [InlineData("""{"category":"camping","text":"x"}""")]
+    [InlineData("""{"kind":"photo","category":"camping","text":"x"}""")]
+    [InlineData("""{"kind":"link","category":"camping","text":"x"}""")]
+    [InlineData("""{"kind":"tip","category":"camping","link":{"name":"x","url":"https://example.com"}}""")]
+    [InlineData("""{"kind":"tip","category":"Not An Id","text":"x"}""")]
+    [InlineData("""{"kind":"tip","category":"camping"}""")]
+    [InlineData("""{"kind":"tip","category":"camping","text":"  ","link":{}}""")]
+    [InlineData("""{"kind":"tip","category":"other","text":"x"}""")]
+    [InlineData("""{"kind":"tip","category":"camping","heading":"Mine","text":"x"}""")]
+    [InlineData("""{"kind":"link","category":"camping","link":{"url":"https://example.com"}}""")]
+    [InlineData("""{"kind":"link","category":"camping","link":{"name":"x"}}""")]
+    [InlineData("""{"kind":"link","category":"camping","link":{"name":"x","url":"javascript:alert(1)"}}""")]
+    [InlineData("""{"kind":"link","category":"camping","link":{"name":"x","url":"data:text/html,x"}}""")]
+    [InlineData("""{"kind":"link","category":"camping","link":{"name":"x","url":"example.com"}}""")]
+    [InlineData("""{"kind":"link","category":"camping","link":"x"}""")]
     public async Task Rejects_a_bad_tip(string tip)
     {
         Assert.Equal(400, Status(await Edit("zion", $$"""{"after":{{tip}}}""")));
         Assert.Empty(_tips.Edits);
     }
+
+    [Theory]
+    [InlineData("link", 300, null)]
+    [InlineData("link", 301, "A link's note can be up to 300 characters.")]
+    [InlineData("tip", 2000, null)]
+    [InlineData("tip", 2001, "A tip can be up to 2,000 characters.")]
+    public void Limits_the_text(string kind, int length, string? problem) =>
+        Assert.Equal(problem, new TipContent(kind, "camping", null, new string('x', length), new TipLink("DOC", "https://example.com")).Problem());
 
     [Theory]
     [InlineData("{}")]
@@ -111,9 +123,9 @@ public class TipTests
     [Fact]
     public async Task Tidies_what_it_saves()
     {
-        await Edit("zion", """{"before":{"category":"camping","text":"Old\r\n","link":{"name":" "}},"after":{"category":"camping","text":" New ","link":{"name":" Book ","url":" https://example.com "}}}""");
+        await Edit("zion", """{"before":{"kind":"tip","category":"camping","text":"Old\r\n","link":{"name":" "}},"after":{"kind":"tip","category":"camping","text":" New ","link":{"name":" Book ","url":" https://example.com "}}}""");
         Assert.Equal(
-            [new TipEdit(new("camping", null, "Old", null), new("camping", null, "New", new TipLink("Book", "https://example.com")))],
+            [new TipEdit(new("tip", "camping", null, "Old", null), new("tip", "camping", null, "New", new TipLink("Book", "https://example.com")))],
             _tips.Edits);
     }
 

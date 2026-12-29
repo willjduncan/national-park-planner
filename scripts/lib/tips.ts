@@ -1,4 +1,4 @@
-/** Tips on parks and excursions: content/tips.json, and rows in Azure Table Storage. */
+/** Tips and useful links on parks and excursions: content/tips.json, and rows in Azure Table Storage. */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { TipsSchema, type Tips } from './schema';
@@ -46,6 +46,7 @@ export function toTipRows(tips: Tips, ids: string[], existing: Row[], userId: st
       .map((t) => ({
         partitionKey: slug,
         rowKey: t.id!,
+        kind: t.kind,
         category: t.category,
         ...(t.heading && { heading: t.heading }),
         ...(t.text && { text: t.text }),
@@ -63,6 +64,7 @@ export function fromTipRows(rows: Row[]): Tips {
   for (const r of inOrder) {
     (tips[r.partitionKey] ??= []).push({
       id: r.rowKey,
+      kind: r.kind as Tips[string][number]['kind'],
       category: r.category as string,
       ...('heading' in r && { heading: r.heading as string }),
       ...('text' in r && { text: r.text as string }),

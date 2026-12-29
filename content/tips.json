@@ -1,6 +1,7 @@
 {
   "mesa-verde--long-house-tour": [
     {
+      "kind": "link",
       "category": "booking",
       "text": "Tickets.",
       "link": {
@@ -11,6 +12,7 @@
   ],
   "nz-abel-tasman--abel-tasman-coast-track": [
     {
+      "kind": "link",
       "category": "getting-there",
       "text": "Shuttles between Nelson and both ends of the track, Mārahau and Wainui Bay, and flights to Tākaka.",
       "link": {
@@ -21,6 +23,7 @@
   ],
   "nz-fiordland--milford-sound-boat-ride": [
     {
+      "kind": "link",
       "category": "booking",
       "text": "Tickets.",
       "link": {
@@ -31,6 +34,7 @@
   ],
   "nz-kahurangi--heaphy-track": [
     {
+      "kind": "link",
       "category": "getting-there",
       "text": "Flights and shuttles between Nelson and both ends of the track, Brown Hut and Kohaihai.",
       "link": {
@@ -41,6 +45,7 @@
   ],
   "nz-mount-aspiring--cascade-saddle-track": [
     {
+      "kind": "link",
       "category": "getting-there",
       "text": "Arranges drop-offs at the trailhead from Wānaka.",
       "link": {
@@ -51,6 +56,7 @@
   ],
   "nz-mount-aspiring--gillespie-pass-circuit": [
     {
+      "kind": "link",
       "category": "getting-there",
       "text": "Jet boat between Makarora and Kerin Forks, which skips the river crossings. Book ahead.",
       "link": {
@@ -61,6 +67,7 @@
   ],
   "nz-mount-aspiring--rees-valley-to-dart-hut": [
     {
+      "kind": "link",
       "category": "getting-there",
       "text": "Scheduled shuttles between Queenstown, Glenorchy and the Rees trailhead at Muddy Creek.",
       "link": {
@@ -71,6 +78,7 @@
   ],
   "nz-nelson-lakes--travers-sabine-circuit": [
     {
+      "kind": "link",
       "category": "getting-there",
       "text": "Shuttles to Nelson Lakes trailheads.",
       "link": {
@@ -81,6 +89,7 @@
   ],
   "nz-paparoa--paparoa-track": [
     {
+      "kind": "link",
       "category": "getting-there",
       "text": "Shuttles from Greymouth to the Smoke-ho start and back from Punakaiki. They can also move your car to the finish.",
       "link": {

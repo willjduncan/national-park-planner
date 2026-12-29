@@ -8,7 +8,7 @@ using ParkPlanner.Api.Services;
 
 namespace ParkPlanner.Api.Functions;
 
-/// <summary>Tips on parks and excursions. Everyone can read them. For now, only the site's owner can change them.</summary>
+/// <summary>Tips and useful links on parks and excursions. Everyone can read them. For now, only the site's owner can change them.</summary>
 public sealed class TipsFunction(ITipStore tips, PlaceDirectory places, IMemoryCache cache, SignedInRequests requests, ILogger<TipsFunction> log)
 {
     private const string CacheKey = "tips";
@@ -29,7 +29,7 @@ public sealed class TipsFunction(ITipStore tips, PlaceDirectory places, IMemoryC
             req.HttpContext.Response.Headers.CacheControl = fresh ? "no-store" : $"public, max-age={(int)ProfileService.Ttl.TotalSeconds}";
             // Without Content, which repeats the rest.
             return new JsonResult(
-                all!.ToDictionary(t => t.Key, t => t.Value.Select(x => new { x.Id, x.Category, x.Heading, x.Text, x.Link })), ApiJson.Options);
+                all!.ToDictionary(t => t.Key, t => t.Value.Select(x => new { x.Id, x.Kind, x.Category, x.Heading, x.Text, x.Link })), ApiJson.Options);
         }
         catch (StoreUnavailableException ex)
         {

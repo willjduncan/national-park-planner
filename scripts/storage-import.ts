@@ -87,7 +87,7 @@ const tipRowsBefore = await readTable(connection, TIPS_TABLE, tables);
 const tips = addIds(loadTips(), randomUUID);
 const newTips = toTipRows(tips.tips, tips.added, tipRowsBefore, userId, new Date().toISOString());
 console.log(`  ${TIPS_TABLE}: ${tables.has(TIPS_TABLE) ? '' : 'new table, '}${newTips.length} to add`);
-for (const t of newTips) console.log(`    ${t.partitionKey}: ${t.category}, ${t.linkName ?? t.text}`);
+for (const t of newTips) console.log(`    ${t.partitionKey}: ${t.kind}, ${t.category}, ${t.linkName ?? t.text}`);
 const keptOutings = new Set(rows.Outings.map((r) => r.rowKey));
 const oldOutings = before.Outings.filter((r) => r.partitionKey === userId && !keptOutings.has(r.rowKey));
 for (const o of oldOutings) {

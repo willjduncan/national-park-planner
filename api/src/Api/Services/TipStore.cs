@@ -73,6 +73,7 @@ public sealed class TableTipStore(TableStorage storage) : ITipStore
 
     public static Tip ToTip(TableEntity e) => new(
         e.RowKey,
+        e.GetString("kind"),
         e.GetString("category"),
         e.GetString("heading"),
         e.GetString("text"),
@@ -84,6 +85,7 @@ public sealed class TableTipStore(TableStorage storage) : ITipStore
     {
         var e = new TableEntity(slug, id.ToString())
         {
+            ["kind"] = tip.Kind,
             ["category"] = tip.Category,
             ["position"] = position ?? (old is null ? Step : Position(old)),
             ["createdBy"] = old?.GetString("createdBy") ?? userId,

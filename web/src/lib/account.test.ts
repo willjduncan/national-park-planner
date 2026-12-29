@@ -76,7 +76,7 @@ describe('saveEdit', () => {
 });
 
 describe('saveTipEdit', () => {
-  const tip = { category: 'camping', text: 'New' };
+  const tip = { kind: 'tip' as const, category: 'camping', text: 'New' };
 
   it('replies with the saved tip', async () => {
     answer({ '/api/tips/zion/t1': [200, { tip }] });

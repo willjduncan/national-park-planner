@@ -117,14 +117,16 @@ export const ExcursionSchema = z
   .refine((e) => (e.type === 'hike') === (e.style !== undefined), { path: ['style'], message: 'is needed for hikes, and only those' })
   .refine((e) => e.type !== 'hike' || e.miles !== undefined, { path: ['miles'], message: 'is needed for hikes' });
 
-/** What a tip can be about, in the order pages show them. "other" is for one with its own heading. */
+/** What a tip or link can be about, in the order pages show them. "other" is for one with its own heading. */
 export const tipCategories = z.array(z.strictObject({ id: slug.refine((id) => id !== 'other'), name: z.string().min(1) })).parse(tipCategoriesFile);
 
-/** One piece of advice about a park or an excursion. The API checks the same rules (api/src/Api/Models/Tip.cs). */
+/** A useful link or a piece of advice about a park or an excursion. The API checks the same rules (api/src/Api/Models/Tip.cs). */
 const TipSchema = z
   .strictObject({
     /** Set once it's in storage. */
     id: z.uuid().optional(),
+    /** A link is something to open, and its text is a short note. A tip is something to read, and can have a link too. */
+    kind: z.enum(['link', 'tip']),
     category: z.enum(['other', ...tipCategories.map((c) => c.id)]),
     /** Only for "other". */
     heading: z.string().min(1).max(60).optional(),
@@ -133,7 +135,8 @@ const TipSchema = z
     link: z.strictObject({ name: z.string().min(1).max(120), url: z.url({ protocol: /^https?$/ }) }).optional(),
   })
   .refine((t) => (t.category === 'other') === (t.heading !== undefined), { path: ['heading'], message: 'is needed for "other", and only that' })
-  .refine((t) => t.text || t.link, 'needs text or a link');
+  .refine((t) => (t.kind === 'link' ? t.link : t.text), 'needs a link if it is a link, or text if it is a tip')
+  .refine((t) => t.kind === 'tip' || (t.text ?? '').length <= 300, { path: ['text'], message: 'can be up to 300 characters for a link' });
 
 /** Tips by the slug of the park or excursion they're about. */
 export const TipsSchema = z.record(slug, z.array(TipSchema));

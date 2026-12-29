@@ -23,7 +23,7 @@ content/
   excursions/<place>--<name>.md  # shared facts about each hike, tour or other excursion (see _TEMPLATE.md)
   excursion-types.json         # hike, tour, rafting and so on
   tip-categories.json          # getting there, camping and so on
-  tips.json                    # saved copy of the tips, which are edited on the site
+  tips.json                    # saved copy of the useful links and tips, which are edited on the site
   owner.json                   # the owner's visits, ranks, outings, notes and photo lists, copied to storage
   profile.json                 # saved copy of what the API returns, built into the site
   nps/parks.json               # NPS snapshot, refreshed with npm run nps:snapshot
@@ -133,7 +133,7 @@ Move to a SQL database only if features need to query across users, such as lead
 | `Identities` | provider | provider's user ID | userId |
 | `Visits` | `userId` | placeId | years, rankPosition, notes, coverPhotoId, editedAt |
 | `Outings` | `userId` | outing ID | excursionId, year, date, isPartial, miles, gainFt, rating, notes, coverPhotoId, companyName, companyUrl, editedAt |
-| `Tips` | place or excursion slug | tip ID | category, heading, text, linkName, linkUrl, position, createdBy, createdAt, editedAt |
+| `Tips` | place or excursion slug | tip ID | kind, category, heading, text, linkName, linkUrl, position, createdBy, createdAt, editedAt |
 | `Photos` | `userId` | photo ID | placeId, outingId, position, takenAt, caption, width, height, originalName |
 
 Added when the app can edit them (step 6): `Countries`, `Places`, `ExcursionTypes` and `Excursions`. Their keys are today's slugs, so nothing needs converting.
@@ -158,8 +158,8 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
 - **A photo can be filed under one park and belong to a hike listed in another.** Routeburn starts in Fiordland and ends in Mount Aspiring.
 - **Tour companies:** an outing can name the company used, with a link. It belongs to the outing, because the same trip can be done with different companies.
 - **Tips:** advice anyone could use, such as shuttles, hut bookings and tide times, belongs to the park or excursion. How it went belongs to the outing, as a **review** with a rating (`notes` in storage).
-  - A tip is one piece of advice: a category, then text, a link or both. Only http and https links are accepted.
-  - Categories are in `content/tip-categories.json`, so pages group tips under the same names in the same order. "Other" has a heading of its own. If one keeps coming up, add it to the list.
+  - Each row is one of two kinds, shown in two sections. A `link` is something to open, such as a shuttle company, with a short note. A `tip` is something to read, such as a tide warning, and can have a link too. The kind is stored rather than guessed from the link, so advice never lands among the links. Only http and https links are accepted.
+  - Categories are in `content/tip-categories.json`, so pages group both kinds under the same names in the same order. "Other" has a heading of its own. If one keeps coming up, add it to the list.
   - One row per tip records who wrote it, so other people could add tips later, and each could be approved, credited or removed. For now, only a user with the `owner` role can edit them.
 - **Choosing a cover** stays manual: one for each outing and one for each park.
 - **The Hikes page is photo cards,** with the table as a second view for sorting and comparing. An outing without photos shows its park's cover.
@@ -181,7 +181,7 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
 | `PUT /api/me/visits/{place}` | Notes. Later: years and photo order, and `DELETE`. |
 | `PUT /api/me/visits/{place}/rank` | Not built. Move a park between two others. |
 | `PUT /api/me/outings/{id}` | Notes and rating. |
-| `GET /api/tips` | Every tip. Cached for a minute, except for someone signed in. |
+| `GET /api/tips` | Every tip and useful link. Cached for a minute, except for someone signed in. |
 | `PUT /api/tips/{slug}/{id}` | Add, change or remove one tip. Owner only. The page makes up the ID of a new one, so sending it twice adds it once. |
 | `POST /api/me/outings`, `DELETE /api/me/outings/{id}` | Not built. Log or remove an outing. |
 | `POST /api/me/photos`, `DELETE /api/me/photos/{id}` | Not built. Upload or remove one photo. |
@@ -250,7 +250,7 @@ Each step is its own pull request, and the live site keeps working throughout.
 5. **Outings on the site.** Photo cards on the Hikes page, a page for every outing, and tour companies (done). Still to do: galleries by park and region, and outings outside the parks.
 6. **Sign-in and editing.**
    1. Sign-in, notes and ratings (done).
-   2. Tips (done). `storage:import` adds the ones in `content/tips.json` that have no `id` yet, and never changes one that's already in storage.
+   2. Useful links and tips (done). `storage:import` adds the ones in `content/tips.json` that have no `id` yet, and never changes one that's already in storage.
    3. Logging, editing and deleting outings and visits, and adding excursions, which move to storage.
    4. Ranking.
 7. **Photo upload** from the app. (The photos are already out of the repo and the site.)

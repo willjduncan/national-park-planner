@@ -1,16 +1,21 @@
-/** A kind of tip, from content/tip-categories.json. */
+/** What a tip or link is about, from content/tip-categories.json. */
 export interface TipCategory {
   id: string;
   name: string;
 }
 
-/** One piece of advice about a park or an excursion, the same for everyone. It has text, a link or both. */
+/** A link is something to open. A tip is something to read. */
+export type TipKind = 'link' | 'tip';
+
+/** A useful link or a piece of advice about a park or an excursion, the same for everyone. */
 export interface TipContent {
+  kind: TipKind;
   /** A category's id, or "other" for one with its own heading. */
   category: string;
   heading?: string;
+  /** The advice, or a short note on a link. */
   text?: string;
-  /** Such as a hut's booking page, or a shuttle company. */
+  /** Such as a hut's booking page, or a shuttle company. A tip can have one too. */
   link?: { name: string; url: string };
 }
 
@@ -40,11 +45,12 @@ export function webAddress(typed: string): string {
 }
 
 /** Trimmed, without empty parts. */
-export function tidyTip({ category, heading, text, link }: TipContent): TipContent {
+export function tidyTip({ kind, category, heading, text, link }: TipContent): TipContent {
   const url = webAddress(link?.url ?? '');
   // A link needs a name, so one without shows its site.
   const name = link?.name.trim() || siteName(url);
   return {
+    kind,
     category,
     ...(category === OTHER && heading?.trim() && { heading: heading.trim() }),
     ...(text?.trim() && { text: text.trim() }),
@@ -57,10 +63,11 @@ function siteName(url: string): string {
 }
 
 /** What is wrong with a tidied tip, or null. The API checks the same things (api/src/Api/Models/Tip.cs). */
-export function tipProblem({ category, heading, text, link }: TipContent): string | null {
+export function tipProblem({ kind, category, heading, text, link }: TipContent): string | null {
   if (!category) return 'Choose a category.';
-  if (category === OTHER && !heading) return 'Give the tip a heading.';
-  if (!text && !link) return 'Write a tip or add a link.';
+  if (category === OTHER && !heading) return 'Add a heading.';
+  if (kind === 'link' && !link) return 'Add the web address.';
+  if (kind === 'tip' && !text) return 'Write the tip.';
   if (link && !(URL.canParse(link.url) && /^https?:$/.test(new URL(link.url).protocol))) return "The link isn't a web address.";
   return null;
 }
@@ -81,7 +88,7 @@ export async function fetchNewerTips(saved: Tips, init?: RequestInit): Promise<T
 /** The same text for the same tips, whatever order their parts are in. */
 const canonical = (tips: Tips) =>
   JSON.stringify(
-    Object.keys(tips).sort().map((slug) => [slug, tips[slug].map((t) => [t.id, t.category, t.heading, t.text, t.link?.name, t.link?.url])]),
+    Object.keys(tips).sort().map((slug) => [slug, tips[slug].map((t) => [t.id, t.kind, t.category, t.heading, t.text, t.link?.name, t.link?.url])]),
   );
 
 /** The tips with one added (no such id yet), changed, or removed (null). */

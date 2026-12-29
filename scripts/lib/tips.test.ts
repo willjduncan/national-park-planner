@@ -3,8 +3,8 @@ import { TipsSchema, type Tips } from './schema';
 import { addIds, dropIds, fromTipRows, mergeTips, toTipRows } from './tips';
 
 const written: Tips = {
-  zion: [{ category: 'camping', text: 'Book early' }, { category: 'booking', link: { name: 'NPS', url: 'https://example.com' } }],
-  'zion--narrows': [{ category: 'other', heading: 'Tides', text: 'Low tide only' }],
+  zion: [{ kind: 'tip', category: 'camping', text: 'Book early' }, { kind: 'link', category: 'booking', link: { name: 'NPS', url: 'https://example.com' } }],
+  'zion--narrows': [{ kind: 'tip', category: 'other', heading: 'Tides', text: 'Low tide only' }],
 };
 let n = 0;
 const { tips, added } = addIds(written, () => `7f3c0000-0000-4000-8000-00000000000${++n}`);
@@ -20,12 +20,12 @@ describe('tips in storage', () => {
     expect(addIds(tips, () => 'never').added).toEqual([]);
     expect(dropIds(tips, new Set(added))).toEqual(written);
     expect(dropIds(tips, new Set())).toEqual(tips);
-    const more = addIds({ zion: [...tips.zion, { category: 'gear', text: 'Poles' }] }, () => 'new');
+    const more = addIds({ zion: [...tips.zion, { kind: 'tip', category: 'gear', text: 'Poles' }] }, () => 'new');
     expect(toTipRows(more.tips, more.added, rows, 'u1', 'now')).toMatchObject([{ rowKey: 'new', position: 4000 }]);
   });
 
   it('are backed up without bringing back removed ones, or dropping ones not sent yet', () => {
-    const unsent = { category: 'gear', text: 'Poles' };
+    const unsent: Tips[string][number] = { kind: 'tip', category: 'gear', text: 'Poles' };
     const file = { ...tips, arches: [unsent] };
     expect(mergeTips(file, { zion: [tips.zion[1]] })).toEqual({ zion: [tips.zion[1]], arches: [unsent] });
   });
@@ -33,11 +33,15 @@ describe('tips in storage', () => {
 
 describe('a tip', () => {
   it.each([
-    ['an unknown category', { category: 'parking', text: 'x' }],
-    ['nothing in it', { category: 'camping' }],
-    ['"other" but no heading', { category: 'other', text: 'x' }],
-    ['a heading it does not need', { category: 'camping', heading: 'Mine', text: 'x' }],
-    ['a link that is not a web address', { category: 'camping', link: { name: 'x', url: 'javascript:alert(1)' } }],
+    ['an unknown category', { kind: 'tip', category: 'parking', text: 'x' }],
+    ['no kind', { category: 'camping', text: 'x' }],
+    ['nothing in it', { kind: 'tip', category: 'camping' }],
+    ['only a link', { kind: 'tip', category: 'camping', link: { name: 'x', url: 'https://example.com' } }],
+    ['no link, when it is one', { kind: 'link', category: 'camping', text: 'x' }],
+    ['a long note on a link', { kind: 'link', category: 'camping', text: 'x'.repeat(301), link: { name: 'x', url: 'https://example.com' } }],
+    ['"other" but no heading', { kind: 'tip', category: 'other', text: 'x' }],
+    ['a heading it does not need', { kind: 'tip', category: 'camping', heading: 'Mine', text: 'x' }],
+    ['a link that is not a web address', { kind: 'link', category: 'camping', link: { name: 'x', url: 'javascript:alert(1)' } }],
   ])('is rejected with %s', (_, tip) => {
     expect(TipsSchema.safeParse({ zion: [tip] }).success).toBe(false);
   });

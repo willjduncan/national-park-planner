@@ -2,15 +2,20 @@ using System.Text.RegularExpressions;
 
 namespace ParkPlanner.Api.Models;
 
-/// <summary>One piece of advice about a park or an excursion, the same for everyone.</summary>
+/// <summary>A useful link or a piece of advice about a park or an excursion, the same for everyone.</summary>
+/// <param name="Kind">"link" for something to open, where the text is a short note. "tip" for something to read, which can have a link too.</param>
 /// <param name="Category">An id from content/tip-categories.json. "other" has its own heading.</param>
-public sealed partial record TipContent(string? Category, string? Heading, string? Text, TipLink? Link)
+public sealed partial record TipContent(string? Kind, string? Category, string? Heading, string? Text, TipLink? Link)
 {
+    public const string LinkKind = "link";
+    public const string TipKind = "tip";
     public const string Other = "other";
+    public const int MaxNoteLength = 300;
     public const int MaxTextLength = 2_000;
 
     /// <summary>Trims everything, and leaves out what is empty, so the same tip always compares as equal.</summary>
     public TipContent Tidy() => new(
+        Kind,
         Category,
         Clean(Heading),
         Clean(Text),
@@ -19,11 +24,14 @@ public sealed partial record TipContent(string? Category, string? Heading, strin
     /// <returns>What is wrong with a tidied tip, or null.</returns>
     public string? Problem()
     {
+        if (Kind is not (LinkKind or TipKind)) return "The request isn't valid.";
         if (Category is null || !CategoryPattern().IsMatch(Category)) return "Choose a category.";
-        if (Category == Other && Heading is null) return "Give the tip a heading.";
-        if (Category != Other && Heading is not null) return "Only a tip in \"other\" has a heading.";
+        if (Category == Other && Heading is null) return "Add a heading.";
+        if (Category != Other && Heading is not null) return "Only \"other\" has a heading.";
         if (Heading?.Length > 60) return "A heading can be up to 60 characters.";
-        if (Text is null && Link is null) return "Write a tip or add a link.";
+        if (Kind == LinkKind && Link is null) return "Add the web address.";
+        if (Kind == TipKind && Text is null) return "Write the tip.";
+        if (Kind == LinkKind && Text?.Length > MaxNoteLength) return $"A link's note can be up to {MaxNoteLength} characters.";
         if (Text?.Length > MaxTextLength) return $"A tip can be up to {MaxTextLength:N0} characters.";
         return Link?.Problem();
     }
@@ -49,9 +57,9 @@ public sealed record TipLink(string? Name, string? Url)
 }
 
 /// <summary>A tip as the site shows it.</summary>
-public sealed record Tip(string Id, string? Category, string? Heading, string? Text, TipLink? Link)
+public sealed record Tip(string Id, string? Kind, string? Category, string? Heading, string? Text, TipLink? Link)
 {
-    public TipContent Content => new(Category, Heading, Text, Link);
+    public TipContent Content => new(Kind, Category, Heading, Text, Link);
 }
 
 /// <summary>Adds (no before), changes, or removes (no after) one tip.</summary>
