@@ -3,7 +3,7 @@ using ParkPlanner.Api.Services;
 
 namespace ParkPlanner.Api.Tests;
 
-/// <summary>One person, "will", who signs in as github/123.</summary>
+/// <summary>One person, "owner", who signs in as github/123.</summary>
 internal sealed class FakeStore : IProfileStore
 {
     public bool IsPrivate { get; set; }
@@ -14,13 +14,13 @@ internal sealed class FakeStore : IProfileStore
     public EditResult NextEdit { get; set; } = new(EditStatus.Saved, null);
     public List<(string User, string Record, Editable Before, Editable After)> Edits { get; } = [];
 
-    private StoredUser Will => new("u1", "will", "Will", IsPrivate, "https://photos/u1/", IsOwner);
+    private StoredUser Owner => new("u1", "owner", "Owner", IsPrivate, "https://photos/u1/", IsOwner);
 
     public Task<StoredUser?> FindUserAsync(string handle, CancellationToken ct) =>
-        Task.FromResult(handle == "will" ? Will : null);
+        Task.FromResult(handle == "owner" ? Owner : null);
 
     public Task<StoredUser?> FindUserAsync(SignIn signIn, CancellationToken ct) =>
-        IsDown ? throw new StoreUnavailableException("down") : Task.FromResult(signIn == new SignIn("github", "123") ? Will : null);
+        IsDown ? throw new StoreUnavailableException("down") : Task.FromResult(signIn == new SignIn("github", "123") ? Owner : null);
 
     public Task<StoredHistory> GetHistoryAsync(string userId, CancellationToken ct)
     {

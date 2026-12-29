@@ -23,7 +23,7 @@ public class ProfileServiceTests
         _store.History = new StoredHistory(
             [Visited("arches", 9000), Visited("sequoia", 5000), Visited("nz-fiordland", 7000), Visited("zion", 4500.5), Visited("kings-canyon", 5000)], [], []);
 
-        var profile = await _sut.GetPublicAsync("will", default);
+        var profile = await _sut.GetPublicAsync("owner", default);
 
         Assert.Equal(
             [("arches", 3), ("kings-canyon", 2), ("nz-fiordland", 1), ("sequoia", 2), ("zion", 1)],
@@ -34,23 +34,23 @@ public class ProfileServiceTests
     public async Task Puts_photos_in_their_chosen_order()
     {
         _store.History = new StoredHistory([], [], [Taken("b", 2000), Taken("c", 3000), Taken("a", 1000)]);
-        Assert.Equal(["a", "b", "c"], (await _sut.GetPublicAsync("will", default))!.Photos.Select(p => p.Id));
+        Assert.Equal(["a", "b", "c"], (await _sut.GetPublicAsync("owner", default))!.Photos.Select(p => p.Id));
     }
 
     [Fact]
     public async Task Hides_a_private_profile_without_reading_its_history()
     {
         _store.IsPrivate = true;
-        Assert.Null(await _sut.GetPublicAsync("will", default));
+        Assert.Null(await _sut.GetPublicAsync("owner", default));
         Assert.Equal(0, _store.HistoryReads);
     }
 
     [Theory]
     [InlineData("nobody")]
-    [InlineData("Will")]
+    [InlineData("Owner")]
     [InlineData("")]
     [InlineData("a/b")]
-    [InlineData("will\n")]
+    [InlineData("owner\n")]
     [InlineData("x' or 'a' eq 'a")]
     public async Task Returns_null_for_unknown_and_malformed_handles(string handle) =>
         Assert.Null(await _sut.GetPublicAsync(handle, default));
@@ -58,8 +58,8 @@ public class ProfileServiceTests
     [Fact]
     public async Task Caches_a_profile_between_calls()
     {
-        await _sut.GetPublicAsync("will", default);
-        await _sut.GetPublicAsync("will", default);
+        await _sut.GetPublicAsync("owner", default);
+        await _sut.GetPublicAsync("owner", default);
         Assert.Equal(1, _store.HistoryReads);
     }
 
@@ -70,7 +70,7 @@ public class ProfileServiceTests
     [InlineData("\"DefaultEndpointsProtocol=https;AccountName=example;AccountKey=eA==;EndpointSuffix=core.windows.net\"", "not a valid")]
     public async Task Says_what_is_wrong_with_the_connection_string(string? connection, string expected)
     {
-        var ex = await Assert.ThrowsAsync<StoreUnavailableException>(() => new TableProfileStore(TableStorage.Connect(connection)).FindUserAsync("will", default));
+        var ex = await Assert.ThrowsAsync<StoreUnavailableException>(() => new TableProfileStore(TableStorage.Connect(connection)).FindUserAsync("owner", default));
         Assert.Contains(expected, ex.Message);
         Assert.DoesNotContain("eA==", ex.Message);
     }

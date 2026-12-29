@@ -10,7 +10,7 @@ namespace ParkPlanner.Api.Tests;
 
 public class GuideTests
 {
-    private const string Will = """{"identityProvider":"github","userId":"123","userRoles":["authenticated"]}""";
+    private const string OwnerSignIn = """{"identityProvider":"github","userId":"123","userRoles":["authenticated"]}""";
     private const string Add = """{"after":{"type":"camping","text":"Huts","links":[{"name":"Book","url":"https://example.com"}]}}""";
 
     private static readonly GuideSection Camping = new("camping", null, "Huts", null);
@@ -144,13 +144,13 @@ public class GuideTests
         await Edit("zion", Add);
         await _sut.Get(Request(null), default);
         Assert.Equal(2, _guides.Reads);
-        var req = Request(Encode(Will));
+        var req = Request(Encode(OwnerSignIn));
         await _sut.Get(req, default);
         Assert.Equal(3, _guides.Reads);
         Assert.Equal("no-store", req.HttpContext.Response.Headers.CacheControl);
     }
 
-    private Task<IActionResult> Edit(string slug, string body) => _sut.Edit(Request(Encode(Will), body), slug, default);
+    private Task<IActionResult> Edit(string slug, string body) => _sut.Edit(Request(Encode(OwnerSignIn), body), slug, default);
 
     private static GuideResult Apply(IReadOnlyList<GuideSection> sections, GuideSection? before, GuideSection? after) =>
         GuideResult.Apply(sections, new GuideEdit(before, after));

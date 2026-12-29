@@ -3,8 +3,8 @@ import { loadAccount, saveEdit, saveGuideSection, withEdit } from './account';
 import type { Profile } from './profile';
 
 const profile: Profile = {
-  handle: 'will',
-  displayName: 'Will',
+  handle: 'owner',
+  displayName: 'Owner',
   photoBaseUrl: 'https://p/',
   visits: [{ place: 'zion', rank: 1, years: [2021], notes: 'Old' }, { place: 'arches', rank: 2, years: [2021] }],
   outings: [
@@ -13,7 +13,7 @@ const profile: Profile = {
   ],
   photos: [],
 };
-const signedIn = { clientPrincipal: { userDetails: 'will-gh' } };
+const signedIn = { clientPrincipal: { userDetails: 'owner-gh' } };
 
 /** Answers each path with [status, body]. A string body isn't JSON. */
 function answer(paths: Record<string, [number, unknown]>) {
@@ -38,10 +38,10 @@ describe('loadAccount', () => {
   });
 
   it.each([
-    [[200, profile], { status: 'linked', name: 'will-gh', profile }],
-    [[403, { error: 'no', provider: 'github', id: '123' }], { status: 'unlinked', name: 'will-gh', id: '123' }],
+    [[200, profile], { status: 'linked', name: 'owner-gh', profile }],
+    [[403, { error: 'no', provider: 'github', id: '123' }], { status: 'unlinked', name: 'owner-gh', id: '123' }],
     [[401, ''], { status: 'signed-out' }],
-    [[503, { error: 'down' }], { status: 'unavailable', name: 'will-gh' }],
+    [[503, { error: 'down' }], { status: 'unavailable', name: 'owner-gh' }],
   ] as [[number, unknown], unknown][])('reads %j from the API', async (me, expected) => {
     answer({ '/.auth/me': [200, signedIn], '/api/me': me });
     expect(await loadAccount()).toEqual(expected);

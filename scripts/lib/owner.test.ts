@@ -3,8 +3,8 @@ import { logOuting, recordVisit, slugify } from './owner';
 import { ExcursionSchema, OutingSchema, PlaceSchema, type OwnerProfile } from './schema';
 
 const owner = (): OwnerProfile => ({
-  handle: 'will',
-  displayName: 'Will',
+  handle: 'owner',
+  displayName: 'Owner',
   visits: [{ place: 'zion', rank: 4, years: [2021], photos: ['img-1'] }],
   outings: [],
 });

@@ -22,7 +22,7 @@ content/
   places/<slug>.md             # shared facts about 64 parks
   excursions/<place>--<name>.md  # shared facts about each hike, tour or other excursion (see _TEMPLATE.md)
   excursion-types.json         # hike, tour, rafting and so on
-  owner.json                   # Will's visits, ranks, outings, notes and photo lists, copied to storage
+  owner.json                   # the owner's visits, ranks, outings, notes and photo lists, copied to storage
   profile.json                 # saved copy of what the API returns, built into the site
   nps/parks.json               # NPS snapshot, refreshed with npm run nps:snapshot
 web/                        # Vite app
@@ -60,7 +60,7 @@ The content build fails on invalid content: a personal field in a shared file, a
 | Route | What |
 |---|---|
 | `/` | Full-width map of all places with a synced, filterable list. Visited places are highlighted. Clicking a pin or a list row opens the place page. |
-| `/places/:slug` | Hero photo, Will's rank and take, hikes and other outings done here, live conditions, and NPS details (fees, directions, official links). |
+| `/places/:slug` | Hero photo, the owner's rank and take, hikes and other outings done here, live conditions, and NPS details (fees, directions, official links). |
 | `/hikes` | The core of the site: every hike as photo cards or a table, sortable and filterable by effort, miles, gain, type, permit and season. |
 | `/hikes/:slug` | Stats, effort band, notes, photos, AllTrails link, and its place. |
 | `/excursions/:slug` | The same page for anything that isn't a hike, with the tour company used. |
@@ -94,14 +94,14 @@ The content build fails on invalid content: a personal field in a shared file, a
 
 ## Phase 3: Accounts and logging trips from the app
 
-**Goal:** Will signs in on his phone and logs a trip: parks, hikes and photos. No code, no commits.
+**Goal:** The owner signs in on a phone and logs a trip: parks, hikes and photos. No code, no commits.
 **Later, without a rebuild:** other people keep their own lists, and parks go beyond the US, starting with New Zealand.
 
 ### Principles
 1. **Shared facts and personal history live apart.** Zion's acreage is the same for everyone. Its rank, visits and photos belong to a person.
 2. **Everything personal has an owner from day one,** even while there is only one.
 3. **The server decides who you are.** The API takes the user from the sign-in, never from the request.
-4. **The public site works signed out.** Visitors see Will's parks and hikes, as they do today.
+4. **The public site works signed out.** Visitors see the owner's parks and hikes, as they do today.
 
 ### Where data lives
 | Data | Home | Why |
@@ -161,7 +161,7 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
   - Guides are shared, so only a user with the `owner` role can edit them.
 - **Choosing a cover** stays manual: one for each outing and one for each park.
 - **The Hikes page is photo cards,** with the table as a second view for sorting and comparing. An outing without photos shows its park's cover.
-- **Moving over (done in `owner.json`):** each hike became an excursion with an outing per year. Will sorted every photo, and those from no outing stay with the park.
+- **Moving over (done in `owner.json`):** each hike became an excursion with an outing per year. The owner sorted every photo, and those from no outing stay with the park.
 
 ### Sign-in and permissions
 - Built-in GitHub sign-in, at `/.auth/login/github`. Free.
@@ -215,7 +215,7 @@ The site can't use Claude's AllTrails connector, so the form offers existing tra
 | Boundaries and area | DOC Public Conservation Land. No key, returns WGS84 with `outSR=4326`. Simplified outlines for all 13 parks are about 400 KB. |
 | Tracks and track alerts | DOC API (`/v1/tracks`). Needs `DOC_API_KEY`, kept on the server. Names each track's park, distance, time and difficulty, but no gain. |
 | Huts and campsites | DOC API. Needs separate subscriptions. Not used yet. |
-| Photos | Will's own first, then Wikimedia Commons with a credit for each |
+| Photos | The owner's own first, then Wikimedia Commons with a credit for each |
 
 - DOC data is CC BY 4.0. Credit "Crown Copyright: Department of Conservation Te Papa Atawhai [year]", with the date it was acquired and a note that it may be out of date. Check the DOC API's own terms.
 - DOC said some service URLs would change from April 2026, so they are all in `scripts/lib/doc.ts`.
@@ -223,7 +223,7 @@ The site can't use Claude's AllTrails connector, so the form offers existing tra
 
 **Pull requests**
 1. **Shared shape (done).** Countries list, and US parks moved to `PlaceDetails`. Nothing looks different.
-2. **Tongariro and the country switch (done).** Conditions by place slug, all 13 parks on the list and map, and Tongariro with its hike and photos. The other 12 have a credited Wikimedia photo until Will's own can be added.
+2. **Tongariro and the country switch (done).** Conditions by place slug, all 13 parks on the list and map, and Tongariro with its hike and photos. The other 12 have a credited Wikimedia photo until the owner's own can be added.
 
 ### Costs and backups
 - Table and blob storage are pay as you go. With one user and a few hundred photos, expect well under $1 a month. Set a budget alert.
@@ -241,7 +241,7 @@ Not built now, but nothing above blocks it:
 
 ### Build order
 Each step is its own pull request, and the live site keeps working throughout.
-1. **Split the content (done).** Shared places and trails on one side, and Will's history in one `content/owner.json` on the other. Pages read both through one profile layer. Nothing looks different.
+1. **Split the content (done).** Shared places and trails on one side, and the owner's history in one `content/owner.json` on the other. Pages read both through one profile layer. Nothing looks different.
 2. **Add country and regions (done)** to places. They replace `states`. Slugs outside the US must start with the country code.
 3. **Tongariro (done)**, as described under Beyond the US.
 4. **Excursions and outings (done)**, in `content/`. Then **storage (done)**: `npm run storage:import` copies `owner.json` and the photos, then reads them back and compares. **Read API (done):** `GET /api/users/{handle}`. **The site reads it (done):** it opens with `content/profile.json`, a saved copy, then shows anything newer from the API. Photos come from Blob Storage.
@@ -270,7 +270,7 @@ Each step is its own pull request, and the live site keeps working throughout.
 - [ ] **Phase 2** planning tools
 - [ ] Weekly NPS snapshot action (run by hand with `npm run nps:snapshot` for now)
 
-## Inputs needed from Will
+## Inputs needed from the owner
 - [x] A storage account in the same Azure subscription as the site (step 4)
 - [x] Anonymous blob access allowed on it, and blob soft delete turned on
 - [x] A handle for the public profile: `willduncan`
