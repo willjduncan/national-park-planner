@@ -5,9 +5,9 @@
  *   npm run storage:import             # dry run: shows what would change
  *   npm run storage:import -- --apply  # does it, then reads everything back and compares
  *
- * Safe to run again: ids are kept, and photos already there are skipped. It never deletes, except that
- * `--remove-outings` takes out outings that are no longer in owner.json. The dry run names them.
- * It stops if notes or ratings edited on the site aren't in owner.json yet. `npm run backup` copies them there.
+ * Safe to run again: ids are kept, and photos already there are skipped. It never deletes: do that on the site.
+ * Into empty storage, it restores everything, links and tips included.
+ * It stops if owner.json lacks something that was added, changed or deleted on the site. `npm run backup` copies that there.
  */
 import { randomUUID } from 'node:crypto';
 import { existsSync, readdirSync, statSync } from 'node:fs';
@@ -17,13 +17,13 @@ import { TableClient } from '@azure/data-tables';
 import { BlobServiceClient } from '@azure/storage-blob';
 import sharp from 'sharp';
 import { connectionString, existingTables, fail, readTable, readTables, tableOptions } from './lib/azure';
-import { loadOwner } from './lib/owner';
+import { loadOwner, publishedVisits, saveOwner } from './lib/owner';
 import type { OwnerProfile, Tips } from './lib/schema';
-import { fromRows, keepEdits, tableNames, toRows, type PhotoFile } from './lib/storage';
+import { addOutingIds, fromRows, keepEditedAt, pullEdits, tableNames, toRows, type PhotoFile } from './lib/storage';
 import { addIds, dropIds, fromTipRows, loadTips, saveTips, TIPS_TABLE, toTipRows } from './lib/tips';
 import { isImage, photoId, srcRoot, webRoot, WIDTHS } from './photos';
 
-const { values } = parseArgs({ options: { apply: { type: 'boolean', default: false }, 'remove-outings': { type: 'boolean', default: false } } });
+const { values } = parseArgs({ options: { apply: { type: 'boolean', default: false } } });
 
 const connection = connectionString();
 
@@ -59,9 +59,14 @@ await eachOf(owner.visits.filter((v) => v.photos.length), 8, async (v) => {
 });
 
 const [before, blobsBefore] = await Promise.all([readTables(connection), readBlobs()]);
+/** Nothing of the owner's is there, so nothing can have been deleted on the site. */
+const restoring = !before.Handles.some((h) => h.partitionKey === owner.handle);
+addOutingIds(owner, before);
+const missing = restoring ? [] : pullEdits(structuredClone(owner), before, publishedVisits());
+if (missing.length) fail(`These were changed on the site, and owner.json doesn't have the changes. Run \`npm run backup\` first.\n  ${missing.join('\n  ')}`);
 const rows = toRows(owner, (place, id) => files.get(`${place}/${id}`)!, before, randomUUID);
-const lost = keepEdits(rows, before);
-if (lost.length) fail(`These were edited on the site, and owner.json doesn't have the edits. Run \`npm run backup\` first.\n  ${lost.join('\n  ')}`);
+keepEditedAt(rows, before);
+owner.outings.forEach((o, i) => (o.id = rows.Outings[i].rowKey));
 const userId = rows.Handles[0].userId as string;
 const uploads = rows.Photos.flatMap((p) =>
   WIDTHS.map((w) => {
@@ -71,28 +76,24 @@ const uploads = rows.Photos.flatMap((p) =>
 );
 const toUpload = uploads.filter((u) => blobsBefore.get(u.blob) !== u.size);
 
-for (const name of tableNames) {
-  // Accounts are linked with `npm run identity:link`.
-  if (name === 'Identities') continue;
+/** Only what differs is written, so an edit made on the site meanwhile is safe unless it's in the same row. */
+const toWrite = new Map(tableNames.map((name) => {
   const old = new Map(before[name].map((r) => [`${r.partitionKey}|${r.rowKey}`, r]));
-  const added = rows[name].filter((r) => !old.has(`${r.partitionKey}|${r.rowKey}`)).length;
-  const changed = rows[name].filter((r) => {
-    const o = old.get(`${r.partitionKey}|${r.rowKey}`);
-    return o && !isDeepStrictEqual({ ...o }, r);
-  }).length;
+  const differs = rows[name].filter((r) => !isDeepStrictEqual({ ...old.get(`${r.partitionKey}|${r.rowKey}`) }, r));
+  const added = differs.filter((r) => !old.has(`${r.partitionKey}|${r.rowKey}`)).length;
   const extra = before[name].length - (rows[name].length - added);
-  console.log(`  ${name}: ${tables.has(name) ? '' : 'new table, '}${added} to add, ${changed} to change${extra ? `, ${extra} in storage but not in owner.json${name === 'Outings' ? '' : ' (left alone)'}` : ''}`);
-}
+  // Accounts are linked with `npm run identity:link`.
+  if (name !== 'Identities') {
+    console.log(`  ${name}: ${tables.has(name) ? '' : 'new table, '}${added} to add, ${differs.length - added} to change${extra ? `, ${extra} in storage but not in owner.json (left alone)` : ''}`);
+  }
+  return [name, differs];
+}));
 const tipRowsBefore = await readTable(connection, TIPS_TABLE, tables);
 const tips = addIds(loadTips(), randomUUID);
-const newTips = toTipRows(tips.tips, tips.added, tipRowsBefore, userId, new Date().toISOString());
+const tipIds = restoring ? Object.values(tips.tips).flatMap((list) => list.map((t) => t.id!)) : tips.added;
+const newTips = toTipRows(tips.tips, tipIds, tipRowsBefore, userId, new Date().toISOString());
 console.log(`  ${TIPS_TABLE}: ${tables.has(TIPS_TABLE) ? '' : 'new table, '}${newTips.length} to add`);
 for (const t of newTips) console.log(`    ${t.partitionKey}: ${t.kind}, ${t.category}, ${t.linkName ?? t.text}`);
-const keptOutings = new Set(rows.Outings.map((r) => r.rowKey));
-const oldOutings = before.Outings.filter((r) => r.partitionKey === userId && !keptOutings.has(r.rowKey));
-for (const o of oldOutings) {
-  console.log(`  ${values['remove-outings'] ? 'remove' : 'not in owner.json (--remove-outings takes it out)'}: ${o.excursionId} ${o.date ?? o.year}`);
-}
 const mb = toUpload.reduce((sum, u) => sum + u.size, 0) / 1e6;
 console.log(`  photos: ${toUpload.length} of ${uploads.length} files to upload (${mb.toFixed(0)} MB)`);
 if (!values.apply) {
@@ -114,7 +115,7 @@ await eachOf(toUpload, 12, async ({ path, blob }) => {
 for (const name of tableNames) {
   const table = TableClient.fromConnectionString(connection, name, tableOptions(connection));
   if (!tables.has(name)) await table.createTable();
-  await eachOf(rows[name], 12, async (r) => void (await table.upsertEntity(r, 'Replace')));
+  await eachOf(toWrite.get(name)!, 12, async (r) => void (await table.upsertEntity(r, 'Replace')));
 }
 
 const tipsTable = TableClient.fromConnectionString(connection, TIPS_TABLE, tableOptions(connection));
@@ -130,10 +131,7 @@ try {
   if (created.size) saveTips(dropIds(tips.tips, new Set(tips.added.filter((id) => !created.has(id)))));
 }
 
-if (values['remove-outings']) {
-  const table = TableClient.fromConnectionString(connection, 'Outings', tableOptions(connection));
-  for (const o of oldOutings) await table.deleteEntity(o.partitionKey, o.rowKey);
-}
+saveOwner(owner); // With the ids of new outings.
 
 // Read it all back and compare.
 const [after, blobsAfter] = await Promise.all([readTables(connection), readBlobs()]);

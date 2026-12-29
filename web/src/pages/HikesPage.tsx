@@ -4,6 +4,7 @@ import { EffortBadge } from '../components/EffortBadge';
 import { ExcursionCards } from '../components/ExcursionCards';
 import { PartialBadge } from '../components/PartialBadge';
 import type { EffortBand } from '../data/content';
+import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
 import {
   filterHikes,
@@ -13,7 +14,7 @@ import {
   type HikeSort,
   type Season,
 } from '../lib/filterHikes';
-import { withCountry } from '../lib/countryUrl';
+import { countryPath, withCountry } from '../lib/countryUrl';
 import { distance, elevation } from '../lib/units';
 import { useCountry } from '../lib/useCountry';
 
@@ -24,6 +25,7 @@ const seasons: Season[] = ['spring', 'summer', 'fall', 'winter'];
 export function HikesPage() {
   const { code, units } = useCountry();
   const { getPlace, hikesIn, otherExcursionsIn } = useData();
+  const { canEdit } = useAccount();
   const placeName = useCallback((slug: string) => getPlace(slug)?.name ?? slug, [getPlace]);
   const hikes = useMemo(() => hikesIn(code), [hikesIn, code]);
   const hikePlaces = [...new Set(hikes.map((h) => h.place))].sort((a, b) => placeName(a).localeCompare(placeName(b)));
@@ -45,6 +47,7 @@ export function HikesPage() {
   return (
     <div className="page page--wide">
       <h1>Hikes</h1>
+      {canEdit && <p><Link className="button" to={countryPath('/log', code)}>+ Log an outing</Link></p>}
       <p className="muted">
         {hikes.length} {hikes.length === 1 ? 'hike' : 'hikes'} across {hikePlaces.length} {hikePlaces.length === 1 ? 'park' : 'parks'}, about{' '}
         {number.format(Math.round(distance.value(totalMiles, units)))} {units === 'metric' ? 'kilometers' : 'miles'}{' '}

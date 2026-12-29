@@ -45,6 +45,10 @@ export function countryOfPlace(slug: string): string | undefined {
 /** Such as "Boat trip". */
 export const typeName = (id: string) => content.excursionTypes.find((t) => t.id === id)?.name ?? id;
 
+/** Every hike and other excursion there is a page for, done or not. */
+export const listedExcursions = content.excursions;
+export const listedExcursion = (slug: string) => content.excursions.find((e) => e.slug === slug);
+
 export const tipCategories = content.tipCategories;
 
 /** Regions with at least one park, for the filter. */

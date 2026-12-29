@@ -5,7 +5,7 @@ description: Log a park visit on this site - new hikes with AllTrails links, par
 
 # Log a trip
 
-Start with `npm run backup`. It copies what the user edited on the site (notes, ratings and tips) into `content/`, so you don't work from old versions.
+Start with `npm run backup`. It copies what the user changed on the site (outings, visits, links and tips) into `content/`, so you don't work from old versions. An outing with an `id` is on the site: change or delete it there, not in `content/owner.json`. The user can also log an outing on a listed excursion there themselves.
 
 Work from what the user said. Ask only for what is missing and can't be looked up: which hikes, which year, whether they finished each one, and where the photos are.
 
@@ -35,7 +35,7 @@ Rules for the numbers:
 - Offer to add their take as `notes` on the visit, in their words. If a note was already edited on the site, change it there instead: the import won't write over it.
 
 ## 4. Check
-Run `npm run content && npm test && npm --prefix web run lint && (cd web && npx tsc -b)`, then summarize what was added. The site shows the trip only after `npm run storage:import -- --apply` and `npm run profile:snapshot`. The first publishes to the live site right away, so do its dry run (no `--apply`), show the result, and ask first. If you replaced an outing with another, such as a longer route that includes it, add `--remove-outings`, or the old one stays on the site. Commit or push only when asked. Never put booking numbers, addresses or other people's names in the repo.
+Run `npm run content && npm test && npm --prefix web run lint && (cd web && npx tsc -b)`, then summarize what was added. The site shows the trip only after `npm run storage:import -- --apply` and `npm run profile:snapshot`. The first publishes to the live site right away, so do its dry run (no `--apply`), show the result, and ask first. If you replaced an outing with another, such as a longer route that includes it, ask the user to delete the old one on the site. Commit or push only when asked. Never put booking numbers, addresses or other people's names in the repo.
 
 ## Rechecking existing links
 When asked, look existing hikes up again on AllTrails and report trails that moved, closed or changed length. Show the differences before editing, and don't overwrite numbers the user supplied.

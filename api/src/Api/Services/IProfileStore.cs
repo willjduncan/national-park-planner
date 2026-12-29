@@ -13,11 +13,13 @@ public interface IProfileStore
 
     Task<StoredHistory> GetHistoryAsync(string userId, CancellationToken ct);
 
-    /// <summary>Saves only if the record still says <paramref name="before"/>.</summary>
-    Task<EditResult> EditVisitAsync(string userId, string place, Editable before, Editable after, CancellationToken ct);
+    /// <summary>A new visit is ranked last in its country. One with outings or photos can't be removed, nor can a year with outings.</summary>
+    /// <param name="edit">Tidied and checked.</param>
+    Task<EditResult<VisitContent>> EditVisitAsync(string userId, string place, Edit<VisitContent> edit, CancellationToken ct);
 
-    /// <inheritdoc cref="EditVisitAsync"/>
-    Task<EditResult> EditOutingAsync(string userId, string outingId, Editable before, Editable after, CancellationToken ct);
+    /// <summary>Also adds the year to the visit to its park, or the visit if it's the first. Removing an outing leaves both.</summary>
+    /// <param name="edit">Tidied and checked.</param>
+    Task<EditResult<OutingContent>> EditOutingAsync(string userId, Guid id, Edit<OutingContent> edit, CancellationToken ct);
 }
 
 /// <param name="IsOwner">Runs the site, so can change what everyone shares.</param>

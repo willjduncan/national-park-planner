@@ -1,6 +1,6 @@
 /**
- * Copies what was edited on the site from Azure Storage into content/: notes and ratings into owner.json,
- * and tips into tips.json.
+ * Copies what was changed on the site from Azure Storage into content/: outings and visits into owner.json,
+ * and links and tips into tips.json.
  *
  *   npm run backup   # this, and `npm run profile:snapshot`
  *
@@ -8,8 +8,8 @@
  */
 import { isDeepStrictEqual } from 'node:util';
 import { connectionString, existingTables, readTable, readTables } from './lib/azure';
-import { loadOwner, saveOwner } from './lib/owner';
-import { pullEdits } from './lib/storage';
+import { loadOwner, publishedVisits, saveOwner } from './lib/owner';
+import { addOutingIds, pullEdits } from './lib/storage';
 import { fromTipRows, loadTips, mergeTips, saveTips, TIPS_TABLE } from './lib/tips';
 
 const connection = connectionString();
@@ -17,8 +17,10 @@ const report = (file: string, changed: string[]) =>
   console.log(changed.length ? `✔ Updated ${changed.length} in ${file}:\n  ${changed.join('\n  ')}` : `✔ ${file} already has every edit`);
 
 const owner = loadOwner();
-const changed = pullEdits(owner, await readTables(connection));
-if (changed.length) saveOwner(owner);
+const rows = await readTables(connection);
+const withoutId = addOutingIds(owner, rows);
+const changed = pullEdits(owner, rows, publishedVisits());
+if (changed.length || withoutId) saveOwner(owner);
 report('owner.json', changed);
 
 const tables = await existingTables(connection);

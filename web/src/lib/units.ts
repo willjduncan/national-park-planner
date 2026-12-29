@@ -10,12 +10,14 @@ const round = (n: number, digits = 0) => Number(n.toFixed(digits));
 export const distance = {
   unit: (u: Units) => (u === 'metric' ? 'km' : 'mi'),
   value: (miles: number, u: Units) => (u === 'metric' ? round(miles * 1.609344, 1) : miles),
+  toMiles: (n: number, u: Units) => (u === 'metric' ? round(n / 1.609344, 2) : n),
   format: (miles: number, u: Units) => `${distance.value(miles, u)} ${distance.unit(u)}`,
 };
 
 export const elevation = {
   unit: (u: Units) => (u === 'metric' ? 'm' : 'ft'),
   value: (feet: number, u: Units) => number.format(u === 'metric' ? round(feet * 0.3048) : feet),
+  toFeet: (n: number, u: Units) => (u === 'metric' ? round(n / 0.3048) : n),
   format: (feet: number, u: Units) => `${elevation.value(feet, u)} ${elevation.unit(u)}`,
 };
 

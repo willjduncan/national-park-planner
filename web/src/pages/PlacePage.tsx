@@ -4,12 +4,12 @@ import { ConditionsPanel } from '../components/ConditionsPanel';
 import { EffortBadge } from '../components/EffortBadge';
 import { ExcursionCards } from '../components/ExcursionCards';
 import { Notes } from '../components/Notes';
-import { NotesEditor } from '../components/NotesEditor';
 import { PartialBadge } from '../components/PartialBadge';
 import { PhotoGrid } from '../components/PhotoGrid';
 import { PhotoCredit } from '../components/PhotoCredit';
 import { Tips } from '../components/Tips';
-import { getCountry } from '../data/content';
+import { VisitEditor } from '../components/VisitEditor';
+import { getCountry, listedExcursions } from '../data/content';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
 import { countryPath } from '../lib/countryUrl';
@@ -23,7 +23,7 @@ function formatFee(n: number) {
 export function PlacePage() {
   const { slug = '' } = useParams();
   const { getPlace, hikesAt, otherExcursionsAt, photosFor, placesIn, visitedCountIn } = useData();
-  const { canEdit, save } = useAccount();
+  const { canEdit, saveVisit } = useAccount();
   const [editing, setEditing] = useState<string>();
   const place = getPlace(slug);
   if (!place) return <NotFound />;
@@ -92,11 +92,10 @@ export function PlacePage() {
             <section>
               <h2>My take</h2>
               {editing === place.slug ? (
-                <NotesEditor
+                <VisitEditor
                   key={place.slug}
-                  value={{ notes: place.notes || undefined }}
-                  label={`My take on ${place.name}`}
-                  onSave={(before, after) => save('visits', place.slug, before, after)}
+                  visit={place.visited ? { years: place.yearsVisited, notes: place.notes } : null}
+                  onSave={(before, after) => saveVisit(place.slug, before, after)}
                   onClose={() => setEditing(undefined)}
                 />
               ) : place.notes ? (
@@ -106,9 +105,9 @@ export function PlacePage() {
                   {place.visited ? 'Notes on this park are coming soon.' : "I haven't been here yet."}
                 </p>
               )}
-              {canEdit && place.visited && editing !== place.slug && (
+              {canEdit && editing !== place.slug && (
                 <button type="button" className="link-button" onClick={() => setEditing(place.slug)}>
-                  {place.notes ? 'Edit' : 'Add notes'}
+                  {place.visited ? 'Edit' : '+ Add a visit'}
                 </button>
               )}
             </section>
@@ -141,6 +140,7 @@ export function PlacePage() {
                   ))}
                 </ul>
               )}
+              {canEdit && listedExcursions.some((e) => e.place === place.slug) && <p><Link to={`/log?place=${place.slug}`}>+ Log an outing here</Link></p>}
             </section>
 
             {others.length > 0 && (

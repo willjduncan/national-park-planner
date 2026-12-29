@@ -145,7 +145,9 @@ Added when the app can edit them (step 6): `Countries`, `Places`, `ExcursionType
 - **`userId` is our own random ID.** Google sign-in later means a custom provider, which turns off the built-in GitHub and Microsoft ones. With `Identities`, an account can be linked to a new provider without moving its data.
 - **Rank is a position with gaps, not a number.** Moving a park changes one record. The number shown is its place in the list, and parks at the same position are tied.
 - **Edits say what they replace.** The app sends what the note said when editing began, and the API answers 409 if it says something else now. ETags cover the moment between its read and its write.
-- **`editedAt` marks rows edited in the app.** `storage:import` stops if `owner.json` doesn't have those edits. `npm run backup` copies them there.
+- **Storage has the real copy, and `owner.json` is its backup.** `npm run backup` copies what was added, changed or deleted on the site into it. `storage:import` stops if that hasn't been done, so it can't undo a change or bring back something deleted. Each outing in `owner.json` has its `id` from storage, so one without an `id` is new. `editedAt` marks rows changed in the app. Into empty storage, the import restores everything.
+- **Outings and visits are edited like tips:** the app sends the whole record before and after. No before adds it, and no after deletes it. The page makes up the ID, so sending it twice logs it once.
+- **An outing always has a visit.** Logging one adds its year to the park, or a new visit ranked last. Deleting it leaves the visit, and its photos stay with the park. A visit can't be deleted while it has outings or photos.
 
 ### Excursions, outings and photos
 An **excursion** is something anyone could do: a hike, a tour, a rafting trip. An **outing** is one time one person did it. Planning uses excursions, and history uses outings, so "what haven't I done here?" is one minus the other.
@@ -178,12 +180,11 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
 |---|---|
 | `GET /api/users/{handle}` | A public profile with its visits, outings and photos. Cached for a minute. A private profile gets the same 404 as an unknown one. The site loads the owner's by default. |
 | `GET /api/me` | The signed-in person's own profile, never cached. 401 when signed out, and 403 with the sign-in ID when it isn't linked. |
-| `PUT /api/me/visits/{place}` | Notes. Later: years and photo order, and `DELETE`. |
+| `PUT /api/me/visits/{place}` | Add, change or delete a visit: its years and notes. |
 | `PUT /api/me/visits/{place}/rank` | Not built. Move a park between two others. |
-| `PUT /api/me/outings/{id}` | Notes and rating. |
+| `PUT /api/me/outings/{id}` | Log, change or delete an outing. |
 | `GET /api/tips` | Every tip and useful link. Cached for a minute, except for someone signed in. |
 | `PUT /api/tips/{slug}/{id}` | Add, change or remove one tip. Owner only. The page makes up the ID of a new one, so sending it twice adds it once. |
-| `POST /api/me/outings`, `DELETE /api/me/outings/{id}` | Not built. Log or remove an outing. |
 | `POST /api/me/photos`, `DELETE /api/me/photos/{id}` | Not built. Upload or remove one photo. |
 
 Storage sits behind an interface (`IProfileStore`), like the NPS client, so tests don't need Azure and SQL could replace it.
@@ -251,8 +252,9 @@ Each step is its own pull request, and the live site keeps working throughout.
 6. **Sign-in and editing.**
    1. Sign-in, notes and ratings (done).
    2. Useful links and tips (done). `storage:import` adds the ones in `content/tips.json` that have no `id` yet, and never changes one that's already in storage.
-   3. Logging, editing and deleting outings and visits, and adding excursions, which move to storage.
-   4. Ranking.
+   3. Logging, editing and deleting outings and visits (done).
+   4. Adding excursions, which move to storage.
+   5. Ranking.
 7. **Photo upload** from the app. (The photos are already out of the repo and the site.)
 8. **Photos for the other New Zealand parks**, then **open it up** to other people.
 

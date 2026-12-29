@@ -13,6 +13,18 @@
   ],
   "nz-abel-tasman--abel-tasman-coast-track": [
     {
+      "id": "9ea0dacc-1fd0-4161-b755-1acfddfd11c2",
+      "kind": "tip",
+      "category": "food-and-water",
+      "text": "The trail also goes through campsites, and even a little, mediocre pizzeria if you want to save weight for one afternoon/evening."
+    },
+    {
+      "id": "a2a95642-b4e0-473f-b782-d617ac31943d",
+      "kind": "tip",
+      "category": "trail-notes",
+      "text": "There is one section that is only passable during low tide; there is no way around it. Keep that in mind when planning the hike."
+    },
+    {
       "id": "5ca3c4db-c6e3-4865-b26d-887b2dfbfdb2",
       "kind": "link",
       "category": "getting-there",
@@ -84,6 +96,12 @@
     }
   ],
   "nz-nelson-lakes--travers-sabine-circuit": [
+    {
+      "id": "57f896dd-7e42-4d4f-86af-3e24ddd98fd3",
+      "kind": "tip",
+      "category": "before-you-go",
+      "text": "There is an additional out-and-back to the very highly regarded Blue Lake, where one can rent a hut and spend an extra day or two."
+    },
     {
       "id": "d5187cac-5759-4640-8a07-33a9b496f880",
       "kind": "link",

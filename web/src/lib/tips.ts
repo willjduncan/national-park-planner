@@ -1,3 +1,5 @@
+import { isWebAddress, webAddress } from './webAddress';
+
 /** What a tip or link is about, from content/tip-categories.json. */
 export interface TipCategory {
   id: string;
@@ -38,12 +40,6 @@ export function groupTips(tips: Tip[], categories: TipCategory[]): { name: strin
   return [...groups.values()].filter((g) => g.tips.length > 0);
 }
 
-/** "doc.govt.nz/huts" -> "https://doc.govt.nz/huts" */
-export function webAddress(typed: string): string {
-  const url = typed.trim();
-  return !url || /^[a-z][a-z0-9+.-]*:/i.test(url) ? url : `https://${url}`;
-}
-
 /** Trimmed, without empty parts. */
 export function tidyTip({ kind, category, heading, text, link }: TipContent): TipContent {
   const url = webAddress(link?.url ?? '');
@@ -68,7 +64,7 @@ export function tipProblem({ kind, category, heading, text, link }: TipContent):
   if (category === OTHER && !heading) return 'Add a heading.';
   if (kind === 'link' && !link) return 'Add the web address.';
   if (kind === 'tip' && !text) return 'Write the tip.';
-  if (link && !(URL.canParse(link.url) && /^https?:$/.test(new URL(link.url).protocol))) return "The link isn't a web address.";
+  if (link && !isWebAddress(link.url)) return "The link isn't a web address.";
   return null;
 }
 

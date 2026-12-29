@@ -1,15 +1,21 @@
 import { createContext, useContext } from 'react';
-import type { Account, Editable, SaveResult } from '../lib/account';
+import type { Account, SaveResult } from '../lib/account';
+import type { OutingContent } from '../lib/outings';
 import type { TipContent } from '../lib/tips';
+import type { VisitContent } from '../lib/visits';
+
+/** Saves an edit, and shows it on the page. No `before` adds the record, and no `after` removes it. */
+type Save<T> = (before: T | null, after: T | null) => Promise<SaveResult<T | null>>;
 
 export interface AccountState {
   account: Account;
   /** Whether this is the site's owner, whose history the pages show. Only they can edit the shared tips too. */
   canEdit: boolean;
-  /** Saves an edit, and shows it on the page. */
-  save: (kind: 'visits' | 'outings', id: string, before: Editable, after: Editable) => Promise<SaveResult<Editable>>;
-  /** The same, for a tip on a park or excursion. No `before` adds it, and no `after` removes it. */
-  saveTip: (slug: string, id: string, before: TipContent | null, after: TipContent | null) => Promise<SaveResult<TipContent | null>>;
+  saveVisit: (place: string, ...edit: Parameters<Save<VisitContent>>) => ReturnType<Save<VisitContent>>;
+  /** Also adds the year to the visit to its park. */
+  saveOuting: (id: string, ...edit: Parameters<Save<OutingContent>>) => ReturnType<Save<OutingContent>>;
+  /** A tip or link on a park or excursion. */
+  saveTip: (slug: string, id: string, ...edit: Parameters<Save<TipContent>>) => ReturnType<Save<TipContent>>;
 }
 
 export const AccountContext = createContext<AccountState | null>(null);

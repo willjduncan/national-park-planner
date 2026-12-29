@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { loadAccount, saveEdit, saveTipEdit, withEdit } from './account';
+import { loadAccount, saveOuting, withOuting, withVisit } from './account';
+import type { OutingContent } from './outings';
 import type { Profile } from './profile';
 
 const profile: Profile = {
@@ -48,52 +49,69 @@ describe('loadAccount', () => {
   });
 });
 
-describe('saveEdit', () => {
-  const save = () => saveEdit('outings', 'o1', { notes: 'Old' }, { notes: 'New', rating: 5 });
+describe('saving', () => {
+  const before: OutingContent = { excursion: 'zion--narrows', year: 2021, partial: false };
+  const after: OutingContent = { ...before, rating: 5 };
 
   it('sends the edit with what it replaces', async () => {
-    answer({ '/api/me/outings/o1': [200, { notes: 'New', rating: 5 }] });
-    expect(await save()).toEqual({ status: 'saved', reply: { notes: 'New', rating: 5 } });
+    answer({ '/api/me/outings/o1': [200, { current: after }] });
+    expect(await saveOuting('o1', before, after)).toEqual({ status: 'saved', current: after });
     const [, init] = vi.mocked(fetch).mock.calls[0];
     expect(init?.method).toBe('PUT');
-    expect(JSON.parse(init!.body as string)).toEqual({ notes: 'New', rating: 5, before: { notes: 'Old' } });
+    expect(JSON.parse(init!.body as string)).toEqual({ before, after });
   });
 
   it.each([
-    [409, { error: 'changed', current: { notes: 'Theirs' } }, { status: 'conflict', current: { notes: 'Theirs' } }],
+    // The API leaves out empty fields, so one that was deleted has no "current".
+    [200, {}, { status: 'saved', current: null }],
+    [409, { error: 'changed' }, { status: 'conflict', current: null }],
+    [409, { error: 'changed', current: after }, { status: 'conflict', current: after }],
     // Static Web Apps answers this one itself, without JSON.
     [401, '<html>', { status: 'signed-out' }],
     [400, { error: 'Too long.' }, { status: 'failed', message: 'Too long.' }],
   ])('explains a %i', async (status, body, expected) => {
     answer({ '/api/me/outings/o1': [status, body] });
-    expect(await save()).toEqual(expected);
+    expect(await saveOuting('o1', before, null)).toEqual(expected);
   });
 
   it('says when it is offline', async () => {
     answer({});
-    expect(await save()).toMatchObject({ status: 'failed' });
+    expect(await saveOuting('o1', before, null)).toMatchObject({ status: 'failed' });
   });
 });
 
-describe('saveTipEdit', () => {
-  const tip = { kind: 'tip' as const, category: 'camping', text: 'New' };
+describe('the profile after an edit', () => {
+  const countryOf = (place: string) => (place.startsWith('nz-') ? 'NZ' : 'US');
+  const visit = (p: Profile, place: string) => p.visits.find((v) => v.place === place);
+  const log = (excursion: string, year: number) => withOuting(profile, 'new', { excursion, year, partial: false }, countryOf);
 
-  it('replies with the saved tip', async () => {
-    answer({ '/api/tips/zion/t1': [200, { tip }] });
-    expect(await saveTipEdit('zion', 't1', null, tip)).toEqual({ status: 'saved', reply: { tip } });
+  it('has a new outing, and its year on the park', () => {
+    const next = log('zion--narrows', 2020);
+    expect(next.outings).toHaveLength(3);
+    expect(visit(next, 'zion')).toEqual({ place: 'zion', rank: 1, years: [2020, 2021], notes: 'Old' });
+    expect(log('zion--narrows', 2021).visits).toBe(profile.visits);
   });
 
-  it('says when the tip was removed meanwhile', async () => {
-    answer({ '/api/tips/zion/t1': [409, { error: 'changed' }] });
-    expect(await saveTipEdit('zion', 't1', tip, null)).toEqual({ status: 'conflict', current: null });
+  it('ranks a new park last in its country', () => {
+    expect(visit(log('olympic--hoh', 2026), 'olympic')).toMatchObject({ rank: 3, years: [2026] });
+    expect(visit(log('nz-tongariro--crossing', 2026), 'nz-tongariro')).toMatchObject({ rank: 1 });
   });
-});
 
-describe('withEdit', () => {
-  it('changes only that record', () => {
-    const edited = withEdit(profile, 'outings', 'o2', { notes: 'Again' });
-    expect(edited.outings[1]).toMatchObject({ id: 'o2', year: 2026, notes: 'Again', rating: undefined });
-    expect(edited.outings[0]).toBe(profile.outings[0]);
-    expect(withEdit(profile, 'visits', 'zion', {}).visits[0].notes).toBeUndefined();
+  it('keeps the cover photo, and the other outings, when one is edited', () => {
+    const covered = { ...profile, outings: [{ ...profile.outings[0], coverPhotoId: 'p1', notes: 'Old' }, profile.outings[1]] };
+    const next = withOuting(covered, 'o1', { excursion: 'zion--narrows', year: 2021, partial: true }, countryOf);
+    expect(next.outings.find((o) => o.id === 'o1')).toEqual({ id: 'o1', excursion: 'zion--narrows', year: 2021, partial: true, coverPhotoId: 'p1' });
+    expect(next.outings).toContain(profile.outings[1]);
+  });
+
+  it('keeps the park when an outing is deleted', () => {
+    const next = withOuting(profile, 'o1', null, countryOf);
+    expect(next.outings).toEqual([profile.outings[1]]);
+    expect(next.visits).toBe(profile.visits);
+  });
+
+  it('can have a visit changed or deleted', () => {
+    expect(visit(withVisit(profile, 'zion', { years: [2009] }, countryOf), 'zion')).toEqual({ place: 'zion', rank: 1, years: [2009] });
+    expect(visit(withVisit(profile, 'zion', null, countryOf), 'zion')).toBeUndefined();
   });
 });

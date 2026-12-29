@@ -1,9 +1,8 @@
-import { useState, type SubmitEvent } from 'react';
+import { useState } from 'react';
 import { tipCategories } from '../data/content';
-import type { SaveProblem as Problem, SaveResult } from '../lib/account';
+import type { SaveResult } from '../lib/account';
 import { OTHER, tidyTip, tipProblem, type Tip, type TipContent, type TipKind } from '../lib/tips';
-import { useUnsaved } from '../lib/unsaved';
-import { SaveProblem } from './SaveProblem';
+import { EditorForm } from './EditorForm';
 import { TipBody } from './Tips';
 
 interface Props {
@@ -14,41 +13,14 @@ interface Props {
   onClose: () => void;
 }
 
-const same = (a: TipContent, b: TipContent) => JSON.stringify(a) === JSON.stringify(b);
-
 /** Adds or edits one link with a short note, or one tip that may have a link. */
 export function TipEditor({ kind, tip, onSave, onClose }: Readonly<Props>) {
-  // Kept from when editing started, even if newer data arrives meanwhile.
-  const [before, setBefore] = useState<TipContent | null>(() => tip && tidyTip(tip));
+  const [saved] = useState(() => tip && tidyTip(tip));
   const [category, setCategory] = useState(tip?.category ?? '');
   const [heading, setHeading] = useState(tip?.heading ?? '');
   const [text, setText] = useState(tip?.text ?? '');
   const [linkName, setLinkName] = useState(tip?.link?.name ?? '');
   const [url, setUrl] = useState(tip?.link?.url ?? '');
-  const [saving, setSaving] = useState(false);
-  const [problem, setProblem] = useState<Problem<TipContent | null>>();
-
-  const draft = tidyTip({ kind, category, heading, text, link: { name: linkName, url } });
-  const dirty = !same(draft, before ?? { kind, category: '' });
-  useUnsaved(dirty);
-
-  async function save(after: TipContent | null) {
-    setSaving(true);
-    setProblem(undefined);
-    const result = await onSave(before, after);
-    setSaving(false);
-    if (result.status === 'saved') return onClose();
-    setProblem(result);
-    // They have now seen the other version, so saving again replaces it.
-    if (result.status === 'conflict') setBefore(result.current);
-  }
-
-  function submit(e: SubmitEvent) {
-    e.preventDefault();
-    const message = tipProblem(draft);
-    if (message) setProblem({ status: 'failed', message });
-    else void save(draft);
-  }
 
   const isLink = kind === 'link';
   const categoryFields = (
@@ -80,57 +52,42 @@ export function TipEditor({ kind, tip, onSave, onClose }: Readonly<Props>) {
   );
 
   return (
-    <form
-      className="editor"
-      noValidate
-      onSubmit={submit}
-      // What was wrong may be fixed now. A conflict stays, because it shows the other version.
-      onChange={() => problem?.status === 'failed' && setProblem(undefined)}
+    <EditorForm
+      value={saved}
+      draft={tidyTip({ kind, category, heading, text, link: { name: linkName, url } })}
+      problemWith={tipProblem}
+      onSave={onSave}
+      onClose={onClose}
+      showCurrent={(current) => <TipBody tip={current} />}
+      confirmRemove={`Delete this ${kind}?`}
     >
-      {/* Switches everything off while saving. */}
-      <fieldset className="editor__fields" disabled={saving}>
-        {isLink ? (
-          <>
-            <label className="editor__wide">
-              Web address
-              {webAddressInput}
-            </label>
-            {linkNameField('Name')}
-            {categoryFields}
-            <label className="editor__wide">
-              Short note (optional)
-              <textarea rows={2} maxLength={300} value={text} placeholder="Such as what it's for, or when to book" onChange={(e) => setText(e.target.value)} />
-            </label>
-          </>
-        ) : (
-          <>
-            {categoryFields}
-            <label className="editor__wide">
-              Tip
-              <textarea rows={4} maxLength={2000} value={text} autoFocus={tip !== null} onChange={(e) => setText(e.target.value)} />
-            </label>
-            <label>
-              Link (optional)
-              {webAddressInput}
-            </label>
-            {linkNameField('Link name')}
-          </>
-        )}
-      </fieldset>
-
-      <SaveProblem
-        problem={problem}
-        showCurrent={(current) => <blockquote>{current ? <TipBody tip={current} /> : `Nothing: the ${kind} was removed.`}</blockquote>}
-      />
-
-      <p className="editor__actions">
-        <button type="submit" className="button" disabled={saving || !dirty}>{saving ? 'Saving…' : 'Save'}</button>
-        <button type="button" className="link-button" disabled={saving} onClick={onClose}>Cancel</button>
-        {before && (
-          <button type="button" className="link-button" disabled={saving} onClick={() => window.confirm(`Remove this ${kind}?`) && void save(null)}>Remove</button>
-        )}
-        <span className="muted">Anyone can read this.</span>
-      </p>
-    </form>
+      {isLink ? (
+        <>
+          <label className="editor__wide">
+            Web address
+            {webAddressInput}
+          </label>
+          {linkNameField('Name')}
+          {categoryFields}
+          <label className="editor__wide">
+            Short note (optional)
+            <textarea rows={2} maxLength={300} value={text} placeholder="Such as what it's for, or when to book" onChange={(e) => setText(e.target.value)} />
+          </label>
+        </>
+      ) : (
+        <>
+          {categoryFields}
+          <label className="editor__wide">
+            Tip
+            <textarea rows={4} maxLength={2000} value={text} autoFocus={tip !== null} onChange={(e) => setText(e.target.value)} />
+          </label>
+          <label>
+            Link (optional)
+            {webAddressInput}
+          </label>
+          {linkNameField('Link name')}
+        </>
+      )}
+    </EditorForm>
   );
 }

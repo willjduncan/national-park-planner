@@ -2,16 +2,17 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { EffortBadge } from '../components/EffortBadge';
 import { Notes } from '../components/Notes';
-import { NotesEditor } from '../components/NotesEditor';
+import { OutingEditor } from '../components/OutingEditor';
 import { PartialBadge } from '../components/PartialBadge';
 import { PhotoGrid } from '../components/PhotoGrid';
 import { Tips } from '../components/Tips';
-import { typeName } from '../data/content';
+import { listedExcursion, typeName } from '../data/content';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
 import { countryPath } from '../lib/countryUrl';
-import { excursionPath, isHike, type Company, type DoneExcursion, type Outing } from '../lib/profile';
-import { distance, elevation } from '../lib/units';
+import { stars, whenDone } from '../lib/outings';
+import { excursionPath, isHike, type Company, type DoneExcursion, type Excursion } from '../lib/profile';
+import { distance, elevation, type Units } from '../lib/units';
 import { useCountry } from '../lib/useCountry';
 import { NotFound } from './NotFound';
 
@@ -27,40 +28,56 @@ function CompanyLink({ company: { name, url } }: Readonly<{ company: Company }>)
   return url ? <a href={url} target="_blank" rel="noreferrer">{name} ↗</a> : name;
 }
 
-const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
-const when = (o: Outing) => (o.date ? dateFormat.format(new Date(o.date)) : String(o.year));
-
-const stars = (rating: number) => '★'.repeat(rating) + '☆'.repeat(5 - rating);
-
-/** A review of each time, with a button to edit them. Readers see them joined together instead. */
-function EditableOutings({ excursion }: Readonly<{ excursion: DoneExcursion }>) {
-  const { save } = useAccount();
+/** Each time, with a button to edit it. Readers see the reviews joined together instead. */
+function EditableOutings({ excursion, units }: Readonly<{ excursion: DoneExcursion; units: Units }>) {
+  const { saveOuting } = useAccount();
   const [editing, setEditing] = useState<string>();
-  return excursion.outings.map((o) => (
-    <div key={o.id} className="outing">
-      {excursion.outings.length > 1 && <h3>{when(o)}</h3>}
-      {editing === o.id ? (
-        <NotesEditor
-          value={{ notes: o.notes, rating: o.rating }}
-          label={`Review of ${excursion.name}, ${when(o)}`}
-          withRating
-          onSave={(before, after) => save('outings', o.id, before, after)}
-          onClose={() => setEditing(undefined)}
-        />
-      ) : (
-        <>
-          {o.rating && <p role="img" aria-label={`${o.rating} of 5 stars`}>{stars(o.rating)}</p>}
-          {o.notes ? <Notes text={o.notes} /> : <p className="muted">Not reviewed yet.</p>}
-          {/* One at a time: opening another would drop what's been typed. */}
-          {!editing && (
-            <button type="button" className="link-button" onClick={() => setEditing(o.id)}>
-              {o.notes || o.rating ? 'Edit' : 'Add a review'}
-            </button>
+  return (
+    <>
+      {excursion.outings.map((o) => (
+        <div key={o.id} className="outing">
+          {editing === o.id ? (
+            <OutingEditor
+              // What's listed, not what was done.
+              excursion={listedExcursion(excursion.slug)!}
+              outing={o}
+              units={units}
+              onSave={(before, after) => saveOuting(o.id, before, after)}
+              onClose={() => setEditing(undefined)}
+            />
+          ) : (
+            <>
+              <h3>{whenDone(o)}</h3>
+              {o.rating && <p role="img" aria-label={`${o.rating} of 5 stars`}>{stars(o.rating)}</p>}
+              {o.notes ? <Notes text={o.notes} /> : <p className="muted">Not reviewed yet.</p>}
+              {/* One at a time: opening another would drop what's been typed. */}
+              {!editing && (
+                <button type="button" className="link-button" onClick={() => setEditing(o.id)}>
+                  Edit<span className="visually-hidden"> {whenDone(o)}</span>
+                </button>
+              )}
+            </>
           )}
-        </>
-      )}
-    </div>
-  ));
+        </div>
+      ))}
+      {!editing && <p className="outing"><Link to={`/log?excursion=${excursion.slug}`}>+ Log another time</Link></p>}
+    </>
+  );
+}
+
+/** One that is listed, but not in the owner's history. */
+function NotDoneYet({ excursion }: Readonly<{ excursion: Excursion }>) {
+  const { getPlace } = useData();
+  const { canEdit } = useAccount();
+  return (
+    <article className="page">
+      <Link to={`/places/${excursion.place}`} className="back-link back-link--dark">← {getPlace(excursion.place)?.name}</Link>
+      <h1>{excursion.name}</h1>
+      <p className="muted">I haven't done this one yet.</p>
+      {canEdit && <p><Link className="button" to={`/log?excursion=${excursion.slug}`}>+ Log it</Link></p>}
+      <Tips slug={excursion.slug} />
+    </article>
+  );
 }
 
 /** A hike, tour or anything else I've done. */
@@ -70,7 +87,10 @@ export function ExcursionPage() {
   const { getExcursion, getPlace, hikesAt, otherExcursionsAt, photosForExcursion, thumbnailFor } = useData();
   const { canEdit } = useAccount();
   const excursion = getExcursion(slug);
-  if (!excursion) return <NotFound />;
+  if (!excursion) {
+    const listed = listedExcursion(slug);
+    return listed ? <NotDoneYet key={slug} excursion={listed} /> : <NotFound />;
+  }
   const hike = isHike(excursion) ? excursion : undefined;
   const place = getPlace(excursion.place);
   const others = [...hikesAt(excursion.place), ...otherExcursionsAt(excursion.place)].filter((e) => e.slug !== slug);
@@ -134,7 +154,7 @@ export function ExcursionPage() {
       <section>
         <h2>My review</h2>
         {canEdit ? (
-          <EditableOutings key={slug} excursion={excursion} />
+          <EditableOutings key={slug} excursion={excursion} units={units} />
         ) : excursion.notes ? (
           <Notes text={excursion.notes} />
         ) : (

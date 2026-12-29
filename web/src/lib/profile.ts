@@ -194,7 +194,7 @@ export function placesFor(catalog: CatalogPlace[], profile: Profile): Place[] {
 /** Groups a person's outings by excursion, newest outing first. */
 function groupOutings(excursions: Excursion[], profile: Profile): [Excursion, Outing[]][] {
   return excursions
-    .map((e): [Excursion, Outing[]] => [e, profile.outings.filter((o) => o.excursion === e.slug).sort((a, b) => b.year - a.year)])
+    .map((e): [Excursion, Outing[]] => [e, profile.outings.filter((o) => o.excursion === e.slug).sort((a, b) => b.year - a.year || (b.date ?? '').localeCompare(a.date ?? ''))])
     .filter(([, outings]) => outings.length > 0);
 }
 
