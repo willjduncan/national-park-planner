@@ -3,6 +3,7 @@ import { countryPath } from '../lib/countryUrl';
 import { useCountry } from '../lib/useCountry';
 import { CountrySwitch } from './CountrySwitch';
 import { SiteFooter } from './SiteFooter';
+import { UnsavedGuard } from './UnsavedGuard';
 
 export function Layout() {
   const { code } = useCountry();
@@ -27,6 +28,7 @@ export function Layout() {
       </main>
       {/* The home page fills the window, so it has the footer in its side panel. */}
       {pathname !== '/' && <SiteFooter />}
+      <UnsavedGuard />
       <ScrollRestoration />
     </>
   );

@@ -8,6 +8,7 @@ import { NotesEditor } from '../components/NotesEditor';
 import { PartialBadge } from '../components/PartialBadge';
 import { PhotoGrid } from '../components/PhotoGrid';
 import { PhotoCredit } from '../components/PhotoCredit';
+import { Tips } from '../components/Tips';
 import { getCountry } from '../data/content';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
@@ -94,7 +95,7 @@ export function PlacePage() {
                 <NotesEditor
                   key={place.slug}
                   value={{ notes: place.notes || undefined }}
-                  about={place.name}
+                  label={`My take on ${place.name}`}
                   onSave={(before, after) => save('visits', place.slug, before, after)}
                   onClose={() => setEditing(undefined)}
                 />
@@ -111,6 +112,8 @@ export function PlacePage() {
                 </button>
               )}
             </section>
+
+            <Tips key={place.slug} slug={place.slug} />
 
             {details && (
               <section>

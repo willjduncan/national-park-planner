@@ -4,11 +4,13 @@
  * Also writes the list of places the API serves conditions for.
  * Exits non-zero on any invalid content so a bad file can never reach production.
  */
+import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import matter from 'gray-matter';
 import type { ZodError } from 'zod';
-import { countries, excursionTypes, ExcursionSchema, photoRef, PlaceSchema, ProfileSchema, PublicProfileSchema } from './lib/schema';
+import { countries, excursionTypes, ExcursionSchema, photoRef, PlaceSchema, ProfileSchema, PublicProfileSchema, tipCategories, TipsSchema } from './lib/schema';
+import { addIds } from './lib/tips';
 import { detailsFromDoc, type DocSnapshot } from './lib/doc';
 import { detailsFromNps, type NpsPark } from './lib/nps';
 
@@ -16,6 +18,7 @@ const root = join(import.meta.dirname, '..');
 const placesDir = join(root, 'content/places');
 const excursionsDir = join(root, 'content/excursions');
 const ownerFile = join(root, 'content/owner.json');
+const tipsFile = join(root, 'content/tips.json');
 const profileFile = join(root, 'content/profile.json');
 const npsFile = join(root, 'content/nps/parks.json');
 const docFile = join(root, 'content/doc/parks.json');
@@ -73,6 +76,15 @@ const excursions = readMarkdown(excursionsDir).flatMap(({ file, data }) => {
 });
 const excursionBySlug = new Map(excursions.map((e) => [e.slug, e]));
 
+// A saved copy of what the API returns, like profile.json.
+const tips = TipsSchema.safeParse(JSON.parse(readFileSync(tipsFile, 'utf8')));
+if (!tips.success) errors.push(`tips.json: ${issues(tips.error)}`);
+for (const slug of Object.keys(tips.data ?? {})) {
+  if (!placeSlugs.has(slug) && !excursionBySlug.has(slug)) errors.push(`tips.json: unknown park or excursion "${slug}"`);
+}
+const unsent = addIds(tips.data ?? {}, randomUUID);
+if (unsent.added.length) console.warn(`⚠ ${unsent.added.length} tip(s) in tips.json aren't on the site yet. Run \`npm run storage:import -- --apply\`.`);
+
 const ownerResult = ProfileSchema.safeParse(JSON.parse(readFileSync(ownerFile, 'utf8')));
 if (!ownerResult.success) errors.push(`owner.json: ${issues(ownerResult.error)}`);
 const owner = ownerResult.data;
@@ -124,7 +136,7 @@ if (errors.length) {
 if (missingLinks.length) console.warn(`⚠ ${missingLinks.length} hike(s) have no alltrails or guide link: ${missingLinks.join(', ')}`);
 
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, 'content.json'), JSON.stringify({ countries, excursionTypes, places, excursions, profile }));
+writeFileSync(join(outDir, 'content.json'), JSON.stringify({ countries, excursionTypes, tipCategories, places, excursions, tips: unsent.tips, profile }));
 
 const apiPlaces = places.flatMap(({ slug, country, npsCode, details }) =>
   details

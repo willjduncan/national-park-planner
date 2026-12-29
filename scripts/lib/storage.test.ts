@@ -4,8 +4,8 @@ import type { OwnerProfile } from './schema';
 import { fromRows, keepEdits, pullEdits, takenAt, toRows, type Rows } from './storage';
 
 const owner: OwnerProfile = {
-  handle: 'will',
-  displayName: 'Will',
+  handle: 'owner',
+  displayName: 'Owner',
   visits: [
     { place: 'zion', rank: 1, years: [2009, 2021], notes: 'Go', photos: ['img-2', 'img-1', 'img-3'] },
     { place: 'nz-fiordland', rank: 1, years: [2025], photos: ['img-7'] },

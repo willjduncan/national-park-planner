@@ -13,6 +13,7 @@ import {
   type Profile,
   type ProfilePhoto,
 } from '../lib/profile';
+import type { TipCategory, Tips } from '../lib/tips';
 
 export type { EffortBand } from '../lib/effort';
 export type { DoneExcursion, Hike, Place } from '../lib/profile';
@@ -22,8 +23,10 @@ export type { DoneExcursion, Hike, Place } from '../lib/profile';
 const content = raw as unknown as {
   countries: Country[];
   excursionTypes: ExcursionType[];
+  tipCategories: TipCategory[];
   places: CatalogPlace[];
   excursions: Excursion[];
+  tips: Tips;
   profile: Profile;
 };
 
@@ -42,6 +45,8 @@ export function countryOfPlace(slug: string): string | undefined {
 /** Such as "Boat trip". */
 export const typeName = (id: string) => content.excursionTypes.find((t) => t.id === id)?.name ?? id;
 
+export const tipCategories = content.tipCategories;
+
 /** Regions with at least one park, for the filter. */
 export function regionsIn(country: string): string[] {
   const regions = content.places.filter((p) => p.country === country).flatMap((p) => p.regions);
@@ -50,6 +55,7 @@ export function regionsIn(country: string): string[] {
 
 /** The owner's history when the site was built. The API may have something newer (see DataProvider). */
 export const savedProfile = content.profile;
+export const savedTips = content.tips;
 
 /** A photo to show: one of mine (WebP at several widths) or one from the place's source. */
 export interface Photo {
@@ -64,7 +70,7 @@ export interface Photo {
 const PHOTO_WIDTHS = [480, 1024, 1600];
 
 /** The shared facts as one person sees them. */
-export function dataFor(profile: Profile) {
+export function dataFor(profile: Profile, tips: Tips) {
   const places: Place[] = placesFor(content.places, profile);
   const placeBySlug = new Map(places.map((p) => [p.slug, p]));
   const hikes: Hike[] = hikesFor(content.excursions, profile);
@@ -107,6 +113,9 @@ export function dataFor(profile: Profile) {
     /** Tours, viewpoints and anything else done here that isn't a hike. */
     otherExcursionsAt: (slug: string) => otherExcursions.filter((e) => e.place === slug),
     otherExcursionsIn: (country: string) => otherExcursions.filter((e) => getPlace(e.place)?.country === country),
+
+    /** Practical advice about a park or an excursion. */
+    tipsFor: (slug: string) => tips[slug] ?? [],
 
     photosFor,
     photosForExcursion: (e: DoneExcursion) => e.photos.map((p) => toPhoto(p, e.name)),

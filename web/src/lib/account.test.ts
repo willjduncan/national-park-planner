@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { loadAccount, saveEdit, withEdit } from './account';
+import { loadAccount, saveEdit, saveTipEdit, withEdit } from './account';
 import type { Profile } from './profile';
 
 const profile: Profile = {
-  handle: 'will',
-  displayName: 'Will',
+  handle: 'owner',
+  displayName: 'Owner',
   photoBaseUrl: 'https://p/',
   visits: [{ place: 'zion', rank: 1, years: [2021], notes: 'Old' }, { place: 'arches', rank: 2, years: [2021] }],
   outings: [
@@ -13,7 +13,7 @@ const profile: Profile = {
   ],
   photos: [],
 };
-const signedIn = { clientPrincipal: { userDetails: 'will-gh' } };
+const signedIn = { clientPrincipal: { userDetails: 'owner-gh' } };
 
 /** Answers each path with [status, body]. A string body isn't JSON. */
 function answer(paths: Record<string, [number, unknown]>) {
@@ -38,10 +38,10 @@ describe('loadAccount', () => {
   });
 
   it.each([
-    [[200, profile], { status: 'linked', name: 'will-gh', profile }],
-    [[403, { error: 'no', provider: 'github', id: '123' }], { status: 'unlinked', name: 'will-gh', id: '123' }],
+    [[200, profile], { status: 'linked', name: 'owner-gh', profile }],
+    [[403, { error: 'no', provider: 'github', id: '123' }], { status: 'unlinked', name: 'owner-gh', id: '123' }],
     [[401, ''], { status: 'signed-out' }],
-    [[503, { error: 'down' }], { status: 'unavailable', name: 'will-gh' }],
+    [[503, { error: 'down' }], { status: 'unavailable', name: 'owner-gh' }],
   ] as [[number, unknown], unknown][])('reads %j from the API', async (me, expected) => {
     answer({ '/.auth/me': [200, signedIn], '/api/me': me });
     expect(await loadAccount()).toEqual(expected);
@@ -53,7 +53,7 @@ describe('saveEdit', () => {
 
   it('sends the edit with what it replaces', async () => {
     answer({ '/api/me/outings/o1': [200, { notes: 'New', rating: 5 }] });
-    expect(await save()).toEqual({ status: 'saved', current: { notes: 'New', rating: 5 } });
+    expect(await save()).toEqual({ status: 'saved', reply: { notes: 'New', rating: 5 } });
     const [, init] = vi.mocked(fetch).mock.calls[0];
     expect(init?.method).toBe('PUT');
     expect(JSON.parse(init!.body as string)).toEqual({ notes: 'New', rating: 5, before: { notes: 'Old' } });
@@ -72,6 +72,20 @@ describe('saveEdit', () => {
   it('says when it is offline', async () => {
     answer({});
     expect(await save()).toMatchObject({ status: 'failed' });
+  });
+});
+
+describe('saveTipEdit', () => {
+  const tip = { kind: 'tip' as const, category: 'camping', text: 'New' };
+
+  it('replies with the saved tip', async () => {
+    answer({ '/api/tips/zion/t1': [200, { tip }] });
+    expect(await saveTipEdit('zion', 't1', null, tip)).toEqual({ status: 'saved', reply: { tip } });
+  });
+
+  it('says when the tip was removed meanwhile', async () => {
+    answer({ '/api/tips/zion/t1': [409, { error: 'changed' }] });
+    expect(await saveTipEdit('zion', 't1', tip, null)).toEqual({ status: 'conflict', current: null });
   });
 });
 

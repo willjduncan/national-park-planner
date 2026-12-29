@@ -26,7 +26,10 @@ builder.Services.AddHttpClient<IWeatherClient, OpenMeteoClient>(http =>
 
 builder.Services.AddTransient<ConditionsService>();
 
-builder.Services.AddSingleton<IProfileStore>(_ => TableProfileStore.Connect(builder.Configuration["STORAGE_CONNECTION"]));
+builder.Services.AddSingleton(TableStorage.Connect(builder.Configuration["STORAGE_CONNECTION"]));
+builder.Services.AddSingleton<IProfileStore, TableProfileStore>();
+builder.Services.AddSingleton<ITipStore, TableTipStore>();
+builder.Services.AddSingleton<SignedInRequests>();
 builder.Services.AddSingleton<ProfileService>();
 
 builder.Build().Run();

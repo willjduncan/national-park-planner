@@ -1,4 +1,4 @@
-using System.Text;
+using static ParkPlanner.Api.Tests.Requests;
 using Azure.Data.Tables;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -12,7 +12,7 @@ namespace ParkPlanner.Api.Tests;
 
 public class MeFunctionTests
 {
-    private const string Will = """{"identityProvider":"github","userId":"123","userDetails":"will","userRoles":["anonymous","authenticated"]}""";
+    private const string OwnerSignIn = """{"identityProvider":"github","userId":"123","userDetails":"owner","userRoles":["anonymous","authenticated"]}""";
     private const string NoChange = """{"notes":"new","before":{}}""";
 
     private readonly FakeStore _store = new();
@@ -22,7 +22,7 @@ public class MeFunctionTests
     public MeFunctionTests()
     {
         _profiles = new ProfileService(_store, new PlaceDirectory([]), new MemoryCache(new MemoryCacheOptions()));
-        _sut = new MeFunction(_store, _profiles, NullLogger<MeFunction>.Instance);
+        _sut = new MeFunction(_store, _profiles, new SignedInRequests(_store, NullLogger<SignedInRequests>.Instance));
     }
 
     public static TheoryData<string?> NotSignedIn => new()
@@ -65,16 +65,16 @@ public class MeFunctionTests
     public async Task Returns_your_own_profile_even_when_private_and_never_lets_it_be_cached()
     {
         _store.IsPrivate = true;
-        var req = Request(Encode(Will));
+        var req = Request(Encode(OwnerSignIn));
         var profile = Assert.IsType<Profile>(Assert.IsType<JsonResult>(await _sut.Get(req, default)).Value);
-        Assert.Equal("will", profile.Handle);
+        Assert.Equal("owner", profile.Handle);
         Assert.Equal("no-store", req.HttpContext.Response.Headers.CacheControl);
     }
 
     [Fact]
     public async Task Saves_tidied_notes_and_a_rating_to_the_signed_in_persons_record()
     {
-        var req = Request(Encode(Will), """{"notes":"  Go early\r\n\r\nBring water ","rating":5,"userId":"u2","before":{"notes":"Old\r\n"}}""");
+        var req = Request(Encode(OwnerSignIn), """{"notes":"  Go early\r\n\r\nBring water ","rating":5,"userId":"u2","before":{"notes":"Old\r\n"}}""");
         Assert.Equal(200, Status(await _sut.EditOuting(req, "o1", default)));
         Assert.Equal([("u1", "outing o1", new Editable("Old", null), new Editable("Go early\n\nBring water", 5))], _store.Edits);
     }
@@ -82,16 +82,16 @@ public class MeFunctionTests
     [Fact]
     public async Task Clears_empty_notes()
     {
-        await _sut.EditVisit(Request(Encode(Will), """{"notes":"  ","before":{"notes":"Old"}}"""), "zion", default);
+        await _sut.EditVisit(Request(Encode(OwnerSignIn), """{"notes":"  ","before":{"notes":"Old"}}"""), "zion", default);
         Assert.Equal(new Editable(null, null), _store.Edits.Single().After);
     }
 
     [Fact]
     public async Task Shows_an_edit_in_the_public_profile_right_away()
     {
-        await _profiles.GetPublicAsync("will", default);
-        await _sut.EditVisit(Request(Encode(Will), NoChange), "zion", default);
-        await _profiles.GetPublicAsync("will", default);
+        await _profiles.GetPublicAsync("owner", default);
+        await _sut.EditVisit(Request(Encode(OwnerSignIn), NoChange), "zion", default);
+        await _profiles.GetPublicAsync("owner", default);
         Assert.Equal(2, _store.HistoryReads);
     }
 
@@ -105,7 +105,7 @@ public class MeFunctionTests
     [InlineData("""{"notes":"x","before":{}}""", "text/plain")]
     public async Task Rejects_a_bad_request(string body, string type = "application/json")
     {
-        Assert.Equal(400, Status(await _sut.EditOuting(Request(Encode(Will), body, type), "o1", default)));
+        Assert.Equal(400, Status(await _sut.EditOuting(Request(Encode(OwnerSignIn), body, type), "o1", default)));
         Assert.Empty(_store.Edits);
     }
 
@@ -113,8 +113,8 @@ public class MeFunctionTests
     public async Task Rejects_notes_that_are_too_long_and_ratings_on_parks()
     {
         var longNotes = """{"notes":"LONG","before":{}}""".Replace("LONG", new string('x', MeFunction.MaxNotesLength + 1));
-        Assert.Equal(400, Status(await _sut.EditVisit(Request(Encode(Will), longNotes), "zion", default)));
-        Assert.Equal(400, Status(await _sut.EditVisit(Request(Encode(Will), """{"rating":4,"before":{}}"""), "zion", default)));
+        Assert.Equal(400, Status(await _sut.EditVisit(Request(Encode(OwnerSignIn), longNotes), "zion", default)));
+        Assert.Equal(400, Status(await _sut.EditVisit(Request(Encode(OwnerSignIn), """{"rating":4,"before":{}}"""), "zion", default)));
         Assert.Empty(_store.Edits);
     }
 
@@ -124,14 +124,14 @@ public class MeFunctionTests
     public async Task Says_when_an_edit_was_not_saved(EditStatus status, int expected)
     {
         _store.NextEdit = new EditResult(status, new Editable("Theirs", 2));
-        Assert.Equal(expected, Status(await _sut.EditOuting(Request(Encode(Will), NoChange), "o1", default)));
+        Assert.Equal(expected, Status(await _sut.EditOuting(Request(Encode(OwnerSignIn), NoChange), "o1", default)));
     }
 
     [Fact]
     public async Task Says_when_storage_is_down()
     {
         _store.IsDown = true;
-        Assert.Equal(503, Status(await _sut.Get(Request(Encode(Will)), default)));
+        Assert.Equal(503, Status(await _sut.Get(Request(Encode(OwnerSignIn)), default)));
     }
 
     [Fact]
@@ -144,23 +144,4 @@ public class MeFunctionTests
         Assert.Equal((3.5, "zion--x"), (e.GetDouble("miles"), e.GetString("excursionId")));
         Assert.StartsWith("2026-12-28T09:00", e.GetString("editedAt"));
     }
-
-    private static string Encode(string json) => Convert.ToBase64String(Encoding.UTF8.GetBytes(json));
-
-    private static HttpRequest Request(string? principal, string? body = null, string type = "application/json")
-    {
-        var req = new DefaultHttpContext().Request;
-        if (principal is not null) req.Headers["x-ms-client-principal"] = principal;
-        if (body is null) return req;
-        var bytes = Encoding.UTF8.GetBytes(body);
-        (req.Method, req.ContentType, req.ContentLength, req.Body) = ("PUT", type, bytes.Length, new MemoryStream(bytes));
-        return req;
-    }
-
-    private static int Status(IActionResult result) => result switch
-    {
-        ObjectResult o => o.StatusCode ?? 200,
-        JsonResult j => j.StatusCode ?? 200,
-        _ => throw new ArgumentException($"Unexpected {result.GetType().Name}"),
-    };
 }

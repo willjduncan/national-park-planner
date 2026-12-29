@@ -19,7 +19,7 @@ export interface PhotoFile {
 }
 
 /** Gaps between positions, so an item can move between two others by changing one row. */
-const STEP = 1000;
+export const STEP = 1000;
 
 const placeOf = (excursionId: string) => excursionId.split('--')[0];
 

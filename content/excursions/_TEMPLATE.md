@@ -13,9 +13,5 @@ permit: Seasonal lottery        # optional: what it takes to get it
 bestSeason: [spring, fall]      # optional
 alltrails: https://www.alltrails.com/trail/us/utah/angels-landing-trail
 # guide: https://example.com    # optional: a write-up, for routes AllTrails doesn't list
-# booking: https://example.com  # optional: where to buy tickets
-# logistics:                    # optional: shuttles, boats and other transport
-#   - name: Park Shuttle
-#     url: https://example.com
-#     note: runs to the trailhead every 10 minutes
+# Getting there, booking, camping and other advice are useful links and tips: add them on the site, or in content/tips.json.
 ---

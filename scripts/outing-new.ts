@@ -8,7 +8,7 @@
  * --miles and --gain are the listed route. If you did something different, add
  * --my-miles (and --my-gain if you know it).
  * About the excursion: --slug, --type (default hike), --style (default day-hike), --season "summer,fall",
- *   --permit, --hours, --guide <url>, --booking <url>
+ *   --permit, --hours, --guide <url> (a write-up), --booking <url> (added as a useful link)
  * About your outing: --date 2027-07-04, --partial, --rating, --note "...", --company "..." (the tour company), --company-url <url>
  */
 import { existsSync, writeFileSync } from 'node:fs';
@@ -17,6 +17,7 @@ import { parseArgs } from 'node:util';
 import matter from 'gray-matter';
 import { loadOwner, logOuting, recordVisit, saveOwner, slugify } from './lib/owner';
 import { ExcursionSchema } from './lib/schema';
+import { loadTips, saveTips } from './lib/tips';
 
 const root = join(import.meta.dirname, '..');
 
@@ -64,7 +65,6 @@ if (!existsSync(excursionFile)) {
     // Drop AllTrails tracking parameters.
     v.alltrails && `alltrails: ${v.alltrails.split('?')[0]}`,
     v.guide && `guide: ${v.guide}`,
-    v.booking && `booking: ${v.booking}`,
   ].filter(Boolean);
   newExcursion = `---\n${front.join('\n')}\n---\n`;
   const parsed = ExcursionSchema.safeParse(matter(newExcursion).data);
@@ -88,6 +88,7 @@ try {
   fail(`that outing isn't valid: ${(e as Error).message}`);
 }
 if (newExcursion) {
+  if (v.booking) saveTips({ ...loadTips(), [slug]: [{ kind: 'link', category: 'booking', link: { name: 'Tickets', url: v.booking } }] });
   writeFileSync(excursionFile, newExcursion);
   console.log(`✔ Added the excursion content/excursions/${slug}.md`);
 }

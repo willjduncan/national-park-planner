@@ -1,7 +1,8 @@
 import { startTransition, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { loadAccount, saveEdit, withEdit, type Account } from '../lib/account';
+import { loadAccount, saveEdit, saveTipEdit, withEdit, type Account } from '../lib/account';
 import { fetchNewerProfile } from '../lib/fetchProfile';
-import { dataFor, savedProfile } from './content';
+import { fetchNewerTips, withTip } from '../lib/tips';
+import { dataFor, savedTips, savedProfile } from './content';
 import { AccountContext, type AccountState } from './useAccount';
 import { DataContext } from './useData';
 
@@ -9,21 +10,28 @@ import { DataContext } from './useData';
 export function DataProvider({ children }: Readonly<{ children: ReactNode }>) {
   const [profile, setProfile] = useState(savedProfile);
   const [account, setAccount] = useState<Account>({ status: 'signed-out' });
-  const data = useMemo(() => dataFor(profile), [profile]);
+  const [tips, setTips] = useState(savedTips);
+  const data = useMemo(() => dataFor(profile, tips), [profile, tips]);
 
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
-    // The public profile can be a minute old. Once the owner's own copy is here, ignore it.
+    // What the public sees can be a minute old. Once the owner's own copies are here, ignore it.
     let own = false;
     void fetchNewerProfile(savedProfile, signal).then((newer) => {
       if (newer && !own) startTransition(() => setProfile(newer));
     });
-    void loadAccount(signal).then((loaded) => {
+    void fetchNewerTips(savedTips, { signal }).then((newer) => {
+      if (newer && !own) startTransition(() => setTips(newer));
+    });
+    void loadAccount(signal).then(async (loaded) => {
+      const isOwner = loaded.status === 'linked' && loaded.profile.handle === savedProfile.handle;
+      const newerTips = isOwner ? await fetchNewerTips(savedTips, { signal, cache: 'no-store' }) : null;
       if (signal.aborted) return;
-      own = loaded.status === 'linked' && loaded.profile.handle === savedProfile.handle;
+      own = isOwner;
       startTransition(() => {
         if (loaded.status === 'linked' && own) setProfile(loaded.profile);
+        if (newerTips) setTips(newerTips);
         setAccount(loaded);
       });
     });
@@ -32,13 +40,19 @@ export function DataProvider({ children }: Readonly<{ children: ReactNode }>) {
 
   const save = useCallback<AccountState['save']>(async (kind, id, before, after) => {
     const result = await saveEdit(kind, id, before, after);
-    if (result.status === 'saved') setProfile((p) => withEdit(p, kind, id, result.current));
+    if (result.status === 'saved') setProfile((p) => withEdit(p, kind, id, result.reply));
+    return result;
+  }, []);
+
+  const saveTip = useCallback<AccountState['saveTip']>(async (slug, id, before, after) => {
+    const result = await saveTipEdit(slug, id, before, after);
+    if (result.status === 'saved') setTips((t) => withTip(t, slug, id, result.reply.tip ?? null));
     return result;
   }, []);
 
   const accountState = useMemo<AccountState>(
-    () => ({ account, save, canEdit: account.status === 'linked' && account.profile.handle === savedProfile.handle }),
-    [account, save],
+    () => ({ account, save, saveTip, canEdit: account.status === 'linked' && account.profile.handle === savedProfile.handle }),
+    [account, save, saveTip],
   );
 
   return (

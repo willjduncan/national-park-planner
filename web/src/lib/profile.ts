@@ -77,9 +77,6 @@ export interface Excursion {
   bestSeason?: ('winter' | 'spring' | 'summer' | 'fall')[];
   alltrails?: string;
   guide?: string;
-  booking?: string;
-  /** Shuttles, boats and other ways to get to the start or back from the end. */
-  logistics?: (Company & { note: string })[];
 }
 
 /*

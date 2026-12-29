@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import countriesFile from '../../content/countries.json';
 import excursionTypesFile from '../../content/excursion-types.json';
+import tipCategoriesFile from '../../content/tip-categories.json';
 
 export const placeTypes = [
   'national-park',
@@ -112,13 +113,34 @@ export const ExcursionSchema = z
     alltrails: z.url().optional(),
     /** A write-up elsewhere, for routes AllTrails doesn't list. */
     guide: z.url().optional(),
-    /** Where to buy tickets. */
-    booking: z.url().optional(),
-    /** Shuttles, boats and other ways to get to the start or back from the end. */
-    logistics: z.array(CompanySchema.extend({ note: z.string().min(1) })).min(1).optional(),
   })
   .refine((e) => (e.type === 'hike') === (e.style !== undefined), { path: ['style'], message: 'is needed for hikes, and only those' })
   .refine((e) => e.type !== 'hike' || e.miles !== undefined, { path: ['miles'], message: 'is needed for hikes' });
+
+/** What a tip or link can be about, in the order pages show them. "other" is for one with its own heading. */
+export const tipCategories = z.array(z.strictObject({ id: slug.refine((id) => id !== 'other'), name: z.string().min(1) })).parse(tipCategoriesFile);
+
+/** A useful link or a piece of advice about a park or an excursion. The API checks the same rules (api/src/Api/Models/Tip.cs). */
+const TipSchema = z
+  .strictObject({
+    /** Set once it's in storage. */
+    id: z.uuid().optional(),
+    /** A link is something to open, and its text is a short note. A tip is something to read, and can have a link too. */
+    kind: z.enum(['link', 'tip']),
+    category: z.enum(['other', ...tipCategories.map((c) => c.id)]),
+    /** Only for "other". */
+    heading: z.string().min(1).max(60).optional(),
+    text: z.string().min(1).max(2000).optional(),
+    /** Such as a hut's booking page, or a shuttle company. */
+    link: z.strictObject({ name: z.string().min(1).max(120), url: z.url({ protocol: /^https?$/ }) }).optional(),
+  })
+  .refine((t) => (t.category === 'other') === (t.heading !== undefined), { path: ['heading'], message: 'is needed for "other", and only that' })
+  .refine((t) => (t.kind === 'link' ? t.link : t.text), 'needs a link if it is a link, or text if it is a tip')
+  .refine((t) => t.kind === 'tip' || (t.text ?? '').length <= 300, { path: ['text'], message: 'can be up to 300 characters for a link' });
+
+/** Tips by the slug of the park or excursion they're about. */
+export const TipsSchema = z.record(slug, z.array(TipSchema));
+export type Tips = z.infer<typeof TipsSchema>;
 
 /* One person's history. Today that is content/owner.json; later, records in storage. */
 
