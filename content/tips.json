@@ -35,6 +35,74 @@
       }
     }
   ],
+  "nz-fiordland--hump-ridge-track": [
+    {
+      "id": "410eaa84-f7ec-487e-8685-8c93142e41d5",
+      "kind": "tip",
+      "category": "before-you-go",
+      "text": "Although this is a Great Walk, this hike is not booked through DOC as usual. It's all managed by the locality, so keep that in mind. It makes this trip and its huts significantly more expensive."
+    },
+    {
+      "id": "ad32b18f-3934-47d3-ae95-92882c33162c",
+      "kind": "tip",
+      "category": "trail-notes",
+      "text": "This trail lets you cross the largest wooden trestle on this side of the hemisphere."
+    },
+    {
+      "id": "ed101378-6d11-4e50-83b0-ebaa39467b8b",
+      "kind": "link",
+      "category": "camping",
+      "link": {
+        "name": "Hump Ridge Bookings",
+        "url": "https://humpridgetrack.co.nz/"
+      }
+    },
+    {
+      "id": "4abaa2c0-0095-48a7-8365-d257b5246fce",
+      "kind": "tip",
+      "category": "trail-notes",
+      "text": "A lot of the southern portion of the trail used to be a lumber town. Remnants of it can be seen, both along the track and at Port Craig"
+    },
+    {
+      "id": "ba45f3d8-ef87-4980-bc21-c5586a7f74ab",
+      "kind": "tip",
+      "category": "trail-notes",
+      "text": "Rakiura can be seen from the distance on a clear day"
+    },
+    {
+      "id": "e8b0e119-f297-44a0-af92-bb394c7f355f",
+      "kind": "tip",
+      "category": "trail-notes",
+      "text": "Near Okaka Hut is a short ascent to some great views and large boulders that could very well be the best of the entire track"
+    }
+  ],
+  "nz-fiordland--kepler-track": [
+    {
+      "id": "4b1a58e9-e1d7-4481-8496-5d38147ec911",
+      "kind": "tip",
+      "category": "trail-notes",
+      "text": "There are some caves a short walk from from Luxmore Hut that can be interesting to explore. If you leave behind your pack, leave it indoors away from the kea"
+    },
+    {
+      "id": "560034d8-edec-4ca1-89f5-3dfae06f1d3d",
+      "kind": "tip",
+      "category": "other",
+      "heading": "Fun Facts",
+      "text": "A scene from Lord of the Rings was filmed along the Waiau River. It stood in as the Anduin River."
+    },
+    {
+      "id": "d200960c-cd77-4d3e-85ad-cfae3b39bc49",
+      "kind": "tip",
+      "category": "before-you-go",
+      "text": "Avalanche Risk can cause the trail to be closed early in the season, so keep a check on the trail's status if doing the hike April-November"
+    },
+    {
+      "id": "d8afbc0d-2759-4323-a413-7ed5c201d22c",
+      "kind": "tip",
+      "category": "trail-notes",
+      "text": "Iris Burn Falls is a short walk from the same-named hut. Blue Ducks have been seen before there, glowworms can be seen along the trail to the waterfall at night, and kiwi are also known to be around the area. Despite its popularity, it is very quiet in the morning should you choose to breakfast there."
+    }
+  ],
   "nz-fiordland--milford-sound-boat-ride": [
     {
       "id": "dedd6ea2-5cff-4da8-92b9-ecba7b0241c8",
@@ -47,7 +115,27 @@
       }
     }
   ],
+  "nz-fiordland--milford-track": [
+    {
+      "id": "1ec65743-eff4-47c8-a3d1-9ef5a5cf46c0",
+      "kind": "tip",
+      "category": "trail-notes",
+      "text": "On Day 3, there is an option to visit Sutherland Falls, the largest waterfall in New Zealand. It is well worth the 1.5 hour detour."
+    }
+  ],
   "nz-kahurangi--heaphy-track": [
+    {
+      "id": "1eb030bd-14e0-4b7a-9f62-6cb1690c5b16",
+      "kind": "tip",
+      "category": "trail-notes",
+      "text": "Takahe are known to occasionally be around Saxon Hut."
+    },
+    {
+      "id": "426cf40e-72dc-49a3-bcab-9ea8bb95db1f",
+      "kind": "tip",
+      "category": "before-you-go",
+      "text": "This trail can be hiked or cycled."
+    },
     {
       "id": "f09cf7d3-4f17-4f17-9ec5-999680d1a457",
       "kind": "link",
@@ -73,6 +161,12 @@
   ],
   "nz-mount-aspiring--gillespie-pass-circuit": [
     {
+      "id": "10c3086c-6cec-4947-9029-895a0840876c",
+      "kind": "tip",
+      "category": "trail-notes",
+      "text": "Many people spend the night more than one night at Siberia Hut, as doing Crucible Lake and the Gillespie Pass on the same day can be quite brutal"
+    },
+    {
       "id": "a32cae5e-072b-468b-b8cc-ff2c3eaaecb1",
       "kind": "link",
       "category": "getting-there",
@@ -81,9 +175,21 @@
         "name": "Wilkin River Jets",
         "url": "https://www.wilkinriverjets.co.nz/"
       }
+    },
+    {
+      "id": "c3e2d42f-aa29-4312-a0a9-b2c29a75d1d2",
+      "kind": "tip",
+      "category": "getting-there",
+      "text": "You can also book the Wilkin River Jets to get to the start of the trail, if you do not want to begin at Blue Pools, which adds a couple miles, and whose parking lot is a short drive from the town of Makarora where the boat drops people off at the end."
     }
   ],
   "nz-mount-aspiring--rees-valley-to-dart-hut": [
+    {
+      "id": "103b5232-9310-4ce8-b479-ef2cbc6da5f4",
+      "kind": "tip",
+      "category": "before-you-go",
+      "text": "Make sure to double check the state of the hike. Mudslides and Avalanche Risk are common"
+    },
     {
       "id": "ec1a713e-658a-4b32-a975-c13fbcbfdc77",
       "kind": "link",
@@ -103,6 +209,12 @@
       "text": "There is an additional out-and-back to the very highly regarded Blue Lake, where one can rent a hut and spend an extra day or two."
     },
     {
+      "id": "f2c2a9c1-a433-4619-9f06-73cb495d3c34",
+      "kind": "tip",
+      "category": "before-you-go",
+      "text": "There is also the option to climb up to Angelus Hut for some more great high altitude views."
+    },
+    {
       "id": "d5187cac-5759-4640-8a07-33a9b496f880",
       "kind": "link",
       "category": "getting-there",
@@ -111,9 +223,21 @@
         "name": "Trips & Transfers",
         "url": "https://www.tripsandtransfers.co.nz/"
       }
+    },
+    {
+      "id": "0d029f67-2b54-420e-aa08-6a9b461509a9",
+      "kind": "tip",
+      "category": "getting-there",
+      "text": "A speedboat is available to take trampers from St. Arnaud to the Lakehead Hut at the end of Lake Rotoiti and the mouth of the Travers River. Likewise boats can also be arranged for Sabine Hut on the edge of Lake Rotoroa."
     }
   ],
   "nz-paparoa--paparoa-track": [
+    {
+      "id": "7622e7df-3188-47b5-9bc4-7f8c9ca8d289",
+      "kind": "tip",
+      "category": "before-you-go",
+      "text": "This trail can be hiked or cycled."
+    },
     {
       "id": "f717fb4a-7e16-4ede-8620-01f31bab73c6",
       "kind": "link",
@@ -123,6 +247,14 @@
         "name": "GoTracks",
         "url": "https://gotracks.co.nz/tracks-trails/paparoa-track/shuttle-timetable/"
       }
+    }
+  ],
+  "nz-te-papa-kura-o-taranaki--summit-and-pouakai-loop": [
+    {
+      "id": "385fed71-1f1d-4cfb-a821-500ed20a901e",
+      "kind": "tip",
+      "category": "trail-notes",
+      "text": "The ascent and descent can be quite slippery, as the terrain is all steep skree. Serious caution is advised when trying to reach and leave the summit."
     }
   ]
 }

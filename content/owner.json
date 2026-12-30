@@ -1839,6 +1839,8 @@
       "id": "cc7436a9-5c18-46a1-a095-465bff94806c",
       "excursion": "nz-fiordland--hump-ridge-track",
       "year": 2025,
+      "rating": 4,
+      "notes": "Took a helicopter in and did it with a tour group. It was very expensive, but we were well taken care of. Hot (short) showers, bedding, macarons, all provided, as well as hot drinks along the trail. It's a relatively new Great Walk, and its boardwalks are in great shape and over a large portion of the trail.",
       "photos": [
         "img-8613",
         "img-8612",
@@ -1850,6 +1852,8 @@
       "id": "d6461e20-4e06-445e-bedc-61b28b058f39",
       "excursion": "nz-fiordland--kepler-track",
       "year": 2025,
+      "rating": 5,
+      "notes": "Truly an A+ kind of trail. I took it counter-clockwise over 3 days. I did not stay at Luxmore hut, but it was very pretty and popular, and lots of very cheeky kea were seen and followed me for much of the ridgeline.",
       "photos": [
         "img-8341",
         "img-8310",
@@ -1890,6 +1894,8 @@
       "id": "16651fd2-7a58-47eb-8e6f-9541e5aa8ee7",
       "excursion": "nz-fiordland--milford-track",
       "year": 2025,
+      "rating": 5,
+      "notes": "Truly incredible. Did this with Ultimate Hikes on the very first day of the season, before it was opened to DOC. Had to take a helicopter over McKinnen Pass due to Avalanche Risk on Day 3. The trip was 5 days, the fifth of which included a boat ride in Milford Sound. The group was 50 in size, but we were the only ones on the trail.",
       "company": {
         "name": "Ultimate Hikes",
         "url": "https://www.ultimatehikes.co.nz/"
@@ -1908,6 +1914,8 @@
       "id": "7a479821-1de4-42f3-822a-d9e2ba9e5923",
       "excursion": "nz-kahurangi--heaphy-track",
       "year": 2025,
+      "rating": 5,
+      "notes": "Did this one starting on Christmas. Great weather overall, cyclists weren't allowed at the time, must assume it's seasonal.",
       "photos": [
         "img-9476",
         "img-9397",
@@ -1977,7 +1985,8 @@
       "year": 2026,
       "miles": 26.7,
       "gainFt": 6160,
-      "notes": "Started at Blue Pools and took the speedboat out from Kerin Forks.",
+      "rating": 5,
+      "notes": "Started at Blue Pools and took the speedboat out from Kerin Forks. I did it in 3 days, doing the pass and Crucible Lake on Day 2. Crucible lake was brutally steep. At the Gillespie Pass, I heard kea and saw a hare. I also heard avalanches in the distance.",
       "photos": [
         "img-1001",
         "img-1055",
@@ -2030,6 +2039,8 @@
       "id": "3801e001-53dc-47f8-b385-bfe1a453f952",
       "excursion": "nz-nelson-lakes--travers-sabine-circuit",
       "year": 2026,
+      "rating": 5,
+      "notes": "I did it in 3 days, 2 nights which was very difficult and not enough time. Walking along the lake is fine, but the views are not so great that I recommend it over taking a boat shuttle. Sandflies are abundant, particularly along the lakeshore at Sabine Hut. A circus of Kea were seen from afar at the top of the saddle.",
       "photos": [
         "img-1576",
         "img-1460",
@@ -2047,6 +2058,8 @@
       "id": "96e0b97d-46a1-4a8f-b73a-45d7b7b1334f",
       "excursion": "nz-paparoa--paparoa-track",
       "year": 2026,
+      "rating": 4,
+      "notes": "Lots of rain. Day 2 is really the best when it comes to views. One of the toughest to book, logistically, especially since you have to compete with cyclists and there are not campsites, only huts.",
       "photos": [
         "img-1417",
         "img-1249",
@@ -2105,7 +2118,8 @@
       "excursion": "nz-te-papa-kura-o-taranaki--summit-and-pouakai-loop",
       "year": 2026,
       "date": "2026-01-10",
-      "notes": "Includes the Taranaki Maunga Summit Track. Stayed the night at Holly Hut.",
+      "rating": 4,
+      "notes": "Includes the Taranaki Maunga Summit Track. Stayed the night at Holly Hut. Took a side trip to Bells Falls that morning.",
       "photos": [
         "img-9692",
         "img-9636",
