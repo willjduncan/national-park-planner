@@ -165,7 +165,7 @@
     "name": "Chesler Park Loop",
     "type": "hike",
     "style": "day-hike",
-    "route": "loop",
+    "route": "lollipop",
     "miles": 10.6,
     "gainFt": 1574,
     "bestSeason": [
@@ -780,7 +780,7 @@
     "name": "Hump Ridge Track",
     "type": "hike",
     "style": "multi-day",
-    "route": "loop",
+    "route": "lollipop",
     "miles": 36.1,
     "gainFt": 5400,
     "permit": "Great Walk: book the lodges ahead",
