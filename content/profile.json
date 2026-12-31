@@ -311,6 +311,7 @@
     2025,
     2026
    ],
+   "notes": "It's an unbelievable national park.",
    "coverPhotoId": "8c8e89c4-315a-4021-8e62-63914a6a40ac"
   },
   {
@@ -1116,7 +1117,9 @@
    "excursion": "nz-fiordland--gertrude-saddle-route",
    "year": 2025,
    "date": "2025-11-22",
-   "partial": false,
+   "partial": true,
+   "rating": 5,
+   "notes": "The ice was still melting in November when I visited, and although the weather was perfect, it was too slippery and dangerous to keep climbing in the snow without microtips. The melting snow caused a lot streams overflowing onto the trail. It was positively freezing.",
    "coverPhotoId": "33597f88-cf75-4d06-8dd9-4d803c5ca0d3"
   },
   {
@@ -1349,6 +1352,8 @@
    "year": 2025,
    "date": "2025-12-15",
    "partial": false,
+   "rating": 2,
+   "notes": "It was short and it was rainy. The view is fine, but not what anyone is truly here for.",
    "coverPhotoId": "72b32205-8086-483b-b199-31e7684e22e8"
   },
   {

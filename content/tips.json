@@ -43,6 +43,14 @@
       "text": "It's a short and worthwhile stop when going to and from Christchurch to the west coast."
     }
   ],
+  "nz-fiordland": [
+    {
+      "id": "c28b88fb-b704-4966-bfc2-b63158646731",
+      "kind": "tip",
+      "category": "getting-there",
+      "text": "Milford Sound and Doubtful Sound, as well as the Kepler Track and the Divide side of Routeburn Track are all accessed through Te Anau. Queenstown is an extra 2 hours."
+    }
+  ],
   "nz-fiordland--hump-ridge-track": [
     {
       "id": "410eaa84-f7ec-487e-8685-8c93142e41d5",
