@@ -1,5 +1,8 @@
 import { startTransition, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { loadAccount, saveExcursion, saveOuting, savePlacedTip, saveTip, saveVisit, withOuting, withVisit, type Account } from '../lib/account';
+import {
+  loadAccount, saveCover, saveExcursion, saveOuting, savePhoto, savePlacedTip, saveTip, saveVisit, uploadPhoto,
+  withCover, withNewPhoto, withOuting, withPhoto, withVisit, type Account,
+} from '../lib/account';
 import { fetchNewerExcursions, withExcursion } from '../lib/excursions';
 import { fetchNewerProfile } from '../lib/fetchProfile';
 import { fetchNewerTips, withTip } from '../lib/tips';
@@ -65,6 +68,21 @@ export function DataProvider({ children }: Readonly<{ children: ReactNode }>) {
       async saveOuting(id, before, after) {
         const result = await saveOuting(id, before, after);
         if (result.status === 'saved') setProfile((p) => withOuting(p, id, result.current, countryOfPlace));
+        return result;
+      },
+      async addPhoto(...upload) {
+        const result = await uploadPhoto(...upload);
+        if (result.status === 'saved' && result.current) setProfile((p) => withNewPhoto(p, result.current!));
+        return result;
+      },
+      async savePhoto(id, before, after) {
+        const result = await savePhoto(id, before, after);
+        if (result.status === 'saved') setProfile((p) => withPhoto(p, id, result.current));
+        return result;
+      },
+      async saveCover(of, before, after) {
+        const result = await saveCover(of, before, after);
+        if (result.status === 'saved') setProfile((p) => withCover(p, of, after));
         return result;
       },
       async saveExcursion(slug, before, after) {

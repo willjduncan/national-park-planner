@@ -214,8 +214,8 @@ export const PhotoSchema = z.strictObject({
   place: slug,
   /** Missing when it's just of the park. It can be in another park, because a hike can cross into one, as Routeburn does. */
   outing: z.uuid().optional(),
-  /** Local time where it was taken, such as "2021-06-15T11:53". */
-  takenAt: z.string().regex(/^\d{4}-\d\d-\d\dT\d\d:\d\d$/).optional(),
+  /** Local time where it was taken, such as "2021-06-15T11:53", or just the date. */
+  takenAt: z.string().regex(/^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/).optional(),
   caption: z.string().optional(),
   width: z.number().int().positive(),
   height: z.number().int().positive(),

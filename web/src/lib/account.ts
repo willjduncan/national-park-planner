@@ -1,6 +1,6 @@
 import type { ExcursionContent } from './excursions';
 import type { OutingContent } from './outings';
-import type { Profile } from './profile';
+import { byTime, type Profile, type ProfilePhoto } from './profile';
 import type { PlacedTip, TipContent } from './tips';
 import type { VisitContent } from './visits';
 
@@ -49,9 +49,11 @@ export async function loadAccount(signal?: AbortSignal): Promise<Account> {
  * Adds something (no before), changes it, or removes it (no after). It says what it replaces,
  * so that it can't undo a change the person never saw.
  */
-async function put<T>(path: string, before: T | null, after: T | null): Promise<SaveResult<T | null>> {
+const put = <T>(path: string, before: T | null, after: T | null) => send<T>(path, 'application/json', JSON.stringify({ before, after }));
+
+async function send<T>(path: string, type: string, body: BodyInit): Promise<SaveResult<T | null>> {
   try {
-    const res = await fetch(path, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ before, after }) });
+    const res = await fetch(path, { method: 'PUT', headers: { 'Content-Type': type }, body });
     if (res.status === 401) return { status: 'signed-out' };
     const reply = await res.json();
     // The API leaves out empty fields, so something that's gone arrives as undefined.
@@ -68,6 +70,22 @@ export const saveVisit = (place: string, before: VisitContent | null, after: Vis
 
 export const saveOuting = (id: string, before: OutingContent | null, after: OutingContent | null) =>
   put(`/api/me/outings/${encodeURIComponent(id)}`, before, after);
+
+/** Where a photo belongs: to an outing, or just to the park. */
+export type PhotoSpot = { place: string; outing?: string };
+
+/** @param id made up by the page, so that sending a photo twice adds it once */
+export const uploadPhoto = (id: string, file: Blob, details: PhotoSpot & { takenAt?: string; name: string }) =>
+  send<ProfilePhoto>(`/api/me/photos/${id}/file?${new URLSearchParams(Object.entries(details).filter(([, v]) => v))}`, 'image/jpeg', file);
+
+export const savePhoto = (id: string, before: PhotoSpot, after: PhotoSpot | null) => put(`/api/me/photos/${id}`, before, after);
+
+/** What a cover can be for. */
+export type Covered = { visit: string } | { outing: string };
+export type Cover = { photo?: string };
+
+export const saveCover = (of: Covered, before: Cover, after: Cover) =>
+  put('visit' in of ? `/api/me/visits/${encodeURIComponent(of.visit)}/cover` : `/api/me/outings/${of.outing}/cover`, before, after);
 
 export const saveExcursion = (slug: string, before: ExcursionContent | null, after: ExcursionContent | null) =>
   put(`/api/excursions/${encodeURIComponent(slug)}`, before, after);
@@ -128,6 +146,27 @@ export function withOuting(profile: Profile, id: string, content: OutingContent 
   const years = [...(visit?.years ?? []), content.year].sort((a, b) => a - b);
   return withVisit(next, place, { years, notes: visit?.notes }, countryOf);
 }
+
+export const withNewPhoto = (profile: Profile, photo: ProfilePhoto): Profile => ({
+  ...profile,
+  photos: [...profile.photos.filter((p) => p.id !== photo.id), photo].sort(byTime),
+});
+
+/** Moves a photo, or removes it. It stops being the cover of anything it no longer belongs to. */
+export function withPhoto(profile: Profile, id: string, spot: PhotoSpot | null): Profile {
+  const uncover = <T extends { coverPhotoId?: string }>(x: T, stays: boolean): T => (x.coverPhotoId === id && !stays ? { ...x, coverPhotoId: undefined } : x);
+  return {
+    ...profile,
+    visits: profile.visits.map((v) => uncover(v, v.place === spot?.place)),
+    outings: profile.outings.map((o) => uncover(o, o.id === spot?.outing)),
+    photos: profile.photos.flatMap((p) => (p.id !== id ? [p] : spot ? [{ ...p, place: spot.place, outing: spot.outing }] : [])),
+  };
+}
+
+export const withCover = (profile: Profile, of: Covered, { photo }: Cover): Profile =>
+  'visit' in of
+    ? { ...profile, visits: profile.visits.map((v) => (v.place === of.visit ? { ...v, coverPhotoId: photo } : v)) }
+    : { ...profile, outings: profile.outings.map((o) => (o.id === of.outing ? { ...o, coverPhotoId: photo } : o)) };
 
 /** Comes back to `path` afterwards. */
 export const signInUrl = (path: string) =>

@@ -39,12 +39,12 @@ export function tidyOuting({ excursion, year, date, partial, miles, gainFt, rati
   };
 }
 
-/** @param today the date to suggest for a new outing */
-export function outingForm(outing: OutingContent | null, units: Units, today: string): OutingForm {
+/** A new one starts without a date: a suggested one is easy to save by mistake. */
+export function outingForm(outing: OutingContent | null, units: Units): OutingForm {
   return {
     exact: !outing || Boolean(outing.date),
-    date: outing ? (outing.date ?? '') : today,
-    year: String(outing?.year ?? today.slice(0, 4)),
+    date: outing?.date ?? '',
+    year: String(outing?.year ?? ''),
     partial: outing?.partial ?? false,
     distance: outing?.miles === undefined ? '' : String(distance.value(outing.miles, units)),
     climb: outing?.gainFt === undefined ? '' : elevation.value(outing.gainFt, units),
@@ -60,7 +60,7 @@ export function outingForm(outing: OutingContent | null, units: Units, today: st
  * @param saved the outing being edited. A number that wasn't touched stays exactly as it was, without rounding.
  */
 export function readOuting(form: OutingForm, excursion: Pick<Excursion, 'slug'>, units: Units, saved: OutingContent | null): OutingContent {
-  const untouched = outingForm(saved, units, '');
+  const untouched = outingForm(saved, units);
   const read = (field: 'distance' | 'climb', before: number | undefined, convert: (n: number) => number) =>
     form[field] === untouched[field] ? before : form[field].trim() ? convert(readNumber(form[field])) : undefined;
   return tidyOuting({

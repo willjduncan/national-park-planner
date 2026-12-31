@@ -19,7 +19,7 @@ interface Props {
 export function OutingEditor({ excursion, outing, units, onSave, onClose }: Readonly<Props>) {
   const today = localToday();
   const [saved] = useState(() => outing && tidyOuting(outing));
-  const [form, setForm] = useState(() => outingForm(saved, units, today));
+  const [form, setForm] = useState(() => outingForm(saved, units));
   const update = (patch: Partial<OutingForm>) => setForm((f) => ({ ...f, ...patch }));
   const listed = [
     excursion.miles !== undefined && distance.format(excursion.miles, units),

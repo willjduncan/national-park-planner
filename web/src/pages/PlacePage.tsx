@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { AddPhotos } from '../components/AddPhotos';
 import { ConditionsPanel } from '../components/ConditionsPanel';
 import { EffortBadge } from '../components/EffortBadge';
 import { ExcursionCards } from '../components/ExcursionCards';
@@ -110,6 +111,7 @@ export function PlacePage() {
                   {place.visited ? 'Edit' : '+ Add a visit'}
                 </button>
               )}
+              {canEdit && place.visited && <AddPhotos key={`photos of ${place.slug}`} to={{ place: place.slug }} label={`of ${place.name}`} />}
             </section>
 
             <div id="tips"><Tips key={place.slug} slug={place.slug} /></div>

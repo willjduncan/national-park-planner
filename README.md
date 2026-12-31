@@ -26,7 +26,7 @@ To back up what you've edited, run `npm run backup` and commit the changes in `c
 ## Adding a trip
 Log it on the site. For several outings at once, run `/log-trip` in Claude Code and say where you went and which hikes you did. It finds the AllTrails links and adds everything to `content/`.
 
-Photos can't be added for now: uploading them on the site comes next (step 7 in [the plan](docs/PLAN.md#build-order)).
+To add photos, sign in on the site and use "Add photos" on an outing or a park. The browser sends a smaller copy without the location, and the API makes the sizes the site shows. To move or delete one, or make it a cover, open it and choose "Edit photo".
 
 ## Running it
 ```sh

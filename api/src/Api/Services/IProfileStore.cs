@@ -20,6 +20,27 @@ public interface IProfileStore
     /// <summary>Also adds the year to the visit to its park, or the visit if it's the first. Removing an outing leaves both.</summary>
     /// <param name="edit">Tidied and checked.</param>
     Task<EditResult<OutingContent>> EditOutingAsync(string userId, Guid id, Edit<OutingContent> edit, CancellationToken ct);
+
+    /// <param name="edit">Tidied and checked, with both a before and an after.</param>
+    Task<EditResult<CoverContent>> EditVisitCoverAsync(string userId, string place, Edit<CoverContent> edit, CancellationToken ct);
+
+    /// <param name="edit">Tidied and checked, with both a before and an after.</param>
+    Task<EditResult<CoverContent>> EditOutingCoverAsync(string userId, Guid id, Edit<CoverContent> edit, CancellationToken ct);
+
+    /// <returns>Null when they have no such photo.</returns>
+    Task<Photo?> FindPhotoAsync(string userId, Guid id, CancellationToken ct);
+
+    /// <returns>Why a photo can't go there, or null.</returns>
+    /// <param name="content">Tidied and checked.</param>
+    Task<string?> PhotoProblemAsync(string userId, PhotoContent content, CancellationToken ct);
+
+    /// <summary>Call once its files are saved, so no photo is ever missing its files.</summary>
+    /// <returns>The photo as stored, which is the first one when it's added twice.</returns>
+    Task<Photo> AddPhotoAsync(string userId, StoredPhoto photo, CancellationToken ct);
+
+    /// <summary>Moves or removes a photo. It stops being the cover of anything it no longer belongs to.</summary>
+    /// <param name="edit">Tidied and checked, with a before.</param>
+    Task<EditResult<PhotoContent>> EditPhotoAsync(string userId, Guid id, Edit<PhotoContent> edit, CancellationToken ct);
 }
 
 /// <param name="IsOwner">Runs the site, so can change what everyone shares.</param>

@@ -64,6 +64,8 @@ export const savedExcursions = content.excursions;
 
 /** A photo to show: one of mine (WebP at several widths) or one from the place's source. */
 export interface Photo {
+  /** Only on mine, which can be moved or deleted. */
+  id?: string;
   src: string;
   srcSet?: string;
   alt: string;
@@ -89,6 +91,7 @@ export function dataFor(profile: Profile, tips: Tips, excursions: Excursions) {
 
   const photoUrl = (id: string, width: number) => `${profile.photoBaseUrl}${id}-${width}.webp`;
   const toPhoto = (p: ProfilePhoto, alt: string): Photo => ({
+    id: p.id,
     src: photoUrl(p.id, 1024),
     srcSet: PHOTO_WIDTHS.map((w) => `${photoUrl(p.id, w)} ${w}w`).join(', '),
     alt,
@@ -108,6 +111,7 @@ export function dataFor(profile: Profile, tips: Tips, excursions: Excursions) {
   };
 
   return {
+    profile,
     placesIn,
     visitedCountIn: (country: string) => placesIn(country).filter((p) => p.visited).length,
     getPlace,

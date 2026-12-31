@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import type { Photo } from '../data/content';
+import { useAccount } from '../data/useAccount';
 import { PhotoCredit } from './PhotoCredit';
+import { PhotoEditor } from './PhotoEditor';
 import { PhotoViewer } from './PhotoViewer';
 
 interface Props {
@@ -11,8 +13,17 @@ interface Props {
 }
 
 export function PhotoGrid({ title, photos, firstIsBanner = false }: Readonly<Props>) {
-  const [open, setOpen] = useState<number | null>(null);
-  const skipped = firstIsBanner ? 1 : 0;
+  const { canEdit } = useAccount();
+  /** Which photo is open, and where it was, because editing can reorder or remove it. */
+  const [open, setOpen] = useState<{ src: string; index: number } | null>(null);
+  const [editing, setEditing] = useState(false);
+  const show = (index: number) => setOpen({ src: photos[index].src, index });
+  const found = open ? photos.findIndex((p) => p.src === open.src) : -1;
+  // When it's gone, the next one takes its place.
+  const index = open && found < 0 ? Math.min(open.index, photos.length - 1) : found;
+  const current = photos[index];
+  // The banner can't be opened by itself, so whoever can edit it gets it here too.
+  const skipped = firstIsBanner && !(canEdit && photos[0]?.id) ? 1 : 0;
   const shown = photos.slice(skipped);
   if (!shown.length) return null;
 
@@ -26,7 +37,7 @@ export function PhotoGrid({ title, photos, firstIsBanner = false }: Readonly<Pro
               type="button"
               className="gallery__open"
               aria-label={`Open photo ${i + skipped + 1} of ${photos.length}: ${img.alt}`}
-              onClick={() => setOpen(i + skipped)}
+              onClick={() => show(i + skipped)}
             >
               <img src={img.src} srcSet={img.srcSet} sizes="(max-width: 860px) 100vw, 360px" alt="" loading="lazy" />
             </button>
@@ -39,7 +50,14 @@ export function PhotoGrid({ title, photos, firstIsBanner = false }: Readonly<Pro
           </figure>
         ))}
       </div>
-      {open !== null && photos[open] && <PhotoViewer photos={photos} index={open} onMove={setOpen} onClose={() => setOpen(null)} />}
+      {open && current && (
+        <PhotoViewer photos={photos} index={index} onMove={show} onClose={() => setOpen(null)}>
+          {/* Stays open from photo to photo, for sorting many. */}
+          {canEdit && current.id && (editing ? <PhotoEditor key={current.id} id={current.id} /> : (
+            <button type="button" className="link-button" onClick={() => setEditing(true)}>Edit photo</button>
+          ))}
+        </PhotoViewer>
+      )}
     </section>
   );
 }

@@ -13,6 +13,8 @@ internal sealed class FakeStore : IProfileStore
     public int HistoryReads { get; private set; }
     public EditStatus NextStatus { get; set; } = EditStatus.Saved;
     public List<(string User, string Record, object Edit)> Edits { get; } = [];
+    public List<StoredPhoto> Photos { get; } = [];
+    public string? PhotoProblem { get; set; }
 
     private StoredUser Owner => new("u1", "owner", "Owner", IsPrivate, "https://photos/u1/", IsOwner);
 
@@ -33,6 +35,26 @@ internal sealed class FakeStore : IProfileStore
 
     public Task<EditResult<OutingContent>> EditOutingAsync(string userId, Guid id, Edit<OutingContent> edit, CancellationToken ct) =>
         Save(userId, $"outing {id}", edit);
+
+    public Task<EditResult<CoverContent>> EditVisitCoverAsync(string userId, string place, Edit<CoverContent> edit, CancellationToken ct) =>
+        Save(userId, $"cover of {place}", edit);
+
+    public Task<EditResult<CoverContent>> EditOutingCoverAsync(string userId, Guid id, Edit<CoverContent> edit, CancellationToken ct) =>
+        Save(userId, $"cover of {id}", edit);
+
+    public Task<Photo?> FindPhotoAsync(string userId, Guid id, CancellationToken ct) =>
+        Task.FromResult(Photos.Select(p => p.Photo).FirstOrDefault(p => p.Id == id.ToString()));
+
+    public Task<string?> PhotoProblemAsync(string userId, PhotoContent content, CancellationToken ct) => Task.FromResult(PhotoProblem);
+
+    public Task<Photo> AddPhotoAsync(string userId, StoredPhoto photo, CancellationToken ct)
+    {
+        Photos.Add(photo);
+        return Task.FromResult(photo.Photo);
+    }
+
+    public Task<EditResult<PhotoContent>> EditPhotoAsync(string userId, Guid id, Edit<PhotoContent> edit, CancellationToken ct) =>
+        Save(userId, $"photo {id}", edit);
 
     private Task<EditResult<T>> Save<T>(string userId, string record, Edit<T> edit) where T : class
     {
