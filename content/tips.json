@@ -11,6 +11,18 @@
       }
     }
   ],
+  "nz": [
+    {
+      "id": "a01a2c3d-8514-434f-b021-ddb7f3d9e399",
+      "kind": "tip",
+      "category": "camping",
+      "text": "Camping near a Great Walk is restricted, and some don't allow it at all. Check DOC's rules for your track.",
+      "link": {
+        "name": "DOC's freedom camping rules",
+        "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-stay/stay-at-a-campsite/freedom-camping/"
+      }
+    }
+  ],
   "nz-abel-tasman--abel-tasman-coast-track": [
     {
       "id": "9ea0dacc-1fd0-4161-b755-1acfddfd11c2",

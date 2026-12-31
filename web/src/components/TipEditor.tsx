@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import { activities, tipCategories } from '../data/content';
+import { activities, countries, tipCategories } from '../data/content';
 import { useData } from '../data/useData';
 import type { SaveResult } from '../lib/account';
-import { isParkSlug, OTHER, shownOn, tidyTip, tipProblem, toggleShownOn, type PlacedTip, type Tip, type TipKind } from '../lib/tips';
+import { countrySlug, isShared, OTHER, shownOn, tidyTip, tipProblem, toggleShownOn, type PlacedTip, type Tip, type TipKind } from '../lib/tips';
 import { EditorForm } from './EditorForm';
 import { TipBody } from './Tips';
 
 interface Props {
-  /** The park or excursion it's on, or will be. */
+  /** The country, park or excursion it's on, or will be. */
   slug: string;
   kind: TipKind;
   /** Null to add one. */
@@ -31,21 +31,22 @@ export function TipEditor({ slug, kind, tip, onSave, onClose }: Readonly<Props>)
 
   const park = slug.split('--')[0];
   // From an excursion, only its park: the park's own page has the rest.
-  const excursions = isParkSlug(slug) ? listedAt(park) : [getListed(slug)!];
+  const excursions = isShared(slug) ? listedAt(park) : [getListed(slug)!];
+  const isCountry = countries.some((c) => countrySlug(c.code) === slug);
   const shown = shownOn({ category, showOn }, tipCategories, activities);
   const placeFields = (
     <>
-      <label className="editor__wide">
+      {!isCountry && <label className="editor__wide">
         About
         <select value={target} onChange={(e) => setTarget(e.target.value)}>
           <option value={park}>All of {getPlace(park)?.name}</option>
           {excursions.map((e) => <option key={e.slug} value={e.slug}>Just {e.name}</option>)}
         </select>
-      </label>
-      {isParkSlug(target) && (
+      </label>}
+      {isShared(target) && (
         <details className="editor__wide">
           <summary>
-            Also shows on: {shown.length === activities.length ? 'every hike and activity here' : shown.length === 0 ? 'no other pages' : activities.filter((a) => shown.includes(a.id)).map((a) => a.name).join(', ')}
+            {isCountry ? 'Shows on every park, and on' : 'Also shows on'}: {shown.length === activities.length ? 'every hike and activity here' : shown.length === 0 ? 'no other pages' : activities.filter((a) => shown.includes(a.id)).map((a) => a.name).join(', ')}
           </summary>
           <fieldset className="editor__choices">
             <legend className="visually-hidden">Also shows on</legend>
@@ -92,7 +93,7 @@ export function TipEditor({ slug, kind, tip, onSave, onClose }: Readonly<Props>)
   return (
     <EditorForm
       value={saved}
-      draft={{ slug: target, ...tidyTip({ kind, category, heading, text, link: { name: linkName, url }, showOn: isParkSlug(target) ? showOn : undefined }) }}
+      draft={{ slug: target, ...tidyTip({ kind, category, heading, text, link: { name: linkName, url }, showOn: isShared(target) ? showOn : undefined }) }}
       problemWith={tipProblem}
       onSave={onSave}
       onClose={onClose}

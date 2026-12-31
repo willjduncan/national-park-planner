@@ -125,7 +125,7 @@ export function dataFor(profile: Profile, tips: Tips, excursions: Excursions) {
     otherExcursionsAt: (slug: string) => otherExcursions.filter((e) => e.place === slug),
     otherExcursionsIn: (country: string) => otherExcursions.filter((e) => getPlace(e.place)?.country === country),
 
-    /** Practical advice about a park or an excursion. */
+    /** Practical advice about a country (see countrySlug), a park or an excursion. */
     tipsFor: (slug: string) => tips[slug] ?? [],
 
     photosFor,

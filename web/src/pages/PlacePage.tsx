@@ -7,7 +7,7 @@ import { Notes } from '../components/Notes';
 import { PartialBadge } from '../components/PartialBadge';
 import { PhotoGrid } from '../components/PhotoGrid';
 import { PhotoCredit } from '../components/PhotoCredit';
-import { Tips } from '../components/Tips';
+import { CountryTips, Tips } from '../components/Tips';
 import { VisitEditor } from '../components/VisitEditor';
 import { getCountry } from '../data/content';
 import { useAccount } from '../data/useAccount';
@@ -113,6 +113,7 @@ export function PlacePage() {
             </section>
 
             <div id="tips"><Tips key={place.slug} slug={place.slug} /></div>
+            <CountryTips key={`country of ${place.slug}`} code={country.code} />
 
             {details && (
               <section>

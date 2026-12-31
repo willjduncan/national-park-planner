@@ -6,7 +6,7 @@ using ParkPlanner.Api.Services;
 
 namespace ParkPlanner.Api.Functions;
 
-/// <summary>Tips and useful links on parks and excursions. Everyone can read them. For now, only the site's owner can change them.</summary>
+/// <summary>Tips and useful links on countries, parks and excursions. Everyone can read them. For now, only the site's owner can change them.</summary>
 public sealed class TipsFunction(ITipStore tips, PlaceDirectory places, SharedReads reads, SignedInRequests requests)
 {
     private const string Name = "Tips";
@@ -29,13 +29,13 @@ public sealed class TipsFunction(ITipStore tips, PlaceDirectory places, SharedRe
             req,
             (user, _) =>
                 !user.IsOwner ? SignedInRequests.Error(403, "Only the site's owner can change tips.")
-                : !IsKnown(slug) ? SignedInRequests.Error(404, "There's no such park or excursion.")
+                : !IsKnown(slug) ? SignedInRequests.Error(404, "There's no such country, park or excursion.")
                 : null,
             (user, edit) => tips.EditAsync(slug, id, edit, user.Id, ct),
             _ => reads.Forget(Name),
             ct);
 
-    /// <summary>A park's slug, or an excursion's, which is its park's plus "--" and a name.</summary>
+    /// <summary>A country's code, a park's slug, or an excursion's, which is its park's plus "--" and a name.</summary>
     private bool IsKnown(string slug) =>
-        Text.IsSlug(slug) && places.Find(slug.Split("--")[0]) is not null;
+        Text.IsSlug(slug) && (places.IsCountry(slug) || places.Find(slug.Split("--")[0]) is not null);
 }

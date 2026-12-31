@@ -1,7 +1,9 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { regionsIn } from '../data/content';
 import { SiteFooter } from '../components/SiteFooter';
+import { Tips } from '../components/Tips';
+import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
 import { withCountry } from '../lib/countryUrl';
 import {
@@ -12,10 +14,28 @@ import {
   type PlaceSort,
   type VisitStatus,
 } from '../lib/filterPlaces';
+import { countrySlug } from '../lib/tips';
 import { useCountry } from '../lib/useCountry';
 
 // MapLibre is large; load it separately so park pages don't pay for it.
 const ParkMap = lazy(() => import('../components/ParkMap').then((m) => ({ default: m.ParkMap })));
+
+/** Links and tips for the whole country. Parks and hikes show them too, and lead here with #tips, which opens them. */
+function CountryTipList({ code, name }: Readonly<{ code: string; name: string }>) {
+  const { tipsFor } = useData();
+  const { canEdit } = useAccount();
+  const { hash } = useLocation();
+  const [open, setOpen] = useState(hash === '#tips');
+  const slug = countrySlug(code);
+  const count = tipsFor(slug).length;
+  if (!count && !canEdit) return null;
+  return (
+    <details id="tips" className="shared-tips explore__tips" open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
+      <summary>Links and tips for all of {name}{count > 0 && <span className="muted"> ({count})</span>}</summary>
+      <Tips slug={slug} />
+    </details>
+  );
+}
 
 export function Home() {
   const country = useCountry();
@@ -42,6 +62,8 @@ export function Home() {
             from favorite on down. Pick one from the list or the map.
           </p>
         </div>
+
+        <CountryTipList key={country.code} code={country.code} name={country.nameInText ?? country.name} />
 
         <div className="filters">
           <input
