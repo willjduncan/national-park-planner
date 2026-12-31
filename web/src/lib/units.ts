@@ -3,6 +3,9 @@ import type { Country } from './profile';
 /** Everything is stored in miles, feet, acres, °F and mph, and converted here for display. */
 export type Units = Country['units'];
 
+/** "1,804" -> 1804. NaN when it isn't a number. */
+export const readNumber = (typed: string) => Number(typed.trim().replaceAll(',', ''));
+
 const number = new Intl.NumberFormat('en-US');
 const round = (n: number, digits = 0) => Number(n.toFixed(digits));
 

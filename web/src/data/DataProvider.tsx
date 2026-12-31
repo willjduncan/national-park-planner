@@ -1,8 +1,9 @@
 import { startTransition, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { loadAccount, saveOuting, savePlacedTip, saveTip, saveVisit, withOuting, withVisit, type Account } from '../lib/account';
+import { loadAccount, saveExcursion, saveOuting, savePlacedTip, saveTip, saveVisit, withOuting, withVisit, type Account } from '../lib/account';
+import { fetchNewerExcursions, withExcursion } from '../lib/excursions';
 import { fetchNewerProfile } from '../lib/fetchProfile';
 import { fetchNewerTips, withTip } from '../lib/tips';
-import { countryOfPlace, dataFor, savedTips, savedProfile } from './content';
+import { countryOfPlace, dataFor, savedExcursions, savedProfile, savedTips } from './content';
 import { AccountContext, type AccountState } from './useAccount';
 import { DataContext } from './useData';
 
@@ -11,7 +12,10 @@ export function DataProvider({ children }: Readonly<{ children: ReactNode }>) {
   const [profile, setProfile] = useState(savedProfile);
   const [account, setAccount] = useState<Account>({ status: 'signed-out' });
   const [tips, setTips] = useState(savedTips);
-  const data = useMemo(() => dataFor(profile, tips), [profile, tips]);
+  const [excursions, setExcursions] = useState(savedExcursions);
+  /** Whether something may still arrive that was added since the site was built. */
+  const [loading, setLoading] = useState(true);
+  const data = useMemo(() => ({ ...dataFor(profile, tips, excursions), loading }), [profile, tips, excursions, loading]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -24,14 +28,25 @@ export function DataProvider({ children }: Readonly<{ children: ReactNode }>) {
     void fetchNewerTips(savedTips, { signal }).then((newer) => {
       if (newer && !own) startTransition(() => setTips(newer));
     });
+    const listed = fetchNewerExcursions(savedExcursions, { signal }).then((newer) => {
+      if (signal.aborted) return;
+      startTransition(() => {
+        if (newer && !own) setExcursions(newer);
+        setLoading(false);
+      });
+    });
     void loadAccount(signal).then(async (loaded) => {
       const isOwner = loaded.status === 'linked' && loaded.profile.handle === savedProfile.handle;
-      const newerTips = isOwner ? await fetchNewerTips(savedTips, { signal, cache: 'no-store' }) : null;
+      const latest: RequestInit = { signal, cache: 'no-store' };
+      const [newerTips, newerExcursions] = isOwner
+        ? await Promise.all([fetchNewerTips(savedTips, latest), fetchNewerExcursions(savedExcursions, latest), listed])
+        : [null, null];
       if (signal.aborted) return;
       own = isOwner;
       startTransition(() => {
         if (loaded.status === 'linked' && own) setProfile(loaded.profile);
         if (newerTips) setTips(newerTips);
+        if (newerExcursions) setExcursions(newerExcursions);
         setAccount(loaded);
       });
     });
@@ -50,6 +65,11 @@ export function DataProvider({ children }: Readonly<{ children: ReactNode }>) {
       async saveOuting(id, before, after) {
         const result = await saveOuting(id, before, after);
         if (result.status === 'saved') setProfile((p) => withOuting(p, id, result.current, countryOfPlace));
+        return result;
+      },
+      async saveExcursion(slug, before, after) {
+        const result = await saveExcursion(slug, before, after);
+        if (result.status === 'saved') setExcursions((e) => withExcursion(e, slug, result.current));
         return result;
       },
       saveTip: (id, before, after) =>

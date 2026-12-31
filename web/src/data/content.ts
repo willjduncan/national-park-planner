@@ -13,6 +13,7 @@ import {
   type Profile,
   type ProfilePhoto,
 } from '../lib/profile';
+import { listExcursions, type Excursions } from '../lib/excursions';
 import type { Activity, TipCategory, Tips } from '../lib/tips';
 
 export type { EffortBand } from '../lib/effort';
@@ -26,7 +27,7 @@ const content = raw as unknown as {
   activities: Activity[];
   tipCategories: TipCategory[];
   places: CatalogPlace[];
-  excursions: Excursion[];
+  excursions: Excursions;
   tips: Tips;
   profile: Profile;
 };
@@ -43,12 +44,10 @@ export function countryOfPlace(slug: string): string | undefined {
   return content.places.find((p) => p.slug === slug)?.country;
 }
 
+export const { excursionTypes } = content;
+
 /** Such as "Boat trip". */
 export const typeName = (id: string) => content.excursionTypes.find((t) => t.id === id)?.name ?? id;
-
-/** Every hike and other excursion there is a page for, done or not. */
-export const listedExcursions = content.excursions;
-export const listedExcursion = (slug: string) => content.excursions.find((e) => e.slug === slug);
 
 export const { activities, tipCategories } = content;
 
@@ -61,6 +60,7 @@ export function regionsIn(country: string): string[] {
 /** The owner's history when the site was built. The API may have something newer (see DataProvider). */
 export const savedProfile = content.profile;
 export const savedTips = content.tips;
+export const savedExcursions = content.excursions;
 
 /** A photo to show: one of mine (WebP at several widths) or one from the place's source. */
 export interface Photo {
@@ -75,11 +75,13 @@ export interface Photo {
 const PHOTO_WIDTHS = [480, 1024, 1600];
 
 /** The shared facts as one person sees them. */
-export function dataFor(profile: Profile, tips: Tips) {
+export function dataFor(profile: Profile, tips: Tips, excursions: Excursions) {
+  const listed: Excursion[] = listExcursions(excursions);
+  const listedBySlug = new Map(listed.map((e) => [e.slug, e]));
   const places: Place[] = placesFor(content.places, profile);
   const placeBySlug = new Map(places.map((p) => [p.slug, p]));
-  const hikes: Hike[] = hikesFor(content.excursions, profile);
-  const otherExcursions: DoneExcursion[] = otherExcursionsFor(content.excursions, profile);
+  const hikes: Hike[] = hikesFor(listed, profile);
+  const otherExcursions: DoneExcursion[] = otherExcursionsFor(listed, profile);
   const excursionBySlug = new Map<string, DoneExcursion>([...hikes, ...otherExcursions].map((e) => [e.slug, e]));
 
   const placesIn = (country: string) => places.filter((p) => p.country === country);
@@ -109,6 +111,10 @@ export function dataFor(profile: Profile, tips: Tips) {
     placesIn,
     visitedCountIn: (country: string) => placesIn(country).filter((p) => p.visited).length,
     getPlace,
+
+    /** A hike or anything else there is a page for, done or not. */
+    getListed: (slug: string) => listedBySlug.get(slug),
+    listedAt: (place: string) => listed.filter((e) => e.place === place),
 
     /** A hike or anything else I've done. */
     getExcursion: (slug: string) => excursionBySlug.get(slug),
@@ -140,5 +146,3 @@ export function dataFor(profile: Profile, tips: Tips) {
     },
   };
 }
-
-export type SiteData = ReturnType<typeof dataFor>;

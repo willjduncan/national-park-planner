@@ -1,3 +1,4 @@
+import { fetchNewer } from './fetchNewer';
 import type { Excursion } from './profile';
 import { isWebAddress, webAddress } from './webAddress';
 
@@ -108,22 +109,13 @@ export function tipProblem({ kind, category, heading, text, link }: TipContent):
 }
 
 /** The tips if they're newer than `saved`, or null. */
-export async function fetchNewerTips(saved: Tips, init?: RequestInit): Promise<Tips | null> {
-  try {
-    const res = await fetch('/api/tips', init);
-    if (!res.ok) return null;
-    const current = (await res.json()) as Tips;
-    if (!Object.values(current).every(Array.isArray)) return null;
-    return canonical(current) === canonical(saved) ? null : current;
-  } catch {
-    return null;
-  }
-}
-
-/** The same text for the same tips, whatever order their parts are in. */
-const canonical = (tips: Tips) =>
-  JSON.stringify(
-    Object.keys(tips).sort().map((slug) => [slug, tips[slug].map((t) => [t.id, t.kind, t.category, t.heading, t.text, t.link?.name, t.link?.url, t.showOn])]),
+export const fetchNewerTips = (saved: Tips, init?: RequestInit): Promise<Tips | null> =>
+  fetchNewer(
+    '/api/tips',
+    saved,
+    (tips) => Object.values(tips).every(Array.isArray),
+    (tips) => Object.keys(tips).sort().map((slug) => [slug, tips[slug].map((t) => [t.id, t.kind, t.category, t.heading, t.text, t.link?.name, t.link?.url, t.showOn])]),
+    init,
   );
 
 /** The tips with one added (no such id yet), changed, or removed (null). */

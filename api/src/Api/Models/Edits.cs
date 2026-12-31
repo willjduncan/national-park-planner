@@ -61,8 +61,8 @@ public sealed record OutingContent(
             if (!DateOnly.TryParseExact(Date, "yyyy-MM-dd", out var date) || date.Year != year) return "Check the date.";
             if (date > Text.Today) return "That date hasn't happened yet.";
         }
-        if (Miles is <= 0 or > 10_000 || Miles is { } m && !double.IsFinite(m)) return "Check the distance.";
-        if (GainFt is < 0 or > 1_000_000 || GainFt is { } g && !double.IsFinite(g)) return "Check the climb.";
+        if (!Text.IsDistance(Miles)) return "Check the distance.";
+        if (!Text.IsClimb(GainFt)) return "Check the climb.";
         // The listed gain is for the whole route, so it means nothing without how far they went.
         if (GainFt is not null && Miles is null) return "Add the distance that goes with the climb.";
         if (Rating is < 1 or > 5) return "A rating is 1 to 5.";
@@ -82,6 +82,12 @@ public static partial class Text
     public static DateOnly Today => DateOnly.FromDateTime(DateTime.UtcNow.AddHours(14));
 
     public static bool IsPastYear(int year) => year >= 1900 && year <= Today.Year;
+
+    /// <summary>In miles, when there is one.</summary>
+    public static bool IsDistance(double? miles) => miles is null or (> 0 and <= 10_000);
+
+    /// <summary>In feet, when there is one.</summary>
+    public static bool IsClimb(double? feet) => feet is null or (>= 0 and <= 1_000_000);
 
     /// <summary>No outer spaces, one kind of line break, and never empty.</summary>
     public static string? Clean(string? s) => s?.ReplaceLineEndings("\n").Trim() is { Length: > 0 } clean ? clean : null;

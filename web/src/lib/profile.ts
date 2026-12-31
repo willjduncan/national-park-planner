@@ -69,12 +69,17 @@ export interface Excursion {
   type: string;
   /** Hikes only. */
   style?: 'day-hike' | 'overnight' | 'multi-day' | 'scramble' | 'summit';
-  /** Always set for hikes. */
+  /** The shape of the route. */
+  route?: 'out-and-back' | 'loop' | 'lollipop' | 'point-to-point';
+  /** Always set for hikes. The whole way, which is one way for point-to-point. */
   miles?: number;
   gainFt?: number;
   estHours?: number;
+  /** Such as "4" or "3-4". */
+  days?: string;
   permit?: string;
-  bestSeason?: ('winter' | 'spring' | 'summer' | 'fall')[];
+  /** From 1 to 12. Missing means any time of year, or that nobody has said. */
+  bestMonths?: number[];
   alltrails?: string;
   guide?: string;
 }

@@ -1,42 +1,25 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Functions.Worker;
-using Microsoft.Extensions.Caching.Memory;
-using Microsoft.Extensions.Logging;
 using ParkPlanner.Api.Models;
 using ParkPlanner.Api.Services;
 
 namespace ParkPlanner.Api.Functions;
 
 /// <summary>Tips and useful links on parks and excursions. Everyone can read them. For now, only the site's owner can change them.</summary>
-public sealed class TipsFunction(ITipStore tips, PlaceDirectory places, IMemoryCache cache, SignedInRequests requests, ILogger<TipsFunction> log)
+public sealed class TipsFunction(ITipStore tips, PlaceDirectory places, SharedReads reads, SignedInRequests requests)
 {
-    private const string CacheKey = "tips";
+    private const string Name = "Tips";
 
     [Function("Tips")]
-    public async Task<IActionResult> Get(
-        [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "tips")] HttpRequest req, CancellationToken ct)
-    {
-        // Someone who can edit needs what is stored now, or their edits would look like conflicts.
-        var fresh = SignIn.From(req) is not null;
-        try
-        {
-            if (fresh || !cache.TryGetValue(CacheKey, out IReadOnlyDictionary<string, IReadOnlyList<Tip>>? all))
-            {
-                all = await tips.GetAllAsync(ct);
-                cache.Set(CacheKey, all, ProfileService.Ttl);
-            }
-            req.HttpContext.Response.Headers.CacheControl = fresh ? "no-store" : $"public, max-age={(int)ProfileService.Ttl.TotalSeconds}";
+    public Task<IActionResult> Get(
+        [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "tips")] HttpRequest req, CancellationToken ct) =>
+        reads.Get(
+            req,
+            Name,
             // Without Content, which repeats the rest.
-            return new JsonResult(
-                all!.ToDictionary(t => t.Key, t => t.Value.Select(x => new { x.Id, x.Kind, x.Category, x.Heading, x.Text, x.Link, x.ShowOn })), ApiJson.Options);
-        }
-        catch (StoreUnavailableException ex)
-        {
-            log.LogError(ex, "Could not load the tips");
-            return SignedInRequests.Error(503, "Tips are temporarily unavailable.");
-        }
-    }
+            async token => (await tips.GetAllAsync(token)).ToDictionary(t => t.Key, t => t.Value.Select(x => new { x.Id, x.Kind, x.Category, x.Heading, x.Text, x.Link, x.ShowOn })),
+            ct);
 
     /// <param name="id">For a new tip, one the page makes up, so that sending it twice adds it once.</param>
     [Function("EditTip")]
@@ -49,7 +32,7 @@ public sealed class TipsFunction(ITipStore tips, PlaceDirectory places, IMemoryC
                 : !IsKnown(slug) ? SignedInRequests.Error(404, "There's no such park or excursion.")
                 : null,
             (user, edit) => tips.EditAsync(slug, id, edit, user.Id, ct),
-            _ => cache.Remove(CacheKey),
+            _ => reads.Forget(Name),
             ct);
 
     /// <summary>A park's slug, or an excursion's, which is its park's plus "--" and a name.</summary>

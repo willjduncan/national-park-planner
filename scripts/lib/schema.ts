@@ -55,6 +55,9 @@ export const activities = excursionTypes.flatMap(({ id, name }) =>
 /** Activity ids, in the same order as in storage. Missing means the default, and empty means none. */
 const ShowOnSchema = z.array(z.enum(activities.map((a) => a.id))).transform((ids) => ids.toSorted()).optional();
 
+/** The shape of a route. Miles are the whole way, which is one way for point-to-point. */
+export const routeTypes = ['out-and-back', 'loop', 'lollipop', 'point-to-point'] as const;
+
 export const hikeStyles = ['day-hike', 'overnight', 'multi-day', 'scramble', 'summit'] as const;
 
 const year = z.number().int().min(1900).max(2100);
@@ -108,24 +111,33 @@ export const PlaceSchema = z
 
 const CompanySchema = z.strictObject({ name: z.string().min(1), url: z.url({ protocol: /^https?$/ }).optional() });
 
-/** Something anyone could do in a park. Miles and gain are the listed route. */
+/** Something anyone could do in a park. Miles and gain are the listed route. The API checks the same rules (api/src/Api/Models/Excursion.cs). */
 export const ExcursionSchema = z
   .strictObject({
-    name: z.string().min(1),
-    place: slug,
+    name: z.string().min(1).max(120),
     type: z.enum(excursionTypes.map((t) => t.id)),
     style: z.enum(hikeStyles).optional(),
+    route: z.enum(routeTypes).optional(),
     miles: z.number().positive().optional(),
     gainFt: z.number().nonnegative().optional(),
     estHours: z.number().positive().optional(),
-    permit: z.string().optional(),
-    bestSeason: z.array(z.enum(['winter', 'spring', 'summer', 'fall'])).optional(),
+    /** Such as "4" or "3-4". */
+    days: z.string().regex(/^[1-9]\d?(-[1-9]\d?)?$/).optional(),
+    permit: z.string().max(300).optional(),
+    /** In the order of sortMonths. Missing means any time of year. */
+    bestMonths: z.array(z.int().min(1).max(12)).min(1).optional(),
     alltrails: z.url().optional(),
     /** A write-up elsewhere, for routes AllTrails doesn't list. */
     guide: z.url().optional(),
+    /** Written by hand, and not in storage yet. The import takes this off. */
+    unsent: z.literal(true).optional(),
   })
   .refine((e) => (e.type === 'hike') === (e.style !== undefined), { path: ['style'], message: 'is needed for hikes, and only those' })
   .refine((e) => e.type !== 'hike' || e.miles !== undefined, { path: ['miles'], message: 'is needed for hikes' });
+
+/** By slug, which is the park's plus "--" and a name. */
+export const ExcursionsSchema = z.record(z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*--[a-z0-9]+(-[a-z0-9]+)*$/), ExcursionSchema);
+export type Excursions = z.infer<typeof ExcursionsSchema>;
 
 /**
  * What a tip or link can be about, in the order pages show them. "other" is for one with its own heading.

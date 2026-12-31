@@ -10,14 +10,14 @@ Shared facts, the same for everyone:
 - `content/countries.json`: countries, with their regions, units and map shortcuts.
 - `content/nps/` and `content/doc/`: saved data from the US National Park Service and New Zealand's Department of Conservation (DOC). Refresh with `npm run nps:snapshot` and `npm run doc:snapshot`.
 - `content/tips.json`: useful links (shuttles, hut bookings) and tips (tide times, what to bring) for parks and excursions. Edited on the site, so this is a saved copy. A park's also show on its hikes and other excursions. The categories, and which activities show each one, are in `content/tip-categories.json`.
-- `content/excursions/`: one file per hike, tour or other thing to do, with the listed distance and gain (see `_TEMPLATE.md`). The kinds are in `content/excursion-types.json`.
+- `content/excursions.json`: every hike, tour or other thing to do, with the listed distance, gain and route type. Edited on the site, so this is a saved copy. The kinds are in `content/excursion-types.json`.
 
 My own history:
 - `content/owner.json`: my visits, ranks, outings (each time I did an excursion), notes and photo lists. Copied to Azure Storage, which the site reads through its API.
 - `content/profile.json`: a saved copy of what the API returns, built into the site so pages open instantly and work if the API is down. Don't edit it by hand.
 
 ## Editing on the site
-Sign in with GitHub from the link at the bottom of any page. You can then log an outing from the Hikes page, a park or a hike, and edit or delete it later. You can also edit your take on a park and the years you went, and the useful links and tips on a park or hike. The first outing in a park adds your visit, ranked last. Brand-new hikes still start with `npm run outing:new`. A link has a short note, and a tip can have a link. Both are grouped by category, such as Getting there or Camping and huts. Edits go live without a commit. Azure runs the sign-in, so it only works on the deployed site, not with `npm run dev`.
+Sign in with GitHub from the link at the bottom of any page. You can then log an outing from the Hikes page, a park or a hike, and edit or delete it later. You can also edit your take on a park and the years you went, and the useful links and tips on a park or hike. The first outing in a park adds your visit, ranked last. If a hike isn't listed yet, choose "Not listed? Add it" when logging it. Its distance, route type, links and other facts can be edited on its page. A link has a short note, and a tip can have a link. Both are grouped by category, such as Getting there or Camping and huts. Edits go live without a commit. Azure runs the sign-in, so it only works on the deployed site, not with `npm run dev`.
 
 Only a linked account can edit. To link one, sign in, copy the ID shown at the bottom of the page, and run `npm run identity:link -- <ID>` (a dry run until you add `--apply`).
 
@@ -28,8 +28,9 @@ In Claude Code, run `/log-trip` and say where you went, which hikes you did and 
 
 ```sh
 # Log an outing. Also marks the park visited. --miles and --gain are the listed route.
+# --route is out-and-back, loop, lollipop or point-to-point.
 # Add --partial if you didn't finish it, or --my-miles and --my-gain if you did something different.
-npm run outing:new -- --place olympic --name "Hurricane Hill" --miles 3.2 --gain 650 --year 2027 --alltrails <url>
+npm run outing:new -- --place olympic --name "Hurricane Hill" --miles 3.2 --gain 650 --route out-and-back --year 2027 --alltrails <url>
 
 # Add photos (a folder or files; HEIC is fine). --outing also ties them to that outing.
 npm run photos:add -- olympic ~/Downloads/olympic --outing olympic--hurricane-hill

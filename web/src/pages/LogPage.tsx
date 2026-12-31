@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Navigate, useLocation, useSearchParams } from 'react-router-dom';
+import { ExcursionEditor } from '../components/ExcursionEditor';
 import { OutingEditor } from '../components/OutingEditor';
-import { countries, getCountry, listedExcursion, listedExcursions } from '../data/content';
+import { countries, getCountry } from '../data/content';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
 import { signInUrl } from '../lib/account';
@@ -10,18 +11,19 @@ import { excursionPath, type Excursion } from '../lib/profile';
 import { useCountry } from '../lib/useCountry';
 
 const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
-const parksWithExcursions = new Set(listedExcursions.map((e) => e.place));
+/** In place of a slug, to add one that isn't listed. */
+const NEW = 'new';
 
-/** Logs an outing: choose the park, then what was done there. `?place=` or `?excursion=` chooses for them. */
+/** Logs an outing: choose the park, then what was done there, or add it to the list. `?place=` or `?excursion=` chooses for them. */
 export function LogPage() {
-  const { canEdit, saveOuting } = useAccount();
-  const { getExcursion, getPlace, placesIn } = useData();
+  const { canEdit, saveExcursion, saveOuting } = useAccount();
+  const { getExcursion, getListed, getPlace, listedAt, loading, placesIn } = useData();
   const { pathname, search } = useLocation();
   const { code } = useCountry();
   const [params] = useSearchParams();
-  const asked = listedExcursion(params.get('excursion') ?? '');
-  const [place, setPlace] = useState(asked?.place ?? params.get('place') ?? '');
-  const [slug, setSlug] = useState(asked?.slug ?? '');
+  const asked = params.get('excursion') ?? '';
+  const [place, setPlace] = useState(asked.split('--')[0] || (params.get('place') ?? ''));
+  const [slug, setSlug] = useState(asked);
   // Made here, so that sending it twice logs it once.
   const [id] = useState(() => crypto.randomUUID());
   /** Where to go once the form is gone, so it doesn't ask about unsaved changes. */
@@ -37,10 +39,10 @@ export function LogPage() {
     );
   }
 
-  const excursion = listedExcursion(slug);
-  const here = listedExcursions.filter((e) => e.place === place).sort(byName);
+  const excursion = getListed(slug);
+  const here = listedAt(place).sort(byName);
   const kinds: [string, Excursion[]][] = [['Hikes', here.filter((e) => e.type === 'hike')], ['Everything else', here.filter((e) => e.type !== 'hike')]];
-  const country = getPlace(place)?.country ?? code;
+  const { units } = getCountry(getPlace(place)?.country ?? code);
 
   return (
     <div className="page page--narrow">
@@ -54,7 +56,7 @@ export function LogPage() {
               {/* The country being browsed comes first. */}
               {countries.toSorted((a, b) => Number(b.code === code) - Number(a.code === code)).map((c) => (
                 <optgroup key={c.code} label={c.name}>
-                  {placesIn(c.code).filter((p) => parksWithExcursions.has(p.slug)).sort(byName).map((p) => <option key={p.slug} value={p.slug}>{p.name}</option>)}
+                  {placesIn(c.code).sort(byName).map((p) => <option key={p.slug} value={p.slug}>{p.name}</option>)}
                 </optgroup>
               ))}
             </select>
@@ -62,7 +64,7 @@ export function LogPage() {
           {place && (
             <label className="editor__wide">
               What I did
-              <select value={slug} onChange={(e) => setSlug(e.target.value)}>
+              <select value={excursion || slug === NEW ? slug : ''} onChange={(e) => setSlug(e.target.value)}>
                 <option value="" disabled>Choose one</option>
                 {kinds.filter(([, list]) => list.length).map(([label, list]) => (
                   <optgroup key={label} label={label}>
@@ -72,15 +74,33 @@ export function LogPage() {
                     })}
                   </optgroup>
                 ))}
+                <option value={NEW}>Not listed? Add it…</option>
               </select>
             </label>
           )}
         </div>
+        {loading && slug && !excursion && slug !== NEW && <p className="muted">Loading…</p>}
+        {slug === NEW && (
+          <ExcursionEditor
+            key={place}
+            place={place}
+            excursion={null}
+            units={units}
+            onSave={async (added, before, after) => {
+              const result = await saveExcursion(added, before, after);
+              // Next, when they did it.
+              if (result.status === 'saved') setSlug(added);
+              return result;
+            }}
+            onClose={() => setSlug((now) => (now === NEW ? '' : now))}
+          />
+        )}
         {excursion && (
           <OutingEditor
+            key={slug}
             excursion={excursion}
             outing={null}
-            units={getCountry(country).units}
+            units={units}
             onSave={async (before, after) => {
               const result = await saveOuting(id, before, after);
               if (result.status === 'saved') setGoTo(excursionPath(excursion));

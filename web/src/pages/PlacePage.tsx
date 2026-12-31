@@ -9,7 +9,7 @@ import { PhotoGrid } from '../components/PhotoGrid';
 import { PhotoCredit } from '../components/PhotoCredit';
 import { Tips } from '../components/Tips';
 import { VisitEditor } from '../components/VisitEditor';
-import { getCountry, listedExcursions } from '../data/content';
+import { getCountry } from '../data/content';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
 import { countryPath } from '../lib/countryUrl';
@@ -140,7 +140,7 @@ export function PlacePage() {
                   ))}
                 </ul>
               )}
-              {canEdit && listedExcursions.some((e) => e.place === place.slug) && <p><Link to={`/log?place=${place.slug}`}>+ Log an outing here</Link></p>}
+              {canEdit && <p><Link to={`/log?place=${place.slug}`}>+ Log an outing here</Link></p>}
             </section>
 
             {others.length > 0 && (

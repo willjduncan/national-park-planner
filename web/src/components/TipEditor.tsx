@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { activities, listedExcursion, listedExcursions, tipCategories } from '../data/content';
+import { activities, tipCategories } from '../data/content';
 import { useData } from '../data/useData';
 import type { SaveResult } from '../lib/account';
 import { isParkSlug, OTHER, shownOn, tidyTip, tipProblem, toggleShownOn, type PlacedTip, type Tip, type TipKind } from '../lib/tips';
@@ -18,7 +18,7 @@ interface Props {
 
 /** Adds or edits one link with a short note, or one tip that may have a link. */
 export function TipEditor({ slug, kind, tip, onSave, onClose }: Readonly<Props>) {
-  const { getPlace } = useData();
+  const { getListed, getPlace, listedAt } = useData();
   const [saved] = useState(() => tip && { slug, ...tidyTip(tip) });
   const [target, setTarget] = useState(slug);
   const [category, setCategory] = useState(tip?.category ?? '');
@@ -31,7 +31,7 @@ export function TipEditor({ slug, kind, tip, onSave, onClose }: Readonly<Props>)
 
   const park = slug.split('--')[0];
   // From an excursion, only its park: the park's own page has the rest.
-  const excursions = isParkSlug(slug) ? listedExcursions.filter((e) => e.place === park) : [listedExcursion(slug)!];
+  const excursions = isParkSlug(slug) ? listedAt(park) : [getListed(slug)!];
   const shown = shownOn({ category, showOn }, tipCategories, activities);
   const placeFields = (
     <>

@@ -12,15 +12,15 @@ import {
   hikeFiltersToParams,
   type HikeFilters,
   type HikeSort,
-  type Season,
 } from '../lib/filterHikes';
+import { routeTypes, type RouteType } from '../lib/excursions';
 import { countryPath, withCountry } from '../lib/countryUrl';
+import { monthNames } from '../lib/months';
 import { distance, elevation } from '../lib/units';
 import { useCountry } from '../lib/useCountry';
 
 const number = new Intl.NumberFormat('en-US');
 const bands: EffortBand[] = ['Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
-const seasons: Season[] = ['spring', 'summer', 'fall', 'winter'];
 
 export function HikesPage() {
   const { code, units } = useCountry();
@@ -38,7 +38,7 @@ export function HikesPage() {
     setParams(withCountry(hikeFiltersToParams({ ...filters, ...patch }), code), { replace: true, flushSync: true });
 
   // The filters are about hikes, so the rest shows only when none is set.
-  const filtering = Boolean(filters.query || filters.place || filters.effort || filters.season);
+  const filtering = Boolean(filters.query || filters.place || filters.effort || filters.route || filters.month);
   const others = filtering ? [] : otherExcursionsIn(code);
 
   const partialCount = hikes.filter((h) => h.partial).length;
@@ -76,13 +76,13 @@ export function HikesPage() {
           <option value="">Any effort</option>
           {bands.map((b) => <option key={b}>{b}</option>)}
         </select>
-        <select
-          aria-label="Season"
-          value={filters.season}
-          onChange={(e) => update({ season: e.target.value as Season | '' })}
-        >
-          <option value="">Any season</option>
-          {seasons.map((s) => <option key={s} value={s}>Good in {s}</option>)}
+        <select aria-label="Route" value={filters.route} onChange={(e) => update({ route: e.target.value as RouteType | '' })}>
+          <option value="">Any route</option>
+          {Object.entries(routeTypes).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+        </select>
+        <select aria-label="Month" value={filters.month} onChange={(e) => update({ month: e.target.value })}>
+          <option value="">Any month</option>
+          {monthNames.map((name, i) => <option key={name} value={i + 1}>Good in {name}</option>)}
         </select>
         <select aria-label="Sort by" value={filters.sort} onChange={(e) => update({ sort: e.target.value as HikeSort })}>
           <option value="effort">Hardest first</option>

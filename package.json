@@ -14,7 +14,7 @@
     "storage:pull": "tsx scripts/storage-pull.ts",
     "storage:import": "tsx scripts/storage-import.ts",
     "identity:link": "tsx scripts/identity-link.ts",
-    "test": "vitest run",
+    "test": "tsc && vitest run",
     "dev": "npm run content && npm --prefix web run dev",
     "api": "bash scripts/api.sh",
     "build": "npm run content && npm --prefix web run build"

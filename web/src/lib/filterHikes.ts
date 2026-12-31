@@ -1,18 +1,20 @@
 import type { EffortBand, Hike } from '../data/content';
+import type { RouteType } from './excursions';
 
 export type HikeSort = 'effort' | 'miles' | 'gain' | 'name' | 'rating';
-export type Season = 'winter' | 'spring' | 'summer' | 'fall';
 
 export interface HikeFilters {
   query: string;
   place: string;
   effort: EffortBand | '';
-  season: Season | '';
+  route: RouteType | '';
+  /** From '1' to '12'. */
+  month: string;
   sort: HikeSort;
   view: 'cards' | 'table';
 }
 
-export const defaultHikeFilters: HikeFilters = { query: '', place: '', effort: '', season: '', sort: 'effort', view: 'cards' };
+export const defaultHikeFilters: HikeFilters = { query: '', place: '', effort: '', route: '', month: '', sort: 'effort', view: 'cards' };
 
 const desc = (a: number | undefined | null, b: number | undefined | null) => (b ?? -1) - (a ?? -1);
 
@@ -33,13 +35,14 @@ export function filterHikes(hikes: Hike[], f: HikeFilters, placeName: (slug: str
         (!q || h.name.toLowerCase().includes(q) || placeName(h.place).toLowerCase().includes(q)) &&
         (!f.place || h.place === f.place) &&
         (!f.effort || h.effortBand === f.effort) &&
-        // Hikes with no season listed are fine any time of year.
-        (!f.season || !h.bestSeason || h.bestSeason.includes(f.season)),
+        (!f.route || h.route === f.route) &&
+        // Hikes with no months listed are fine any time of year.
+        (!f.month || !h.bestMonths || h.bestMonths.includes(Number(f.month))),
     )
     .sort((a, b) => sorters[f.sort](a, b) || a.name.localeCompare(b.name));
 }
 
-const keys = { query: 'q', place: 'park', effort: 'effort', season: 'season', sort: 'sort', view: 'view' } as const;
+const keys = { query: 'q', place: 'park', effort: 'effort', route: 'route', month: 'month', sort: 'sort', view: 'view' } as const;
 
 export function hikeFiltersFromParams(params: URLSearchParams): HikeFilters {
   const f = { ...defaultHikeFilters };
@@ -48,6 +51,7 @@ export function hikeFiltersFromParams(params: URLSearchParams): HikeFilters {
     if (v !== null) (f as Record<string, string>)[field] = v;
   }
   if (!(f.sort in sorters)) f.sort = 'effort';
+  if (!/^([1-9]|1[0-2])$/.test(f.month)) f.month = '';
   if (f.view !== 'table') f.view = 'cards';
   return f;
 }

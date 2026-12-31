@@ -646,6 +646,7 @@
         2025,
         2026
       ],
+      "notes": "It's an unbelievable national park.",
       "photos": [
         "img-7497",
         "img-7111",
@@ -1833,6 +1834,9 @@
       "excursion": "nz-fiordland--gertrude-saddle-route",
       "year": 2025,
       "date": "2025-11-22",
+      "partial": true,
+      "rating": 5,
+      "notes": "The ice was still melting in November when I visited, and although the weather was perfect, it was too slippery and dangerous to keep climbing in the snow without microtips. The melting snow caused a lot streams overflowing onto the trail. It was positively freezing.",
       "photos": [
         "img-8216"
       ]
@@ -2186,6 +2190,8 @@
       "excursion": "nz-westland-tai-poutini--peters-pool-walk",
       "year": 2025,
       "date": "2025-12-15",
+      "rating": 2,
+      "notes": "It was short and it was rainy. The view is fine, but not what anyone is truly here for.",
       "photos": [
         "img-9124"
       ]

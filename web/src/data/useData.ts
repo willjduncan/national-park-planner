@@ -1,5 +1,10 @@
 import { createContext, useContext } from 'react';
-import type { SiteData } from './content';
+import type { dataFor } from './content';
+
+export type SiteData = ReturnType<typeof dataFor> & {
+  /** Whether something may still arrive that was added since the site was built. */
+  loading: boolean;
+};
 
 export const DataContext = createContext<SiteData | null>(null);
 

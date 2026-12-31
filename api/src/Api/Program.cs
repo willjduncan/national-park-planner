@@ -10,7 +10,6 @@ builder.Services.AddMemoryCache();
 builder.Services.AddSingleton(TimeProvider.System);
 
 builder.Services.AddSingleton(PlaceDirectory.Load());
-builder.Services.AddSingleton(ExcursionDirectory.Load());
 
 // Each source needs its own name: they share an interface, and the default name comes from it.
 // A missing key only costs that source's alerts (see ConditionsService), so it isn't fatal here.
@@ -30,6 +29,8 @@ builder.Services.AddTransient<ConditionsService>();
 builder.Services.AddSingleton(TableStorage.Connect(builder.Configuration["STORAGE_CONNECTION"]));
 builder.Services.AddSingleton<IProfileStore, TableProfileStore>();
 builder.Services.AddSingleton<ITipStore, TableTipStore>();
+builder.Services.AddSingleton<IExcursionStore, TableExcursionStore>();
+builder.Services.AddSingleton<SharedReads>();
 builder.Services.AddSingleton<SignedInRequests>();
 builder.Services.AddSingleton<ProfileService>();
 

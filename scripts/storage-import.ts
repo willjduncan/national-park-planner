@@ -1,12 +1,13 @@
 /**
  * Copies content/owner.json and the web photos into Azure Storage, and adds tips written by hand in
- * content/tips.json, giving each an id there. It never changes a tip already in storage: those are edited on the site.
+ * content/tips.json, giving each an id there, and excursions marked `unsent` in content/excursions.json.
+ * It never changes a tip or excursion already in storage: those are edited on the site.
  *
  *   npm run storage:import             # dry run: shows what would change
  *   npm run storage:import -- --apply  # does it, then reads everything back and compares
  *
  * Safe to run again: ids are kept, and photos already there are skipped. It never deletes: do that on the site.
- * Into empty storage, it restores everything, links and tips included.
+ * Into empty storage, it restores everything.
  * It stops if owner.json lacks something that was added, changed or deleted on the site. `npm run backup` copies that there.
  */
 import { randomUUID } from 'node:crypto';
@@ -17,6 +18,7 @@ import { TableClient } from '@azure/data-tables';
 import { BlobServiceClient } from '@azure/storage-blob';
 import sharp from 'sharp';
 import { connectionString, existingTables, fail, readTable, readTables, tableOptions } from './lib/azure';
+import { EXCURSIONS_TABLE, fromExcursionRows, loadExcursions, saveExcursions, sent, toExcursionRows } from './lib/excursions';
 import { loadOwner, publishedVisits, saveOwner } from './lib/owner';
 import type { OwnerProfile, Tips } from './lib/schema';
 import { addOutingIds, fromRows, keepEditedAt, pullEdits, tableNames, toRows, type PhotoFile } from './lib/storage';
@@ -94,6 +96,12 @@ const tipIds = restoring ? Object.values(tips.tips).flatMap((list) => list.map((
 const newTips = toTipRows(tips.tips, tipIds, tipRowsBefore, userId, new Date().toISOString());
 console.log(`  ${TIPS_TABLE}: ${tables.has(TIPS_TABLE) ? '' : 'new table, '}${newTips.length} to add`);
 for (const t of newTips) console.log(`    ${t.partitionKey}: ${t.kind}, ${t.category}, ${t.linkName ?? t.text}`);
+const storedExcursions = new Set((await readTable(connection, EXCURSIONS_TABLE, tables)).map((r) => r.rowKey));
+const excursions = loadExcursions();
+const newExcursions = Object.fromEntries(Object.entries(excursions).filter(([, e]) => e.unsent || !storedExcursions.size));
+const taken = Object.keys(newExcursions).filter((slug) => storedExcursions.has(slug));
+if (taken.length) fail(`Already on the site, so edit them there and take them out of excursions.json: ${taken.join(', ')}`);
+console.log(`  ${EXCURSIONS_TABLE}: ${tables.has(EXCURSIONS_TABLE) ? '' : 'new table, '}${Object.keys(newExcursions).length} to add`);
 const mb = toUpload.reduce((sum, u) => sum + u.size, 0) / 1e6;
 console.log(`  photos: ${toUpload.length} of ${uploads.length} files to upload (${mb.toFixed(0)} MB)`);
 if (!values.apply) {
@@ -104,13 +112,20 @@ if (!values.apply) {
 // Photos first, so no row ever points to a missing file.
 // "blob" lets anyone open a photo by its address, but not list them.
 await container.createIfNotExists({ access: 'blob' });
-let sent = 0;
+let uploaded = 0;
 await eachOf(toUpload, 12, async ({ path, blob }) => {
   await container.getBlockBlobClient(blob).uploadFile(path, {
     blobHTTPHeaders: { blobContentType: 'image/webp', blobCacheControl: 'public, max-age=31536000, immutable' },
   });
-  if (++sent % 200 === 0) console.log(`  ${sent} of ${toUpload.length} uploaded`);
+  if (++uploaded % 200 === 0) console.log(`  ${uploaded} of ${toUpload.length} uploaded`);
 });
+
+// Before the outings that are on them.
+const excursionsTable = TableClient.fromConnectionString(connection, EXCURSIONS_TABLE, tableOptions(connection));
+if (!tables.has(EXCURSIONS_TABLE)) await excursionsTable.createTable();
+// Replace, so that a run that stopped halfway can be repeated.
+await eachOf(toExcursionRows(newExcursions, userId, new Date().toISOString()), 12, async (r) => void (await excursionsTable.upsertEntity(r, 'Replace')));
+saveExcursions(sent(excursions));
 
 for (const name of tableNames) {
   const table = TableClient.fromConnectionString(connection, name, tableOptions(connection));
@@ -135,6 +150,7 @@ saveOwner(owner); // With the ids of new outings.
 
 // Read it all back and compare.
 const [after, blobsAfter] = await Promise.all([readTables(connection), readBlobs()]);
+const excursionsAfter = fromExcursionRows(await readTable(connection, EXCURSIONS_TABLE));
 const tipsAfter = fromTipRows(await readTable(connection, TIPS_TABLE));
 const sorted = (o: OwnerProfile) => ({
   ...o,
@@ -147,6 +163,7 @@ if (want.handle !== got.handle || want.displayName !== got.displayName) problems
 if (want.visits.length !== got.visits.length || want.outings.length !== got.outings.length) problems.push('a visit or outing is missing or extra');
 want.visits.forEach((v, i) => isDeepStrictEqual(v, got.visits[i]) || problems.push(`visit ${v.place} differs`));
 want.outings.forEach((o, i) => isDeepStrictEqual(o, got.outings[i]) || problems.push(`outing ${o.excursion} ${o.year} differs`));
+for (const [slug, e] of Object.entries(sent(newExcursions))) if (!isDeepStrictEqual(excursionsAfter[slug], e)) problems.push(`${slug} differs`);
 for (const t of newTips) {
   const find = (all: Tips) => all[t.partitionKey]?.find((x) => x.id === t.rowKey);
   if (!isDeepStrictEqual(find(tipsAfter), find(tips.tips))) problems.push(`a tip on ${t.partitionKey} differs`);
