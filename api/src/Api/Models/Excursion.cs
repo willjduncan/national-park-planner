@@ -7,21 +7,23 @@ namespace ParkPlanner.Api.Models;
 /// <param name="Style">For hikes, and only those.</param>
 /// <param name="Route">The shape of the route. For point-to-point, the distance is one way.</param>
 /// <param name="Miles">Hikes always have it.</param>
+/// <param name="Days">How long it usually takes, such as "4" or "3-4". For longer trips, instead of hours.</param>
+/// <param name="BestMonths">From 1 to 12. None means any time of year.</param>
 /// <param name="Guide">A write-up elsewhere, for routes AllTrails doesn't list.</param>
 public sealed partial record ExcursionContent(
-    string? Name, string? Type, string? Style, string? Route, double? Miles, double? GainFt, double? EstHours, string? Permit,
-    IReadOnlyList<string>? BestSeason, string? Alltrails, string? Guide) : IContent<ExcursionContent>
+    string? Name, string? Type, string? Style, string? Route, double? Miles, double? GainFt, double? EstHours, string? Days, string? Permit,
+    IReadOnlyList<int>? BestMonths, string? Alltrails, string? Guide) : IContent<ExcursionContent>
 {
     public const string Hike = "hike";
     private static readonly string[] Styles = ["day-hike", "overnight", "multi-day", "scramble", "summit"];
     private static readonly string[] Routes = ["out-and-back", "loop", "lollipop", "point-to-point"];
-    private static readonly string[] Seasons = ["winter", "spring", "summer", "fall"];
 
     public ExcursionContent Tidy() => this with
     {
         Name = Text.Clean(Name),
         Permit = Text.Clean(Permit),
-        BestSeason = BestSeason is { Count: > 0 } ? [.. BestSeason.Distinct().OrderBy(s => Array.IndexOf(Seasons, s))] : null,
+        Days = Text.Clean(Days),
+        BestMonths = BestMonths is { Count: > 0 } ? SortMonths(BestMonths) : null,
         Alltrails = Text.Clean(Alltrails),
         Guide = Text.Clean(Guide),
     };
@@ -37,11 +39,24 @@ public sealed partial record ExcursionContent(
         if (!Text.IsDistance(Miles)) return "Check the distance.";
         if (!Text.IsClimb(GainFt)) return "Check the climb.";
         if (EstHours is not (null or (> 0 and <= 1_000))) return "Check the hours.";
+        if (Days is not null && !IsDays(Days)) return "Write the days as a number or a range, such as 4 or 3-4.";
         if (Permit?.Length > 300) return "The permit note can be up to 300 characters.";
-        if (BestSeason?.All(Seasons.Contains) == false) return "Check the seasons.";
+        if (BestMonths?.All(m => m is >= 1 and <= 12) == false) return "Check the months.";
         if (Alltrails is not null && !(Text.IsWebAddress(Alltrails) && AllTrailsHost().IsMatch(new Uri(Alltrails).Host))) return "That isn't an AllTrails link.";
         if (Guide is not null && !Text.IsWebAddress(Guide)) return "The guide's link isn't a web address.";
         return null;
+    }
+
+    private static bool IsDays(string days) =>
+        DaysPattern().IsMatch(days) && days.Split('-') is var range && (range.Length == 1 || int.Parse(range[0]) < int.Parse(range[1]));
+
+    /// <summary>Without repeats, and with a stretch over New Year kept together: 10, 11, 12, 1, 2. The site does the same (web/src/lib/months.ts).</summary>
+    private static int[] SortMonths(IReadOnlyList<int> months)
+    {
+        var all = months.ToHashSet();
+        var first = 1;
+        if (all.Contains(1) && all.Contains(12)) for (first = 12; first > 1 && all.Contains(first - 1);) first--;
+        return [.. all.OrderBy(m => (m - first + 12) % 12)];
     }
 
     /// <summary>A park's slug, "--" and a name, such as "zion--angels-landing".</summary>
@@ -51,12 +66,15 @@ public sealed partial record ExcursionContent(
     public bool Equals(ExcursionContent? other) =>
         other is not null
         && (Name, Type, Style, Route, Miles, GainFt, EstHours) == (other.Name, other.Type, other.Style, other.Route, other.Miles, other.GainFt, other.EstHours)
-        && (Permit, Alltrails, Guide) == (other.Permit, other.Alltrails, other.Guide)
-        && (BestSeason ?? []).SequenceEqual(other.BestSeason ?? []);
+        && (Days, Permit, Alltrails, Guide) == (other.Days, other.Permit, other.Alltrails, other.Guide)
+        && (BestMonths ?? []).SequenceEqual(other.BestMonths ?? []);
     public override int GetHashCode() => HashCode.Combine(Name, Type, Style, Route, Miles, GainFt, Alltrails);
 
     [GeneratedRegex("^[a-z][a-z-]{0,39}\\z")]
     private static partial Regex TypePattern();
+
+    [GeneratedRegex("^[1-9][0-9]?(-[1-9][0-9]?)?\\z")]
+    private static partial Regex DaysPattern();
 
     [GeneratedRegex("^(www\\.)?alltrails\\.com\\z")]
     private static partial Regex AllTrailsHost();

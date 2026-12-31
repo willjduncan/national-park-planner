@@ -1,4 +1,5 @@
 import { fetchNewer } from './fetchNewer';
+import { sortMonths } from './months';
 import type { Excursion } from './profile';
 import { distance, elevation, readNumber, type Units } from './units';
 import { isWebAddress, webAddress } from './webAddress';
@@ -11,7 +12,6 @@ export type Excursions = Record<string, ExcursionContent>;
 
 export type HikeStyle = NonNullable<Excursion['style']>;
 export type RouteType = NonNullable<Excursion['route']>;
-export type Season = NonNullable<Excursion['bestSeason']>[number];
 
 export const hikeStyles: Record<HikeStyle, string> = {
   'day-hike': 'Day hike',
@@ -28,8 +28,22 @@ export const routeTypes: Record<RouteType, string> = {
   'point-to-point': 'Point to point',
 };
 
-/** In the order they're stored. */
-export const seasons: Season[] = ['winter', 'spring', 'summer', 'fall'];
+/** Longer hikes are measured in days and the rest in hours. A tour or a paddling trip could be either. */
+export function timeIn({ type, style }: { type: string; style?: HikeStyle }) {
+  const long = style === 'overnight' || style === 'multi-day';
+  return { hours: type !== 'hike' || !long, days: type !== 'hike' || long };
+}
+
+/** "3-4" -> "3 to 4 days" */
+export const formatDays = (days: string) => (days === '1' ? '1 day' : `${days.replace('-', ' to ')} days`);
+
+/** "3 to 4 days" -> "3-4" */
+const readDays = (typed: string) => typed.trim().toLowerCase().replace(/\s*days?$/, '').replace(/\s*(?:-|–|\bto\b)\s*/, '-');
+
+function isDays(days: string) {
+  const [, from, to] = /^([1-9]\d?)(?:-([1-9]\d?))?$/.exec(days) ?? [];
+  return from !== undefined && (to === undefined || Number(from) < Number(to));
+}
 
 export const listExcursions = (excursions: Excursions): Excursion[] =>
   Object.entries(excursions).map(([slug, e]) => ({ slug, place: slug.split('--')[0], ...e }));
@@ -46,8 +60,9 @@ export function tidyExcursion(e: ExcursionContent): ExcursionContent {
     ...(e.miles !== undefined && { miles: e.miles }),
     ...(e.gainFt !== undefined && { gainFt: e.gainFt }),
     ...(e.estHours !== undefined && { estHours: e.estHours }),
+    ...(e.days && { days: e.days }),
     ...(e.permit?.trim() && { permit: e.permit.trim() }),
-    ...(e.bestSeason?.length && { bestSeason: seasons.filter((s) => e.bestSeason!.includes(s)) }),
+    ...(e.bestMonths?.length && { bestMonths: sortMonths(e.bestMonths) }),
     // Without what AllTrails adds to follow who shared it.
     ...(alltrails && { alltrails: alltrails.split(/[?#]/)[0] }),
     ...(guide && { guide }),
@@ -55,7 +70,7 @@ export function tidyExcursion(e: ExcursionContent): ExcursionContent {
 }
 
 /** What is wrong with a tidied one, or null. The API checks the same things (api/src/Api/Models/Excursion.cs). */
-export function excursionProblem({ name, type, style, miles, gainFt, estHours, alltrails, guide }: ExcursionContent): string | null {
+export function excursionProblem({ name, type, style, miles, gainFt, estHours, days, alltrails, guide }: ExcursionContent): string | null {
   if (!name) return 'Give it a name.';
   if (!type) return 'Choose what kind of activity it is.';
   if (type === 'hike' && !style) return 'Choose what kind of hike it is.';
@@ -63,6 +78,7 @@ export function excursionProblem({ name, type, style, miles, gainFt, estHours, a
   if (miles !== undefined && !(miles > 0 && miles <= 10_000)) return 'Check the distance.';
   if (gainFt !== undefined && !(gainFt >= 0 && gainFt <= 1_000_000)) return 'Check the climb.';
   if (estHours !== undefined && !(estHours > 0 && estHours <= 1000)) return 'Check the hours.';
+  if (days !== undefined && !isDays(days)) return 'Write the days as a number or a range, such as 4 or 3-4.';
   if (alltrails && !(isWebAddress(alltrails) && /^(www\.)?alltrails\.com$/.test(new URL(alltrails).hostname))) return "That isn't an AllTrails link.";
   if (guide && !isWebAddress(guide)) return "The guide's link isn't a web address.";
   return null;
@@ -78,8 +94,9 @@ export interface ExcursionForm {
   distance: string;
   climb: string;
   hours: string;
+  days: string;
   permit: string;
-  seasons: Season[];
+  months: number[];
   alltrails: string;
   guide: string;
 }
@@ -92,8 +109,9 @@ export const excursionForm = (e: ExcursionContent | null, units: Units): Excursi
   distance: e?.miles === undefined ? '' : String(distance.value(e.miles, units)),
   climb: e?.gainFt === undefined ? '' : elevation.value(e.gainFt, units),
   hours: e?.estHours === undefined ? '' : String(e.estHours),
+  days: e?.days ?? '',
   permit: e?.permit ?? '',
-  seasons: e?.bestSeason ?? [],
+  months: e?.bestMonths ?? [],
   alltrails: e?.alltrails ?? '',
   guide: e?.guide ?? '',
 });
@@ -106,6 +124,7 @@ export function readExcursion(form: ExcursionForm, units: Units, saved: Excursio
   const untouched = excursionForm(saved, units);
   const read = (field: 'distance' | 'climb' | 'hours', before: number | undefined, convert: (n: number) => number = (n) => n) =>
     form[field] === untouched[field] ? before : form[field].trim() ? convert(readNumber(form[field])) : undefined;
+  const time = timeIn(form);
   return tidyExcursion({
     name: form.name,
     type: form.type,
@@ -113,9 +132,11 @@ export function readExcursion(form: ExcursionForm, units: Units, saved: Excursio
     route: form.route || undefined,
     miles: read('distance', saved?.miles, (n) => distance.toMiles(n, units)),
     gainFt: read('climb', saved?.gainFt, (n) => elevation.toFeet(n, units)),
-    estHours: read('hours', saved?.estHours),
+    // Not what was typed before the kind of hike changed.
+    estHours: time.hours ? read('hours', saved?.estHours) : undefined,
+    days: time.days ? readDays(form.days) : undefined,
     permit: form.permit,
-    bestSeason: form.seasons,
+    bestMonths: form.months,
     alltrails: form.alltrails,
     guide: form.guide,
   });

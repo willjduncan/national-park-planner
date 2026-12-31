@@ -44,7 +44,7 @@ staticwebapp.config.json
   - `type` is `national-park` for now, and later can be `wilderness`, `state-park`, `peak` or `international`. This keeps the door open beyond national parks.
   - Sequoia and Kings Canyon are separate places that share NPS code `seki`.
 - **Excursion** (shared): something anyone could do.
-  - `name`, `place`, `type` (from `excursion-types.json`), `estHours?`, `permit?`, `bestSeason?`, `alltrails?`, `guide?` (a link to a write-up)
+  - `name`, `place`, `type` (from `excursion-types.json`), `estHours?`, `days?`, `permit?`, `bestMonths?`, `alltrails?`, `guide?` (a link to a write-up)
   - Hikes also have `style` (`day-hike | overnight | multi-day | scramble | summit`), `miles` and `gainFt?` for the listed route.
 - **Profile** (personal, `owner.json`):
   - Visits: `place`, `rank`, `years`, `hikingRank?`, `notes?`, `photos`
@@ -63,7 +63,7 @@ The content build fails on invalid content: a personal field in a shared file, a
 |---|---|
 | `/` | Full-width map of all places with a synced, filterable list. Visited places are highlighted. Clicking a pin or a list row opens the place page. |
 | `/places/:slug` | Hero photo, the owner's rank and take, hikes and other outings done here, live conditions, and NPS details (fees, directions, official links). |
-| `/hikes` | The core of the site: every hike as photo cards or a table, sortable and filterable by effort, miles, gain, type, permit and season. |
+| `/hikes` | The core of the site: every hike as photo cards or a table, sortable and filterable by effort, miles, gain, type, permit and month. |
 | `/hikes/:slug` | Stats, effort band, notes, photos, AllTrails link, and its place. |
 | `/excursions/:slug` | The same page for anything that isn't a hike, with the tour company used. |
 | `/lists` | Not built. Ranking and visits move into Phase 3. |
@@ -134,7 +134,7 @@ Move to a SQL database only if features need to query across users, such as lead
 | `Identities` | provider | provider's user ID | userId |
 | `Visits` | `userId` | placeId | years, rankPosition, notes, coverPhotoId, editedAt |
 | `Outings` | `userId` | outing ID | excursionId, year, date, isPartial, miles, gainFt, rating, notes, coverPhotoId, companyName, companyUrl, editedAt |
-| `Excursions` | place slug | excursion slug | name, type, style, route, miles, gainFt, estHours, permit, bestSeason, alltrails, guide, createdBy, createdAt, editedAt |
+| `Excursions` | place slug | excursion slug | name, type, style, route, miles, gainFt, estHours, days, permit, bestMonths, alltrails, guide, createdBy, createdAt, editedAt |
 | `Tips` | place or excursion slug | tip ID | kind, category, heading, text, linkName, linkUrl, showOn, position, createdBy, createdAt, editedAt |
 | `Photos` | `userId` | photo ID | placeId, outingId, position, takenAt, caption, width, height, originalName |
 
@@ -150,6 +150,7 @@ Added if the app can edit them later: `Countries`, `Places` and `ExcursionTypes`
 - **Storage has the real copy, and `owner.json` is its backup.** `npm run backup` copies what was added, changed or deleted on the site into it. `storage:import` stops if that hasn't been done, so it can't undo a change or bring back something deleted. Each outing in `owner.json` has its `id` from storage, so one without an `id` is new. `editedAt` marks rows changed in the app. Into empty storage, the import restores everything.
 - **Outings and visits are edited like tips:** the app sends the whole record before and after. No before adds it, and no after deletes it. The page makes up the ID, so sending it twice logs it once.
 - **Excursions are edited the same way,** by the owner only. The API refuses to delete one that anyone has an outing on, or that has tips. Its slug is its key, so renaming it keeps the same address. New excursions written by hand in `content/excursions.json` have `unsent: true` until the import adds them.
+- **`bestMonths` is months, not seasons,** because summer is December to February in New Zealand, and some countries only have a rainy and a dry season. It's stored as `10,11,12,1,2`, which also allows two separate stretches. Blank means any time of year. `days` is `4` or `3-4`, and longer trips use it instead of `estHours`.
 - **An outing always has a visit.** Logging one adds its year to the park, or a new visit ranked last. Deleting it leaves the visit, and its photos stay with the park. A visit can't be deleted while it has outings or photos.
 
 ### Excursions, outings and photos

@@ -7,14 +7,15 @@
  *
  * --miles and --gain are the listed route. If you did something different, add
  * --my-miles (and --my-gain if you know it).
- * About the excursion: --slug, --type (default hike), --style (default day-hike), --route (out-and-back, loop, lollipop or point-to-point), --season "summer,fall",
- *   --permit, --hours, --guide <url> (a write-up), --booking <url> (added as a useful link)
+ * About the excursion: --slug, --type (default hike), --style (default day-hike), --route (out-and-back, loop, lollipop or point-to-point), --months 6,7,8,9 (the best ones),
+ *   --permit, --hours, --days 3-4 (instead of hours, for longer trips), --guide <url> (a write-up), --booking <url> (added as a useful link)
  * About your outing: --date 2027-07-04, --partial, --rating, --note "...", --company "..." (the tour company), --company-url <url>
  */
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { loadExcursions, saveExcursions } from './lib/excursions';
+import { sortMonths } from '../web/src/lib/months';
 import { slugify } from '../web/src/lib/slugify';
 import { loadOwner, logOuting, recordVisit, saveOwner } from './lib/owner';
 import { ExcursionSchema } from './lib/schema';
@@ -31,7 +32,7 @@ const str = { type: 'string' } as const;
 const { values: v } = parseArgs({
   options: {
     place: str, name: str, slug: str, miles: str, gain: str, year: str, type: str, style: str, route: str, date: str, alltrails: str, guide: str, booking: str,
-    season: str, permit: str, hours: str, rating: str, note: str, company: str, 'company-url': str, 'my-miles': str, 'my-gain': str,
+    months: str, permit: str, hours: str, days: str, rating: str, note: str, company: str, 'company-url': str, 'my-miles': str, 'my-gain': str,
     partial: { type: 'boolean', default: false },
   },
 });
@@ -59,8 +60,9 @@ if (isNew) {
     miles: num(v.miles),
     gainFt: num(v.gain),
     estHours: num(v.hours),
+    days: v.days,
     permit: v.permit,
-    bestSeason: v.season?.split(',').map((s) => s.trim()),
+    bestMonths: v.months && sortMonths(v.months.split(',').map(Number)),
     // Drop AllTrails tracking parameters.
     alltrails: v.alltrails?.split('?')[0],
     guide: v.guide,

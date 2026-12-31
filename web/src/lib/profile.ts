@@ -75,8 +75,11 @@ export interface Excursion {
   miles?: number;
   gainFt?: number;
   estHours?: number;
+  /** Such as "4" or "3-4". */
+  days?: string;
   permit?: string;
-  bestSeason?: ('winter' | 'spring' | 'summer' | 'fall')[];
+  /** From 1 to 12. Missing means any time of year, or that nobody has said. */
+  bestMonths?: number[];
   alltrails?: string;
   guide?: string;
 }

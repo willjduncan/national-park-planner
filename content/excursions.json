@@ -42,9 +42,13 @@
     "route": "out-and-back",
     "miles": 3.2,
     "gainFt": 633,
-    "bestSeason": [
-      "spring",
-      "fall"
+    "bestMonths": [
+      3,
+      4,
+      5,
+      9,
+      10,
+      11
     ],
     "alltrails": "https://www.alltrails.com/trail/us/utah/delicate-arch-trail"
   },
@@ -55,9 +59,13 @@
     "route": "lollipop",
     "miles": 8.1,
     "gainFt": 954,
-    "bestSeason": [
-      "spring",
-      "fall"
+    "bestMonths": [
+      3,
+      4,
+      5,
+      9,
+      10,
+      11
     ],
     "alltrails": "https://www.alltrails.com/trail/us/utah/devils-garden-loop-trail-with-7-arches"
   },
@@ -86,6 +94,15 @@
     "route": "out-and-back",
     "miles": 0.8,
     "gainFt": 19,
+    "bestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/south-dakota/the-door-trail"
   },
   "badlands--notch-trail": {
@@ -95,6 +112,16 @@
     "route": "out-and-back",
     "miles": 1.2,
     "gainFt": 108,
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/south-dakota/notch-trail"
   },
   "badlands--saddle-pass-castle-loop": {
@@ -113,6 +140,14 @@
     "route": "out-and-back",
     "miles": 6.8,
     "gainFt": 1092,
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/colorado/green-mountain-summit-via-north-vista-trail"
   },
   "black-canyon-of-the-gunnison--painted-wall": {
@@ -122,6 +157,16 @@
     "route": "out-and-back",
     "miles": 0.2,
     "gainFt": 19,
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/colorado/painted-wall-view-trail"
   },
   "bryce-canyon--fairyland-loop": {
@@ -131,10 +176,16 @@
     "route": "loop",
     "miles": 8.1,
     "gainFt": 1538,
-    "bestSeason": [
-      "spring",
-      "summer",
-      "fall"
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
     ],
     "alltrails": "https://www.alltrails.com/trail/us/utah/fairyland-loop-trail"
   },
@@ -145,10 +196,16 @@
     "route": "loop",
     "miles": 6.5,
     "gainFt": 1466,
-    "bestSeason": [
-      "spring",
-      "summer",
-      "fall"
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
     ],
     "alltrails": "https://www.alltrails.com/trail/us/utah/wall-street-and-queens-garden-loop-to-peekaboo-loop-figure-eight-trail"
   },
@@ -159,6 +216,17 @@
     "route": "out-and-back",
     "miles": 11,
     "gainFt": 1545,
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/utah/bryce-canyon-rim-trail"
   },
   "canyonlands--chesler-park-loop": {
@@ -168,9 +236,13 @@
     "route": "lollipop",
     "miles": 10.6,
     "gainFt": 1574,
-    "bestSeason": [
-      "spring",
-      "fall"
+    "bestMonths": [
+      3,
+      4,
+      5,
+      9,
+      10,
+      11
     ],
     "alltrails": "https://www.alltrails.com/trail/us/utah/chesler-park"
   },
@@ -208,6 +280,12 @@
     "route": "out-and-back",
     "miles": 0.7,
     "gainFt": 127,
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/utah/upheaval-dome-first-overlook"
   },
   "canyonlands--white-rim-overlook": {
@@ -226,6 +304,12 @@
     "route": "out-and-back",
     "miles": 3.3,
     "gainFt": 662,
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/utah/cassidy-arch-trail"
   },
   "capitol-reef--grand-wash": {
@@ -235,6 +319,17 @@
     "route": "out-and-back",
     "miles": 4.8,
     "gainFt": 242,
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/utah/grand-wash-trail-via-northeast-trailhead"
   },
   "capitol-reef--hickman-bridge": {
@@ -244,6 +339,17 @@
     "route": "out-and-back",
     "miles": 1.8,
     "gainFt": 400,
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/utah/hickman-bridge-trail"
   },
   "capitol-reef--sunset-point": {
@@ -253,6 +359,12 @@
     "route": "out-and-back",
     "miles": 0.8,
     "gainFt": 49,
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/utah/sunset-point-overlook-trail"
   },
   "cuyahoga-valley--beaver-marsh": {
@@ -262,6 +374,19 @@
     "route": "out-and-back",
     "miles": 3,
     "gainFt": 22,
+    "bestMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/ohio/beaver-marsh-via-hunt-house"
   },
   "cuyahoga-valley--brandywine-gorge": {
@@ -271,6 +396,15 @@
     "route": "loop",
     "miles": 1.5,
     "gainFt": 200,
+    "bestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/ohio/brandywine-gorge-trail"
   },
   "cuyahoga-valley--ledges": {
@@ -295,6 +429,17 @@
   "death-valley--dantes-view": {
     "name": "Dante's View",
     "type": "viewpoint",
+    "bestMonths": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/california/dantes-view-trail"
   },
   "death-valley--devils-golf-course": {
@@ -305,6 +450,14 @@
   "death-valley--keane-wonder-mine": {
     "name": "Keane Wonder Mine",
     "type": "viewpoint",
+    "bestMonths": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/california/keane-wonder-mine"
   },
   "death-valley--zabriskie-point": {
@@ -318,8 +471,10 @@
     "route": "out-and-back",
     "miles": 6.1,
     "gainFt": 705,
-    "bestSeason": [
-      "summer"
+    "bestMonths": [
+      6,
+      7,
+      8
     ],
     "alltrails": "https://www.alltrails.com/trail/us/montana/avalanche-lake--6"
   },
@@ -330,8 +485,10 @@
     "route": "out-and-back",
     "miles": 11,
     "gainFt": 1948,
-    "bestSeason": [
-      "summer"
+    "bestMonths": [
+      6,
+      7,
+      8
     ],
     "alltrails": "https://www.alltrails.com/trail/us/montana/grinnell-glacier-trail"
   },
@@ -342,6 +499,13 @@
     "route": "out-and-back",
     "miles": 7.8,
     "gainFt": 380,
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/montana/grinnell-lake-trail"
   },
   "glacier--hidden-lake-overlook": {
@@ -351,6 +515,13 @@
     "route": "out-and-back",
     "miles": 2.8,
     "gainFt": 538,
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/montana/hidden-lake-overlook"
   },
   "glacier--highline-trail": {
@@ -360,8 +531,10 @@
     "route": "point-to-point",
     "miles": 12.2,
     "gainFt": 1338,
-    "bestSeason": [
-      "summer"
+    "bestMonths": [
+      6,
+      7,
+      8
     ],
     "alltrails": "https://www.alltrails.com/trail/us/montana/highline-trail-logan-pass-to-the-loop-trailhead"
   },
@@ -372,8 +545,10 @@
     "route": "out-and-back",
     "miles": 9.6,
     "gainFt": 1397,
-    "bestSeason": [
-      "summer"
+    "bestMonths": [
+      6,
+      7,
+      8
     ],
     "alltrails": "https://www.alltrails.com/trail/us/montana/iceberg-lake-trail--3"
   },
@@ -384,6 +559,12 @@
     "route": "out-and-back",
     "miles": 10.7,
     "gainFt": 2352,
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/montana/ptarmigan-tunnel--4"
   },
   "glacier--redrock-falls": {
@@ -393,6 +574,12 @@
     "route": "out-and-back",
     "miles": 3.7,
     "gainFt": 275,
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/montana/redrock-falls-2"
   },
   "glacier--st-mary-virginia-falls": {
@@ -402,8 +589,10 @@
     "route": "out-and-back",
     "miles": 3.6,
     "gainFt": 583,
-    "bestSeason": [
-      "summer"
+    "bestMonths": [
+      6,
+      7,
+      8
     ],
     "alltrails": "https://www.alltrails.com/trail/us/montana/st-mary-and-virginia-falls-trail"
   },
@@ -415,9 +604,13 @@
     "miles": 17.3,
     "gainFt": 4737,
     "estHours": 10,
-    "bestSeason": [
-      "spring",
-      "fall"
+    "bestMonths": [
+      3,
+      4,
+      5,
+      9,
+      10,
+      11
     ],
     "alltrails": "https://www.alltrails.com/trail/us/arizona/south-kaibab-phantom-ranch-and-bright-angel-trail-loop"
   },
@@ -428,6 +621,12 @@
     "route": "loop",
     "miles": 2.6,
     "gainFt": 118,
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/wyoming/colter-bay-lakeshore-trail"
   },
   "grand-teton--paintbrush-cascade-loop": {
@@ -437,8 +636,10 @@
     "route": "loop",
     "miles": 19.3,
     "gainFt": 4058,
-    "bestSeason": [
-      "summer"
+    "bestMonths": [
+      6,
+      7,
+      8
     ],
     "alltrails": "https://www.alltrails.com/trail/us/wyoming/paintbrush-canyon-cascade-canyon-loop"
   },
@@ -449,8 +650,10 @@
     "route": "out-and-back",
     "miles": 16.3,
     "gainFt": 5495,
-    "bestSeason": [
-      "summer"
+    "bestMonths": [
+      6,
+      7,
+      8
     ],
     "alltrails": "https://www.alltrails.com/trail/us/wyoming/static-peak-grand-teton-park"
   },
@@ -461,8 +664,10 @@
     "route": "loop",
     "miles": 2.7,
     "gainFt": 501,
-    "bestSeason": [
-      "summer"
+    "bestMonths": [
+      6,
+      7,
+      8
     ],
     "alltrails": "https://www.alltrails.com/trail/us/nevada/alpine-lakes"
   },
@@ -473,8 +678,10 @@
     "route": "out-and-back",
     "miles": 4,
     "gainFt": 816,
-    "bestSeason": [
-      "summer"
+    "bestMonths": [
+      6,
+      7,
+      8
     ],
     "alltrails": "https://www.alltrails.com/trail/us/nevada/bristlecone-pine-glacier-trail--2"
   },
@@ -530,10 +737,16 @@
     "route": "out-and-back",
     "miles": 1.7,
     "gainFt": 114,
-    "bestSeason": [
-      "winter",
-      "spring",
-      "fall"
+    "bestMonths": [
+      9,
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "alltrails": "https://www.alltrails.com/trail/us/california/heart-rock-and-arch-rock-via-arch-rock-trail"
   },
@@ -544,10 +757,16 @@
     "route": "loop",
     "miles": 1.3,
     "gainFt": 49,
-    "bestSeason": [
-      "winter",
-      "spring",
-      "fall"
+    "bestMonths": [
+      9,
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "alltrails": "https://www.alltrails.com/trail/us/california/barker-dam--2"
   },
@@ -558,10 +777,16 @@
     "route": "loop",
     "miles": 1,
     "gainFt": 111,
-    "bestSeason": [
-      "winter",
-      "spring",
-      "fall"
+    "bestMonths": [
+      9,
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "alltrails": "https://www.alltrails.com/trail/us/california/hidden-valley--3"
   },
@@ -572,10 +797,16 @@
     "route": "loop",
     "miles": 2.5,
     "gainFt": 249,
-    "bestSeason": [
-      "winter",
-      "spring",
-      "fall"
+    "bestMonths": [
+      9,
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "alltrails": "https://www.alltrails.com/trail/us/california/split-rock-loop--4"
   },
@@ -586,8 +817,10 @@
     "route": "out-and-back",
     "miles": 27.7,
     "gainFt": 7828,
-    "bestSeason": [
-      "summer"
+    "bestMonths": [
+      6,
+      7,
+      8
     ],
     "alltrails": "https://www.alltrails.com/trail/us/california/copper-creek-trail"
   },
@@ -598,6 +831,15 @@
     "route": "loop",
     "miles": 0.6,
     "gainFt": 65,
+    "bestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/california/general-grant-trail"
   },
   "kings-canyon--mist-falls": {
@@ -607,6 +849,14 @@
     "route": "out-and-back",
     "miles": 8,
     "gainFt": 856,
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/california/mist-falls"
   },
   "kings-canyon--zumwalt-meadow": {
@@ -616,6 +866,14 @@
     "route": "out-and-back",
     "miles": 1.5,
     "gainFt": 78,
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/california/zumwalt-meadow"
   },
   "mesa-verde--long-house-tour": {
@@ -629,6 +887,17 @@
     "route": "loop",
     "miles": 2.7,
     "gainFt": 298,
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/colorado/petroglyph-point-trail"
   },
   "north-cascades--blue-lake": {
@@ -638,9 +907,13 @@
     "route": "out-and-back",
     "miles": 4.6,
     "gainFt": 889,
-    "bestSeason": [
-      "summer",
-      "fall"
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
     ],
     "alltrails": "https://www.alltrails.com/trail/us/washington/blue-lake-trail--7"
   },
@@ -651,6 +924,16 @@
     "route": "loop",
     "miles": 0.5,
     "gainFt": 85,
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/washington/ladder-creek-falls-trail"
   },
   "north-cascades--maple-pass-loop": {
@@ -660,9 +943,13 @@
     "route": "loop",
     "miles": 6.8,
     "gainFt": 2125,
-    "bestSeason": [
-      "summer",
-      "fall"
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
     ],
     "alltrails": "https://www.alltrails.com/trail/us/washington/maple-pass-trail"
   },
@@ -673,9 +960,13 @@
     "route": "out-and-back",
     "miles": 2,
     "gainFt": 68,
-    "bestSeason": [
-      "summer",
-      "fall"
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
     ],
     "alltrails": "https://www.alltrails.com/trail/us/washington/rainy-lake-trail"
   },
@@ -686,8 +977,10 @@
     "route": "out-and-back",
     "miles": 9.5,
     "gainFt": 2933,
-    "bestSeason": [
-      "summer"
+    "bestMonths": [
+      6,
+      7,
+      8
     ],
     "alltrails": "https://www.alltrails.com/trail/us/washington/thornton-lakes-trail"
   },
@@ -698,6 +991,17 @@
     "route": "out-and-back",
     "miles": 3.3,
     "gainFt": 666,
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/washington/thunder-knob-trail"
   },
   "north-cascades--washington-pass-overlook": {
@@ -707,9 +1011,13 @@
     "route": "loop",
     "miles": 0.3,
     "gainFt": 32,
-    "bestSeason": [
-      "summer",
-      "fall"
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
     ],
     "alltrails": "https://www.alltrails.com/trail/us/washington/washington-pass-overlook-trail"
   },
@@ -720,7 +1028,18 @@
     "route": "point-to-point",
     "miles": 38.9,
     "gainFt": 5528,
+    "days": "3-5",
     "permit": "Great Walk: book huts and campsites with DOC",
+    "bestMonths": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/nelson-tasman/abel-tasman-coast-track"
   },
   "nz-aoraki-mount-cook--dark-sky-stargazing": {
@@ -734,6 +1053,15 @@
     "route": "out-and-back",
     "miles": 6.9,
     "gainFt": 777,
+    "bestMonths": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/canterbury/hooker-lake-via-hooker-valley-track"
   },
   "nz-aoraki-mount-cook--mueller-hut-route": {
@@ -743,9 +1071,13 @@
     "route": "out-and-back",
     "miles": 6,
     "gainFt": 3408,
-    "bestSeason": [
-      "summer",
-      "fall"
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/canterbury/mueller-hut-route"
   },
@@ -765,6 +1097,14 @@
     "route": "out-and-back",
     "miles": 1.3,
     "gainFt": 308,
+    "bestMonths": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/canterbury/devils-punchbowl-walking-track"
   },
   "nz-fiordland--gertrude-saddle-route": {
@@ -783,10 +1123,15 @@
     "route": "lollipop",
     "miles": 36.1,
     "gainFt": 5400,
+    "days": "3",
     "permit": "Great Walk: book the lodges ahead",
-    "bestSeason": [
-      "summer",
-      "fall"
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/southland/hump-ridge-track"
   },
@@ -797,10 +1142,15 @@
     "route": "loop",
     "miles": 36.9,
     "gainFt": 6233,
+    "days": "4",
     "permit": "Great Walk: book huts and campsites with DOC in season",
-    "bestSeason": [
-      "summer",
-      "fall"
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/southland/kepler-track"
   },
@@ -811,6 +1161,15 @@
     "route": "out-and-back",
     "miles": 3.9,
     "gainFt": 1358,
+    "bestMonths": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/lake-marian-track"
   },
   "nz-fiordland--milford-sound-boat-ride": {
@@ -824,10 +1183,15 @@
     "route": "point-to-point",
     "miles": 34,
     "gainFt": 4809,
+    "days": "4",
     "permit": "Great Walk: book huts and campsites with DOC in season",
-    "bestSeason": [
-      "summer",
-      "fall"
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/southland/milford-track"
   },
@@ -838,6 +1202,7 @@
     "route": "point-to-point",
     "miles": 47.3,
     "gainFt": 4872,
+    "days": "4-6",
     "permit": "Great Walk: book huts and campsites with DOC",
     "alltrails": "https://www.alltrails.com/trail/new-zealand/nelson-tasman/heaphy-track"
   },
@@ -857,6 +1222,14 @@
     "route": "out-and-back",
     "miles": 6.1,
     "gainFt": 4304,
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/brewster-track-to-brewster-lake"
   },
   "nz-mount-aspiring--cascade-saddle-track": {
@@ -866,8 +1239,11 @@
     "route": "point-to-point",
     "miles": 15.9,
     "gainFt": 5521,
-    "bestSeason": [
-      "summer"
+    "days": "2",
+    "bestMonths": [
+      12,
+      1,
+      2
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/cascade-saddle-track"
   },
@@ -878,9 +1254,13 @@
     "route": "out-and-back",
     "miles": 8.9,
     "gainFt": 2073,
-    "bestSeason": [
-      "summer",
-      "fall"
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/siberia-hut-to-crucible-lake"
   },
@@ -891,6 +1271,15 @@
     "route": "out-and-back",
     "miles": 16.2,
     "gainFt": 2772,
+    "bestMonths": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/earnslaw-burn"
   },
   "nz-mount-aspiring--gillespie-pass-circuit": {
@@ -900,9 +1289,14 @@
     "route": "loop",
     "miles": 35.5,
     "gainFt": 6650,
-    "bestSeason": [
-      "summer",
-      "fall"
+    "days": "3-4",
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/gillespie-pass-circuit"
   },
@@ -913,9 +1307,14 @@
     "route": "point-to-point",
     "miles": 17.4,
     "gainFt": 3864,
-    "bestSeason": [
-      "summer",
-      "fall"
+    "days": "2",
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/rees-dart-track-rees-valley-road-end-to-dart-hut"
   },
@@ -926,9 +1325,13 @@
     "route": "out-and-back",
     "miles": 6.8,
     "gainFt": 1538,
-    "bestSeason": [
-      "summer",
-      "fall"
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/rob-roy-glacier-track"
   },
@@ -939,10 +1342,15 @@
     "route": "point-to-point",
     "miles": 20.3,
     "gainFt": 4593,
+    "days": "2-4",
     "permit": "Great Walk: book huts and campsites with DOC in season",
-    "bestSeason": [
-      "summer",
-      "fall"
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/routeburn-track"
   },
@@ -953,9 +1361,14 @@
     "route": "loop",
     "miles": 49.7,
     "gainFt": 7910,
-    "bestSeason": [
-      "summer",
-      "fall"
+    "days": "4-8",
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/tasman/travers-sabine-circuit"
   },
@@ -966,7 +1379,17 @@
     "route": "point-to-point",
     "miles": 32.8,
     "gainFt": 4737,
+    "days": "3",
     "permit": "Great Walk: book huts with DOC",
+    "bestMonths": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/west-coast/paparoa-track"
   },
   "nz-rakiura--kiwi-spotting-tour": {
@@ -980,7 +1403,17 @@
     "route": "loop",
     "miles": 24.6,
     "gainFt": 4048,
+    "days": "3",
     "permit": "Great Walk: book huts and campsites with DOC",
+    "bestMonths": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/southland/rakiura-track"
   },
   "nz-te-papa-kura-o-taranaki--holly-hut-to-bell-falls": {
@@ -990,6 +1423,15 @@
     "route": "out-and-back",
     "miles": 2,
     "gainFt": 492,
+    "bestMonths": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/manawatu-wanganui/holly-hut-to-bell-falls"
   },
   "nz-te-papa-kura-o-taranaki--summit-and-pouakai-loop": {
@@ -999,6 +1441,7 @@
     "route": "loop",
     "miles": 21.8,
     "gainFt": 8533,
+    "days": "2-3",
     "alltrails": "https://www.alltrails.com/trail/new-zealand/taranaki/taranaki-summit-and-pouakai-loop"
   },
   "nz-te-papa-kura-o-taranaki--taranaki-maunga-summit-track": {
@@ -1008,9 +1451,13 @@
     "route": "out-and-back",
     "miles": 7.8,
     "gainFt": 5065,
-    "bestSeason": [
-      "summer",
-      "fall"
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/taranaki/mount-taranaki-summit-track"
   },
@@ -1030,10 +1477,15 @@
     "route": "loop",
     "miles": 27.7,
     "gainFt": 5131,
+    "days": "3-4",
     "permit": "Great Walk: book huts and campsites with DOC in season",
-    "bestSeason": [
-      "summer",
-      "fall"
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/manawatu-wanganui/tongariro-northern-circuit-2"
   },
@@ -1062,6 +1514,14 @@
     "route": "out-and-back",
     "miles": 0.7,
     "gainFt": 36,
+    "bestMonths": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/west-coast/peter-s-pool-walk"
   },
   "nz-whanganui--whanganui-journey": {
@@ -1131,8 +1591,10 @@
     "route": "out-and-back",
     "miles": 8.5,
     "gainFt": 2542,
-    "bestSeason": [
-      "summer"
+    "bestMonths": [
+      6,
+      7,
+      8
     ],
     "alltrails": "https://www.alltrails.com/trail/us/colorado/chasm-lake"
   },
@@ -1143,6 +1605,14 @@
     "route": "loop",
     "miles": 9.3,
     "gainFt": 1535,
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/colorado/six-lakes-boulder-loop"
   },
   "rocky-mountain--emerald-lake": {
@@ -1152,8 +1622,10 @@
     "route": "out-and-back",
     "miles": 3.4,
     "gainFt": 666,
-    "bestSeason": [
-      "summer"
+    "bestMonths": [
+      6,
+      7,
+      8
     ],
     "alltrails": "https://www.alltrails.com/trail/us/colorado/emerald-lake-trail"
   },
@@ -1164,8 +1636,10 @@
     "route": "out-and-back",
     "miles": 9,
     "gainFt": 1788,
-    "bestSeason": [
-      "summer"
+    "bestMonths": [
+      6,
+      7,
+      8
     ],
     "alltrails": "https://www.alltrails.com/trail/us/colorado/sky-pond-via-glacier-gorge-trail"
   },
@@ -1176,8 +1650,10 @@
     "route": "out-and-back",
     "miles": 5.7,
     "gainFt": 1072,
-    "bestSeason": [
-      "summer"
+    "bestMonths": [
+      6,
+      7,
+      8
     ],
     "alltrails": "https://www.alltrails.com/trail/us/colorado/the-loch-lake-trail-via-glacier-gorge-trail"
   },
@@ -1215,6 +1691,16 @@
     "route": "out-and-back",
     "miles": 0.5,
     "gainFt": 249,
+    "bestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/california/moro-rock--3"
   },
   "sequoia--muir-grove": {
@@ -1224,6 +1710,15 @@
     "route": "out-and-back",
     "miles": 4.4,
     "gainFt": 534,
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/california/muir-grove-trail"
   },
   "sequoia--trail-of-100-giants": {
@@ -1233,6 +1728,15 @@
     "route": "loop",
     "miles": 1.4,
     "gainFt": 91,
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/california/trail-of-100-giants"
   },
   "sequoia--wolverton-cutoff-loop": {
@@ -1250,6 +1754,12 @@
     "route": "out-and-back",
     "miles": 0.4,
     "gainFt": 72,
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/north-dakota/buck-hill-trail"
   },
   "theodore-roosevelt--little-mo": {
@@ -1259,6 +1769,16 @@
     "route": "loop",
     "miles": 1,
     "gainFt": 75,
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/north-dakota/little-mo-nature-trail--2"
   },
   "theodore-roosevelt--painted-canyon": {
@@ -1277,6 +1797,13 @@
     "route": "out-and-back",
     "miles": 5.2,
     "gainFt": 446,
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/north-dakota/petrified-forest-to-overlook"
   },
   "theodore-roosevelt--sperati-point": {
@@ -1286,6 +1813,13 @@
     "route": "out-and-back",
     "miles": 2.4,
     "gainFt": 229,
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/north-dakota/sperati-point"
   },
   "wind-cave--rankin-ridge": {
@@ -1295,6 +1829,15 @@
     "route": "loop",
     "miles": 1,
     "gainFt": 255,
+    "bestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/south-dakota/rankin-ridge-interpretive-trail"
   },
   "yellowstone--fairy-falls-grand-prismatic": {
@@ -1313,6 +1856,11 @@
     "route": "out-and-back",
     "miles": 31.8,
     "gainFt": 3392,
+    "bestMonths": [
+      7,
+      8,
+      9
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/wyoming/lamar-river-trail--2"
   },
   "yellowstone--mammoth-terraces": {
@@ -1322,6 +1870,12 @@
     "route": "loop",
     "miles": 1.3,
     "gainFt": 193,
+    "bestMonths": [
+      7,
+      8,
+      9,
+      10
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/montana/mammoth-hot-springs-lower-terraces"
   },
   "yellowstone--north-rim-trail": {
@@ -1358,9 +1912,13 @@
     "route": "out-and-back",
     "miles": 12.6,
     "gainFt": 3038,
-    "bestSeason": [
-      "summer",
-      "fall"
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
     ],
     "alltrails": "https://www.alltrails.com/trail/us/california/clouds-rest--6"
   },
@@ -1371,9 +1929,13 @@
     "route": "point-to-point",
     "miles": 14.2,
     "gainFt": 4176,
-    "bestSeason": [
-      "summer",
-      "fall"
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
     ],
     "alltrails": "https://www.alltrails.com/trail/us/california/four-mile-trail-to-panorama-trail-to-mist-trail"
   },
@@ -1384,9 +1946,13 @@
     "route": "loop",
     "miles": 3.9,
     "gainFt": 843,
-    "bestSeason": [
-      "summer",
-      "fall"
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
     ],
     "alltrails": "https://www.alltrails.com/trail/us/california/lembert-dome-loop"
   },
@@ -1406,6 +1972,17 @@
     "route": "out-and-back",
     "miles": 2.2,
     "gainFt": 118,
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/california/mirror-lake-paved-trail"
   },
   "yosemite--tenaya-lake": {
@@ -1415,6 +1992,13 @@
     "route": "out-and-back",
     "miles": 3.5,
     "gainFt": 95,
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/california/tenaya-lake-trail"
   },
   "zion--angels-landing": {
@@ -1425,9 +2009,13 @@
     "miles": 4.8,
     "gainFt": 1699,
     "permit": "Permit lottery",
-    "bestSeason": [
-      "spring",
-      "fall"
+    "bestMonths": [
+      3,
+      4,
+      5,
+      9,
+      10,
+      11
     ],
     "alltrails": "https://www.alltrails.com/trail/us/utah/angels-landing-trail"
   },
@@ -1447,6 +2035,17 @@
     "route": "loop",
     "miles": 3,
     "gainFt": 406,
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/utah/emerald-pools-trail"
   },
   "zion--parus-trail": {
@@ -1456,6 +2055,17 @@
     "route": "out-and-back",
     "miles": 3.3,
     "gainFt": 131,
+    "bestMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
     "alltrails": "https://www.alltrails.com/trail/us/utah/parus-trail"
   },
   "zion--the-narrows": {
@@ -1464,9 +2074,13 @@
     "style": "day-hike",
     "route": "out-and-back",
     "miles": 14.3,
-    "bestSeason": [
-      "summer",
-      "fall"
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
     ],
     "alltrails": "https://www.alltrails.com/trail/us/utah/zion-narrows-trail-to-imlay-temple-and-big-spring"
   }

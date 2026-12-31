@@ -11,7 +11,8 @@ import { getCountry, typeName } from '../data/content';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
 import { countryPath } from '../lib/countryUrl';
-import { hikeStyles, routeTypes } from '../lib/excursions';
+import { formatDays, hikeStyles, routeTypes } from '../lib/excursions';
+import { formatMonths } from '../lib/months';
 import { stars, whenDone } from '../lib/outings';
 import { excursionPath, isHike, type Company, type DoneExcursion, type Excursion } from '../lib/profile';
 import { distance, elevation, type Units } from '../lib/units';
@@ -124,6 +125,7 @@ export function ExcursionPage() {
 
   // Only the listed distance: what they did themselves may have been there and back.
   const oneWay = excursion.route === 'point-to-point' && excursion.miles === getListed(slug)?.miles;
+  const time = [excursion.days && formatDays(excursion.days), excursion.estHours && `about ${excursion.estHours} hours`].filter(Boolean);
   const stats: [string, React.ReactNode][] = [
     ...(excursion.miles === undefined ? [] : [['Distance', distance.format(excursion.miles, units) + (oneWay ? ' one way' : '')] as [string, string]]),
     ...(excursion.route ? [['Route', routeTypes[excursion.route]] as [string, string]] : []),
@@ -134,8 +136,8 @@ export function ExcursionPage() {
           ['Type', hikeStyles[hike.style!]],
         ] as [string, React.ReactNode][])
       : [['Type', typeName(excursion.type)] as [string, string]]),
-    ...(excursion.estHours ? [['Time', `about ${excursion.estHours} hours`] as [string, string]] : []),
-    ...(excursion.bestSeason ? [['Best season', excursion.bestSeason.join(', ')] as [string, string]] : []),
+    ...(time.length ? [['Time', time.join(', ')] as [string, string]] : []),
+    ...(excursion.bestMonths ? [['Best months', formatMonths(excursion.bestMonths)] as [string, string]] : []),
     ...(excursion.permit ? [['Permit', excursion.permit] as [string, string]] : []),
     ...(excursion.completed.length ? [[excursion.partial ? 'I tried it' : 'I did it', excursion.completed.join(', ')] as [string, string]] : []),
     ...(excursion.myRating ? [['My rating', stars(excursion.myRating)] as [string, string]] : []),

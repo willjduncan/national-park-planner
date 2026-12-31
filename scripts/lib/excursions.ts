@@ -20,24 +20,24 @@ export const sent = (excursions: Excursions): Excursions =>
   Object.fromEntries(Object.entries(excursions).map(([slug, { unsent: _, ...e }]) => [slug, e]));
 
 export function toExcursionRows(excursions: Excursions, userId: string, now: string): Row[] {
-  return Object.entries(sent(excursions)).map(([slug, { bestSeason, ...columns }]) => ({
+  return Object.entries(sent(excursions)).map(([slug, { bestMonths, ...columns }]) => ({
     partitionKey: slug.split('--')[0],
     rowKey: slug,
     ...columns,
-    ...(bestSeason && { bestSeason: bestSeason.join(',') }),
+    ...(bestMonths && { bestMonths: bestMonths.join(',') }),
     createdBy: userId,
     createdAt: now,
   }));
 }
 
-const columns = ['name', 'type', 'style', 'route', 'miles', 'gainFt', 'estHours', 'permit', 'bestSeason', 'alltrails', 'guide'];
+const columns = ['name', 'type', 'style', 'route', 'miles', 'gainFt', 'estHours', 'days', 'permit', 'bestMonths', 'alltrails', 'guide'];
 
 export function fromExcursionRows(rows: Row[]): Excursions {
   return ExcursionsSchema.parse(
     Object.fromEntries(
       rows.map((r) => [
         r.rowKey,
-        Object.fromEntries(columns.filter((c) => c in r).map((c) => [c, c === 'bestSeason' ? String(r[c]).split(',') : r[c]])),
+        Object.fromEntries(columns.filter((c) => c in r).map((c) => [c, c === 'bestMonths' ? String(r[c]).split(',').map(Number) : r[c]])),
       ]),
     ),
   );

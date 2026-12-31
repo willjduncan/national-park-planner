@@ -8,13 +8,14 @@ import {
   hikeStyles,
   readExcursion,
   routeTypes,
-  seasons,
   tidyExcursion,
+  timeIn,
   type ExcursionContent,
   type ExcursionForm,
   type HikeStyle,
   type RouteType,
 } from '../lib/excursions';
+import { monthNames } from '../lib/months';
 import type { Excursion } from '../lib/profile';
 import { slugify } from '../lib/slugify';
 import { distance, elevation, type Units } from '../lib/units';
@@ -37,6 +38,7 @@ export function ExcursionEditor({ place, excursion, units, onSave, onClose }: Re
   const [form, setForm] = useState(() => excursionForm(saved, units));
   const update = (patch: Partial<ExcursionForm>) => setForm((f) => ({ ...f, ...patch }));
   const isHike = form.type === 'hike';
+  const time = timeIn(form);
   // It keeps its address when it's renamed.
   const slugOf = (e: ExcursionContent) => excursion?.slug ?? `${place}--${slugify(e.name)}`;
 
@@ -105,22 +107,30 @@ export function ExcursionEditor({ place, excursion, units, onSave, onClose }: Re
       </label>
 
       <details className="editor__wide">
-        <summary>{isHike ? 'Seasons, permit and time' : 'Distance, seasons, permit and time'}</summary>
+        <summary>{isHike ? 'Months, permit and time' : 'Distance, months, permit and time'}</summary>
         <div className="editor__fields">
           {!isHike && routeFields}
-          <label>
-            Hours it takes
-            <input value={form.hours} inputMode="decimal" onChange={(e) => update({ hours: e.target.value })} />
-          </label>
+          {time.hours && (
+            <label>
+              Hours it takes
+              <input value={form.hours} inputMode="decimal" onChange={(e) => update({ hours: e.target.value })} />
+            </label>
+          )}
+          {time.days && (
+            <label>
+              Days it usually takes
+              <input value={form.days} maxLength={20} placeholder="Such as 4 or 3-4" onChange={(e) => update({ days: e.target.value })} />
+            </label>
+          )}
           <label>
             Permit or booking
             <input value={form.permit} maxLength={300} placeholder="Such as Seasonal lottery" onChange={(e) => update({ permit: e.target.value })} />
           </label>
           <fieldset className="editor__choices editor__wide">
-            <legend>Best seasons</legend>
-            {seasons.map((s) => (
-              <label key={s} className="editor__check">
-                <input type="checkbox" checked={form.seasons.includes(s)} onChange={(e) => update({ seasons: e.target.checked ? [...form.seasons, s] : form.seasons.filter((x) => x !== s) })} /> {s[0].toUpperCase() + s.slice(1)}
+            <legend>Best months (none means any time)</legend>
+            {monthNames.map((name, i) => (
+              <label key={name} className="editor__check">
+                <input type="checkbox" checked={form.months.includes(i + 1)} onChange={(e) => update({ months: e.target.checked ? [...form.months, i + 1] : form.months.filter((m) => m !== i + 1) })} /> {name}
               </label>
             ))}
           </fieldset>

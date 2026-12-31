@@ -52,8 +52,9 @@ public sealed class TableExcursionStore(TableStorage storage) : IExcursionStore
         TableStorage.Number(e, "miles"),
         TableStorage.Number(e, "gainFt"),
         TableStorage.Number(e, "estHours"),
+        e.GetString("days"),
         e.GetString("permit"),
-        e.GetString("bestSeason")?.Split(','),
+        e.GetString("bestMonths")?.Split(',').Select(int.Parse).ToArray(),
         e.GetString("alltrails"),
         e.GetString("guide")).Tidy();
 
@@ -68,8 +69,9 @@ public sealed class TableExcursionStore(TableStorage storage) : IExcursionStore
         TableStorage.Set(e, "miles", excursion.Miles);
         TableStorage.Set(e, "gainFt", excursion.GainFt);
         TableStorage.Set(e, "estHours", excursion.EstHours);
+        TableStorage.Set(e, "days", excursion.Days);
         TableStorage.Set(e, "permit", excursion.Permit);
-        TableStorage.Set(e, "bestSeason", excursion.BestSeason is { } seasons ? string.Join(',', seasons) : null);
+        TableStorage.Set(e, "bestMonths", excursion.BestMonths is { } months ? string.Join(',', months) : null);
         TableStorage.Set(e, "alltrails", excursion.Alltrails);
         TableStorage.Set(e, "guide", excursion.Guide);
         if (old is not null) e["editedAt"] = now.ToString("O");

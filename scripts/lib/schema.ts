@@ -121,8 +121,11 @@ export const ExcursionSchema = z
     miles: z.number().positive().optional(),
     gainFt: z.number().nonnegative().optional(),
     estHours: z.number().positive().optional(),
+    /** Such as "4" or "3-4". */
+    days: z.string().regex(/^[1-9]\d?(-[1-9]\d?)?$/).optional(),
     permit: z.string().max(300).optional(),
-    bestSeason: z.array(z.enum(['winter', 'spring', 'summer', 'fall'])).optional(),
+    /** In the order of sortMonths. Missing means any time of year. */
+    bestMonths: z.array(z.int().min(1).max(12)).min(1).optional(),
     alltrails: z.url().optional(),
     /** A write-up elsewhere, for routes AllTrails doesn't list. */
     guide: z.url().optional(),

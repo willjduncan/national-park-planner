@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { excursionForm, excursionProblem, fetchNewerExcursions, listExcursions, readExcursion, tidyExcursion, withExcursion, type ExcursionContent } from './excursions';
+import { excursionForm, excursionProblem, fetchNewerExcursions, formatDays, listExcursions, readExcursion, tidyExcursion, withExcursion, type ExcursionContent } from './excursions';
 
 const angels: ExcursionContent = {
   name: 'Angels Landing',
@@ -8,17 +8,17 @@ const angels: ExcursionContent = {
   route: 'out-and-back',
   miles: 4.8,
   gainFt: 1699,
-  bestSeason: ['spring', 'fall'],
+  bestMonths: [3, 4, 5, 9, 10, 11],
   alltrails: 'https://www.alltrails.com/trail/us/utah/angels-landing-trail',
 };
 
 describe('tidyExcursion', () => {
   it('drops what is empty, and what only hikes have', () => {
-    expect(tidyExcursion({ ...angels, name: ' Tour ', type: 'tour', route: undefined, miles: undefined, gainFt: undefined, bestSeason: [], alltrails: ' ', permit: '' })).toEqual({ name: 'Tour', type: 'tour' });
+    expect(tidyExcursion({ ...angels, name: ' Tour ', type: 'tour', route: undefined, miles: undefined, gainFt: undefined, bestMonths: [], alltrails: ' ', permit: '' })).toEqual({ name: 'Tour', type: 'tour' });
   });
 
-  it('puts seasons in order and cleans up a shared link', () => {
-    const e = tidyExcursion({ ...angels, bestSeason: ['fall', 'spring'], alltrails: 'www.alltrails.com/trail/us/utah/angels-landing-trail?sh=abc&utm_medium=share' });
+  it('puts months in order and cleans up a shared link', () => {
+    const e = tidyExcursion({ ...angels, bestMonths: [9, 10, 11, 3, 4, 5], alltrails: 'www.alltrails.com/trail/us/utah/angels-landing-trail?sh=abc&utm_medium=share' });
     expect(e).toEqual(angels);
   });
 });
@@ -33,6 +33,18 @@ describe('the form', () => {
     const form = { ...excursionForm(null, 'metric'), name: 'Kepler Track', distance: '60', climb: '2,000' };
     expect(readExcursion(form, 'metric', null)).toEqual({ name: 'Kepler Track', type: 'hike', style: 'day-hike', miles: 37.28, gainFt: 6562 });
   });
+
+  it.each([['3 to 4 days', '3-4'], ['3 – 4', '3-4'], ['3-4', '3-4'], ['4 days', '4'], ['1 day', '1'], ['', undefined]])('reads "%s" as days', (typed, days) => {
+    const after = readExcursion({ ...excursionForm(angels, 'imperial'), style: 'multi-day', days: typed }, 'imperial', angels);
+    expect(after.days).toBe(days);
+    expect(excursionProblem(after)).toBeNull();
+  });
+
+  it('keeps hours or days, whichever suits the kind of hike', () => {
+    const form = { ...excursionForm(angels, 'imperial'), hours: '4', days: '2' };
+    expect(readExcursion(form, 'imperial', angels)).toEqual({ ...angels, estHours: 4 });
+    expect(readExcursion({ ...form, style: 'overnight' }, 'imperial', angels)).toEqual({ ...angels, style: 'overnight', days: '2' });
+  });
 });
 
 describe('excursionProblem', () => {
@@ -42,6 +54,9 @@ describe('excursionProblem', () => {
     [{ miles: NaN }, /Check the distance/],
     [{ gainFt: -1 }, /climb/],
     [{ estHours: 0 }, /hours/],
+    [{ days: 'a few' }, /days/],
+    [{ days: '4-3' }, /days/],
+    [{ days: '0' }, /days/],
     [{ alltrails: 'https://notalltrails.com/x' }, /AllTrails/],
     [{ alltrails: 'not a link' }, /AllTrails/],
     [{ guide: 'javascript:alert(1)' }, /guide/],
@@ -53,6 +68,10 @@ describe('excursionProblem', () => {
     expect(excursionProblem(angels)).toBeNull();
     expect(excursionProblem({ name: 'Tour', type: 'tour' })).toBeNull();
   });
+});
+
+it('puts days in words', () => {
+  expect(['1', '4', '3-4'].map(formatDays)).toEqual(['1 day', '4 days', '3 to 4 days']);
 });
 
 it('knows the park from the slug, and adds, changes and removes', () => {

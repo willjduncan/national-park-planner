@@ -17,7 +17,7 @@ public class ExcursionTests
     private static readonly DateTimeOffset Now = new(2026, 12, 31, 9, 0, 0, TimeSpan.Zero);
 
     private static readonly ExcursionContent Full = new(
-        "Angels Landing", "hike", "summit", "out-and-back", 4.8, 1699, 4, "Seasonal lottery", ["spring", "fall"],
+        "Angels Landing", "hike", "summit", "out-and-back", 4.8, 1699, 4, "3-4", "Seasonal lottery", [3, 4, 5, 9, 10, 11],
         "https://www.alltrails.com/trail/us/utah/angels-landing-trail", "https://example.com");
 
     private readonly FakeStore _users = new();
@@ -33,7 +33,7 @@ public class ExcursionTests
     [Fact]
     public void Loses_nothing_in_storage()
     {
-        foreach (var e in new[] { Full, new("Tour", "tour", null, null, null, null, null, null, null, null, null) })
+        foreach (var e in new[] { Full, new("Tour", "tour", null, null, null, null, null, null, null, null, null, null) })
         {
             var row = TableExcursionStore.ToRow(Slug, e, null, "u1", Now);
             Assert.Equal(("zion", Slug), (row.PartitionKey, row.RowKey));
@@ -58,9 +58,13 @@ public class ExcursionTests
         Assert.False(edited.ContainsKey("permit"));
     }
 
-    [Fact]
-    public void Compares_seasons_whatever_the_order() =>
-        Assert.Equal(Full, (Full with { BestSeason = ["fall", "spring", "fall"] }).Tidy());
+    [Theory]
+    [InlineData(new[] { 11, 10, 9, 5, 4, 3, 3 }, new[] { 3, 4, 5, 9, 10, 11 })]
+    [InlineData(new[] { 1, 2, 3, 10, 11, 12 }, new[] { 10, 11, 12, 1, 2, 3 })]
+    [InlineData(new[] { 1, 6, 12 }, new[] { 12, 1, 6 })]
+    [InlineData(new[] { 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1 }, new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 })]
+    public void Keeps_months_in_one_order(int[] months, int[] expected) =>
+        Assert.Equal(expected, (Full with { BestMonths = months }).Tidy().BestMonths);
 
     [Theory]
     [InlineData("""{"type":"hike","style":"day-hike","miles":3}""")] // No name.
@@ -74,8 +78,12 @@ public class ExcursionTests
     [InlineData("""{"name":"A","type":"tour","gainFt":-1}""")]
     [InlineData("""{"name":"A","type":"tour","estHours":0}""")]
     [InlineData("""{"name":"A","type":"tour","route":"circle"}""")]
-    [InlineData("""{"name":"A","type":"tour","bestSeason":["monsoon"]}""")]
-    [InlineData("""{"name":"A","type":"tour","bestSeason":[null]}""")]
+    [InlineData("""{"name":"A","type":"tour","days":"a few"}""")]
+    [InlineData("""{"name":"A","type":"tour","days":"4-3"}""")]
+    [InlineData("""{"name":"A","type":"tour","bestMonths":[0]}""")]
+    [InlineData("""{"name":"A","type":"tour","bestMonths":[13]}""")]
+    [InlineData("""{"name":"A","type":"tour","bestMonths":["June"]}""")]
+    [InlineData("""{"name":"A","type":"tour","bestMonths":[null]}""")]
     [InlineData("""{"name":"A","type":"tour","alltrails":"https://example.com"}""")]
     [InlineData("""{"name":"A","type":"tour","alltrails":"https://notalltrails.com/x"}""")]
     [InlineData("""{"name":"A","type":"tour","guide":"javascript:alert(1)"}""")]

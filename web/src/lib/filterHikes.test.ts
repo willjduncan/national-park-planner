@@ -26,9 +26,9 @@ const hike = (slug: string, over: Partial<Hike>): Hike => ({
 });
 
 const hikes = [
-  hike('angels', { name: 'Angels Landing', miles: 5.4, gainFt: 1488, effort: 127, effortBand: 'Hard', bestSeason: ['spring', 'fall'] }),
+  hike('angels', { name: 'Angels Landing', miles: 5.4, gainFt: 1488, effort: 127, effortBand: 'Hard', bestMonths: [3, 4, 5, 9, 10, 11] }),
   hike('parus', { name: "Pa'rus Trail", miles: 3.4, gainFt: 100, effort: 26, effortBand: 'Easy' }),
-  hike('sky', { name: 'Sky Pond', place: 'rocky-mountain', route: 'out-and-back', miles: 9.4, gainFt: 1750, effort: 181, effortBand: 'Very hard', bestSeason: ['summer'] }),
+  hike('sky', { name: 'Sky Pond', place: 'rocky-mountain', route: 'out-and-back', miles: 9.4, gainFt: 1750, effort: 181, effortBand: 'Very hard', bestMonths: [6, 7, 8] }),
 ];
 
 describe('filterHikes', () => {
@@ -42,9 +42,10 @@ describe('filterHikes', () => {
     expect(filterHikes(hikes, f, (s) => names[s]).map((h) => h.slug)).toEqual(['sky']);
   });
 
-  it('keeps hikes with no season when filtering by season', () => {
-    const f = { ...defaultHikeFilters, season: 'summer' as const };
+  it('keeps hikes with no months when filtering by month', () => {
+    const f = { ...defaultHikeFilters, month: '7' };
     expect(filterHikes(hikes, f).map((h) => h.slug)).toEqual(['sky', 'parus']);
+    expect(hikeFiltersFromParams(hikeFiltersToParams(f))).toEqual(f);
   });
 
   it('filters by effort band and park', () => {
@@ -67,7 +68,7 @@ describe('hike filter URL params', () => {
     expect(hikeFiltersFromParams(params)).toEqual(f);
   });
 
-  it('ignores an unknown sort or view', () => {
-    expect(hikeFiltersFromParams(new URLSearchParams('sort=bogus&view=bogus'))).toEqual(defaultHikeFilters);
+  it('ignores an unknown sort, view or month', () => {
+    expect(hikeFiltersFromParams(new URLSearchParams('sort=bogus&view=bogus&month=13'))).toEqual(defaultHikeFilters);
   });
 });
