@@ -5,7 +5,7 @@ import { Notes } from '../components/Notes';
 import { OutingEditor } from '../components/OutingEditor';
 import { PartialBadge } from '../components/PartialBadge';
 import { PhotoGrid } from '../components/PhotoGrid';
-import { Tips } from '../components/Tips';
+import { ParkTips, Tips } from '../components/Tips';
 import { listedExcursion, typeName } from '../data/content';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
@@ -76,6 +76,7 @@ function NotDoneYet({ excursion }: Readonly<{ excursion: Excursion }>) {
       <p className="muted">I haven't done this one yet.</p>
       {canEdit && <p><Link className="button" to={`/log?excursion=${excursion.slug}`}>+ Log it</Link></p>}
       <Tips slug={excursion.slug} />
+      <ParkTips excursion={excursion} />
     </article>
   );
 }
@@ -163,6 +164,7 @@ export function ExcursionPage() {
       </section>
 
       <Tips key={slug} slug={slug} />
+      <ParkTips key={`park of ${slug}`} excursion={excursion} />
 
       <PhotoGrid title="My photos" photos={photosForExcursion(excursion)} />
 

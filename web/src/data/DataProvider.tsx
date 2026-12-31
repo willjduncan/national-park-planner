@@ -1,5 +1,5 @@
 import { startTransition, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { loadAccount, saveOuting, saveTip, saveVisit, withOuting, withVisit, type Account } from '../lib/account';
+import { loadAccount, saveOuting, savePlacedTip, saveTip, saveVisit, withOuting, withVisit, type Account } from '../lib/account';
 import { fetchNewerProfile } from '../lib/fetchProfile';
 import { fetchNewerTips, withTip } from '../lib/tips';
 import { countryOfPlace, dataFor, savedTips, savedProfile } from './content';
@@ -52,11 +52,16 @@ export function DataProvider({ children }: Readonly<{ children: ReactNode }>) {
         if (result.status === 'saved') setProfile((p) => withOuting(p, id, result.current, countryOfPlace));
         return result;
       },
-      async saveTip(slug, id, before, after) {
-        const result = await saveTip(slug, id, before, after);
-        if (result.status === 'saved') setTips((t) => withTip(t, slug, id, result.current));
-        return result;
-      },
+      saveTip: (id, before, after) =>
+        savePlacedTip(
+          async (slug, was, now) => {
+            const result = await saveTip(slug, id, was, now);
+            if (result.status === 'saved') setTips((t) => withTip(t, slug, id, result.current));
+            return result;
+          },
+          before,
+          after,
+        ),
     }),
     [account],
   );

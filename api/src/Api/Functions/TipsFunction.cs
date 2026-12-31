@@ -29,7 +29,7 @@ public sealed class TipsFunction(ITipStore tips, PlaceDirectory places, IMemoryC
             req.HttpContext.Response.Headers.CacheControl = fresh ? "no-store" : $"public, max-age={(int)ProfileService.Ttl.TotalSeconds}";
             // Without Content, which repeats the rest.
             return new JsonResult(
-                all!.ToDictionary(t => t.Key, t => t.Value.Select(x => new { x.Id, x.Kind, x.Category, x.Heading, x.Text, x.Link })), ApiJson.Options);
+                all!.ToDictionary(t => t.Key, t => t.Value.Select(x => new { x.Id, x.Kind, x.Category, x.Heading, x.Text, x.Link, x.ShowOn })), ApiJson.Options);
         }
         catch (StoreUnavailableException ex)
         {

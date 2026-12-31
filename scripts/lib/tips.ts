@@ -51,6 +51,8 @@ export function toTipRows(tips: Tips, ids: string[], existing: Row[], userId: st
         ...(t.heading && { heading: t.heading }),
         ...(t.text && { text: t.text }),
         ...(t.link && { linkName: t.link.name, linkUrl: t.link.url }),
+        // Empty is not the same as missing: it shows on no other pages.
+        ...(t.showOn && { showOn: t.showOn.join(',') }),
         position: (position += STEP),
         createdBy: userId,
         createdAt: now,
@@ -69,6 +71,7 @@ export function fromTipRows(rows: Row[]): Tips {
       ...('heading' in r && { heading: r.heading as string }),
       ...('text' in r && { text: r.text as string }),
       ...('linkUrl' in r && { link: { name: r.linkName as string, url: r.linkUrl as string } }),
+      ...('showOn' in r && { showOn: (r.showOn as string).split(',').filter(Boolean) }),
     });
   }
   return tips;

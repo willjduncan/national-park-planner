@@ -45,6 +45,16 @@ export const ExcursionTypeSchema = z.strictObject({
 /** Every kind of excursion. Add one in content/excursion-types.json. */
 export const excursionTypes = z.array(ExcursionTypeSchema).min(1).parse(excursionTypesFile);
 
+/**
+ * What a park's tips can be shown for: every type, with hikes in two, so that short walks don't get hut advice.
+ * The site tells which one an excursion is (web/src/lib/tips.ts).
+ */
+export const activities = excursionTypes.flatMap(({ id, name }) =>
+  id === 'hike' ? [{ id: 'day-hike', name: 'Day hike' }, { id: 'overnight-hike', name: 'Overnight hike' }] : [{ id, name }],
+);
+/** Activity ids, in the same order as in storage. Missing means the default, and empty means none. */
+const ShowOnSchema = z.array(z.enum(activities.map((a) => a.id))).transform((ids) => ids.toSorted()).optional();
+
 export const hikeStyles = ['day-hike', 'overnight', 'multi-day', 'scramble', 'summit'] as const;
 
 const year = z.number().int().min(1900).max(2100);
@@ -117,8 +127,13 @@ export const ExcursionSchema = z
   .refine((e) => (e.type === 'hike') === (e.style !== undefined), { path: ['style'], message: 'is needed for hikes, and only those' })
   .refine((e) => e.type !== 'hike' || e.miles !== undefined, { path: ['miles'], message: 'is needed for hikes' });
 
-/** What a tip or link can be about, in the order pages show them. "other" is for one with its own heading. */
-export const tipCategories = z.array(z.strictObject({ id: slug.refine((id) => id !== 'other'), name: z.string().min(1) })).parse(tipCategoriesFile);
+/**
+ * What a tip or link can be about, in the order pages show them. "other" is for one with its own heading.
+ * `showOn` lists the activities whose pages also show the park's tips about it. Missing means all of them.
+ */
+export const tipCategories = z
+  .array(z.strictObject({ id: slug.refine((id) => id !== 'other'), name: z.string().min(1), showOn: ShowOnSchema }))
+  .parse(tipCategoriesFile);
 
 /** A useful link or a piece of advice about a park or an excursion. The API checks the same rules (api/src/Api/Models/Tip.cs). */
 const TipSchema = z
@@ -133,6 +148,8 @@ const TipSchema = z
     text: z.string().min(1).max(2000).optional(),
     /** Such as a hut's booking page, or a shuttle company. */
     link: z.strictObject({ name: z.string().min(1).max(120), url: z.url({ protocol: /^https?$/ }) }).optional(),
+    /** For a park's tip: where else it shows, when that isn't what its category says. */
+    showOn: ShowOnSchema,
   })
   .refine((t) => (t.category === 'other') === (t.heading !== undefined), { path: ['heading'], message: 'is needed for "other", and only that' })
   .refine((t) => (t.kind === 'link' ? t.link : t.text), 'needs a link if it is a link, or text if it is a tip')

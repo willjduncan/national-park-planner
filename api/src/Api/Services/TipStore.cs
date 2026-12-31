@@ -51,7 +51,9 @@ public sealed class TableTipStore(TableStorage storage) : ITipStore
         e.GetString("category"),
         e.GetString("heading"),
         e.GetString("text"),
-        e.GetString("linkUrl") is { } url ? new TipLink(e.GetString("linkName"), url) : null);
+        e.GetString("linkUrl") is { } url ? new TipLink(e.GetString("linkName"), url) : null,
+        // Empty is not the same as missing: it shows on no other pages.
+        e.GetString("showOn") is { } showOn ? TipContent.InOrder(showOn.Split(',', StringSplitOptions.RemoveEmptyEntries)) : null);
 
     /// <param name="old">The row being changed, whose author and creation time stay.</param>
     /// <param name="position">Null to keep the old one.</param>
@@ -68,6 +70,7 @@ public sealed class TableTipStore(TableStorage storage) : ITipStore
         if (tip.Heading is not null) e["heading"] = tip.Heading;
         if (tip.Text is not null) e["text"] = tip.Text;
         if (tip.Link is not null) (e["linkName"], e["linkUrl"]) = (tip.Link.Name, tip.Link.Url);
+        if (tip.ShowOn is not null) e["showOn"] = string.Join(',', tip.ShowOn);
         if (old is not null) e["editedAt"] = now.ToString("O");
         return e;
     }

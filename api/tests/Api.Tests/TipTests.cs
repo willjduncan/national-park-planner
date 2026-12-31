@@ -36,6 +36,8 @@ public class TipTests
                      new("tip", "camping", null, "Book early", new TipLink("DOC", "https://example.com")),
                      new("tip", "other", "Tides", "Low tide only", null),
                      new("link", "booking", null, null, new TipLink("DOC", "https://example.com")),
+                     new("tip", "camping", null, "Book early", null, ["day-hike", "tour"]),
+                     new("tip", "camping", null, "Only on the park", null, []),
                  })
             Assert.Equal(tip, TableTipStore.ToTip(TableTipStore.ToRow("zion", Id, tip, null, 1000, "u1", Now)).Content);
     }
@@ -78,6 +80,10 @@ public class TipTests
     [InlineData("""{"kind":"link","category":"camping","link":{"name":"x","url":"data:text/html,x"}}""")]
     [InlineData("""{"kind":"link","category":"camping","link":{"name":"x","url":"example.com"}}""")]
     [InlineData("""{"kind":"link","category":"camping","link":"x"}""")]
+    [InlineData("""{"kind":"tip","category":"camping","text":"x","showOn":["Day hike"]}""")]
+    [InlineData("""{"kind":"tip","category":"camping","text":"x","showOn":["a,b"]}""")]
+    [InlineData("""{"kind":"tip","category":"camping","text":"x","showOn":[null]}""")]
+    [InlineData("""{"kind":"tip","category":"camping","text":"x","showOn":"tour"}""")]
     public async Task Rejects_a_bad_tip(string tip)
     {
         Assert.Equal(400, Status(await Edit("zion", $$"""{"after":{{tip}}}""")));
@@ -127,6 +133,16 @@ public class TipTests
         Assert.Equal(
             [new Edit<TipContent>(new("tip", "camping", null, "Old", null), new("tip", "camping", null, "New", new TipLink("Book", "https://example.com")))],
             _tips.Edits);
+    }
+
+    [Fact]
+    public void Compares_where_it_shows_whatever_the_order()
+    {
+        TipContent On(params string[]? activities) => new TipContent("tip", "camping", null, "x", null, activities).Tidy();
+        Assert.Equal(On("tour", "day-hike", "tour"), On("day-hike", "tour"));
+        Assert.NotEqual(On("tour"), On("day-hike"));
+        // Nowhere else, and wherever its category shows.
+        Assert.NotEqual(On(), On(null));
     }
 
     [Fact]
