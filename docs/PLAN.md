@@ -20,7 +20,7 @@ National Park Planner is an adventure-first guide to national parks and beyond. 
 ```
 content/
   places/<slug>.md             # shared facts about 64 parks
-  excursions/<place>--<name>.md  # shared facts about each hike, tour or other excursion (see _TEMPLATE.md)
+  excursions.json              # saved copy of the hikes, tours and other excursions, which are edited on the site
   excursion-types.json         # hike, tour, rafting and so on
   tip-categories.json          # getting there, camping and so on
   tips.json                    # saved copy of the useful links and tips, which are edited on the site
@@ -108,7 +108,8 @@ The content build fails on invalid content: a personal field in a shared file, a
 ### Where data lives
 | Data | Home | Why |
 |---|---|---|
-| Parks, excursions, countries, NPS snapshot | `content/` in git, built into the site | Changes rarely, reviewed in pull requests, free to serve. Moves to storage when the app can edit it (step 6); until then a second copy would only drift |
+| Parks, countries, categories, NPS snapshot | `content/` in git, built into the site | Changes rarely, reviewed in pull requests, free to serve. Moves to storage when the app can edit it; until then a second copy would only drift |
+| Excursions, links and tips | Azure Table Storage, with a saved copy in `content/` built into the site | The owner adds and edits them on the site |
 | Visits, outings, ranks, notes, profile | Azure Table Storage | Very cheap, and nearly every read is "one user's records" |
 | Photos | Azure Blob Storage, same storage account | Made for files, and out of the repo and the 250 MB site limit |
 
@@ -118,7 +119,7 @@ Move to a SQL database only if features need to query across users, such as lead
 | Today | Shared (git) | Personal (storage) |
 |---|---|---|
 | `places/<slug>.md` | name, type, country, regions, established, acres, visitors, NPS code | visited, years, rank, hiking rank, notes, photos |
-| `hikes/<slug>.md` | becomes `excursions/<slug>.md`: name, place, type, miles, gain, permit, season, link | outings: year, partial, rating, notes, photos, own miles and gain |
+| `hikes/<slug>.md` | became `excursions/<slug>.md`, and now the `Excursions` table: name, place, type, miles, gain, permit, season, link | outings: year, partial, rating, notes, photos, own miles and gain |
 
 - An excursion's miles and gain are the listed route. An outing can override them with what the person did.
 - Effort is computed from the outing's numbers when it has them, else the excursion's.
@@ -133,10 +134,11 @@ Move to a SQL database only if features need to query across users, such as lead
 | `Identities` | provider | provider's user ID | userId |
 | `Visits` | `userId` | placeId | years, rankPosition, notes, coverPhotoId, editedAt |
 | `Outings` | `userId` | outing ID | excursionId, year, date, isPartial, miles, gainFt, rating, notes, coverPhotoId, companyName, companyUrl, editedAt |
+| `Excursions` | place slug | excursion slug | name, type, style, route, miles, gainFt, estHours, permit, bestSeason, alltrails, guide, createdBy, createdAt, editedAt |
 | `Tips` | place or excursion slug | tip ID | kind, category, heading, text, linkName, linkUrl, showOn, position, createdBy, createdAt, editedAt |
 | `Photos` | `userId` | photo ID | placeId, outingId, position, takenAt, caption, width, height, originalName |
 
-Added when the app can edit them (step 6): `Countries`, `Places`, `ExcursionTypes` and `Excursions`. Their keys are today's slugs, so nothing needs converting.
+Added if the app can edit them later: `Countries`, `Places` and `ExcursionTypes`. Their keys are today's slugs, so nothing needs converting.
 
 - **Roles and settings are apart.** People can change their settings, never their role. The API checks the role. New people start private.
 - **Covers live on the visit or outing,** not on the photo: one photo can be the cover of both, and there can't be two covers by mistake.
@@ -147,12 +149,15 @@ Added when the app can edit them (step 6): `Countries`, `Places`, `ExcursionType
 - **Edits say what they replace.** The app sends what the note said when editing began, and the API answers 409 if it says something else now. ETags cover the moment between its read and its write.
 - **Storage has the real copy, and `owner.json` is its backup.** `npm run backup` copies what was added, changed or deleted on the site into it. `storage:import` stops if that hasn't been done, so it can't undo a change or bring back something deleted. Each outing in `owner.json` has its `id` from storage, so one without an `id` is new. `editedAt` marks rows changed in the app. Into empty storage, the import restores everything.
 - **Outings and visits are edited like tips:** the app sends the whole record before and after. No before adds it, and no after deletes it. The page makes up the ID, so sending it twice logs it once.
+- **Excursions are edited the same way,** by the owner only. The API refuses to delete one that anyone has an outing on, or that has tips. Its slug is its key, so renaming it keeps the same address. New excursions written by hand in `content/excursions.json` have `unsent: true` until the import adds them.
 - **An outing always has a visit.** Logging one adds its year to the park, or a new visit ranked last. Deleting it leaves the visit, and its photos stay with the park. A visit can't be deleted while it has outings or photos.
 
 ### Excursions, outings and photos
 An **excursion** is something anyone could do: a hike, a tour, a rafting trip. An **outing** is one time one person did it. Planning uses excursions, and history uses outings, so "what haven't I done here?" is one minus the other.
 - **The type belongs to the excursion.** Hikes are the featured type. New types are one entry in a list.
 - **Every outing points to one excursion,** which supplies its name, type and place. Doing it twice makes two outings.
+- **Route type is a column on the excursion** (`route`): out-and-back, loop, lollipop or point-to-point. The types come from AllTrails, except lollipop, which AllTrails counts as a loop. A point-to-point distance is one way. Activities that aren't hikes can leave it blank.
+- **There's no separate trails table.** Nearly every hike is one trail, so it would hold the same facts twice. If combined routes need it, a `Trails` table could come later, with each excursion listing the trails it uses.
 - **A combined route is its own excursion,** such as Four Mile, Panorama and Mist, so distance isn't counted twice.
 - **Excursions won't always need a park** (step 5). They will have a country and region instead, so Elephant Rocks, the Old Ghost Road and the Whanganui canoe trip have a home.
 - **A photo is stored once and belongs to an outing,** or to a park when it isn't from one. Nothing keeps a second list of the same photos.
@@ -272,7 +277,7 @@ Each step is its own pull request, and the live site keeps working throughout.
    2. Useful links and tips (done). `storage:import` adds the ones in `content/tips.json` that have no `id` yet, and never changes one that's already in storage.
    3. Logging, editing and deleting outings and visits (done).
    4. Park tips on excursion pages, chosen by activity (done).
-   5. Adding excursions, which move to storage.
+   5. Adding and editing excursions, which moved to storage, with a route type (done).
    6. Ranking.
 7. **Photo upload** from the app. (The photos are already out of the repo and the site.)
 8. **Photos for the other New Zealand parks**, then **open it up** to other people.

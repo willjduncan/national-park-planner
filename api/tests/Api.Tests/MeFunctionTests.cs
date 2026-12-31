@@ -26,7 +26,7 @@ public class MeFunctionTests
     {
         var places = new PlaceDirectory([new Place("zion", "US", 0, 0, "NPS", [])]);
         _profiles = new ProfileService(_store, places, new MemoryCache(new MemoryCacheOptions()));
-        _sut = new MeFunction(_store, _profiles, places, new ExcursionDirectory(["zion--narrows"]), new SignedInRequests(_store, NullLogger<SignedInRequests>.Instance));
+        _sut = new MeFunction(_store, _profiles, places, new FakeExcursions("zion--narrows"), new SignedInRequests(_store, NullLogger<SignedInRequests>.Instance));
     }
 
     public static TheoryData<string?> NotSignedIn => new()

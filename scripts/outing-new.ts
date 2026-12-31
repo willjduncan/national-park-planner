@@ -1,5 +1,5 @@
 /**
- * Logs an outing in content/owner.json, adding the excursion to content/excursions/ if it's new.
+ * Logs an outing in content/owner.json, adding the excursion to content/excursions.json if it's new.
  *
  *   npm run outing:new -- --place olympic --name "Hurricane Hill" --miles 3.2 --gain 650 \
  *     --year 2027 --alltrails https://www.alltrails.com/trail/us/washington/hurricane-hill
@@ -7,15 +7,16 @@
  *
  * --miles and --gain are the listed route. If you did something different, add
  * --my-miles (and --my-gain if you know it).
- * About the excursion: --slug, --type (default hike), --style (default day-hike), --season "summer,fall",
+ * About the excursion: --slug, --type (default hike), --style (default day-hike), --route (out-and-back, loop, lollipop or point-to-point), --season "summer,fall",
  *   --permit, --hours, --guide <url> (a write-up), --booking <url> (added as a useful link)
  * About your outing: --date 2027-07-04, --partial, --rating, --note "...", --company "..." (the tour company), --company-url <url>
  */
-import { existsSync, writeFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import matter from 'gray-matter';
-import { loadOwner, logOuting, recordVisit, saveOwner, slugify } from './lib/owner';
+import { loadExcursions, saveExcursions } from './lib/excursions';
+import { slugify } from '../web/src/lib/slugify';
+import { loadOwner, logOuting, recordVisit, saveOwner } from './lib/owner';
 import { ExcursionSchema } from './lib/schema';
 import { loadTips, saveTips } from './lib/tips';
 
@@ -29,7 +30,7 @@ function fail(message: string): never {
 const str = { type: 'string' } as const;
 const { values: v } = parseArgs({
   options: {
-    place: str, name: str, slug: str, miles: str, gain: str, year: str, type: str, style: str, date: str, alltrails: str, guide: str, booking: str,
+    place: str, name: str, slug: str, miles: str, gain: str, year: str, type: str, style: str, route: str, date: str, alltrails: str, guide: str, booking: str,
     season: str, permit: str, hours: str, rating: str, note: str, company: str, 'company-url': str, 'my-miles': str, 'my-gain': str,
     partial: { type: 'boolean', default: false },
   },
@@ -43,32 +44,30 @@ const year = Number(v.year);
 if (!(Number.isInteger(year) && year >= 1990 && year <= 2100)) fail(`bad --year "${v.year}"`);
 
 const slug = `${v.place}--${v.slug ?? slugify(v.name!)}`;
-const excursionFile = join(root, 'content/excursions', `${slug}.md`);
+const excursions = loadExcursions();
+const isNew = !(slug in excursions);
 
 // Check everything before writing anything.
-let newExcursion: string | undefined;
-if (!existsSync(excursionFile)) {
+if (isNew) {
   const type = v.type ?? 'hike';
   if (!v.name) fail('a new excursion needs --name');
-  // JSON strings are valid YAML, so quoting this way is always safe.
-  const q = JSON.stringify;
-  const front = [
-    `name: ${q(v.name)}`,
-    `place: ${v.place}`,
-    `type: ${type}`,
-    type === 'hike' && `style: ${v.style ?? 'day-hike'}`,
-    v.miles && `miles: ${num(v.miles)}`,
-    v.gain && `gainFt: ${num(v.gain)}`,
-    v.hours && `estHours: ${num(v.hours)}`,
-    v.permit && `permit: ${q(v.permit)}`,
-    v.season && `bestSeason: [${v.season}]`,
+  const parsed = ExcursionSchema.safeParse({
+    name: v.name,
+    type,
+    style: type === 'hike' ? (v.style ?? 'day-hike') : undefined,
+    route: v.route,
+    miles: num(v.miles),
+    gainFt: num(v.gain),
+    estHours: num(v.hours),
+    permit: v.permit,
+    bestSeason: v.season?.split(',').map((s) => s.trim()),
     // Drop AllTrails tracking parameters.
-    v.alltrails && `alltrails: ${v.alltrails.split('?')[0]}`,
-    v.guide && `guide: ${v.guide}`,
-  ].filter(Boolean);
-  newExcursion = `---\n${front.join('\n')}\n---\n`;
-  const parsed = ExcursionSchema.safeParse(matter(newExcursion).data);
+    alltrails: v.alltrails?.split('?')[0],
+    guide: v.guide,
+    unsent: true,
+  });
   if (!parsed.success) fail(parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; '));
+  excursions[slug] = parsed.data;
 }
 
 const owner = loadOwner();
@@ -87,10 +86,10 @@ try {
 } catch (e) {
   fail(`that outing isn't valid: ${(e as Error).message}`);
 }
-if (newExcursion) {
+if (isNew) {
   if (v.booking) saveTips({ ...loadTips(), [slug]: [{ kind: 'link', category: 'booking', link: { name: 'Tickets', url: v.booking } }] });
-  writeFileSync(excursionFile, newExcursion);
-  console.log(`✔ Added the excursion content/excursions/${slug}.md`);
+  saveExcursions(excursions);
+  console.log(`✔ Added the excursion ${slug}`);
 }
 console.log(added ? `✔ Logged ${slug} (${year})` : `✔ ${slug} (${year}) was already logged, nothing changed`);
 if (visit.first) console.log(`  First visit to ${v.place}: ranked last (#${visit.rank}). Edit content/owner.json to move it.`);

@@ -117,24 +117,24 @@ public sealed class TableProfileStore(TableStorage storage, PlaceDirectory place
 
     public static TableEntity ApplyTo(TableEntity e, VisitContent visit, DateTimeOffset now)
     {
-        Set(e, "years", JsonSerializer.Serialize(visit.Years));
-        Set(e, "notes", visit.Notes);
+        TableStorage.Set(e, "years", JsonSerializer.Serialize(visit.Years));
+        TableStorage.Set(e, "notes", visit.Notes);
         return MarkEdited(e, now);
     }
 
     /// <summary>Leaves what the app doesn't edit, such as the cover photo.</summary>
     public static TableEntity ApplyTo(TableEntity e, OutingContent outing, DateTimeOffset now)
     {
-        Set(e, "excursionId", outing.Excursion);
-        Set(e, "year", outing.Year);
-        Set(e, "date", outing.Date);
-        Set(e, "isPartial", outing.Partial);
-        Set(e, "miles", outing.Miles);
-        Set(e, "gainFt", outing.GainFt);
-        Set(e, "rating", outing.Rating);
-        Set(e, "notes", outing.Notes);
-        Set(e, "companyName", outing.Company?.Name);
-        Set(e, "companyUrl", outing.Company?.Url);
+        TableStorage.Set(e, "excursionId", outing.Excursion);
+        TableStorage.Set(e, "year", outing.Year);
+        TableStorage.Set(e, "date", outing.Date);
+        TableStorage.Set(e, "isPartial", outing.Partial);
+        TableStorage.Set(e, "miles", outing.Miles);
+        TableStorage.Set(e, "gainFt", outing.GainFt);
+        TableStorage.Set(e, "rating", outing.Rating);
+        TableStorage.Set(e, "notes", outing.Notes);
+        TableStorage.Set(e, "companyName", outing.Company?.Name);
+        TableStorage.Set(e, "companyUrl", outing.Company?.Url);
         return MarkEdited(e, now);
     }
 
@@ -145,15 +145,9 @@ public sealed class TableProfileStore(TableStorage storage, PlaceDirectory place
         return e;
     }
 
-    private static void Set(TableEntity e, string column, object? value)
-    {
-        if (value is null) e.Remove(column);
-        else e[column] = value;
-    }
-
     public static StoredVisit ToVisit(TableEntity e) => new(
         e.RowKey,
-        Number(e, "rankPosition") ?? double.MaxValue,
+        TableStorage.Number(e, "rankPosition") ?? double.MaxValue,
         JsonSerializer.Deserialize<int[]>(e.GetString("years") ?? "[]")!,
         e.GetString("notes"),
         e.GetString("coverPhotoId"));
@@ -161,12 +155,12 @@ public sealed class TableProfileStore(TableStorage storage, PlaceDirectory place
     public static Outing ToOuting(TableEntity e) => new(
         e.RowKey,
         e.GetString("excursionId"),
-        (int)Number(e, "year")!,
+        (int)TableStorage.Number(e, "year")!,
         e.GetString("date"),
         e.GetBoolean("isPartial") ?? false,
-        Number(e, "miles"),
-        Number(e, "gainFt"),
-        (int?)Number(e, "rating"),
+        TableStorage.Number(e, "miles"),
+        TableStorage.Number(e, "gainFt"),
+        (int?)TableStorage.Number(e, "rating"),
         e.GetString("notes"),
         e.GetString("coverPhotoId"),
         e.GetString("companyName") is { } company ? new Company(company, e.GetString("companyUrl")) : null);
@@ -178,11 +172,7 @@ public sealed class TableProfileStore(TableStorage storage, PlaceDirectory place
             e.GetString("outingId"),
             e.GetString("takenAt"),
             e.GetString("caption"),
-            (int)Number(e, "width")!,
-            (int)Number(e, "height")!),
-        Number(e, "position") ?? double.MaxValue);
-
-    /// <summary>A whole number and a decimal in the same column are stored as different types, so accept either.</summary>
-    private static double? Number(TableEntity e, string column) =>
-        e.TryGetValue(column, out var value) && value is not null ? Convert.ToDouble(value) : null;
+            (int)TableStorage.Number(e, "width")!,
+            (int)TableStorage.Number(e, "height")!),
+        TableStorage.Number(e, "position") ?? double.MaxValue);
 }

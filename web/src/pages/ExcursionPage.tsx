@@ -1,28 +1,22 @@
 import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { EffortBadge } from '../components/EffortBadge';
+import { ExcursionEditor } from '../components/ExcursionEditor';
 import { Notes } from '../components/Notes';
 import { OutingEditor } from '../components/OutingEditor';
 import { PartialBadge } from '../components/PartialBadge';
 import { PhotoGrid } from '../components/PhotoGrid';
 import { ParkTips, Tips } from '../components/Tips';
-import { listedExcursion, typeName } from '../data/content';
+import { getCountry, typeName } from '../data/content';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
 import { countryPath } from '../lib/countryUrl';
+import { hikeStyles, routeTypes } from '../lib/excursions';
 import { stars, whenDone } from '../lib/outings';
 import { excursionPath, isHike, type Company, type DoneExcursion, type Excursion } from '../lib/profile';
 import { distance, elevation, type Units } from '../lib/units';
 import { useCountry } from '../lib/useCountry';
 import { NotFound } from './NotFound';
-
-const styleLabel: Record<string, string> = {
-  'day-hike': 'Day hike',
-  overnight: 'Overnight',
-  'multi-day': 'Multi-day',
-  scramble: 'Scramble',
-  summit: 'Summit',
-};
 
 function CompanyLink({ company: { name, url } }: Readonly<{ company: Company }>) {
   return url ? <a href={url} target="_blank" rel="noreferrer">{name} ↗</a> : name;
@@ -30,6 +24,7 @@ function CompanyLink({ company: { name, url } }: Readonly<{ company: Company }>)
 
 /** Each time, with a button to edit it. Readers see the reviews joined together instead. */
 function EditableOutings({ excursion, units }: Readonly<{ excursion: DoneExcursion; units: Units }>) {
+  const { getListed } = useData();
   const { saveOuting } = useAccount();
   const [editing, setEditing] = useState<string>();
   return (
@@ -39,7 +34,7 @@ function EditableOutings({ excursion, units }: Readonly<{ excursion: DoneExcursi
           {editing === o.id ? (
             <OutingEditor
               // What's listed, not what was done.
-              excursion={listedExcursion(excursion.slug)!}
+              excursion={getListed(excursion.slug)!}
               outing={o}
               units={units}
               onSave={(before, after) => saveOuting(o.id, before, after)}
@@ -65,8 +60,34 @@ function EditableOutings({ excursion, units }: Readonly<{ excursion: DoneExcursi
   );
 }
 
+/** Edits what's listed, which is the same for everyone. Shows nothing to readers. */
+function EditableFacts({ slug, onDeleted }: Readonly<{ slug: string; onDeleted?: () => void }>) {
+  const { getListed, getPlace } = useData();
+  const { canEdit, saveExcursion } = useAccount();
+  const [editing, setEditing] = useState(false);
+  const listed = getListed(slug);
+  if (!canEdit || !listed) return null;
+  if (!editing) return <p><button type="button" className="link-button" onClick={() => setEditing(true)}>Edit the details</button></p>;
+  return (
+    <section>
+      <h2>Details</h2>
+      <ExcursionEditor
+        place={listed.place}
+        excursion={listed}
+        units={getCountry(getPlace(listed.place)!.country).units}
+        onSave={async (...edit) => {
+          const result = await saveExcursion(...edit);
+          if (result.status === 'saved' && !result.current) onDeleted?.();
+          return result;
+        }}
+        onClose={() => setEditing(false)}
+      />
+    </section>
+  );
+}
+
 /** One that is listed, but not in the owner's history. */
-function NotDoneYet({ excursion }: Readonly<{ excursion: Excursion }>) {
+function NotDoneYet({ excursion, onDeleted }: Readonly<{ excursion: Excursion; onDeleted: () => void }>) {
   const { getPlace } = useData();
   const { canEdit } = useAccount();
   return (
@@ -75,6 +96,7 @@ function NotDoneYet({ excursion }: Readonly<{ excursion: Excursion }>) {
       <h1>{excursion.name}</h1>
       <p className="muted">I haven't done this one yet.</p>
       {canEdit && <p><Link className="button" to={`/log?excursion=${excursion.slug}`}>+ Log it</Link></p>}
+      <EditableFacts slug={excursion.slug} onDeleted={onDeleted} />
       <Tips slug={excursion.slug} />
       <ParkTips excursion={excursion} />
     </article>
@@ -85,24 +107,31 @@ function NotDoneYet({ excursion }: Readonly<{ excursion: Excursion }>) {
 export function ExcursionPage() {
   const { slug = '' } = useParams();
   const { code, units } = useCountry();
-  const { getExcursion, getPlace, hikesAt, otherExcursionsAt, photosForExcursion, thumbnailFor } = useData();
+  const { getExcursion, getListed, getPlace, hikesAt, loading, otherExcursionsAt, photosForExcursion, thumbnailFor } = useData();
   const { canEdit } = useAccount();
+  /** The park to go to once this has been deleted. Only one that nobody has done can be. */
+  const [leaveTo, setLeaveTo] = useState<string>();
+  if (leaveTo) return <Navigate to={`/places/${leaveTo}`} replace />;
   const excursion = getExcursion(slug);
   if (!excursion) {
-    const listed = listedExcursion(slug);
-    return listed ? <NotDoneYet key={slug} excursion={listed} /> : <NotFound />;
+    const listed = getListed(slug);
+    if (listed) return <NotDoneYet key={slug} excursion={listed} onDeleted={() => setLeaveTo(listed.place)} />;
+    return loading ? <p className="page muted">Loading…</p> : <NotFound />;
   }
   const hike = isHike(excursion) ? excursion : undefined;
   const place = getPlace(excursion.place);
   const others = [...hikesAt(excursion.place), ...otherExcursionsAt(excursion.place)].filter((e) => e.slug !== slug);
 
+  // Only the listed distance: what they did themselves may have been there and back.
+  const oneWay = excursion.route === 'point-to-point' && excursion.miles === getListed(slug)?.miles;
   const stats: [string, React.ReactNode][] = [
-    ...(excursion.miles === undefined ? [] : [['Distance', distance.format(excursion.miles, units)] as [string, string]]),
+    ...(excursion.miles === undefined ? [] : [['Distance', distance.format(excursion.miles, units) + (oneWay ? ' one way' : '')] as [string, string]]),
+    ...(excursion.route ? [['Route', routeTypes[excursion.route]] as [string, string]] : []),
     ...(hike
       ? ([
           ['Elevation gain', hike.gainFt === undefined ? 'Unknown' : elevation.format(hike.gainFt, units)],
           ['Effort', hike.effortBand ? <EffortBadge band={hike.effortBand} score={hike.effort} /> : 'Unknown'],
-          ['Type', styleLabel[hike.style!]],
+          ['Type', hikeStyles[hike.style!]],
         ] as [string, React.ReactNode][])
       : [['Type', typeName(excursion.type)] as [string, string]]),
     ...(excursion.estHours ? [['Time', `about ${excursion.estHours} hours`] as [string, string]] : []),
@@ -145,6 +174,8 @@ export function ExcursionPage() {
           </div>
         ))}
       </dl>
+
+      <EditableFacts key={`facts of ${slug}`} slug={slug} />
 
       {link && (
         <p>

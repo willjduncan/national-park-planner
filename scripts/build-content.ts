@@ -1,22 +1,23 @@
 /**
- * Reads the shared places and excursions, the owner's history and its saved copy from the API, validates them, merges the
+ * Reads the shared places, the backups of what's in storage, and the owner's saved profile from the API, validates them, merges the
  * source snapshots, and writes web/src/generated/content.json. The site joins them (web/src/lib/profile.ts).
- * Also writes the lists of places and excursions the API knows.
+ * Also writes the list of places the API knows.
  * Exits non-zero on any invalid content so a bad file can never reach production.
  */
 import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { join } from 'node:path';
 import matter from 'gray-matter';
 import type { ZodError } from 'zod';
-import { activities, countries, excursionTypes, ExcursionSchema, photoRef, PlaceSchema, ProfileSchema, PublicProfileSchema, tipCategories, TipsSchema } from './lib/schema';
+import { activities, countries, excursionTypes, ExcursionsSchema, photoRef, PlaceSchema, ProfileSchema, PublicProfileSchema, tipCategories, TipsSchema } from './lib/schema';
+import { sent } from './lib/excursions';
 import { addIds } from './lib/tips';
 import { detailsFromDoc, type DocSnapshot } from './lib/doc';
 import { detailsFromNps, type NpsPark } from './lib/nps';
 
 const root = join(import.meta.dirname, '..');
 const placesDir = join(root, 'content/places');
-const excursionsDir = join(root, 'content/excursions');
+const excursionsFile = join(root, 'content/excursions.json');
 const ownerFile = join(root, 'content/owner.json');
 const tipsFile = join(root, 'content/tips.json');
 const profileFile = join(root, 'content/profile.json');
@@ -45,6 +46,8 @@ if (!existsSync(npsFile)) console.warn('⚠ No NPS snapshot yet. Run `npm run np
 
 const doc: DocSnapshot = existsSync(docFile) ? JSON.parse(readFileSync(docFile, 'utf8')) : { acquired: '', parks: {} };
 
+/** An excursion's slug starts with its place's. */
+const placeOf = (excursion: string) => excursion.split('--')[0];
 const issues = (e: ZodError) => e.issues.map((i) => `${i.path.join('.')} ${i.message}`.trim()).join('; ');
 
 const places = readMarkdown(placesDir).flatMap(({ file, data }) => {
@@ -63,24 +66,21 @@ const places = readMarkdown(placesDir).flatMap(({ file, data }) => {
 });
 const placeSlugs = new Set(places.map((p) => p.slug));
 
-const excursions = readMarkdown(excursionsDir).flatMap(({ file, data }) => {
-  const parsed = ExcursionSchema.safeParse(data);
-  if (!parsed.success) {
-    errors.push(`excursions/${file}: ${issues(parsed.error)}`);
-    return [];
-  }
-  const e = parsed.data;
-  if (!placeSlugs.has(e.place)) errors.push(`excursions/${file}: unknown place "${e.place}"`);
-  if (e.type === 'hike' && !e.alltrails && !e.guide) missingLinks.push(file);
-  return [{ ...e, slug: basename(file, '.md') }];
-});
-const excursionBySlug = new Map(excursions.map((e) => [e.slug, e]));
+// Saved copies of what the API returns, like profile.json.
+const excursionsResult = ExcursionsSchema.safeParse(JSON.parse(readFileSync(excursionsFile, 'utf8')));
+if (!excursionsResult.success) errors.push(`excursions.json: ${issues(excursionsResult.error)}`);
+const excursions = excursionsResult.data ?? {};
+for (const [slug, e] of Object.entries(excursions)) {
+  if (!placeSlugs.has(placeOf(slug))) errors.push(`excursions.json: ${slug} is in an unknown place`);
+  if (e.type === 'hike' && !e.alltrails && !e.guide) missingLinks.push(slug);
+}
+const unsentExcursions = Object.values(excursions).filter((e) => e.unsent).length;
+if (unsentExcursions) console.warn(`⚠ ${unsentExcursions} excursion(s) in excursions.json aren't on the site yet. Run \`npm run storage:import -- --apply\`.`);
 
-// A saved copy of what the API returns, like profile.json.
 const tips = TipsSchema.safeParse(JSON.parse(readFileSync(tipsFile, 'utf8')));
 if (!tips.success) errors.push(`tips.json: ${issues(tips.error)}`);
 for (const slug of Object.keys(tips.data ?? {})) {
-  if (!placeSlugs.has(slug) && !excursionBySlug.has(slug)) errors.push(`tips.json: unknown park or excursion "${slug}"`);
+  if (!placeSlugs.has(slug) && !(slug in excursions)) errors.push(`tips.json: unknown park or excursion "${slug}"`);
 }
 const unsent = addIds(tips.data ?? {}, randomUUID);
 if (unsent.added.length) console.warn(`⚠ ${unsent.added.length} tip(s) in tips.json aren't on the site yet. Run \`npm run storage:import -- --apply\`.`);
@@ -101,13 +101,11 @@ for (const o of owner?.outings ?? []) {
   const label = `${o.excursion} (${o.date ?? o.year})`;
   if (logged.has(label)) errors.push(`owner.json: ${label} is logged twice`);
   logged.add(label);
-  const excursion = excursionBySlug.get(o.excursion);
-  if (!excursion) {
+  if (!(o.excursion in excursions)) {
     errors.push(`owner.json: outing on unknown excursion "${o.excursion}"`);
     continue;
   }
-  const visit = visits.get(excursion.place);
-  if (!visit) errors.push(`owner.json: ${label} has no visit to ${excursion.place}`);
+  if (!visits.has(placeOf(o.excursion))) errors.push(`owner.json: ${label} has no visit to ${placeOf(o.excursion)}`);
   for (const id of o.photos) {
     const key = photoRef(o.excursion, id);
     const [place, photo] = key.split('/');
@@ -122,7 +120,7 @@ const profile = JSON.parse(readFileSync(profileFile, 'utf8'));
 const saved = PublicProfileSchema.safeParse(profile);
 if (!saved.success) errors.push(`profile.json: ${issues(saved.error)}`);
 for (const v of saved.data?.visits ?? []) if (!placeSlugs.has(v.place)) errors.push(`profile.json: unknown place "${v.place}"`);
-for (const o of saved.data?.outings ?? []) if (!excursionBySlug.has(o.excursion)) errors.push(`profile.json: unknown excursion "${o.excursion}"`);
+for (const o of saved.data?.outings ?? []) if (!(o.excursion in excursions)) errors.push(`profile.json: unknown excursion "${o.excursion}"`);
 const outingKeys = (outings: { excursion: string; year: number }[] = []) => outings.map((o) => `${o.excursion} ${o.year}`).sort().join();
 if (saved.data && owner && (saved.data.visits.length !== owner.visits.length || outingKeys(saved.data.outings) !== outingKeys(owner.outings))) {
   console.warn('⚠ owner.json has changes the site doesn\'t show yet. Run `npm run storage:import -- --apply`, then `npm run profile:snapshot`.');
@@ -136,7 +134,7 @@ if (errors.length) {
 if (missingLinks.length) console.warn(`⚠ ${missingLinks.length} hike(s) have no alltrails or guide link: ${missingLinks.join(', ')}`);
 
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, 'content.json'), JSON.stringify({ countries, excursionTypes, activities, tipCategories, places, excursions, tips: unsent.tips, profile }));
+writeFileSync(join(outDir, 'content.json'), JSON.stringify({ countries, excursionTypes, activities, tipCategories, places, excursions: sent(excursions), tips: unsent.tips, profile }));
 
 const apiPlaces = places.flatMap(({ slug, country, npsCode, details }) =>
   details
@@ -145,7 +143,6 @@ const apiPlaces = places.flatMap(({ slug, country, npsCode, details }) =>
 );
 mkdirSync(apiOutDir, { recursive: true });
 writeFileSync(join(apiOutDir, 'places.json'), JSON.stringify(apiPlaces));
-writeFileSync(join(apiOutDir, 'excursions.json'), JSON.stringify(excursions.map((e) => e.slug)));
 console.log(
-  `✔ ${places.length} places (${visits.size} visited, ${places.filter((p) => p.details).length} with details), ${excursions.length} excursions, ${owner?.outings.length} outings`,
+  `✔ ${places.length} places (${visits.size} visited, ${places.filter((p) => p.details).length} with details), ${Object.keys(excursions).length} excursions, ${owner?.outings.length} outings`,
 );

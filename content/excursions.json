@@ -1,0 +1,1473 @@
+{
+  "american-samoa--mount-alava": {
+    "name": "Mount ʻAlava",
+    "type": "hike",
+    "style": "summit",
+    "route": "out-and-back",
+    "miles": 7.7,
+    "gainFt": 1804,
+    "alltrails": "https://www.alltrails.com/trail/american-samoa/tutuila/mount-alava-trail"
+  },
+  "american-samoa--pola-island": {
+    "name": "Pola Island Trail",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 0.8,
+    "gainFt": 134,
+    "alltrails": "https://www.alltrails.com/trail/american-samoa/tutuila/pola-island-trail"
+  },
+  "american-samoa--tuafanua": {
+    "name": "Tuafanua Trail",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 1.3,
+    "gainFt": 449,
+    "alltrails": "https://www.alltrails.com/trail/american-samoa/tutuila/tuafanua-trail"
+  },
+  "arches--balanced-rock": {
+    "name": "Balanced Rock",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 0.3,
+    "gainFt": 26,
+    "alltrails": "https://www.alltrails.com/trail/us/utah/balanced-rock-loop-trail"
+  },
+  "arches--delicate-arch": {
+    "name": "Delicate Arch",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 3.2,
+    "gainFt": 633,
+    "bestSeason": [
+      "spring",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/utah/delicate-arch-trail"
+  },
+  "arches--devils-garden": {
+    "name": "Devil's Garden",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "lollipop",
+    "miles": 8.1,
+    "gainFt": 954,
+    "bestSeason": [
+      "spring",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/utah/devils-garden-loop-trail-with-7-arches"
+  },
+  "arches--windows-double-arch": {
+    "name": "The Windows & Double Arch",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 1.1,
+    "gainFt": 98,
+    "alltrails": "https://www.alltrails.com/trail/us/utah/windows-loop-and-turret-arch-trail"
+  },
+  "badlands--cliff-shelf": {
+    "name": "Cliff Shelf",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 0.5,
+    "gainFt": 65,
+    "alltrails": "https://www.alltrails.com/trail/us/south-dakota/cliff-shelf-nature-trail"
+  },
+  "badlands--door-trail": {
+    "name": "Door Trail",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 0.8,
+    "gainFt": 19,
+    "alltrails": "https://www.alltrails.com/trail/us/south-dakota/the-door-trail"
+  },
+  "badlands--notch-trail": {
+    "name": "Notch Trail",
+    "type": "hike",
+    "style": "scramble",
+    "route": "out-and-back",
+    "miles": 1.2,
+    "gainFt": 108,
+    "alltrails": "https://www.alltrails.com/trail/us/south-dakota/notch-trail"
+  },
+  "badlands--saddle-pass-castle-loop": {
+    "name": "Saddle Pass, Medicine Root and Castle Trail loop",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 7.4,
+    "gainFt": 410,
+    "alltrails": "https://www.alltrails.com/trail/us/south-dakota/saddle-pass-medicine-root-castle-trail-loop"
+  },
+  "black-canyon-of-the-gunnison--green-mountain": {
+    "name": "Green Mountain via North Vista Trail",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 6.8,
+    "gainFt": 1092,
+    "alltrails": "https://www.alltrails.com/trail/us/colorado/green-mountain-summit-via-north-vista-trail"
+  },
+  "black-canyon-of-the-gunnison--painted-wall": {
+    "name": "Painted Wall View",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 0.2,
+    "gainFt": 19,
+    "alltrails": "https://www.alltrails.com/trail/us/colorado/painted-wall-view-trail"
+  },
+  "bryce-canyon--fairyland-loop": {
+    "name": "Fairyland Loop",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 8.1,
+    "gainFt": 1538,
+    "bestSeason": [
+      "spring",
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/utah/fairyland-loop-trail"
+  },
+  "bryce-canyon--figure-8": {
+    "name": "Figure 8: Navajo, Peekaboo & Queens Garden",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 6.5,
+    "gainFt": 1466,
+    "bestSeason": [
+      "spring",
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/utah/wall-street-and-queens-garden-loop-to-peekaboo-loop-figure-eight-trail"
+  },
+  "bryce-canyon--rim-trail": {
+    "name": "Rim Trail",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 11,
+    "gainFt": 1545,
+    "alltrails": "https://www.alltrails.com/trail/us/utah/bryce-canyon-rim-trail"
+  },
+  "canyonlands--chesler-park-loop": {
+    "name": "Chesler Park Loop",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 10.6,
+    "gainFt": 1574,
+    "bestSeason": [
+      "spring",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/utah/chesler-park"
+  },
+  "canyonlands--grand-view-point": {
+    "name": "Grand View Point",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 1.8,
+    "gainFt": 127,
+    "alltrails": "https://www.alltrails.com/trail/us/utah/grand-view"
+  },
+  "canyonlands--mesa-arch": {
+    "name": "Mesa Arch",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 0.6,
+    "gainFt": 75,
+    "alltrails": "https://www.alltrails.com/trail/us/utah/mesa-arch"
+  },
+  "canyonlands--pothole-point": {
+    "name": "Pothole Point",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 0.5,
+    "gainFt": 22,
+    "alltrails": "https://www.alltrails.com/trail/us/utah/pothole-point-trail"
+  },
+  "canyonlands--upheaval-dome": {
+    "name": "Upheaval Dome Overlook",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 0.7,
+    "gainFt": 127,
+    "alltrails": "https://www.alltrails.com/trail/us/utah/upheaval-dome-first-overlook"
+  },
+  "canyonlands--white-rim-overlook": {
+    "name": "White Rim Overlook",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 1.8,
+    "gainFt": 141,
+    "alltrails": "https://www.alltrails.com/trail/us/utah/white-rim-overlook-trail"
+  },
+  "capitol-reef--cassidy-arch": {
+    "name": "Cassidy Arch",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 3.3,
+    "gainFt": 662,
+    "alltrails": "https://www.alltrails.com/trail/us/utah/cassidy-arch-trail"
+  },
+  "capitol-reef--grand-wash": {
+    "name": "Grand Wash",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 4.8,
+    "gainFt": 242,
+    "alltrails": "https://www.alltrails.com/trail/us/utah/grand-wash-trail-via-northeast-trailhead"
+  },
+  "capitol-reef--hickman-bridge": {
+    "name": "Hickman Bridge",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 1.8,
+    "gainFt": 400,
+    "alltrails": "https://www.alltrails.com/trail/us/utah/hickman-bridge-trail"
+  },
+  "capitol-reef--sunset-point": {
+    "name": "Sunset Point",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 0.8,
+    "gainFt": 49,
+    "alltrails": "https://www.alltrails.com/trail/us/utah/sunset-point-overlook-trail"
+  },
+  "cuyahoga-valley--beaver-marsh": {
+    "name": "Beaver Marsh",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 3,
+    "gainFt": 22,
+    "alltrails": "https://www.alltrails.com/trail/us/ohio/beaver-marsh-via-hunt-house"
+  },
+  "cuyahoga-valley--brandywine-gorge": {
+    "name": "Brandywine Gorge",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 1.5,
+    "gainFt": 200,
+    "alltrails": "https://www.alltrails.com/trail/us/ohio/brandywine-gorge-trail"
+  },
+  "cuyahoga-valley--ledges": {
+    "name": "Ledges Trail",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 2.4,
+    "gainFt": 213,
+    "alltrails": "https://www.alltrails.com/trail/us/ohio/cuyahoga-valley-ledges-trail"
+  },
+  "death-valley--artists-drive": {
+    "name": "Artist's Drive",
+    "type": "scenic-drive",
+    "alltrails": "https://www.alltrails.com/trail/us/california/artists-drive"
+  },
+  "death-valley--badwater-basin": {
+    "name": "Badwater Basin",
+    "type": "viewpoint",
+    "alltrails": "https://www.alltrails.com/trail/us/california/badwater-basin-salt-flats-trail"
+  },
+  "death-valley--dantes-view": {
+    "name": "Dante's View",
+    "type": "viewpoint",
+    "alltrails": "https://www.alltrails.com/trail/us/california/dantes-view-trail"
+  },
+  "death-valley--devils-golf-course": {
+    "name": "Devil's Golf Course",
+    "type": "viewpoint",
+    "alltrails": "https://www.alltrails.com/trail/us/california/devils-golf-course--2"
+  },
+  "death-valley--keane-wonder-mine": {
+    "name": "Keane Wonder Mine",
+    "type": "viewpoint",
+    "alltrails": "https://www.alltrails.com/trail/us/california/keane-wonder-mine"
+  },
+  "death-valley--zabriskie-point": {
+    "name": "Zabriskie Point",
+    "type": "viewpoint"
+  },
+  "glacier--avalanche-lake": {
+    "name": "Avalanche Lake & Trail of the Cedars",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 6.1,
+    "gainFt": 705,
+    "bestSeason": [
+      "summer"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/montana/avalanche-lake--6"
+  },
+  "glacier--grinnell-glacier": {
+    "name": "Grinnell Glacier",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 11,
+    "gainFt": 1948,
+    "bestSeason": [
+      "summer"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/montana/grinnell-glacier-trail"
+  },
+  "glacier--grinnell-lake": {
+    "name": "Grinnell Lake",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 7.8,
+    "gainFt": 380,
+    "alltrails": "https://www.alltrails.com/trail/us/montana/grinnell-lake-trail"
+  },
+  "glacier--hidden-lake-overlook": {
+    "name": "Hidden Lake Overlook",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 2.8,
+    "gainFt": 538,
+    "alltrails": "https://www.alltrails.com/trail/us/montana/hidden-lake-overlook"
+  },
+  "glacier--highline-trail": {
+    "name": "Highline Trail",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "point-to-point",
+    "miles": 12.2,
+    "gainFt": 1338,
+    "bestSeason": [
+      "summer"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/montana/highline-trail-logan-pass-to-the-loop-trailhead"
+  },
+  "glacier--iceberg-lake": {
+    "name": "Iceberg Lake",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 9.6,
+    "gainFt": 1397,
+    "bestSeason": [
+      "summer"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/montana/iceberg-lake-trail--3"
+  },
+  "glacier--ptarmigan-tunnel": {
+    "name": "Ptarmigan Tunnel",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 10.7,
+    "gainFt": 2352,
+    "alltrails": "https://www.alltrails.com/trail/us/montana/ptarmigan-tunnel--4"
+  },
+  "glacier--redrock-falls": {
+    "name": "Redrock Falls",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 3.7,
+    "gainFt": 275,
+    "alltrails": "https://www.alltrails.com/trail/us/montana/redrock-falls-2"
+  },
+  "glacier--st-mary-virginia-falls": {
+    "name": "St. Mary & Virginia Falls",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 3.6,
+    "gainFt": 583,
+    "bestSeason": [
+      "summer"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/montana/st-mary-and-virginia-falls-trail"
+  },
+  "grand-canyon--rim-to-river-to-rim": {
+    "name": "South Kaibab to Phantom Ranch to Bright Angel",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "point-to-point",
+    "miles": 17.3,
+    "gainFt": 4737,
+    "estHours": 10,
+    "bestSeason": [
+      "spring",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/arizona/south-kaibab-phantom-ranch-and-bright-angel-trail-loop"
+  },
+  "grand-teton--colter-bay-lakeshore": {
+    "name": "Colter Bay Lakeshore Trail",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 2.6,
+    "gainFt": 118,
+    "alltrails": "https://www.alltrails.com/trail/us/wyoming/colter-bay-lakeshore-trail"
+  },
+  "grand-teton--paintbrush-cascade-loop": {
+    "name": "Paintbrush Divide & Lake Solitude Loop",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 19.3,
+    "gainFt": 4058,
+    "bestSeason": [
+      "summer"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/wyoming/paintbrush-canyon-cascade-canyon-loop"
+  },
+  "grand-teton--static-peak-divide": {
+    "name": "Static Peak Divide via Death Canyon",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 16.3,
+    "gainFt": 5495,
+    "bestSeason": [
+      "summer"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/wyoming/static-peak-grand-teton-park"
+  },
+  "great-basin--alpine-lakes-loop": {
+    "name": "Alpine Lakes Loop",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 2.7,
+    "gainFt": 501,
+    "bestSeason": [
+      "summer"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/nevada/alpine-lakes"
+  },
+  "great-basin--bristlecone-trail": {
+    "name": "Bristlecone & Glacier Trail",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 4,
+    "gainFt": 816,
+    "bestSeason": [
+      "summer"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/nevada/bristlecone-pine-glacier-trail--2"
+  },
+  "haleakala--pipiwai-trail": {
+    "name": "Pīpīwai Trail to Waimoku Falls",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 3.6,
+    "gainFt": 738,
+    "alltrails": "https://www.alltrails.com/trail/hawaii/maui/waimoku-falls-via-pipiwai-trail"
+  },
+  "haleakala--seven-sacred-pools": {
+    "name": "Seven Sacred Pools ('Ohe'o Gulch)",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 0.6,
+    "gainFt": 85,
+    "alltrails": "https://www.alltrails.com/trail/hawaii/maui/seven-sacred-pools-trail-oheo-gulch"
+  },
+  "hawaii-volcanoes--crater-rim-trail": {
+    "name": "Crater Rim Trail",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 2.7,
+    "gainFt": 111,
+    "alltrails": "https://www.alltrails.com/trail/hawaii/hawaii/crater-rim-trail-east-from-jaggar-museum"
+  },
+  "hawaii-volcanoes--kilauea-iki": {
+    "name": "Kīlauea Iki",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 4.4,
+    "gainFt": 659,
+    "alltrails": "https://www.alltrails.com/trail/hawaii/hawaii/kilauea-craters-trail"
+  },
+  "hawaii-volcanoes--nahuku-lava-tube": {
+    "name": "Nāhuku (Thurston) Lava Tube",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 0.4,
+    "gainFt": 29,
+    "alltrails": "https://www.alltrails.com/trail/hawaii/hawaii/thurston-lava-tube-trail"
+  },
+  "joshua-tree--arch-rock-heart-rock": {
+    "name": "Arch Rock & Heart Rock",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 1.7,
+    "gainFt": 114,
+    "bestSeason": [
+      "winter",
+      "spring",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/california/heart-rock-and-arch-rock-via-arch-rock-trail"
+  },
+  "joshua-tree--barker-dam": {
+    "name": "Barker Dam",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 1.3,
+    "gainFt": 49,
+    "bestSeason": [
+      "winter",
+      "spring",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/california/barker-dam--2"
+  },
+  "joshua-tree--hidden-valley": {
+    "name": "Hidden Valley",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 1,
+    "gainFt": 111,
+    "bestSeason": [
+      "winter",
+      "spring",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/california/hidden-valley--3"
+  },
+  "joshua-tree--split-rock-loop": {
+    "name": "Split Rock Loop",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 2.5,
+    "gainFt": 249,
+    "bestSeason": [
+      "winter",
+      "spring",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/california/split-rock-loop--4"
+  },
+  "kings-canyon--copper-creek": {
+    "name": "Copper Creek",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 27.7,
+    "gainFt": 7828,
+    "bestSeason": [
+      "summer"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/california/copper-creek-trail"
+  },
+  "kings-canyon--general-grant-tree": {
+    "name": "General Grant Tree",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 0.6,
+    "gainFt": 65,
+    "alltrails": "https://www.alltrails.com/trail/us/california/general-grant-trail"
+  },
+  "kings-canyon--mist-falls": {
+    "name": "Mist Falls",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 8,
+    "gainFt": 856,
+    "alltrails": "https://www.alltrails.com/trail/us/california/mist-falls"
+  },
+  "kings-canyon--zumwalt-meadow": {
+    "name": "Zumwalt Meadow",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 1.5,
+    "gainFt": 78,
+    "alltrails": "https://www.alltrails.com/trail/us/california/zumwalt-meadow"
+  },
+  "mesa-verde--long-house-tour": {
+    "name": "Long House Tour",
+    "type": "tour"
+  },
+  "mesa-verde--petroglyph-point": {
+    "name": "Petroglyph Point",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 2.7,
+    "gainFt": 298,
+    "alltrails": "https://www.alltrails.com/trail/us/colorado/petroglyph-point-trail"
+  },
+  "north-cascades--blue-lake": {
+    "name": "Blue Lake",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 4.6,
+    "gainFt": 889,
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/washington/blue-lake-trail--7"
+  },
+  "north-cascades--ladder-creek-falls": {
+    "name": "Ladder Creek Falls",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 0.5,
+    "gainFt": 85,
+    "alltrails": "https://www.alltrails.com/trail/us/washington/ladder-creek-falls-trail"
+  },
+  "north-cascades--maple-pass-loop": {
+    "name": "Maple Pass Loop",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 6.8,
+    "gainFt": 2125,
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/washington/maple-pass-trail"
+  },
+  "north-cascades--rainy-lake": {
+    "name": "Rainy Lake",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 2,
+    "gainFt": 68,
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/washington/rainy-lake-trail"
+  },
+  "north-cascades--thornton-lakes": {
+    "name": "Thornton Lakes",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 9.5,
+    "gainFt": 2933,
+    "bestSeason": [
+      "summer"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/washington/thornton-lakes-trail"
+  },
+  "north-cascades--thunder-knob": {
+    "name": "Thunder Knob",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 3.3,
+    "gainFt": 666,
+    "alltrails": "https://www.alltrails.com/trail/us/washington/thunder-knob-trail"
+  },
+  "north-cascades--washington-pass-overlook": {
+    "name": "Washington Pass Overlook",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 0.3,
+    "gainFt": 32,
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/washington/washington-pass-overlook-trail"
+  },
+  "nz-abel-tasman--abel-tasman-coast-track": {
+    "name": "Abel Tasman Coast Track",
+    "type": "hike",
+    "style": "multi-day",
+    "route": "point-to-point",
+    "miles": 38.9,
+    "gainFt": 5528,
+    "permit": "Great Walk: book huts and campsites with DOC",
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/nelson-tasman/abel-tasman-coast-track"
+  },
+  "nz-aoraki-mount-cook--dark-sky-stargazing": {
+    "name": "Stargazing in the Dark Sky Reserve",
+    "type": "stargazing"
+  },
+  "nz-aoraki-mount-cook--hooker-valley-track": {
+    "name": "Hooker Lake via Hooker Valley Track",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 6.9,
+    "gainFt": 777,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/canterbury/hooker-lake-via-hooker-valley-track"
+  },
+  "nz-aoraki-mount-cook--mueller-hut-route": {
+    "name": "Mueller Hut Route",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 6,
+    "gainFt": 3408,
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/canterbury/mueller-hut-route"
+  },
+  "nz-aoraki-mount-cook--tasman-glacier-view-track": {
+    "name": "Tasman Glacier View Track",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 0.7,
+    "gainFt": 278,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/canterbury/tasman-glacier-view-track"
+  },
+  "nz-arthurs-pass--devils-punchbowl-walking-track": {
+    "name": "Devils Punchbowl Walking Track",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 1.3,
+    "gainFt": 308,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/canterbury/devils-punchbowl-walking-track"
+  },
+  "nz-fiordland--gertrude-saddle-route": {
+    "name": "Gertrude Saddle Route",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 5.4,
+    "gainFt": 2109,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/southland/gertrude-saddle-route"
+  },
+  "nz-fiordland--hump-ridge-track": {
+    "name": "Hump Ridge Track",
+    "type": "hike",
+    "style": "multi-day",
+    "route": "loop",
+    "miles": 36.1,
+    "gainFt": 5400,
+    "permit": "Great Walk: book the lodges ahead",
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/southland/hump-ridge-track"
+  },
+  "nz-fiordland--kepler-track": {
+    "name": "Kepler Track",
+    "type": "hike",
+    "style": "multi-day",
+    "route": "loop",
+    "miles": 36.9,
+    "gainFt": 6233,
+    "permit": "Great Walk: book huts and campsites with DOC in season",
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/southland/kepler-track"
+  },
+  "nz-fiordland--lake-marian-track": {
+    "name": "Lake Marian Track",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 3.9,
+    "gainFt": 1358,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/lake-marian-track"
+  },
+  "nz-fiordland--milford-sound-boat-ride": {
+    "name": "Milford Sound Boat Ride",
+    "type": "boat-trip"
+  },
+  "nz-fiordland--milford-track": {
+    "name": "Milford Track",
+    "type": "hike",
+    "style": "multi-day",
+    "route": "point-to-point",
+    "miles": 34,
+    "gainFt": 4809,
+    "permit": "Great Walk: book huts and campsites with DOC in season",
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/southland/milford-track"
+  },
+  "nz-kahurangi--heaphy-track": {
+    "name": "Heaphy Track",
+    "type": "hike",
+    "style": "multi-day",
+    "route": "point-to-point",
+    "miles": 47.3,
+    "gainFt": 4872,
+    "permit": "Great Walk: book huts and campsites with DOC",
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/nelson-tasman/heaphy-track"
+  },
+  "nz-mount-aspiring--blue-pools-track": {
+    "name": "Blue Pools Track",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 2,
+    "gainFt": 213,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/west-coast/blue-pools-track"
+  },
+  "nz-mount-aspiring--brewster-lake": {
+    "name": "Brewster Track to Brewster Lake",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 6.1,
+    "gainFt": 4304,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/brewster-track-to-brewster-lake"
+  },
+  "nz-mount-aspiring--cascade-saddle-track": {
+    "name": "Cascade Saddle Track",
+    "type": "hike",
+    "style": "multi-day",
+    "route": "point-to-point",
+    "miles": 15.9,
+    "gainFt": 5521,
+    "bestSeason": [
+      "summer"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/cascade-saddle-track"
+  },
+  "nz-mount-aspiring--crucible-lake": {
+    "name": "Siberia Hut to Crucible Lake",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 8.9,
+    "gainFt": 2073,
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/siberia-hut-to-crucible-lake"
+  },
+  "nz-mount-aspiring--earnslaw-burn-track": {
+    "name": "Earnslaw Burn Track",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 16.2,
+    "gainFt": 2772,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/earnslaw-burn"
+  },
+  "nz-mount-aspiring--gillespie-pass-circuit": {
+    "name": "Gillespie Pass Circuit",
+    "type": "hike",
+    "style": "multi-day",
+    "route": "loop",
+    "miles": 35.5,
+    "gainFt": 6650,
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/gillespie-pass-circuit"
+  },
+  "nz-mount-aspiring--rees-valley-to-dart-hut": {
+    "name": "Rees Valley to Dart Hut",
+    "type": "hike",
+    "style": "multi-day",
+    "route": "point-to-point",
+    "miles": 17.4,
+    "gainFt": 3864,
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/rees-dart-track-rees-valley-road-end-to-dart-hut"
+  },
+  "nz-mount-aspiring--rob-roy-glacier-track": {
+    "name": "Rob Roy Glacier Track",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 6.8,
+    "gainFt": 1538,
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/rob-roy-glacier-track"
+  },
+  "nz-mount-aspiring--routeburn-track": {
+    "name": "Routeburn Track",
+    "type": "hike",
+    "style": "multi-day",
+    "route": "point-to-point",
+    "miles": 20.3,
+    "gainFt": 4593,
+    "permit": "Great Walk: book huts and campsites with DOC in season",
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/routeburn-track"
+  },
+  "nz-nelson-lakes--travers-sabine-circuit": {
+    "name": "Travers-Sabine Circuit",
+    "type": "hike",
+    "style": "multi-day",
+    "route": "loop",
+    "miles": 49.7,
+    "gainFt": 7910,
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/tasman/travers-sabine-circuit"
+  },
+  "nz-paparoa--paparoa-track": {
+    "name": "Paparoa Track",
+    "type": "hike",
+    "style": "multi-day",
+    "route": "point-to-point",
+    "miles": 32.8,
+    "gainFt": 4737,
+    "permit": "Great Walk: book huts with DOC",
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/west-coast/paparoa-track"
+  },
+  "nz-rakiura--kiwi-spotting-tour": {
+    "name": "Kiwi Spotting Tour",
+    "type": "wildlife"
+  },
+  "nz-rakiura--rakiura-track": {
+    "name": "Rakiura Track",
+    "type": "hike",
+    "style": "multi-day",
+    "route": "loop",
+    "miles": 24.6,
+    "gainFt": 4048,
+    "permit": "Great Walk: book huts and campsites with DOC",
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/southland/rakiura-track"
+  },
+  "nz-te-papa-kura-o-taranaki--holly-hut-to-bell-falls": {
+    "name": "Holly Hut to Bell Falls",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 2,
+    "gainFt": 492,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/manawatu-wanganui/holly-hut-to-bell-falls"
+  },
+  "nz-te-papa-kura-o-taranaki--summit-and-pouakai-loop": {
+    "name": "Taranaki Maunga Summit and Pouakai Loop",
+    "type": "hike",
+    "style": "overnight",
+    "route": "loop",
+    "miles": 21.8,
+    "gainFt": 8533,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/taranaki/taranaki-summit-and-pouakai-loop"
+  },
+  "nz-te-papa-kura-o-taranaki--taranaki-maunga-summit-track": {
+    "name": "Taranaki Maunga Summit Track",
+    "type": "hike",
+    "style": "summit",
+    "route": "out-and-back",
+    "miles": 7.8,
+    "gainFt": 5065,
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/taranaki/mount-taranaki-summit-track"
+  },
+  "nz-tongariro--tawhai-falls": {
+    "name": "Tawhai Falls Walk",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 0.5,
+    "gainFt": 78,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/manawatu-wanganui/tawhai-falls-walk"
+  },
+  "nz-tongariro--tongariro-northern-circuit": {
+    "name": "Tongariro Northern Circuit",
+    "type": "hike",
+    "style": "multi-day",
+    "route": "loop",
+    "miles": 27.7,
+    "gainFt": 5131,
+    "permit": "Great Walk: book huts and campsites with DOC in season",
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/manawatu-wanganui/tongariro-northern-circuit-2"
+  },
+  "nz-westland-tai-poutini--fox-glacier-south-side-walkway": {
+    "name": "Fox Glacier South Side Walkway",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 4,
+    "gainFt": 442,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/west-coast/fox-glacier-south-side-walkway-cycleway"
+  },
+  "nz-westland-tai-poutini--franz-josef-glacier-walk": {
+    "name": "Franz Josef Glacier Walk and Sentinel Rock",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 1.1,
+    "gainFt": 164,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/west-coast/franz-josef-glacier-walk-including-sentinel-rock"
+  },
+  "nz-westland-tai-poutini--peters-pool-walk": {
+    "name": "Peter's Pool Walk",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 0.7,
+    "gainFt": 36,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/west-coast/peter-s-pool-walk"
+  },
+  "nz-whanganui--whanganui-journey": {
+    "name": "Whanganui Journey",
+    "type": "paddling",
+    "permit": "Great Walk: book huts and campsites with DOC in season",
+    "guide": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/manawatu-whanganui/places/whanganui-national-park/things-to-do/tracks/whanganui-journey/"
+  },
+  "petrified-forest--blue-mesa": {
+    "name": "Blue Mesa Trail",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 1,
+    "gainFt": 114,
+    "alltrails": "https://www.alltrails.com/trail/us/arizona/blue-mesa-trail"
+  },
+  "redwood--boy-scout-tree": {
+    "name": "Boy Scout Tree",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 5.6,
+    "gainFt": 1000,
+    "alltrails": "https://www.alltrails.com/trail/us/california/fern-falls-via-boy-scout-tree-trail"
+  },
+  "redwood--fern-canyon": {
+    "name": "Fern Canyon",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 1.2,
+    "gainFt": 124,
+    "alltrails": "https://www.alltrails.com/trail/us/california/fern-canyon-loop-trail"
+  },
+  "redwood--lady-bird-johnson-grove": {
+    "name": "Lady Bird Johnson Grove",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 1.5,
+    "gainFt": 101,
+    "alltrails": "https://www.alltrails.com/trail/us/california/lady-bird-grove-trail"
+  },
+  "redwood--miners-ridge-james-irvine": {
+    "name": "Miners' Ridge & James Irvine Loop",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 11.7,
+    "gainFt": 1519,
+    "alltrails": "https://www.alltrails.com/trail/us/california/miner-s-ridge-and-james-irvine-trail-loop--3"
+  },
+  "redwood--stout-grove": {
+    "name": "Stout Grove",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 0.6,
+    "gainFt": 32,
+    "alltrails": "https://www.alltrails.com/trail/us/california/stout-memorial-grove-trail"
+  },
+  "rocky-mountain--chasm-lake": {
+    "name": "Chasm Lake",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 8.5,
+    "gainFt": 2542,
+    "bestSeason": [
+      "summer"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/colorado/chasm-lake"
+  },
+  "rocky-mountain--emerald-haiyaha-mills-loop": {
+    "name": "Emerald Lake, Lake Haiyaha and Mills Lake loop",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 9.3,
+    "gainFt": 1535,
+    "alltrails": "https://www.alltrails.com/trail/us/colorado/six-lakes-boulder-loop"
+  },
+  "rocky-mountain--emerald-lake": {
+    "name": "Emerald Lake",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 3.4,
+    "gainFt": 666,
+    "bestSeason": [
+      "summer"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/colorado/emerald-lake-trail"
+  },
+  "rocky-mountain--sky-pond": {
+    "name": "Sky Pond",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 9,
+    "gainFt": 1788,
+    "bestSeason": [
+      "summer"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/colorado/sky-pond-via-glacier-gorge-trail"
+  },
+  "rocky-mountain--the-loch": {
+    "name": "The Loch",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 5.7,
+    "gainFt": 1072,
+    "bestSeason": [
+      "summer"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/colorado/the-loch-lake-trail-via-glacier-gorge-trail"
+  },
+  "sequoia--big-trees-loop": {
+    "name": "Big Trees Loop",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 1.2,
+    "gainFt": 78,
+    "alltrails": "https://www.alltrails.com/trail/us/california/the-big-trees-trail"
+  },
+  "sequoia--congress-trail": {
+    "name": "Congress Trail & General Sherman",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 2.9,
+    "gainFt": 456,
+    "alltrails": "https://www.alltrails.com/trail/us/california/congress-trail"
+  },
+  "sequoia--crescent-meadow-tharps-log": {
+    "name": "Crescent Meadow & Tharp's Log",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 1.9,
+    "gainFt": 193,
+    "alltrails": "https://www.alltrails.com/trail/us/california/high-sierra-tharp-s-log-and-crescent-meadow-loop"
+  },
+  "sequoia--moro-rock": {
+    "name": "Moro Rock",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 0.5,
+    "gainFt": 249,
+    "alltrails": "https://www.alltrails.com/trail/us/california/moro-rock--3"
+  },
+  "sequoia--muir-grove": {
+    "name": "Muir Grove",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 4.4,
+    "gainFt": 534,
+    "alltrails": "https://www.alltrails.com/trail/us/california/muir-grove-trail"
+  },
+  "sequoia--trail-of-100-giants": {
+    "name": "Trail of 100 Giants",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 1.4,
+    "gainFt": 91,
+    "alltrails": "https://www.alltrails.com/trail/us/california/trail-of-100-giants"
+  },
+  "sequoia--wolverton-cutoff-loop": {
+    "name": "Wolverton Cutoff Loop with Congress Trail & Tharp's Log",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 13,
+    "guide": "https://www.redwoodhikes.com/SequoiaNP/Wolverton.html"
+  },
+  "theodore-roosevelt--buck-hill": {
+    "name": "Buck Hill",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 0.4,
+    "gainFt": 72,
+    "alltrails": "https://www.alltrails.com/trail/us/north-dakota/buck-hill-trail"
+  },
+  "theodore-roosevelt--little-mo": {
+    "name": "Little Mo Nature Trail",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 1,
+    "gainFt": 75,
+    "alltrails": "https://www.alltrails.com/trail/us/north-dakota/little-mo-nature-trail--2"
+  },
+  "theodore-roosevelt--painted-canyon": {
+    "name": "Painted Canyon Nature Trail",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 1.1,
+    "gainFt": 246,
+    "alltrails": "https://www.alltrails.com/trail/us/north-dakota/painted-canyon-nature-trail"
+  },
+  "theodore-roosevelt--petrified-forest": {
+    "name": "Petrified Forest Trail",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 5.2,
+    "gainFt": 446,
+    "alltrails": "https://www.alltrails.com/trail/us/north-dakota/petrified-forest-to-overlook"
+  },
+  "theodore-roosevelt--sperati-point": {
+    "name": "Sperati Point",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 2.4,
+    "gainFt": 229,
+    "alltrails": "https://www.alltrails.com/trail/us/north-dakota/sperati-point"
+  },
+  "wind-cave--rankin-ridge": {
+    "name": "Rankin Ridge",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 1,
+    "gainFt": 255,
+    "alltrails": "https://www.alltrails.com/trail/us/south-dakota/rankin-ridge-interpretive-trail"
+  },
+  "yellowstone--fairy-falls-grand-prismatic": {
+    "name": "Fairy Falls & Grand Prismatic Overlook",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 4.9,
+    "gainFt": 154,
+    "alltrails": "https://www.alltrails.com/trail/us/wyoming/fairy-falls--4"
+  },
+  "yellowstone--lamar-river-trail": {
+    "name": "Lamar River Trail",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 31.8,
+    "gainFt": 3392,
+    "alltrails": "https://www.alltrails.com/trail/us/wyoming/lamar-river-trail--2"
+  },
+  "yellowstone--mammoth-terraces": {
+    "name": "Mammoth Hot Springs Terraces",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 1.3,
+    "gainFt": 193,
+    "alltrails": "https://www.alltrails.com/trail/us/montana/mammoth-hot-springs-lower-terraces"
+  },
+  "yellowstone--north-rim-trail": {
+    "name": "Grand Canyon of the Yellowstone: North Rim Trail",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 6.7,
+    "gainFt": 623,
+    "alltrails": "https://www.alltrails.com/trail/us/wyoming/yellowstone-falls-crystal-falls-and-inspiration-point-via-north-rim-trail"
+  },
+  "yellowstone--old-faithful-geyser-hill": {
+    "name": "Old Faithful & Geyser Hill",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 2.5,
+    "gainFt": 324,
+    "alltrails": "https://www.alltrails.com/trail/us/wyoming/geyser-hill-loop-trail-and-observation-point"
+  },
+  "yellowstone--west-thumb": {
+    "name": "West Thumb Geyser Basin",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 1,
+    "gainFt": 62,
+    "alltrails": "https://www.alltrails.com/trail/us/wyoming/west-thumb-geyser-basin"
+  },
+  "yosemite--clouds-rest": {
+    "name": "Clouds Rest",
+    "type": "hike",
+    "style": "summit",
+    "route": "out-and-back",
+    "miles": 12.6,
+    "gainFt": 3038,
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/california/clouds-rest--6"
+  },
+  "yosemite--four-mile-panorama-mist": {
+    "name": "Four Mile Trail to Panorama Trail to Mist Trail",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "point-to-point",
+    "miles": 14.2,
+    "gainFt": 4176,
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/california/four-mile-trail-to-panorama-trail-to-mist-trail"
+  },
+  "yosemite--lembert-dome": {
+    "name": "Lembert Dome",
+    "type": "hike",
+    "style": "summit",
+    "route": "loop",
+    "miles": 3.9,
+    "gainFt": 843,
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/california/lembert-dome-loop"
+  },
+  "yosemite--lower-yosemite-fall": {
+    "name": "Lower Yosemite Fall",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 1.2,
+    "gainFt": 59,
+    "alltrails": "https://www.alltrails.com/trail/us/california/lower-yosemite-falls-trail"
+  },
+  "yosemite--mirror-lake": {
+    "name": "Mirror Lake",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 2.2,
+    "gainFt": 118,
+    "alltrails": "https://www.alltrails.com/trail/us/california/mirror-lake-paved-trail"
+  },
+  "yosemite--tenaya-lake": {
+    "name": "Tenaya Lake",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 3.5,
+    "gainFt": 95,
+    "alltrails": "https://www.alltrails.com/trail/us/california/tenaya-lake-trail"
+  },
+  "zion--angels-landing": {
+    "name": "Angels Landing",
+    "type": "hike",
+    "style": "scramble",
+    "route": "out-and-back",
+    "miles": 4.8,
+    "gainFt": 1699,
+    "permit": "Permit lottery",
+    "bestSeason": [
+      "spring",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/utah/angels-landing-trail"
+  },
+  "zion--canyon-overlook": {
+    "name": "Canyon Overlook",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 1.2,
+    "gainFt": 275,
+    "alltrails": "https://www.alltrails.com/trail/us/utah/canyon-overlook-trail"
+  },
+  "zion--emerald-pools": {
+    "name": "Emerald Pools",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 3,
+    "gainFt": 406,
+    "alltrails": "https://www.alltrails.com/trail/us/utah/emerald-pools-trail"
+  },
+  "zion--parus-trail": {
+    "name": "Pa'rus Trail",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 3.3,
+    "gainFt": 131,
+    "alltrails": "https://www.alltrails.com/trail/us/utah/parus-trail"
+  },
+  "zion--the-narrows": {
+    "name": "The Narrows (bottom up to Big Spring)",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 14.3,
+    "bestSeason": [
+      "summer",
+      "fall"
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/utah/zion-narrows-trail-to-imlay-temple-and-big-spring"
+  }
+}

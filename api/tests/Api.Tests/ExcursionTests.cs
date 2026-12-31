@@ -1,0 +1,119 @@
+using Azure.Data.Tables;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Logging.Abstractions;
+using ParkPlanner.Api.Functions;
+using ParkPlanner.Api.Models;
+using ParkPlanner.Api.Services;
+using static ParkPlanner.Api.Tests.Requests;
+
+namespace ParkPlanner.Api.Tests;
+
+public class ExcursionTests
+{
+    private const string OwnerSignIn = """{"identityProvider":"github","userId":"123","userRoles":["authenticated"]}""";
+    private const string Slug = "zion--angels-landing";
+    private const string Add = """{"after":{"name":"Angels Landing","type":"hike","style":"day-hike","miles":4.8}}""";
+    private static readonly DateTimeOffset Now = new(2026, 12, 31, 9, 0, 0, TimeSpan.Zero);
+
+    private static readonly ExcursionContent Full = new(
+        "Angels Landing", "hike", "summit", "out-and-back", 4.8, 1699, 4, "Seasonal lottery", ["spring", "fall"],
+        "https://www.alltrails.com/trail/us/utah/angels-landing-trail", "https://example.com");
+
+    private readonly FakeStore _users = new();
+    private readonly FakeExcursions _excursions = new();
+    private readonly ExcursionsFunction _sut;
+
+    public ExcursionTests() => _sut = new ExcursionsFunction(
+        _excursions,
+        new PlaceDirectory([new Place("zion", "US", 0, 0, "NPS", [])]),
+        new SharedReads(new MemoryCache(new MemoryCacheOptions()), NullLogger<SharedReads>.Instance),
+        new SignedInRequests(_users, NullLogger<SignedInRequests>.Instance));
+
+    [Fact]
+    public void Loses_nothing_in_storage()
+    {
+        foreach (var e in new[] { Full, new("Tour", "tour", null, null, null, null, null, null, null, null, null) })
+        {
+            var row = TableExcursionStore.ToRow(Slug, e, null, "u1", Now);
+            Assert.Equal(("zion", Slug), (row.PartitionKey, row.RowKey));
+            Assert.Equal(e, TableExcursionStore.ToContent(row));
+        }
+    }
+
+    [Fact]
+    public void Reads_the_whole_numbers_the_import_writes()
+    {
+        var row = new TableEntity("zion", Slug) { ["name"] = "A", ["type"] = "hike", ["style"] = "day-hike", ["miles"] = 3, ["gainFt"] = 100 };
+        Assert.Equal((3d, 100d), (TableExcursionStore.ToContent(row).Miles, TableExcursionStore.ToContent(row).GainFt));
+    }
+
+    [Fact]
+    public void Keeps_the_author_and_drops_what_was_cleared()
+    {
+        var old = TableExcursionStore.ToRow(Slug, Full, null, "u1", Now);
+        Assert.False(old.ContainsKey("editedAt"));
+        var edited = TableExcursionStore.ToRow(Slug, Full with { Permit = null }, old, "u2", Now.AddDays(1));
+        Assert.Equal(("u1", Now.ToString("O"), Now.AddDays(1).ToString("O")), (edited.GetString("createdBy"), edited.GetString("createdAt"), edited.GetString("editedAt")));
+        Assert.False(edited.ContainsKey("permit"));
+    }
+
+    [Fact]
+    public void Compares_seasons_whatever_the_order() =>
+        Assert.Equal(Full, (Full with { BestSeason = ["fall", "spring", "fall"] }).Tidy());
+
+    [Theory]
+    [InlineData("""{"type":"hike","style":"day-hike","miles":3}""")] // No name.
+    [InlineData("""{"name":"A"}""")]
+    [InlineData("""{"name":"A","type":"Not An Id"}""")]
+    [InlineData("""{"name":"A","type":"hike","miles":3}""")] // No style.
+    [InlineData("""{"name":"A","type":"hike","style":"stroll","miles":3}""")]
+    [InlineData("""{"name":"A","type":"tour","style":"day-hike"}""")]
+    [InlineData("""{"name":"A","type":"hike","style":"day-hike"}""")] // No distance.
+    [InlineData("""{"name":"A","type":"hike","style":"day-hike","miles":0}""")]
+    [InlineData("""{"name":"A","type":"tour","gainFt":-1}""")]
+    [InlineData("""{"name":"A","type":"tour","estHours":0}""")]
+    [InlineData("""{"name":"A","type":"tour","route":"circle"}""")]
+    [InlineData("""{"name":"A","type":"tour","bestSeason":["monsoon"]}""")]
+    [InlineData("""{"name":"A","type":"tour","bestSeason":[null]}""")]
+    [InlineData("""{"name":"A","type":"tour","alltrails":"https://example.com"}""")]
+    [InlineData("""{"name":"A","type":"tour","alltrails":"https://notalltrails.com/x"}""")]
+    [InlineData("""{"name":"A","type":"tour","guide":"javascript:alert(1)"}""")]
+    public async Task Rejects_a_bad_one(string excursion)
+    {
+        Assert.Equal(400, Status(await Edit(Slug, $$"""{"after":{{excursion}}}""")));
+        Assert.Empty(_excursions.Edits);
+    }
+
+    [Theory]
+    [InlineData(Slug, 200)]
+    [InlineData("zion", 404)]
+    [InlineData("zion--", 404)]
+    [InlineData("zion--a--b", 404)]
+    [InlineData("zion--a/b", 404)]
+    [InlineData("zion--A", 404)]
+    [InlineData("nowhere--hike", 404)]
+    public async Task Only_lists_them_in_known_parks(string slug, int expected) => Assert.Equal(expected, Status(await Edit(slug, Add)));
+
+    [Fact]
+    public async Task Only_lets_the_owner_edit()
+    {
+        Assert.Equal(401, Status(await _sut.Edit(Request(null, Add), Slug, default)));
+        _users.IsOwner = false;
+        Assert.Equal(403, Status(await Edit(Slug, Add)));
+        Assert.Empty(_excursions.Edits);
+    }
+
+    [Fact]
+    public async Task Caches_for_readers_until_an_edit()
+    {
+        await _sut.Get(Request(null), default);
+        await _sut.Get(Request(null), default);
+        Assert.Equal(1, _excursions.Reads);
+        await Edit(Slug, Add);
+        await _sut.Get(Request(null), default);
+        Assert.Equal(2, _excursions.Reads);
+    }
+
+    private Task<IActionResult> Edit(string slug, string body) => _sut.Edit(Request(Encode(OwnerSignIn), body), slug, default);
+}

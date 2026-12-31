@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { typeName, type DoneExcursion } from '../data/content';
 import { useData } from '../data/useData';
+import { routeTypes } from '../lib/excursions';
 import { excursionPath, isHike } from '../lib/profile';
 import { distance, elevation } from '../lib/units';
 import { useCountry } from '../lib/useCountry';
@@ -31,6 +32,7 @@ function ExcursionCard({ excursion: e, showPlace }: Readonly<{ excursion: DoneEx
   const facts = [
     !isHike(e) && typeName(e.type),
     e.miles !== undefined && distance.format(e.miles, units),
+    e.route && routeTypes[e.route],
     e.gainFt !== undefined && `${elevation.format(e.gainFt, units)} gain`,
     e.completed.join(', '),
   ].filter(Boolean);

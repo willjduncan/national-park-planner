@@ -12,8 +12,8 @@ import {
   hikeFiltersToParams,
   type HikeFilters,
   type HikeSort,
-  type Season,
 } from '../lib/filterHikes';
+import { routeTypes, type RouteType, type Season } from '../lib/excursions';
 import { countryPath, withCountry } from '../lib/countryUrl';
 import { distance, elevation } from '../lib/units';
 import { useCountry } from '../lib/useCountry';
@@ -38,7 +38,7 @@ export function HikesPage() {
     setParams(withCountry(hikeFiltersToParams({ ...filters, ...patch }), code), { replace: true, flushSync: true });
 
   // The filters are about hikes, so the rest shows only when none is set.
-  const filtering = Boolean(filters.query || filters.place || filters.effort || filters.season);
+  const filtering = Boolean(filters.query || filters.place || filters.effort || filters.route || filters.season);
   const others = filtering ? [] : otherExcursionsIn(code);
 
   const partialCount = hikes.filter((h) => h.partial).length;
@@ -75,6 +75,10 @@ export function HikesPage() {
         >
           <option value="">Any effort</option>
           {bands.map((b) => <option key={b}>{b}</option>)}
+        </select>
+        <select aria-label="Route" value={filters.route} onChange={(e) => update({ route: e.target.value as RouteType | '' })}>
+          <option value="">Any route</option>
+          {Object.entries(routeTypes).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
         </select>
         <select
           aria-label="Season"

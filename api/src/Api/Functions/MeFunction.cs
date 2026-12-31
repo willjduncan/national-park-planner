@@ -8,7 +8,7 @@ namespace ParkPlanner.Api.Functions;
 
 /// <summary>The signed-in person's own records.</summary>
 public sealed class MeFunction(
-    IProfileStore store, ProfileService profiles, PlaceDirectory places, ExcursionDirectory excursions, SignedInRequests requests)
+    IProfileStore store, ProfileService profiles, PlaceDirectory places, IExcursionStore excursions, SignedInRequests requests)
 {
     [Function("Me")]
     public Task<IActionResult> Get(
@@ -33,11 +33,12 @@ public sealed class MeFunction(
             req,
             (_, edit) => edit switch
             {
-                { After: null } => null,
-                { Before: null } => excursions.Contains(edit.After.Excursion) ? null : SignedInRequests.Error(400, "Choose what you did."),
+                { After: null } or { Before: null } => null,
                 _ => edit.Before.Excursion == edit.After.Excursion ? null : SignedInRequests.Error(400, "To change what you did, log it again and delete this one."),
             },
-            (user, edit) => store.EditOutingAsync(user.Id, id, edit, ct),
+            async (user, edit) => edit is { Before: null, After.Excursion: var slug } && !(ExcursionContent.IsSlug(slug) && await excursions.ExistsAsync(slug!, ct))
+                ? new EditResult<OutingContent>(EditStatus.Refused, null, "Choose what you did.")
+                : await store.EditOutingAsync(user.Id, id, edit, ct),
             profiles.Forget,
             ct);
 }

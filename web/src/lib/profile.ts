@@ -69,7 +69,9 @@ export interface Excursion {
   type: string;
   /** Hikes only. */
   style?: 'day-hike' | 'overnight' | 'multi-day' | 'scramble' | 'summit';
-  /** Always set for hikes. */
+  /** The shape of the route. */
+  route?: 'out-and-back' | 'loop' | 'lollipop' | 'point-to-point';
+  /** Always set for hikes. The whole way, which is one way for point-to-point. */
   miles?: number;
   gainFt?: number;
   estHours?: number;

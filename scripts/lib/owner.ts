@@ -44,13 +44,3 @@ export function logOuting(
   owner.outings.sort((a, b) => a.excursion.localeCompare(b.excursion) || a.year - b.year);
   return true;
 }
-
-/** "Devil's Garden" -> "devils-garden", "Pīpīwai" -> "pipiwai" */
-export function slugify(name: string): string {
-  return name
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f'’‘ʻ]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-}

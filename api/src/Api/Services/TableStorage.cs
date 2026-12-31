@@ -108,6 +108,17 @@ public sealed class TableStorage
         await foreach (var e in client.GetTableClient(table).QueryAsync<TableEntity>(filter, cancellationToken: ct)) rows.Add(convert(e));
         return rows;
     }
+
+    /// <summary>Null removes the column.</summary>
+    public static void Set(TableEntity e, string column, object? value)
+    {
+        if (value is null) e.Remove(column);
+        else e[column] = value;
+    }
+
+    /// <summary>A whole number and a decimal in the same column are stored as different types, so accept either.</summary>
+    public static double? Number(TableEntity e, string column) =>
+        e.TryGetValue(column, out var value) && value is not null ? Convert.ToDouble(value) : null;
 }
 
 /// <summary>The storage account can't be reached or isn't set up.</summary>

@@ -28,7 +28,7 @@ const hike = (slug: string, over: Partial<Hike>): Hike => ({
 const hikes = [
   hike('angels', { name: 'Angels Landing', miles: 5.4, gainFt: 1488, effort: 127, effortBand: 'Hard', bestSeason: ['spring', 'fall'] }),
   hike('parus', { name: "Pa'rus Trail", miles: 3.4, gainFt: 100, effort: 26, effortBand: 'Easy' }),
-  hike('sky', { name: 'Sky Pond', place: 'rocky-mountain', miles: 9.4, gainFt: 1750, effort: 181, effortBand: 'Very hard', bestSeason: ['summer'] }),
+  hike('sky', { name: 'Sky Pond', place: 'rocky-mountain', route: 'out-and-back', miles: 9.4, gainFt: 1750, effort: 181, effortBand: 'Very hard', bestSeason: ['summer'] }),
 ];
 
 describe('filterHikes', () => {
@@ -50,6 +50,12 @@ describe('filterHikes', () => {
   it('filters by effort band and park', () => {
     expect(filterHikes(hikes, { ...defaultHikeFilters, effort: 'Hard' }).map((h) => h.slug)).toEqual(['angels']);
     expect(filterHikes(hikes, { ...defaultHikeFilters, place: 'zion' })).toHaveLength(2);
+  });
+
+  it('filters by route type, leaving out hikes without one', () => {
+    const f = { ...defaultHikeFilters, route: 'out-and-back' as const };
+    expect(filterHikes(hikes, f).map((h) => h.slug)).toEqual(['sky']);
+    expect(hikeFiltersFromParams(hikeFiltersToParams(f))).toEqual(f);
   });
 });
 

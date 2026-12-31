@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react';
 import type { Account, SaveResult } from '../lib/account';
+import type { ExcursionContent } from '../lib/excursions';
 import type { OutingContent } from '../lib/outings';
 import type { PlacedTip } from '../lib/tips';
 import type { VisitContent } from '../lib/visits';
@@ -9,11 +10,13 @@ type Save<T> = (before: T | null, after: T | null) => Promise<SaveResult<T | nul
 
 export interface AccountState {
   account: Account;
-  /** Whether this is the site's owner, whose history the pages show. Only they can edit the shared tips too. */
+  /** Whether this is the site's owner, whose history the pages show. Only they can edit what's shared too, such as tips. */
   canEdit: boolean;
   saveVisit: (place: string, ...edit: Parameters<Save<VisitContent>>) => ReturnType<Save<VisitContent>>;
   /** Also adds the year to the visit to its park. */
   saveOuting: (id: string, ...edit: Parameters<Save<OutingContent>>) => ReturnType<Save<OutingContent>>;
+  /** A hike or anything else that's listed, by its slug. */
+  saveExcursion: (slug: string, ...edit: Parameters<Save<ExcursionContent>>) => ReturnType<Save<ExcursionContent>>;
   /** A tip or link on a park or excursion. It can move from one to the other. */
   saveTip: (id: string, ...edit: Parameters<Save<PlacedTip>>) => ReturnType<Save<PlacedTip>>;
 }

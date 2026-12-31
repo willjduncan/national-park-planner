@@ -1,18 +1,19 @@
 import type { EffortBand, Hike } from '../data/content';
+import type { RouteType, Season } from './excursions';
 
 export type HikeSort = 'effort' | 'miles' | 'gain' | 'name' | 'rating';
-export type Season = 'winter' | 'spring' | 'summer' | 'fall';
 
 export interface HikeFilters {
   query: string;
   place: string;
   effort: EffortBand | '';
+  route: RouteType | '';
   season: Season | '';
   sort: HikeSort;
   view: 'cards' | 'table';
 }
 
-export const defaultHikeFilters: HikeFilters = { query: '', place: '', effort: '', season: '', sort: 'effort', view: 'cards' };
+export const defaultHikeFilters: HikeFilters = { query: '', place: '', effort: '', route: '', season: '', sort: 'effort', view: 'cards' };
 
 const desc = (a: number | undefined | null, b: number | undefined | null) => (b ?? -1) - (a ?? -1);
 
@@ -33,13 +34,14 @@ export function filterHikes(hikes: Hike[], f: HikeFilters, placeName: (slug: str
         (!q || h.name.toLowerCase().includes(q) || placeName(h.place).toLowerCase().includes(q)) &&
         (!f.place || h.place === f.place) &&
         (!f.effort || h.effortBand === f.effort) &&
+        (!f.route || h.route === f.route) &&
         // Hikes with no season listed are fine any time of year.
         (!f.season || !h.bestSeason || h.bestSeason.includes(f.season)),
     )
     .sort((a, b) => sorters[f.sort](a, b) || a.name.localeCompare(b.name));
 }
 
-const keys = { query: 'q', place: 'park', effort: 'effort', season: 'season', sort: 'sort', view: 'view' } as const;
+const keys = { query: 'q', place: 'park', effort: 'effort', route: 'route', season: 'season', sort: 'sort', view: 'view' } as const;
 
 export function hikeFiltersFromParams(params: URLSearchParams): HikeFilters {
   const f = { ...defaultHikeFilters };

@@ -1,5 +1,5 @@
 import type { Excursion, Outing } from './profile';
-import { distance, elevation, type Units } from './units';
+import { distance, elevation, readNumber, type Units } from './units';
 import { isWebAddress, webAddress } from './webAddress';
 
 /** What can be edited on an outing. Its cover photo is chosen elsewhere. */
@@ -54,9 +54,6 @@ export function outingForm(outing: OutingContent | null, units: Units, today: st
     companyUrl: outing?.company?.url ?? '',
   };
 }
-
-/** "1,804" -> 1804. NaN when it isn't a number. */
-const readNumber = (typed: string) => Number(typed.trim().replaceAll(',', ''));
 
 /**
  * What the form says, tidied. Numbers it couldn't read are NaN, which outingProblem explains.

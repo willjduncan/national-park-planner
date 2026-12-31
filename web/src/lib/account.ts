@@ -1,3 +1,4 @@
+import type { ExcursionContent } from './excursions';
 import type { OutingContent } from './outings';
 import type { Profile } from './profile';
 import type { PlacedTip, TipContent } from './tips';
@@ -67,6 +68,9 @@ export const saveVisit = (place: string, before: VisitContent | null, after: Vis
 
 export const saveOuting = (id: string, before: OutingContent | null, after: OutingContent | null) =>
   put(`/api/me/outings/${encodeURIComponent(id)}`, before, after);
+
+export const saveExcursion = (slug: string, before: ExcursionContent | null, after: ExcursionContent | null) =>
+  put(`/api/excursions/${encodeURIComponent(slug)}`, before, after);
 
 export const saveTip = (slug: string, id: string, before: TipContent | null, after: TipContent | null) =>
   put(`/api/tips/${encodeURIComponent(slug)}/${id}`, before, after);

@@ -1,0 +1,28 @@
+import { describe, expect, it } from 'vitest';
+import { fromExcursionRows, mergeExcursions, sent, toExcursionRows } from './excursions';
+import { ExcursionsSchema, type Excursions } from './schema';
+
+const listed: Excursions = {
+  'zion--angels-landing': { name: 'Angels Landing', type: 'hike', style: 'day-hike', route: 'out-and-back', miles: 4.8, gainFt: 1699, bestSeason: ['spring', 'fall'] },
+  'zion--tour': { name: 'Tour', type: 'tour', permit: 'Book ahead' },
+};
+const byHand: Excursions = { 'zion--new': { name: 'New', type: 'tour', unsent: true } };
+
+describe('excursions in storage', () => {
+  it('lose nothing on the way there and back', () => {
+    const rows = toExcursionRows(listed, 'u1', 'now');
+    expect(rows[0]).toMatchObject({ partitionKey: 'zion', rowKey: 'zion--angels-landing', bestSeason: 'spring,fall', createdBy: 'u1' });
+    expect(fromExcursionRows(rows)).toEqual(listed);
+    expect(toExcursionRows(byHand, 'u1', 'now')[0]).not.toHaveProperty('unsent');
+  });
+
+  it('are backed up without bringing back deleted ones, or dropping ones not sent yet', () => {
+    const stored = { 'zion--tour': { ...listed['zion--tour'], name: 'Renamed' } };
+    expect(mergeExcursions({ ...listed, ...byHand }, stored)).toEqual({ ...stored, ...byHand });
+    expect(sent(byHand)).toEqual({ 'zion--new': { name: 'New', type: 'tour' } });
+  });
+});
+
+it.each(['zion', 'zion--', 'Zion--a', 'zion--a--b', 'zion--a-'])('rejects the slug %s', (slug) => {
+  expect(ExcursionsSchema.safeParse({ [slug]: listed['zion--tour'] }).success).toBe(false);
+});

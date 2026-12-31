@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { logOuting, recordVisit, slugify } from './owner';
+import { logOuting, recordVisit } from './owner';
 import { ExcursionSchema, OutingSchema, PlaceSchema, type OwnerProfile } from './schema';
 
 const owner = (): OwnerProfile => ({
@@ -72,7 +72,7 @@ describe('schemas', () => {
   });
 
   it('needs a style and miles for hikes only', () => {
-    const base = { name: 'A', place: 'zion' };
+    const base = { name: 'A' };
     expect(ExcursionSchema.safeParse({ ...base, type: 'hike', style: 'day-hike', miles: 3 }).success).toBe(true);
     expect(ExcursionSchema.safeParse({ ...base, type: 'hike', style: 'day-hike' }).success).toBe(false);
     expect(ExcursionSchema.safeParse({ ...base, type: 'hike', miles: 3 }).success).toBe(false);
@@ -80,10 +80,4 @@ describe('schemas', () => {
     expect(ExcursionSchema.safeParse({ ...base, type: 'tour', style: 'day-hike' }).success).toBe(false);
     expect(ExcursionSchema.safeParse({ ...base, type: 'juggling' }).success).toBe(false);
   });
-});
-
-it('slugifies names with accents and apostrophes', () => {
-  expect(slugify("Devil's Garden")).toBe('devils-garden');
-  expect(slugify('Mount ʻAlava')).toBe('mount-alava');
-  expect(slugify('Pīpīwai Trail')).toBe('pipiwai-trail');
 });

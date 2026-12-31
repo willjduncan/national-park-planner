@@ -24,9 +24,8 @@ public class TipTests
     public TipTests() => _sut = new TipsFunction(
         _tips,
         new PlaceDirectory([new Place("zion", "US", 0, 0, "NPS", [])]),
-        new MemoryCache(new MemoryCacheOptions()),
-        new SignedInRequests(_users, NullLogger<SignedInRequests>.Instance),
-        NullLogger<TipsFunction>.Instance);
+        new SharedReads(new MemoryCache(new MemoryCacheOptions()), NullLogger<SharedReads>.Instance),
+        new SignedInRequests(_users, NullLogger<SignedInRequests>.Instance));
 
     [Fact]
     public void Loses_nothing_in_storage()
