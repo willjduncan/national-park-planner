@@ -25,7 +25,7 @@ public interface IProfileStore
 /// <param name="IsOwner">Runs the site, so can change what everyone shares.</param>
 public sealed record StoredUser(string Id, string Handle, string DisplayName, bool IsPrivate, string PhotoBaseUrl, bool IsOwner);
 
-/// <summary>Visits and photos carry the position they are sorted by. Nothing is in a set order.</summary>
+/// <summary>Nothing is in a set order.</summary>
 public sealed record StoredHistory(
     IReadOnlyList<StoredVisit> Visits,
     IReadOnlyList<Outing> Outings,
@@ -33,4 +33,5 @@ public sealed record StoredHistory(
 
 public sealed record StoredVisit(string Place, double RankPosition, IReadOnlyList<int> Years, string? Notes, string? CoverPhotoId);
 
-public sealed record StoredPhoto(Photo Photo, double Position);
+/// <param name="OriginalName">What the file was called on the phone or computer it came from, such as "IMG_2222.jpeg".</param>
+public sealed record StoredPhoto(Photo Photo, string? OriginalName);

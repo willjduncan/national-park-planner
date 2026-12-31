@@ -31,16 +31,16 @@ public class ProfileServiceTests
     }
 
     [Fact]
-    public async Task Puts_photos_in_their_chosen_order()
+    public async Task Puts_photos_oldest_first_then_by_name_with_untimed_ones_last()
     {
-        _store.History = new StoredHistory([], [], [Taken("b", 2000), Taken("c", 3000), Taken("a", 1000)]);
-        Assert.Equal(["a", "b", "c"], (await _sut.GetPublicAsync("owner", default))!.Photos.Select(p => p.Id));
+        _store.History = new StoredHistory([], [], [Taken("d", null, "IMG_1"), Taken("c", "2026-05-24T09:00", "IMG_3"), Taken("b", "2026-05-24T09:00", "IMG_2"), Taken("a", "2021-06-20T14:37", "IMG_9")]);
+        Assert.Equal(["a", "b", "c", "d"], (await _sut.GetPublicAsync("owner", default))!.Photos.Select(p => p.Id));
     }
 
     [Fact]
     public async Task Leaves_photos_of_a_deleted_outing_with_the_park()
     {
-        StoredPhoto From(string id, string outing) => Taken(id, 1000) is var p ? p with { Photo = p.Photo with { Outing = outing } } : null!;
+        StoredPhoto From(string id, string outing) => Taken(id, null) is var p ? p with { Photo = p.Photo with { Outing = outing } } : null!;
         _store.History = new StoredHistory([], [new("o1", "zion--x", 2026, null, false, null, null, null, null, null, null)], [From("a", "o1"), From("b", "gone")]);
         Assert.Equal(["o1", null], (await _sut.GetPublicAsync("owner", default))!.Photos.Select(p => p.Outing));
     }
@@ -110,5 +110,5 @@ public class ProfileServiceTests
 
     private static StoredVisit Visited(string place, double position) => new(place, position, [2021], null, null);
 
-    private static StoredPhoto Taken(string id, double position) => new(new Photo(id, "zion", null, null, null, 1600, 1200), position);
+    private static StoredPhoto Taken(string id, string? at, string? name = null) => new(new Photo(id, "zion", null, at, null, 1600, 1200), name);
 }

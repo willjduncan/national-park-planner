@@ -37,7 +37,11 @@ public sealed partial class ProfileService(IProfileStore store, PlaceDirectory p
             user.PhotoBaseUrl,
             Rank(history.Visits),
             [.. history.Outings.OrderBy(o => o.Excursion, StringComparer.Ordinal).ThenBy(o => o.Year).ThenBy(o => o.Date, StringComparer.Ordinal)],
-            [.. history.Photos.OrderBy(p => p.Photo.Place, StringComparer.Ordinal).ThenBy(p => p.Position).Select(p => p.Photo)
+            // Oldest first, then by name, because phones number the photos they take. Ones with no time go last.
+            [.. history.Photos.OrderBy(p => p.Photo.Place, StringComparer.Ordinal)
+                .ThenBy(p => p.Photo.TakenAt is null).ThenBy(p => p.Photo.TakenAt, StringComparer.Ordinal)
+                .ThenBy(p => p.OriginalName, StringComparer.Ordinal).ThenBy(p => p.Photo.Id, StringComparer.Ordinal)
+                .Select(p => p.Photo)
                 // When an outing is deleted, its photos stay with the park.
                 .Select(p => p.Outing is not null && !outings.Contains(p.Outing) ? p with { Outing = null } : p)]);
     }

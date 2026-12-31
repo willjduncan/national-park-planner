@@ -174,5 +174,5 @@ public sealed class TableProfileStore(TableStorage storage, PlaceDirectory place
             e.GetString("caption"),
             (int)TableStorage.Number(e, "width")!,
             (int)TableStorage.Number(e, "height")!),
-        TableStorage.Number(e, "position") ?? double.MaxValue);
+        e.GetString("originalName"));
 }
