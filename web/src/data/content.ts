@@ -13,7 +13,7 @@ import {
   type Profile,
   type ProfilePhoto,
 } from '../lib/profile';
-import type { TipCategory, Tips } from '../lib/tips';
+import type { Activity, TipCategory, Tips } from '../lib/tips';
 
 export type { EffortBand } from '../lib/effort';
 export type { DoneExcursion, Hike, Place } from '../lib/profile';
@@ -23,6 +23,7 @@ export type { DoneExcursion, Hike, Place } from '../lib/profile';
 const content = raw as unknown as {
   countries: Country[];
   excursionTypes: ExcursionType[];
+  activities: Activity[];
   tipCategories: TipCategory[];
   places: CatalogPlace[];
   excursions: Excursion[];
@@ -49,7 +50,7 @@ export const typeName = (id: string) => content.excursionTypes.find((t) => t.id 
 export const listedExcursions = content.excursions;
 export const listedExcursion = (slug: string) => content.excursions.find((e) => e.slug === slug);
 
-export const tipCategories = content.tipCategories;
+export const { activities, tipCategories } = content;
 
 /** Regions with at least one park, for the filter. */
 export function regionsIn(country: string): string[] {

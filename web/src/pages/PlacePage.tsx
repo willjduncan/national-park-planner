@@ -112,7 +112,7 @@ export function PlacePage() {
               )}
             </section>
 
-            <Tips key={place.slug} slug={place.slug} />
+            <div id="tips"><Tips key={place.slug} slug={place.slug} /></div>
 
             {details && (
               <section>

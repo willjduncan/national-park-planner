@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react';
 import type { Account, SaveResult } from '../lib/account';
 import type { OutingContent } from '../lib/outings';
-import type { TipContent } from '../lib/tips';
+import type { PlacedTip } from '../lib/tips';
 import type { VisitContent } from '../lib/visits';
 
 /** Saves an edit, and shows it on the page. No `before` adds the record, and no `after` removes it. */
@@ -14,8 +14,8 @@ export interface AccountState {
   saveVisit: (place: string, ...edit: Parameters<Save<VisitContent>>) => ReturnType<Save<VisitContent>>;
   /** Also adds the year to the visit to its park. */
   saveOuting: (id: string, ...edit: Parameters<Save<OutingContent>>) => ReturnType<Save<OutingContent>>;
-  /** A tip or link on a park or excursion. */
-  saveTip: (slug: string, id: string, ...edit: Parameters<Save<TipContent>>) => ReturnType<Save<TipContent>>;
+  /** A tip or link on a park or excursion. It can move from one to the other. */
+  saveTip: (id: string, ...edit: Parameters<Save<PlacedTip>>) => ReturnType<Save<PlacedTip>>;
 }
 
 export const AccountContext = createContext<AccountState | null>(null);

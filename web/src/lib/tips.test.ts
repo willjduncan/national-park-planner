@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fetchNewerTips, groupTips, tidyTip, tipProblem, withTip, type TipContent } from './tips';
+import { activityOf, fetchNewerTips, groupTips, shownOn, tidyTip, tipProblem, toggleShownOn, withTip, type TipContent } from './tips';
 import { webAddress } from './webAddress';
 
 const categories = [{ id: 'getting-there', name: 'Getting there' }, { id: 'camping', name: 'Camping and huts' }];
@@ -58,6 +58,34 @@ it('adds, changes, moves and removes a tip', () => {
   expect(withTip(tips, 'arches', 'z', { kind: 'tip', category: 'gear', text: 'x' }).arches).toHaveLength(1);
 });
 
+describe("a park's tips on its excursions", () => {
+  const activities = ['tour', 'day-hike', 'overnight-hike'].map((id) => ({ id, name: id }));
+  const about = [{ id: 'weather', name: 'Weather' }, { id: 'camping', name: 'Camping', showOn: ['overnight-hike'] }];
+  const on = (category: string, showOn?: string[]) => shownOn({ category, showOn }, about, activities);
+
+  it('tells short hikes from overnight ones', () => {
+    expect([activityOf({ type: 'hike', style: 'multi-day' }), activityOf({ type: 'hike', style: 'overnight' })]).toEqual(['overnight-hike', 'overnight-hike']);
+    expect([activityOf({ type: 'hike', style: 'day-hike' }), activityOf({ type: 'hike', style: 'summit' })]).toEqual(['day-hike', 'day-hike']);
+    expect(activityOf({ type: 'tour' })).toBe('tour');
+  });
+
+  it('follow their category, unless they say otherwise', () => {
+    expect(on('weather')).toEqual(['tour', 'day-hike', 'overnight-hike']);
+    expect(on('camping')).toEqual(['overnight-hike']);
+    expect(on('other')).toHaveLength(3);
+    expect(on('camping', ['tour'])).toEqual(['tour']);
+    expect(on('weather', [])).toEqual([]);
+  });
+
+  it('follow it again once they show on the same ones', () => {
+    const toggle = (category: string, id: string, showOn?: string[]) => toggleShownOn({ category, showOn }, id, about, activities);
+    expect(toggle('camping', 'day-hike')).toEqual(['overnight-hike', 'day-hike']);
+    expect(toggle('camping', 'day-hike', ['overnight-hike', 'day-hike'])).toBeUndefined();
+    expect(toggle('camping', 'overnight-hike')).toEqual([]);
+    expect(toggle('camping', 'overnight-hike', [])).toBeUndefined();
+  });
+});
+
 describe('fetchNewerTips', () => {
   const saved = { zion: [tip('a', 'camping')], arches: [tip('b', 'camping')] };
   const answer = (body: unknown, status = 200) => vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(body), { status })));
@@ -68,6 +96,8 @@ describe('fetchNewerTips', () => {
     expect(await fetchNewerTips(saved)).toBeNull();
     answer({ zion: saved.zion });
     expect(await fetchNewerTips(saved)).toEqual({ zion: saved.zion });
+    answer({ ...saved, zion: [{ ...saved.zion[0], showOn: [] }] });
+    expect(await fetchNewerTips(saved)).not.toBeNull();
   });
 
   it('keeps the saved copy when the API is down or wrong', async () => {

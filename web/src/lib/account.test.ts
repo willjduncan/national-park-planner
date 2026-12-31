@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { loadAccount, saveOuting, withOuting, withVisit } from './account';
+import { loadAccount, saveOuting, savePlacedTip, withOuting, withVisit, type SaveResult } from './account';
+import type { TipContent } from './tips';
 import type { OutingContent } from './outings';
 import type { Profile } from './profile';
 
@@ -113,5 +114,49 @@ describe('the profile after an edit', () => {
   it('can have a visit changed or deleted', () => {
     expect(visit(withVisit(profile, 'zion', { years: [2009] }, countryOf), 'zion')).toEqual({ place: 'zion', rank: 1, years: [2009] });
     expect(visit(withVisit(profile, 'zion', null, countryOf), 'zion')).toBeUndefined();
+  });
+});
+
+describe('savePlacedTip', () => {
+  const tip = { kind: 'tip' as const, category: 'camping', text: 'Book early' };
+  const onHike = { slug: 'zion--narrows', ...tip };
+  const onPark = { slug: 'zion', ...tip };
+  /** Stands in for the API, which answers in turn. */
+  function api(...replies: SaveResult<TipContent | null>[]) {
+    const calls: unknown[][] = [];
+    return { calls, edit: async (...call: unknown[]) => (calls.push(call), replies[calls.length - 1]) };
+  }
+
+  it('edits one that stays where it is', async () => {
+    const { calls, edit } = api({ status: 'saved', current: tip });
+    expect(await savePlacedTip(edit, onPark, { ...onPark, text: 'New' })).toEqual({ status: 'saved', current: onPark });
+    expect(calls).toEqual([['zion', tip, { ...tip, text: 'New' }]]);
+  });
+
+  it('adds one before removing the other', async () => {
+    const { calls, edit } = api({ status: 'saved', current: tip }, { status: 'saved', current: null });
+    expect(await savePlacedTip(edit, onHike, onPark)).toEqual({ status: 'saved', current: onPark });
+    expect(calls).toEqual([['zion', null, tip], ['zion--narrows', tip, null]]);
+  });
+
+  it("removes nothing when it couldn't be added", async () => {
+    const { calls, edit } = api({ status: 'signed-out' });
+    expect(await savePlacedTip(edit, onHike, onPark)).toEqual({ status: 'signed-out' });
+    expect(calls).toHaveLength(1);
+  });
+
+  it('can finish a move that got halfway', async () => {
+    const half = api({ status: 'saved', current: tip }, { status: 'failed', message: 'x' });
+    expect(await savePlacedTip(half.edit, onHike, onPark)).toMatchObject({ status: 'failed', message: expect.stringMatching(/finish moving/) });
+    const newer = { ...tip, text: 'New' };
+    const rest = api({ status: 'conflict', current: tip }, { status: 'saved', current: newer }, { status: 'saved', current: null });
+    expect(await savePlacedTip(rest.edit, onHike, { ...onPark, text: 'New' })).toEqual({ status: 'saved', current: { ...onPark, text: 'New' } });
+    expect(rest.calls).toEqual([['zion', null, newer], ['zion', tip, newer], ['zion--narrows', tip, null]]);
+  });
+
+  it('shows the version that was changed somewhere else, where it was', async () => {
+    const theirs = { ...tip, text: 'Theirs' };
+    const { edit } = api({ status: 'saved', current: tip }, { status: 'conflict', current: theirs });
+    expect(await savePlacedTip(edit, onHike, onPark)).toEqual({ status: 'conflict', current: { slug: 'zion--narrows', ...theirs } });
   });
 });

@@ -133,7 +133,7 @@ Move to a SQL database only if features need to query across users, such as lead
 | `Identities` | provider | provider's user ID | userId |
 | `Visits` | `userId` | placeId | years, rankPosition, notes, coverPhotoId, editedAt |
 | `Outings` | `userId` | outing ID | excursionId, year, date, isPartial, miles, gainFt, rating, notes, coverPhotoId, companyName, companyUrl, editedAt |
-| `Tips` | place or excursion slug | tip ID | kind, category, heading, text, linkName, linkUrl, position, createdBy, createdAt, editedAt |
+| `Tips` | place or excursion slug | tip ID | kind, category, heading, text, linkName, linkUrl, showOn, position, createdBy, createdAt, editedAt |
 | `Photos` | `userId` | photo ID | placeId, outingId, position, takenAt, caption, width, height, originalName |
 
 Added when the app can edit them (step 6): `Countries`, `Places`, `ExcursionTypes` and `Excursions`. Their keys are today's slugs, so nothing needs converting.
@@ -163,17 +163,17 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
   - Each row is one of two kinds, shown in two sections. A `link` is something to open, such as a shuttle company, with a short note. A `tip` is something to read, such as a tide warning, and can have a link too. The kind is stored rather than guessed from the link, so advice never lands among the links. Only http and https links are accepted.
   - Categories are in `content/tip-categories.json`, so pages group both kinds under the same names in the same order. "Other" has a heading of its own. If one keeps coming up, add it to the list.
   - One row per tip records who wrote it, so other people could add tips later, and each could be approved, credited or removed. For now, only a user with the `owner` role can edit them.
-- **Park tips on excursion pages (step 6.4, not built yet):** a park's links and tips also show on its excursions. Each is still stored once, on the park, so it's corrected once.
+- **Park tips on excursion pages:** a park's links and tips also show on its excursions. Each is still stored once, on the park, so it's corrected once.
   - The excursion's own come first and stay open. Below them, "For all of Fiordland" has a collapsible section per category, with a count. "Know before you go" starts open, because closures and safety advice go there. A link leads to all of the park's tips, so anything left out is easy to find.
-  - Shared ones are edited on the park page. The form on an excursion asks "Just this one" or "All of the park", and an existing tip can be switched between them.
-  - Which categories show depends on the activity. The defaults are kept in `content/`, next to the categories. Hikes are split by `style`, so short walks don't get hut advice: `overnight` and `multi-day` are overnight hikes, and the rest are day hikes.
-  - The owner can change this for one tip. `showOn`, a new column on `Tips`, lists the activities it shows on, and is only filled in when it differs from the defaults. A blank one follows the defaults, even when they change.
+  - Shared ones are edited on the park page. The form's "About" list has the park and its excursions, so a tip can move between them. A move adds it in the new place before removing the old one, so a failure never loses it.
+  - Which categories show depends on the activity. The defaults are `showOn` in `content/tip-categories.json`. Hikes are split by `style`, so short walks don't get hut advice: `overnight` and `multi-day` are overnight hikes, and the rest are day hikes.
+  - The owner can change this for one tip. `showOn`, a new column on `Tips`, lists the activities it shows on, and is only there when it differs from the defaults. One without it follows the defaults, even when they change. An empty one shows only on the park.
   - Not planned: hiding a tip on one excursion, and an admin screen for the defaults. Tips for a whole country could work the same way later.
 
   | Park tips about | Day hikes, cycling, climbing | Overnight hikes, paddling, rafting | Viewpoints, scenic drives | Tours, boat trips, wildlife, stargazing |
   |---|---|---|---|---|
   | Know before you go | yes | yes | yes | yes |
-  | Weather and season (new category) | yes | yes | yes | yes |
+  | Weather and season | yes | yes | yes | yes |
   | Getting there | yes | yes | yes | yes |
   | Booking and permits | yes | yes | no | no |
   | Camping and huts | no | yes | no | no |
@@ -271,7 +271,7 @@ Each step is its own pull request, and the live site keeps working throughout.
    1. Sign-in, notes and ratings (done).
    2. Useful links and tips (done). `storage:import` adds the ones in `content/tips.json` that have no `id` yet, and never changes one that's already in storage.
    3. Logging, editing and deleting outings and visits (done).
-   4. Park tips on excursion pages, chosen by activity.
+   4. Park tips on excursion pages, chosen by activity (done).
    5. Adding excursions, which move to storage.
    6. Ranking.
 7. **Photo upload** from the app. (The photos are already out of the repo and the site.)

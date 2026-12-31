@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { tipCategories } from '../data/content';
+import { Link } from 'react-router-dom';
+import { activities, tipCategories } from '../data/content';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
-import { groupTips, type Tip, type TipContent, type TipKind } from '../lib/tips';
+import type { Excursion } from '../lib/profile';
+import { activityOf, groupTips, shownOn, type Tip, type TipContent, type TipKind } from '../lib/tips';
 import { Notes } from './Notes';
 import { TipEditor } from './TipEditor';
 
@@ -31,7 +33,7 @@ function TipSection({ slug, kind, title }: Readonly<Props & { kind: TipKind; tit
   if (!tips.length && !canEdit) return null;
 
   const editor = (id: string, tip: Tip | null) => (
-    <TipEditor key={id} kind={kind} tip={tip} onSave={(before, after) => saveTip(slug, id, before, after)} onClose={() => setEditing(undefined)} />
+    <TipEditor key={id} slug={slug} kind={kind} tip={tip} onSave={(before, after) => saveTip(id, before, after)} onClose={() => setEditing(undefined)} />
   );
   const adding = editing !== undefined && !tips.some((t) => t.id === editing);
 
@@ -64,6 +66,35 @@ function TipSection({ slug, kind, title }: Readonly<Props & { kind: TipKind; tit
       {canEdit && !editing && (
         <button type="button" className="link-button" onClick={() => setEditing(crypto.randomUUID())}>+ Add a {kind}</button>
       )}
+    </section>
+  );
+}
+
+/** The park's links and tips that suit this kind of excursion. They're kept, and edited, on the park. */
+export function ParkTips({ excursion }: Readonly<{ excursion: Pick<Excursion, 'place' | 'type' | 'style'> }>) {
+  const { getPlace, tipsFor } = useData();
+  const { canEdit } = useAccount();
+  const place = getPlace(excursion.place);
+  const all = tipsFor(excursion.place);
+  if (!place || !all.length) return null;
+
+  const activity = activityOf(excursion);
+  const tips = all.filter((t) => shownOn(t, tipCategories, activities).includes(activity));
+  // Links to open first, as in the sections above.
+  const groups = groupTips([...tips.filter((t) => t.kind === 'link'), ...tips.filter((t) => t.kind === 'tip')], tipCategories);
+  return (
+    <section>
+      <h2>For all of {place.name}</h2>
+      {groups.map((g) => (
+        // Closures and safety advice go in this one.
+        <details key={g.name} className="park-tips" open={g.tips[0].category === 'before-you-go'}>
+          <summary><h3>{g.name}</h3> <span className="muted">({g.tips.length})</span></summary>
+          <ul>
+            {g.tips.map((t) => <li key={t.id}><TipBody tip={t} /></li>)}
+          </ul>
+        </details>
+      ))}
+      <p><Link to={`/places/${place.slug}#tips`}>{canEdit ? 'Edit on the park page' : `All links and tips for ${place.name}`}</Link></p>
     </section>
   );
 }

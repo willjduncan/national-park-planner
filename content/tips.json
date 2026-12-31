@@ -35,6 +35,14 @@
       }
     }
   ],
+  "nz-arthurs-pass--devils-punchbowl-walking-track": [
+    {
+      "id": "7d9a7a87-3151-4fb9-9c8e-8f4021468073",
+      "kind": "tip",
+      "category": "before-you-go",
+      "text": "It's a short and worthwhile stop when going to and from Christchurch to the west coast."
+    }
+  ],
   "nz-fiordland--hump-ridge-track": [
     {
       "id": "410eaa84-f7ec-487e-8685-8c93142e41d5",
@@ -249,12 +257,38 @@
       }
     }
   ],
+  "nz-rakiura": [
+    {
+      "id": "ed65b4cc-1990-4796-b623-751c40b100cb",
+      "kind": "tip",
+      "category": "getting-there",
+      "text": "You can fly to Stewart Island, for a higher cost. If you take a ferry, be prepared for potentially rough waters for that hourlong ride."
+    },
+    {
+      "id": "261eb7e7-31fe-408d-8c4e-362e33f84f9e",
+      "kind": "link",
+      "category": "getting-there",
+      "text": "Best way to get to and from Rakiura from Bluff.",
+      "link": {
+        "name": "Stewart Island Ferry",
+        "url": "https://www.realnz.com/en/experiences/transport/stewart-island-ferry-services/"
+      }
+    }
+  ],
   "nz-te-papa-kura-o-taranaki--summit-and-pouakai-loop": [
     {
       "id": "385fed71-1f1d-4cfb-a821-500ed20a901e",
       "kind": "tip",
       "category": "trail-notes",
       "text": "The ascent and descent can be quite slippery, as the terrain is all steep skree. Serious caution is advised when trying to reach and leave the summit."
+    }
+  ],
+  "nz-tongariro--tongariro-northern-circuit": [
+    {
+      "id": "fccaa3da-baaa-40b6-b00d-d54cab733906",
+      "kind": "tip",
+      "category": "before-you-go",
+      "text": "The most popular part is also often done as a point-to-point day trip, called the Tongariro Crossing."
     }
   ]
 }

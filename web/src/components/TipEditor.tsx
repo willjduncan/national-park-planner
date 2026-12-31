@@ -1,26 +1,64 @@
 import { useState } from 'react';
-import { tipCategories } from '../data/content';
+import { activities, listedExcursion, listedExcursions, tipCategories } from '../data/content';
+import { useData } from '../data/useData';
 import type { SaveResult } from '../lib/account';
-import { OTHER, tidyTip, tipProblem, type Tip, type TipContent, type TipKind } from '../lib/tips';
+import { isParkSlug, OTHER, shownOn, tidyTip, tipProblem, toggleShownOn, type PlacedTip, type Tip, type TipKind } from '../lib/tips';
 import { EditorForm } from './EditorForm';
 import { TipBody } from './Tips';
 
 interface Props {
+  /** The park or excursion it's on, or will be. */
+  slug: string;
   kind: TipKind;
   /** Null to add one. */
   tip: Tip | null;
-  onSave: (before: TipContent | null, after: TipContent | null) => Promise<SaveResult<TipContent | null>>;
+  onSave: (before: PlacedTip | null, after: PlacedTip | null) => Promise<SaveResult<PlacedTip | null>>;
   onClose: () => void;
 }
 
 /** Adds or edits one link with a short note, or one tip that may have a link. */
-export function TipEditor({ kind, tip, onSave, onClose }: Readonly<Props>) {
-  const [saved] = useState(() => tip && tidyTip(tip));
+export function TipEditor({ slug, kind, tip, onSave, onClose }: Readonly<Props>) {
+  const { getPlace } = useData();
+  const [saved] = useState(() => tip && { slug, ...tidyTip(tip) });
+  const [target, setTarget] = useState(slug);
   const [category, setCategory] = useState(tip?.category ?? '');
   const [heading, setHeading] = useState(tip?.heading ?? '');
   const [text, setText] = useState(tip?.text ?? '');
   const [linkName, setLinkName] = useState(tip?.link?.name ?? '');
   const [url, setUrl] = useState(tip?.link?.url ?? '');
+
+  const [showOn, setShowOn] = useState(tip?.showOn);
+
+  const park = slug.split('--')[0];
+  // From an excursion, only its park: the park's own page has the rest.
+  const excursions = isParkSlug(slug) ? listedExcursions.filter((e) => e.place === park) : [listedExcursion(slug)!];
+  const shown = shownOn({ category, showOn }, tipCategories, activities);
+  const placeFields = (
+    <>
+      <label className="editor__wide">
+        About
+        <select value={target} onChange={(e) => setTarget(e.target.value)}>
+          <option value={park}>All of {getPlace(park)?.name}</option>
+          {excursions.map((e) => <option key={e.slug} value={e.slug}>Just {e.name}</option>)}
+        </select>
+      </label>
+      {isParkSlug(target) && (
+        <details className="editor__wide">
+          <summary>
+            Also shows on: {shown.length === activities.length ? 'every hike and activity here' : shown.length === 0 ? 'no other pages' : activities.filter((a) => shown.includes(a.id)).map((a) => a.name).join(', ')}
+          </summary>
+          <fieldset className="editor__choices">
+            <legend className="visually-hidden">Also shows on</legend>
+            {activities.map((a) => (
+              <label key={a.id} className="editor__check">
+                <input type="checkbox" checked={shown.includes(a.id)} onChange={() => setShowOn(toggleShownOn({ category, showOn }, a.id, tipCategories, activities))} /> {a.name}
+              </label>
+            ))}
+          </fieldset>
+        </details>
+      )}
+    </>
+  );
 
   const isLink = kind === 'link';
   const categoryFields = (
@@ -54,7 +92,7 @@ export function TipEditor({ kind, tip, onSave, onClose }: Readonly<Props>) {
   return (
     <EditorForm
       value={saved}
-      draft={tidyTip({ kind, category, heading, text, link: { name: linkName, url } })}
+      draft={{ slug: target, ...tidyTip({ kind, category, heading, text, link: { name: linkName, url }, showOn: isParkSlug(target) ? showOn : undefined }) }}
       problemWith={tipProblem}
       onSave={onSave}
       onClose={onClose}
@@ -88,6 +126,7 @@ export function TipEditor({ kind, tip, onSave, onClose }: Readonly<Props>) {
           {linkNameField('Link name')}
         </>
       )}
+      {placeFields}
     </EditorForm>
   );
 }

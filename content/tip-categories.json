@@ -1,9 +1,10 @@
 [
   { "id": "before-you-go", "name": "Know before you go" },
+  { "id": "weather", "name": "Weather and season" },
   { "id": "getting-there", "name": "Getting there" },
-  { "id": "booking", "name": "Booking and permits" },
-  { "id": "camping", "name": "Camping and huts" },
-  { "id": "trail-notes", "name": "Trail notes" },
-  { "id": "food-and-water", "name": "Food and water" },
-  { "id": "gear", "name": "What to bring" }
+  { "id": "booking", "name": "Booking and permits", "showOn": ["day-hike", "cycling", "climbing", "overnight-hike", "paddling", "rafting"] },
+  { "id": "camping", "name": "Camping and huts", "showOn": ["overnight-hike", "paddling", "rafting"] },
+  { "id": "trail-notes", "name": "Trail notes", "showOn": ["day-hike", "cycling", "climbing", "overnight-hike", "paddling", "rafting"] },
+  { "id": "food-and-water", "name": "Food and water", "showOn": ["day-hike", "cycling", "climbing", "overnight-hike", "paddling", "rafting"] },
+  { "id": "gear", "name": "What to bring", "showOn": ["day-hike", "cycling", "climbing", "overnight-hike", "paddling", "rafting"] }
 ]

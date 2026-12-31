@@ -5,6 +5,7 @@ import { addIds, dropIds, fromTipRows, mergeTips, toTipRows } from './tips';
 const written: Tips = {
   zion: [{ kind: 'tip', category: 'camping', text: 'Book early' }, { kind: 'link', category: 'booking', link: { name: 'NPS', url: 'https://example.com' } }],
   'zion--narrows': [{ kind: 'tip', category: 'other', heading: 'Tides', text: 'Low tide only' }],
+  arches: [{ kind: 'tip', category: 'camping', text: 'Hot', showOn: ['day-hike', 'tour'] }, { kind: 'tip', category: 'camping', text: 'Only here', showOn: [] }],
 };
 let n = 0;
 const { tips, added } = addIds(written, () => `7f3c0000-0000-4000-8000-00000000000${++n}`);
@@ -21,7 +22,7 @@ describe('tips in storage', () => {
     expect(dropIds(tips, new Set(added))).toEqual(written);
     expect(dropIds(tips, new Set())).toEqual(tips);
     const more = addIds({ zion: [...tips.zion, { kind: 'tip', category: 'gear', text: 'Poles' }] }, () => 'new');
-    expect(toTipRows(more.tips, more.added, rows, 'u1', 'now')).toMatchObject([{ rowKey: 'new', position: 4000 }]);
+    expect(toTipRows(more.tips, more.added, rows, 'u1', 'now')).toMatchObject([{ rowKey: 'new', position: 6000 }]);
   });
 
   it('are backed up without bringing back removed ones, or dropping ones not sent yet', () => {
@@ -41,6 +42,7 @@ describe('a tip', () => {
     ['a long note on a link', { kind: 'link', category: 'camping', text: 'x'.repeat(301), link: { name: 'x', url: 'https://example.com' } }],
     ['"other" but no heading', { kind: 'tip', category: 'other', text: 'x' }],
     ['a heading it does not need', { kind: 'tip', category: 'camping', heading: 'Mine', text: 'x' }],
+    ['an unknown activity', { kind: 'tip', category: 'camping', text: 'x', showOn: ['hike'] }],
     ['a link that is not a web address', { kind: 'link', category: 'camping', link: { name: 'x', url: 'javascript:alert(1)' } }],
   ])('is rejected with %s', (_, tip) => {
     expect(TipsSchema.safeParse({ zion: [tip] }).success).toBe(false);

@@ -412,7 +412,7 @@ select {
 
 .place__grid {
   display: grid;
-  grid-template-columns: 1fr 320px;
+  grid-template-columns: minmax(0, 1fr) 320px;
   gap: 2.5rem;
   align-items: start;
 }
@@ -803,7 +803,8 @@ html:has(.viewer[open]) { overflow: hidden; }
 .notes { white-space: pre-line; overflow-wrap: anywhere; }
 .outing + .outing { margin-top: 1.5rem; }
 
-.editor { display: grid; gap: 0.9rem; }
+/* Never wider than its place, however long a list's options are. */
+.editor { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
 .editor textarea,
 .editor select,
 .editor input:is(:not([type]), [type="date"]) {
@@ -822,13 +823,14 @@ html:has(.viewer[open]) { overflow: hidden; }
 .editor__actions .button { border: 0; cursor: pointer; }
 .editor__actions .button:disabled { opacity: 0.5; cursor: default; }
 /* Two fields a row. */
-.editor__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem 1rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.editor__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem 1rem; min-width: 0; margin: 0; padding: 0; border: 0; }
 .editor__fields label { font-size: 0.9rem; }
 .editor .editor__fields :is(input, select, textarea) { font-size: 1rem; }
 .editor__wide { grid-column: 1 / -1; }
 /* Lines up with the field next to it, not its label. */
 .editor__beside { align-self: end; margin: 0; padding-bottom: 0.8rem; }
 .editor__check { display: flex; align-items: center; gap: 0.5rem; }
+.editor__choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 0.6rem 1rem; margin: 0; padding: 0.8rem 0 0; border: 0; }
 .editor__check input { width: 1.2rem; height: 1.2rem; accent-color: var(--forest); }
 .editor details > .editor__fields { padding-top: 0.6rem; }
 .editor details p { margin: 0; }
@@ -846,6 +848,17 @@ html:has(.viewer[open]) { overflow: hidden; }
 .tips--link h3 { margin: 0; font-size: 1rem; line-height: inherit; }
 .tips--link ul { padding: 0; list-style: none; }
 
+/* Linked to from a park's excursions, and clear of the fixed header. */
+#tips { scroll-margin-top: calc(var(--header-h) + 1rem); }
+/* A park's tips on its excursions' pages. */
+.park-tips { border-bottom: 1px solid var(--line); }
+.park-tips summary { padding: 0.6rem 0; cursor: pointer; }
+.park-tips h3 { display: inline; margin: 0; font-size: 1rem; }
+.park-tips ul { margin: 0; padding: 0 0 0.9rem 1.1rem; }
+.park-tips li + li { margin-top: 0.7rem; }
+.park-tips li p { margin: 0 0 0.3rem; }
+.park-tips + p { margin-top: 0.9rem; }
+
 .editor__problem { margin: 0; padding: 0.8rem 1rem; border-left: 4px solid var(--canyon); background: var(--canyon-soft); }
 .editor__problem p:last-child { margin: 0; }
 .editor__problem blockquote { margin: 0 0 1em; white-space: pre-line; }
@@ -860,7 +873,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 
 @media (max-width: 560px) {
   .tips--link { grid-template-columns: 1fr; }
-  .editor__fields { grid-template-columns: 1fr; }
+  .editor__fields { grid-template-columns: minmax(0, 1fr); }
 
   .viewer { padding: 3.75rem 0.5rem 1rem; }
   .viewer__prev { left: 0.5rem; }
@@ -878,7 +891,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   .explore__map { grid-row: 1; min-height: 45vh; }
   .explore__panel { border-right: 0; overflow: visible; }
 
-  .place__grid { grid-template-columns: 1fr; }
+  .place__grid { grid-template-columns: minmax(0, 1fr); }
   .place__side { position: static; }
   .forecast { grid-template-columns: repeat(7, 84px); }
   .filters--inline { grid-template-columns: 1fr 1fr; }

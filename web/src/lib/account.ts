@@ -1,6 +1,6 @@
 import type { OutingContent } from './outings';
 import type { Profile } from './profile';
-import type { TipContent } from './tips';
+import type { PlacedTip, TipContent } from './tips';
 import type { VisitContent } from './visits';
 
 /** Who is signed in, and whether they can edit. Most readers are signed out. */
@@ -70,6 +70,33 @@ export const saveOuting = (id: string, before: OutingContent | null, after: Outi
 
 export const saveTip = (slug: string, id: string, before: TipContent | null, after: TipContent | null) =>
   put(`/api/tips/${encodeURIComponent(slug)}/${id}`, before, after);
+
+type EditTip = (slug: string, before: TipContent | null, after: TipContent | null) => Promise<SaveResult<TipContent | null>>;
+
+/** Saves a tip, which may move between a park and one of its excursions. A move adds it there first, so a failure never loses it. */
+export async function savePlacedTip(edit: EditTip, before: PlacedTip | null, after: PlacedTip | null): Promise<SaveResult<PlacedTip | null>> {
+  const from = before && split(before);
+  const to = after && split(after);
+  if (!from || !to || from.slug === to.slug) {
+    const slug = (to ?? from)!.slug;
+    return placed(slug, await edit(slug, from?.tip ?? null, to?.tip ?? null));
+  }
+
+  let added = await edit(to.slug, null, to.tip);
+  // It has this id, so it's this tip, from an earlier try that only got halfway.
+  if (added.status === 'conflict') added = await edit(to.slug, added.current, to.tip);
+  if (added.status !== 'saved') return placed(to.slug, added);
+
+  const removed = await edit(from.slug, from.tip, null);
+  if (removed.status === 'failed') return { status: 'failed', message: "It's been copied, but it's still here too. Save again to finish moving it." };
+  return removed.status === 'saved' ? placed(to.slug, added) : placed(from.slug, removed);
+}
+
+const split = ({ slug, ...tip }: PlacedTip) => ({ slug, tip });
+
+function placed(slug: string, result: SaveResult<TipContent | null>): SaveResult<PlacedTip | null> {
+  return 'current' in result ? { ...result, current: result.current && { slug, ...result.current } } : result;
+}
 
 /*
  * The profile with one edit made, to show it without loading everything again.
