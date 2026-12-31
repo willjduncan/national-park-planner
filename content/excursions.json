@@ -474,7 +474,8 @@
     "bestMonths": [
       6,
       7,
-      8
+      8,
+      9
     ],
     "alltrails": "https://www.alltrails.com/trail/us/montana/avalanche-lake--6"
   },
@@ -488,7 +489,8 @@
     "bestMonths": [
       6,
       7,
-      8
+      8,
+      9
     ],
     "alltrails": "https://www.alltrails.com/trail/us/montana/grinnell-glacier-trail"
   },
@@ -534,7 +536,8 @@
     "bestMonths": [
       6,
       7,
-      8
+      8,
+      9
     ],
     "alltrails": "https://www.alltrails.com/trail/us/montana/highline-trail-logan-pass-to-the-loop-trailhead"
   },
@@ -548,7 +551,8 @@
     "bestMonths": [
       6,
       7,
-      8
+      8,
+      9
     ],
     "alltrails": "https://www.alltrails.com/trail/us/montana/iceberg-lake-trail--3"
   },
@@ -592,7 +596,8 @@
     "bestMonths": [
       6,
       7,
-      8
+      8,
+      9
     ],
     "alltrails": "https://www.alltrails.com/trail/us/montana/st-mary-and-virginia-falls-trail"
   },
@@ -639,7 +644,8 @@
     "bestMonths": [
       6,
       7,
-      8
+      8,
+      9
     ],
     "alltrails": "https://www.alltrails.com/trail/us/wyoming/paintbrush-canyon-cascade-canyon-loop"
   },
@@ -653,7 +659,8 @@
     "bestMonths": [
       6,
       7,
-      8
+      8,
+      9
     ],
     "alltrails": "https://www.alltrails.com/trail/us/wyoming/static-peak-grand-teton-park"
   },
@@ -798,7 +805,6 @@
     "miles": 2.5,
     "gainFt": 249,
     "bestMonths": [
-      9,
       10,
       11,
       12,
@@ -818,9 +824,9 @@
     "miles": 27.7,
     "gainFt": 7828,
     "bestMonths": [
-      6,
       7,
-      8
+      8,
+      9
     ],
     "alltrails": "https://www.alltrails.com/trail/us/california/copper-creek-trail"
   },
@@ -948,8 +954,7 @@
       7,
       8,
       9,
-      10,
-      11
+      10
     ],
     "alltrails": "https://www.alltrails.com/trail/us/washington/maple-pass-trail"
   },
@@ -961,12 +966,10 @@
     "miles": 2,
     "gainFt": 68,
     "bestMonths": [
-      6,
       7,
       8,
       9,
-      10,
-      11
+      10
     ],
     "alltrails": "https://www.alltrails.com/trail/us/washington/rainy-lake-trail"
   },
@@ -980,7 +983,8 @@
     "bestMonths": [
       6,
       7,
-      8
+      8,
+      9
     ],
     "alltrails": "https://www.alltrails.com/trail/us/washington/thornton-lakes-trail"
   },
@@ -1076,8 +1080,7 @@
       1,
       2,
       3,
-      4,
-      5
+      4
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/canterbury/mueller-hut-route"
   },
@@ -1138,8 +1141,7 @@
       1,
       2,
       3,
-      4,
-      5
+      4
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/southland/hump-ridge-track"
   },
@@ -1198,8 +1200,7 @@
       1,
       2,
       3,
-      4,
-      5
+      4
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/southland/milford-track"
   },
@@ -1267,8 +1268,7 @@
       1,
       2,
       3,
-      4,
-      5
+      4
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/siberia-hut-to-crucible-lake"
   },
@@ -1303,8 +1303,7 @@
       1,
       2,
       3,
-      4,
-      5
+      4
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/gillespie-pass-circuit"
   },
@@ -1375,8 +1374,7 @@
       1,
       2,
       3,
-      4,
-      5
+      4
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/tasman/travers-sabine-circuit"
   },
@@ -1464,8 +1462,7 @@
       1,
       2,
       3,
-      4,
-      5
+      4
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/taranaki/mount-taranaki-summit-track"
   },
@@ -1494,8 +1491,7 @@
       1,
       2,
       3,
-      4,
-      5
+      4
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/manawatu-wanganui/tongariro-northern-circuit-2"
   },
@@ -1604,7 +1600,8 @@
     "bestMonths": [
       6,
       7,
-      8
+      8,
+      9
     ],
     "alltrails": "https://www.alltrails.com/trail/us/colorado/chasm-lake"
   },
@@ -1635,7 +1632,8 @@
     "bestMonths": [
       6,
       7,
-      8
+      8,
+      9
     ],
     "alltrails": "https://www.alltrails.com/trail/us/colorado/emerald-lake-trail"
   },
@@ -1649,7 +1647,8 @@
     "bestMonths": [
       6,
       7,
-      8
+      8,
+      9
     ],
     "alltrails": "https://www.alltrails.com/trail/us/colorado/sky-pond-via-glacier-gorge-trail"
   },
@@ -1663,7 +1662,8 @@
     "bestMonths": [
       6,
       7,
-      8
+      8,
+      9
     ],
     "alltrails": "https://www.alltrails.com/trail/us/colorado/the-loch-lake-trail-via-glacier-gorge-trail"
   },
@@ -1927,8 +1927,7 @@
       7,
       8,
       9,
-      10,
-      11
+      10
     ],
     "alltrails": "https://www.alltrails.com/trail/us/california/clouds-rest--6"
   },
@@ -1944,8 +1943,7 @@
       7,
       8,
       9,
-      10,
-      11
+      10
     ],
     "alltrails": "https://www.alltrails.com/trail/us/california/four-mile-trail-to-panorama-trail-to-mist-trail"
   },
@@ -1961,8 +1959,7 @@
       7,
       8,
       9,
-      10,
-      11
+      10
     ],
     "alltrails": "https://www.alltrails.com/trail/us/california/lembert-dome-loop"
   },
