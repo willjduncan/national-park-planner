@@ -205,10 +205,10 @@ function groupOutings(excursions: Excursion[], profile: Profile): [Excursion, Ou
     .filter(([, outings]) => outings.length > 0);
 }
 
-/** Oldest first after the cover. Photos with no time keep their order. */
+/** Oldest first after the cover. Ones with no time go last, as in the API. */
 const photosOf = (outing: Outing, profile: Profile) =>
   coverFirst(
-    profile.photos.filter((p) => p.outing === outing.id).sort((a, b) => (a.takenAt ?? '').localeCompare(b.takenAt ?? '')),
+    profile.photos.filter((p) => p.outing === outing.id).sort((a, b) => (a.takenAt ?? '9999').localeCompare(b.takenAt ?? '9999')),
     outing.coverPhotoId,
   );
 

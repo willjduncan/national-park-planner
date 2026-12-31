@@ -1,5 +1,5 @@
 /**
- * Copies content/owner.json and the web photos into Azure Storage, and adds tips written by hand in
+ * Copies content/owner.json into Azure Storage, with any photos that are missing there, and adds tips written by hand in
  * content/tips.json, giving each an id there, and excursions marked `unsent` in content/excursions.json.
  * It never changes a tip or excursion already in storage: those are edited on the site.
  *
@@ -7,76 +7,43 @@
  *   npm run storage:import -- --apply  # does it, then reads everything back and compares
  *
  * Safe to run again: ids are kept, and photos already there are skipped. It never deletes: do that on the site.
- * Into empty storage, it restores everything.
+ * Into empty storage, it restores everything, with the photos from photos-web/.
  * It stops if owner.json lacks something that was added, changed or deleted on the site. `npm run backup` copies that there.
  */
 import { randomUUID } from 'node:crypto';
-import { existsSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { TableClient } from '@azure/data-tables';
-import { BlobServiceClient } from '@azure/storage-blob';
-import sharp from 'sharp';
 import { connectionString, existingTables, fail, readTable, readTables, tableOptions } from './lib/azure';
 import { EXCURSIONS_TABLE, fromExcursionRows, loadExcursions, saveExcursions, sent, toExcursionRows } from './lib/excursions';
 import { loadOwner, publishedVisits, saveOwner } from './lib/owner';
+import { blobSizes, eachOf, localSize, photoContainer, photoFiles } from './lib/photos';
 import type { OwnerProfile, Tips } from './lib/schema';
-import { addOutingIds, fromRows, keepEditedAt, pullEdits, tableNames, toRows, type PhotoFile } from './lib/storage';
+import { addOutingIds, fromRows, keepEditedAt, pullEdits, tableNames, toRows } from './lib/storage';
 import { addIds, dropIds, fromTipRows, loadTips, saveTips, TIPS_TABLE, toTipRows } from './lib/tips';
-import { isImage, photoId, srcRoot, webRoot, WIDTHS } from './photos';
 
 const { values } = parseArgs({ options: { apply: { type: 'boolean', default: false } } });
 
 const connection = connectionString();
 
-async function eachOf<T>(items: T[], atOnce: number, work: (item: T) => Promise<void>) {
-  const queue = [...items];
-  await Promise.all(Array.from({ length: atOnce }, async () => {
-    for (let item = queue.shift(); item !== undefined; item = queue.shift()) await work(item);
-  }));
-}
-
-const container = BlobServiceClient.fromConnectionString(connection).getContainerClient('photos');
+const container = photoContainer(connection);
 const tables = await existingTables(connection);
-
-async function readBlobs() {
-  const sizes = new Map<string, number>();
-  if (await container.exists()) for await (const b of container.listBlobsFlat()) sizes.set(b.name, b.properties.contentLength ?? 0);
-  return sizes;
-}
 
 // What should be there.
 const owner = loadOwner();
-const webFile = (place: string, id: string, width: number) => join(webRoot, place, `${id}-${width}.webp`);
-const files = new Map<string, PhotoFile>();
-await eachOf(owner.visits.filter((v) => v.photos.length), 8, async (v) => {
-  const originals = new Map(readdirSync(join(srcRoot, v.place)).filter(isImage).map((f) => [photoId(f), f]));
-  for (const id of v.photos) {
-    const originalName = originals.get(id) ?? fail(`${v.place}: no original for ${id} in photos-src/`);
-    if (WIDTHS.some((w) => !existsSync(webFile(v.place, id, w)))) fail(`${v.place}/${id} hasn't been resized. Run \`npm run photos\`.`);
-    const { width, height, exif, xmp, iptc } = await sharp(webFile(v.place, id, 1600)).metadata();
-    if (exif || xmp || iptc) fail(`${v.place}/${id} still has metadata`);
-    files.set(`${v.place}/${id}`, { width, height, originalName });
-  }
-});
-
-const [before, blobsBefore] = await Promise.all([readTables(connection), readBlobs()]);
+const [before, blobsBefore] = await Promise.all([readTables(connection), blobSizes(container)]);
 /** Nothing of the owner's is there, so nothing can have been deleted on the site. */
 const restoring = !before.Handles.some((h) => h.partitionKey === owner.handle);
 addOutingIds(owner, before);
 const missing = restoring ? [] : pullEdits(structuredClone(owner), before, publishedVisits());
 if (missing.length) fail(`These were changed on the site, and owner.json doesn't have the changes. Run \`npm run backup\` first.\n  ${missing.join('\n  ')}`);
-const rows = toRows(owner, (place, id) => files.get(`${place}/${id}`)!, before, randomUUID);
+const rows = toRows(owner, before, randomUUID);
 keepEditedAt(rows, before);
 owner.outings.forEach((o, i) => (o.id = rows.Outings[i].rowKey));
 const userId = rows.Handles[0].userId as string;
-const uploads = rows.Photos.flatMap((p) =>
-  WIDTHS.map((w) => {
-    const path = webFile(p.placeId as string, photoId(p.originalName as string), w);
-    return { path, size: statSync(path).size, blob: `${userId}/${p.rowKey}-${w}.webp` };
-  }),
-);
-const toUpload = uploads.filter((u) => blobsBefore.get(u.blob) !== u.size);
+const files = photoFiles(owner.photos, userId);
+const toUpload = files.filter((f) => !blobsBefore.has(f.blob));
+const lost = toUpload.filter((f) => !localSize(f.path));
+if (lost.length) fail(`${lost.length} photo file(s) are neither in storage nor in photos-web/:\n  ${lost.slice(0, 20).map((f) => f.blob).join('\n  ')}`);
 
 /** Only what differs is written, so an edit made on the site meanwhile is safe unless it's in the same row. */
 const toWrite = new Map(tableNames.map((name) => {
@@ -102,8 +69,8 @@ const newExcursions = Object.fromEntries(Object.entries(excursions).filter(([, e
 const taken = Object.keys(newExcursions).filter((slug) => storedExcursions.has(slug));
 if (taken.length) fail(`Already on the site, so edit them there and take them out of excursions.json: ${taken.join(', ')}`);
 console.log(`  ${EXCURSIONS_TABLE}: ${tables.has(EXCURSIONS_TABLE) ? '' : 'new table, '}${Object.keys(newExcursions).length} to add`);
-const mb = toUpload.reduce((sum, u) => sum + u.size, 0) / 1e6;
-console.log(`  photos: ${toUpload.length} of ${uploads.length} files to upload (${mb.toFixed(0)} MB)`);
+const mb = toUpload.reduce((sum, f) => sum + localSize(f.path)!, 0) / 1e6;
+console.log(`  photos: ${toUpload.length} of ${files.length} files to upload (${mb.toFixed(0)} MB)`);
 if (!values.apply) {
   console.log('Dry run, nothing changed. Add --apply to do it.');
   process.exit(0);
@@ -149,7 +116,7 @@ try {
 saveOwner(owner); // With the ids of new outings.
 
 // Read it all back and compare.
-const [after, blobsAfter] = await Promise.all([readTables(connection), readBlobs()]);
+const [after, blobsAfter] = await Promise.all([readTables(connection), blobSizes(container)]);
 const excursionsAfter = fromExcursionRows(await readTable(connection, EXCURSIONS_TABLE));
 const tipsAfter = fromTipRows(await readTable(connection, TIPS_TABLE));
 const sorted = (o: OwnerProfile) => ({
@@ -158,16 +125,18 @@ const sorted = (o: OwnerProfile) => ({
   outings: o.outings.toSorted((a, b) => a.excursion.localeCompare(b.excursion) || a.year - b.year),
 });
 const problems: string[] = [];
-const [want, got] = [sorted(owner), sorted(fromRows(after, photoId))];
+const [want, got] = [sorted(owner), sorted(fromRows(after))];
 if (want.handle !== got.handle || want.displayName !== got.displayName) problems.push('the profile differs');
 if (want.visits.length !== got.visits.length || want.outings.length !== got.outings.length) problems.push('a visit or outing is missing or extra');
 want.visits.forEach((v, i) => isDeepStrictEqual(v, got.visits[i]) || problems.push(`visit ${v.place} differs`));
 want.outings.forEach((o, i) => isDeepStrictEqual(o, got.outings[i]) || problems.push(`outing ${o.excursion} ${o.year} differs`));
+if (!isDeepStrictEqual(want.photos, got.photos)) problems.push('the photos differ');
 for (const [slug, e] of Object.entries(sent(newExcursions))) if (!isDeepStrictEqual(excursionsAfter[slug], e)) problems.push(`${slug} differs`);
 for (const t of newTips) {
   const find = (all: Tips) => all[t.partitionKey]?.find((x) => x.id === t.rowKey);
   if (!isDeepStrictEqual(find(tipsAfter), find(tips.tips))) problems.push(`a tip on ${t.partitionKey} differs`);
 }
-for (const u of uploads) if (blobsAfter.get(u.blob) !== u.size) problems.push(`${u.blob} is missing or the wrong size`);
+for (const f of files) if (!blobsAfter.has(f.blob)) problems.push(`${f.blob} is missing`);
+for (const f of toUpload) if (blobsAfter.get(f.blob) !== localSize(f.path)) problems.push(`${f.blob} is the wrong size`);
 if (problems.length) fail(`${problems.length} problem(s):\n  ${problems.slice(0, 20).join('\n  ')}`);
 console.log(`✔ Storage matches owner.json: ${got.visits.length} visits, ${got.outings.length} outings, ${after.Photos.length} photos, ${blobsAfter.size} files`);

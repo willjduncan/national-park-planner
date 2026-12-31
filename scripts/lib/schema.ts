@@ -181,8 +181,8 @@ export const VisitSchema = z.strictObject({
   years: z.array(year),
   hikingRank: z.number().int().positive().optional(),
   notes: z.string().optional(),
-  /** Photo ids. The first is the park's hero image. */
-  photos: z.array(z.string()),
+  /** The id of the photo at the top of the park's page. */
+  cover: z.uuid().optional(),
 });
 
 /** One time a person did an excursion. */
@@ -202,22 +202,35 @@ export const OutingSchema = z
     notes: z.string().optional(),
     /** The tour company used. It's on the outing because others may do the same trip with another one. */
     company: CompanySchema.optional(),
-    /** Ids from the park's photos, the cover first. For one filed under another park, "<park>/<id>". */
-    photos: z.array(z.string()),
+    /** The id of one of its photos. */
+    cover: z.uuid().optional(),
   })
   .refine((o) => o.gainFt === undefined || o.miles !== undefined, 'gainFt needs miles too')
   .refine((o) => !o.date || o.date.startsWith(`${o.year}-`), { path: ['date'], message: 'must be in the outing\'s year' });
 
-/** The place and id of a photo listed on an outing. A hike can cross into another park, as Routeburn does. */
-export function photoRef(excursion: string, photo: string): string {
-  return photo.includes('/') ? photo : `${excursion.split('--')[0]}/${photo}`;
-}
+/** A record of a photo. The image files are in Blob Storage, with copies in photos-web/. */
+export const PhotoSchema = z.strictObject({
+  id: z.uuid(),
+  place: slug,
+  /** Missing when it's just of the park. It can be in another park, because a hike can cross into one, as Routeburn does. */
+  outing: z.uuid().optional(),
+  /** Local time where it was taken, such as "2021-06-15T11:53". */
+  takenAt: z.string().regex(/^\d{4}-\d\d-\d\dT\d\d:\d\d$/).optional(),
+  caption: z.string().optional(),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  /** What the file was called on the phone or computer it came from. */
+  originalName: z.string().optional(),
+  createdAt: z.string().optional(),
+});
 
 export const ProfileSchema = z.strictObject({
   handle: slug,
   displayName: z.string().min(1),
   visits: z.array(VisitSchema),
   outings: z.array(OutingSchema),
+  /** Added, changed and deleted only on the site. */
+  photos: z.array(PhotoSchema),
 });
 
 /** What GET /api/users/{handle} returns, as saved in content/profile.json. */

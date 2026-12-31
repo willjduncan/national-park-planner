@@ -24,7 +24,7 @@ content/
   excursion-types.json         # hike, tour, rafting and so on
   tip-categories.json          # getting there, camping and so on
   tips.json                    # saved copy of the useful links and tips, which are edited on the site
-  owner.json                   # the owner's visits, ranks, outings, notes and photo lists, copied to storage
+  owner.json                   # the owner's visits, ranks, outings, notes and list of photos, a backup of what's in storage
   profile.json                 # saved copy of what the API returns, built into the site
   nps/parks.json               # NPS snapshot, refreshed with npm run nps:snapshot
 web/                        # Vite app
@@ -32,7 +32,8 @@ api/                        # Azure Functions (.NET 10 isolated)
 scripts/
   build-content.ts          # validate content, emit JSON for web
   nps-snapshot.ts           # fetch the parks from the NPS API
-  photos.ts                 # resize, strip metadata, emit WebP
+  storage-pull.ts           # back up what was changed on the site (npm run backup)
+  storage-import.ts         # send hand-written changes to storage, or restore it
 staticwebapp.config.json
 .github/workflows/          # checks and deploy
 ```
@@ -47,14 +48,15 @@ staticwebapp.config.json
   - `name`, `place`, `type` (from `excursion-types.json`), `estHours?`, `days?`, `permit?`, `bestMonths?`, `alltrails?`, `guide?` (a link to a write-up)
   - Hikes also have `style` (`day-hike | overnight | multi-day | scramble | summit`), `miles` and `gainFt?` for the listed route.
 - **Profile** (personal, `owner.json`):
-  - Visits: `place`, `rank`, `years`, `hikingRank?`, `notes?`, `photos`
-  - Outings, one for each time an excursion was done: `excursion`, `year`, `date?`, `partial?`, `miles?` and `gainFt?` when they differ from the listed route, `rating?`, `notes?`, `photos` (the first is the cover)
+  - Visits: `place`, `rank`, `years`, `hikingRank?`, `notes?`, `cover?` (a photo's ID)
+  - Outings, one for each time an excursion was done: `excursion`, `year`, `date?`, `partial?`, `miles?` and `gainFt?` when they differ from the listed route, `rating?`, `notes?`, `cover?`
+  - Photos: `id`, `place`, `outing?`, `takenAt?`, `width`, `height`, `originalName?`, `createdAt?`
 - `web/src/lib/profile.ts` joins a profile to the shared facts. Every page reads the result through `useData()`.
 - **Effort score**: computed as `√(gainFt × 2 × miles)`, the NPS Shenandoah difficulty formula.
   - Bands: <50 Easy, 50–100 Moderate, 100–150 Hard, 150–200 Very hard, 200+ Brutal.
   - The bands can be adjusted once real hikes are in.
 
-The content build fails on invalid content: a personal field in a shared file, an unknown place or excursion, an outing with no visit, a photo that isn't in its park or is on two outings, or a wrong type. A hike with no AllTrails or guide link is a warning.
+The content build fails on invalid content: a personal field in a shared file, an unknown place or excursion, an outing with no visit or whose year isn't on it, a photo on an unknown outing, a cover that isn't one of the park's or outing's photos, or a wrong type. A hike with no AllTrails or guide link is a warning.
 
 ## Phase 1: Explore
 
@@ -80,11 +82,7 @@ The content build fails on invalid content: a personal field in a shared file, a
   - `npm run nps:snapshot` fetches the parks and writes `content/nps/parks.json`. A weekly GitHub Action is planned.
   - It saves: coordinates, description, images with credits, entrance fees, URLs and directions.
   - It commits only when something changed.
-- **Photos.**
-  - Exports go into `photos-src/<slug>/`, which is gitignored.
-  - `scripts/photos.ts` produces WebP images at 3 widths in `photos-web/`, also gitignored. `npm run storage:import` uploads them. It **removes EXIF and GPS data** and updates the visit's photo list in `owner.json`.
-  - Start by committing the optimized images, at roughly 150–250 KB each.
-  - They move to Azure Blob Storage in Phase 3.
+- **Photos.** `npm run backup` copies them from storage into `photos-web/`, which is gitignored. The full-size originals stay in the owner's photo library.
 - **Fallback images.** Parks without good photos of your own use NPS images, with credit.
 
 ## Phase 2: Plan
@@ -136,18 +134,19 @@ Move to a SQL database only if features need to query across users, such as lead
 | `Outings` | `userId` | outing ID | excursionId, year, date, isPartial, miles, gainFt, rating, notes, coverPhotoId, companyName, companyUrl, editedAt |
 | `Excursions` | place slug | excursion slug | name, type, style, route, miles, gainFt, estHours, days, permit, bestMonths, alltrails, guide, createdBy, createdAt, editedAt |
 | `Tips` | place or excursion slug, or a country's code (`nz`) | tip ID | kind, category, heading, text, linkName, linkUrl, showOn, position, createdBy, createdAt, editedAt |
-| `Photos` | `userId` | photo ID | placeId, outingId, position, takenAt, caption, width, height, originalName |
+| `Photos` | `userId` | photo ID | placeId, outingId, takenAt, caption, width, height, originalName, createdAt |
 
 Added if the app can edit them later: `Countries`, `Places` and `ExcursionTypes`. Their keys are today's slugs, so nothing needs converting.
 
 - **Roles and settings are apart.** People can change their settings, never their role. The API checks the role. New people start private.
 - **Covers live on the visit or outing,** not on the photo: one photo can be the cover of both, and there can't be two covers by mistake.
+- **Photos aren't put in order by hand.** The cover comes first, then oldest to newest.
 - **Table Storage doesn't check that IDs exist,** so the import and the API do.
 - **Private profiles need a private photo container** before other people join. The `photos` container is public, but can't be listed.
 - **`userId` is our own random ID.** Google sign-in later means a custom provider, which turns off the built-in GitHub and Microsoft ones. With `Identities`, an account can be linked to a new provider without moving its data.
 - **Rank is a position with gaps, not a number.** Moving a park changes one record. The number shown is its place in the list, and parks at the same position are tied.
 - **Edits say what they replace.** The app sends what the note said when editing began, and the API answers 409 if it says something else now. ETags cover the moment between its read and its write.
-- **Storage has the real copy, and `owner.json` is its backup.** `npm run backup` copies what was added, changed or deleted on the site into it. `storage:import` stops if that hasn't been done, so it can't undo a change or bring back something deleted. Each outing in `owner.json` has its `id` from storage, so one without an `id` is new. `editedAt` marks rows changed in the app. Into empty storage, the import restores everything.
+- **Storage has the real copy, and `owner.json` is its backup.** `npm run backup` copies what was added, changed or deleted on the site into it. `storage:import` stops if that hasn't been done, so it can't undo a change or bring back something deleted. Each outing in `owner.json` has its `id` from storage, so one without an `id` is new. `editedAt` marks rows changed in the app. Photos are only ever changed on the site, so the backup copies their whole list, and the image files into `photos-web/`. Into empty storage, the import restores everything.
 - **Outings and visits are edited like tips:** the app sends the whole record before and after. No before adds it, and no after deletes it. The page makes up the ID, so sending it twice logs it once.
 - **Excursions are edited the same way,** by the owner only. The API refuses to delete one that anyone has an outing on, or that has tips. Its slug is its key, so renaming it keeps the same address. New excursions written by hand in `content/excursions.json` have `unsent: true` until the import adds them.
 - **`bestMonths` is months, not seasons,** because summer is December to February in New Zealand, and some countries only have a rainy and a dry season. It's stored as `10,11,12,1,2`, which also allows two separate stretches. Blank means any time of year. `days` is `4` or `3-4`, and longer trips use it instead of `estHours`.
@@ -198,7 +197,7 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
 - To link one: sign in, copy the ID in the page footer, then run `npm run identity:link -- <ID>` (a dry run until `--apply`).
 - `/api/me` and `/api/me/*` require `authenticated` in `staticwebapp.config.json`, and the API checks the sign-in again.
 - Opening up later means creating a profile at first sign-in, plus the work listed under "Before other people can join".
-- Edits use PUT with JSON, which browsers don't let another site send. Photo uploads will need a custom header for the same protection.
+- Edits use PUT, which browsers don't let another site send. That covers photo uploads too.
 
 ### API
 | Endpoint | What |
@@ -210,13 +209,15 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
 | `PUT /api/me/outings/{id}` | Log, change or delete an outing. |
 | `GET /api/tips` | Every tip and useful link. Cached for a minute, except for someone signed in. |
 | `PUT /api/tips/{slug}/{id}` | Add, change or remove one tip. Owner only. The page makes up the ID of a new one, so sending it twice adds it once. |
-| `POST /api/me/photos`, `DELETE /api/me/photos/{id}` | Not built. Upload or remove one photo. |
+| `PUT /api/me/photos/{id}/file` | Not built. Upload one photo, to an outing or a park. The page makes up the ID, so sending it twice adds it once. |
+| `PUT /api/me/photos/{id}` | Not built. Move a photo to another outing or the park, or delete it. |
+| `PUT /api/me/outings/{id}/cover`, `PUT /api/me/visits/{place}/cover` | Not built. Choose the cover. |
 
 Storage sits behind an interface (`IProfileStore`), like the NPS client, so tests don't need Azure and SQL could replace it.
 
 ### Photos
-1. The browser reads the capture time, shrinks the photo to 1600 px and uploads it. That stays far below the 30 MB request limit and works on slow connections.
-2. The API decodes it and writes new 480, 1024 and 1600 px files. Re-encoding drops all metadata, including GPS, and rejects files that aren't images.
+1. The browser reads the capture time, shrinks the photo to 1600 px and uploads only that copy, so the location never leaves the phone. That stays far below the 30 MB request limit and works on slow connections. If the phone doesn't pass on the capture time, it uses the outing's date, or asks.
+2. The API decodes it and writes new 480, 1024 and 1600 px files. Re-encoding drops all metadata, including GPS, and rejects files that aren't images. Safari can't be relied on to make WebP files, so the browser doesn't. The files are saved before the row, so no row points to a missing file.
 3. Blobs are named `<userId>/<photoId>-<width>` with random photo IDs, and served with long cache times.
 
 ### Excursion links
@@ -281,12 +282,14 @@ Each step is its own pull request, and the live site keeps working throughout.
    4. Park tips on excursion pages, chosen by activity (done), and country tips on both (done).
    5. Adding and editing excursions, which moved to storage, with a route type (done).
    6. Ranking.
-7. **Photo upload** from the app. (The photos are already out of the repo and the site.)
+7. **Photo upload** from the app.
+   1. Back up photos from storage, with the image files, and remove `photos:add`, `photos` and `outing:new` (done).
+   2. Upload, move and delete photos, and choose covers.
 8. **Photos for the other New Zealand parks**, then **open it up** to other people.
 
 ### Decided
 - **First load:** the site ships with a saved copy of the owner's profile (`content/profile.json`, from `npm run profile:snapshot`), so pages appear instantly and still work if the API is down. The API then supplies anything newer.
-- **`outing:new` and `photos:add`** keep working until step 7, then are removed.
+- **Captions** aren't editable yet. No photo has one.
 
 ## Later
 - **Trip reports**: markdown posts tagged by place and hike, so they show up on those pages.
@@ -304,5 +307,5 @@ Each step is its own pull request, and the live site keeps working throughout.
 - [x] A storage account in the same Azure subscription as the site (step 4)
 - [x] Anonymous blob access allowed on it, and blob soft delete turned on
 - [x] A handle for the public profile: `willduncan`
-- [ ] A backup of `photos-src/`, which is not in git
+- [x] A backup of the original photos: they're in the owner's iCloud Photos, so `photos-src/` can go
 - [ ] Indiana Dunes visit year; the `hikingRank` column (optional)

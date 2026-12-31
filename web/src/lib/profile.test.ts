@@ -46,11 +46,11 @@ describe('hikesFor', () => {
       { ...log, id: 'o2', year: 2026, miles: 28, gainFt: 2900, coverPhotoId: 'new' },
       { ...log, id: 'o3', year: 2027, partial: true, miles: 2 },
     ];
-    const photos = [photo('late', { outing: 'o2', takenAt: '2026-05-01T12:00' }), photo('new', { outing: 'o2', takenAt: '2026-05-01T13:00' }), photo('early', { outing: 'o2', takenAt: '2026-05-01T09:00' }), photo('old', { outing: 'o1' }), photo('park')];
+    const photos = [photo('untimed', { outing: 'o2' }), photo('late', { outing: 'o2', takenAt: '2026-05-01T12:00' }), photo('new', { outing: 'o2', takenAt: '2026-05-01T13:00' }), photo('early', { outing: 'o2', takenAt: '2026-05-01T09:00' }), photo('old', { outing: 'o1' }), photo('park')];
     const hikes = hikesFor([trail], profile({ outings, photos }));
     expect(hikes).toHaveLength(1);
     expect(hikes[0]).toMatchObject({ completed: [2021, 2026, 2027], miles: 28, totalMiles: 58, partial: false, notes: 'First' });
-    expect(ids(hikes[0])).toEqual(['new', 'early', 'late', 'old']);
+    expect(ids(hikes[0])).toEqual(['new', 'early', 'late', 'untimed', 'old']);
   });
 
   it('keeps tours out of the hikes', () => {

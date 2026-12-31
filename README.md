@@ -13,7 +13,7 @@ Shared facts, the same for everyone:
 - `content/excursions.json`: every hike, tour or other thing to do, with the listed distance, gain and route type. Edited on the site, so this is a saved copy. The kinds are in `content/excursion-types.json`.
 
 My own history:
-- `content/owner.json`: my visits, ranks, outings (each time I did an excursion), notes and photo lists. Copied to Azure Storage, which the site reads through its API.
+- `content/owner.json`: my visits, ranks, outings (each time I did an excursion), notes and the list of my photos. A backup of what's in Azure Storage, which the site reads through its API.
 - `content/profile.json`: a saved copy of what the API returns, built into the site so pages open instantly and work if the API is down. Don't edit it by hand.
 
 ## Editing on the site
@@ -21,26 +21,24 @@ Sign in with GitHub from the link at the bottom of any page. You can then log an
 
 Only a linked account can edit. To link one, sign in, copy the ID shown at the bottom of the page, and run `npm run identity:link -- <ID>` (a dry run until you add `--apply`).
 
-To back up what you've edited, run `npm run backup` and commit the changes in `content/`. It also updates the copy that's built into the site.
+To back up what you've edited, run `npm run backup` and commit the changes in `content/`. It also updates the copy that's built into the site, and copies the photos to `photos-web/`, which isn't in git.
 
 ## Adding a trip
-In Claude Code, run `/log-trip` and say where you went, which hikes you did and where the photos are. It finds the AllTrails links and does the rest. By hand:
+Log it on the site. For several outings at once, run `/log-trip` in Claude Code and say where you went and which hikes you did. It finds the AllTrails links and adds everything to `content/`.
 
+Photos can't be added for now: uploading them on the site comes next (step 7 in [the plan](docs/PLAN.md#build-order)).
+
+## Running it
 ```sh
-# Log an outing. Also marks the park visited. --miles and --gain are the listed route.
-# --route is out-and-back, loop, lollipop or point-to-point.
-# Add --partial if you didn't finish it, or --my-miles and --my-gain if you did something different.
-npm run outing:new -- --place olympic --name "Hurricane Hill" --miles 3.2 --gain 650 --route out-and-back --year 2027 --alltrails <url>
-
-# Add photos (a folder or files; HEIC is fine). --outing also ties them to that outing.
-npm run photos:add -- olympic ~/Downloads/olympic --outing olympic--hurricane-hill
-
-npm run content   # check it
+npm run dev       # the site
+npm run content   # check what's in content/
+npm test
 ```
 
 To see live conditions too, run `npm run api` in a second terminal. It needs `NPS_API_KEY`, `DOC_API_KEY` and `STORAGE_CONNECTION` in `api/src/Api/local.settings.json`. Run `npm run content` before building the API any other way, because it reads the list of places from there.
 
-To publish the trip, copy it to Azure Storage and refresh the saved copy. The import is a dry run until you add `--apply`. They need `STORAGE_CONNECTION` in the same file.
+## Publishing changes to `content/`
+Outings, excursions and tips written by hand, and ranks, reach the site through Azure Storage. The import is a dry run until you add `--apply`. These need `STORAGE_CONNECTION` in the same file.
 
 ```sh
 npm run backup                      # copies what was edited on the site into content/
@@ -49,4 +47,4 @@ npm run storage:import -- --apply   # visible on the live site within a minute o
 npm run profile:snapshot            # updates content/profile.json from the live site
 ```
 
-Then commit. Photos are never in git: `photos-src/` holds the originals, so back it up separately, and `photos-web/` holds the resized copies, which `npm run photos` can remake.
+Then commit. Into empty storage, `storage:import` restores everything from `content/` and `photos-web/`, apart from who can sign in: run `npm run identity:link` for that.

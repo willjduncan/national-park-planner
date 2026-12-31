@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from 'node:path';
 import matter from 'gray-matter';
 import type { ZodError } from 'zod';
-import { activities, countries, excursionTypes, ExcursionsSchema, photoRef, PlaceSchema, ProfileSchema, PublicProfileSchema, tipCategories, TipsSchema } from './lib/schema';
+import { activities, countries, excursionTypes, ExcursionsSchema, PlaceSchema, ProfileSchema, PublicProfileSchema, tipCategories, TipsSchema } from './lib/schema';
 import { sent } from './lib/excursions';
 import { addIds } from './lib/tips';
 import { countrySlug } from '../web/src/lib/tips';
@@ -97,8 +97,6 @@ for (const v of owner?.visits ?? []) {
   if (!placeSlugs.has(v.place)) errors.push(`owner.json: visit to unknown place "${v.place}"`);
 }
 const logged = new Set<string>();
-/** Which outing each photo belongs to. A photo belongs to one at most. */
-const photoOuting = new Map<string, string>();
 for (const o of owner?.outings ?? []) {
   const label = `${o.excursion} (${o.date ?? o.year})`;
   if (logged.has(label)) errors.push(`owner.json: ${label} is logged twice`);
@@ -108,14 +106,16 @@ for (const o of owner?.outings ?? []) {
     continue;
   }
   if (!visits.has(placeOf(o.excursion))) errors.push(`owner.json: ${label} has no visit to ${placeOf(o.excursion)}`);
-  for (const id of o.photos) {
-    const key = photoRef(o.excursion, id);
-    const [place, photo] = key.split('/');
-    if (!visits.get(place)?.photos.includes(photo)) errors.push(`owner.json: ${label} photo "${photo}" is not in ${place}'s photos`);
-    if (photoOuting.has(key)) errors.push(`owner.json: photo "${key}" is on both ${photoOuting.get(key)} and ${label}`);
-    photoOuting.set(key, label);
-  }
+  else if (!visits.get(placeOf(o.excursion))!.years.includes(o.year)) errors.push(`owner.json: ${label} needs ${o.year} in the years of its visit`);
 }
+const photos = new Map(owner?.photos.map((p) => [p.id, p]));
+const outingIds = new Set(owner?.outings.map((o) => o.id));
+for (const p of owner?.photos ?? []) {
+  if (!visits.has(p.place)) errors.push(`owner.json: photo ${p.id} is from ${p.place}, which has no visit`);
+  if (p.outing && !outingIds.has(p.outing)) errors.push(`owner.json: photo ${p.id} is on an unknown outing`);
+}
+for (const v of owner?.visits ?? []) if (v.cover && photos.get(v.cover)?.place !== v.place) errors.push(`owner.json: the cover of ${v.place} isn't one of its photos`);
+for (const o of owner?.outings ?? []) if (o.cover && photos.get(o.cover)?.outing !== o.id) errors.push(`owner.json: the cover of ${o.excursion} (${o.year}) isn't one of its photos`);
 
 // What the site shows. The owner's file above is only the source for `npm run storage:import`.
 const profile = JSON.parse(readFileSync(profileFile, 'utf8'));
