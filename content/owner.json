@@ -83,6 +83,7 @@
         2017,
         2026
       ],
+      "notes": "One of the most incredible natural wonders in the world. Photos do not do it justice. I recommend staying in the park and enjoying sunrise and sunset.",
       "cover": "ffe3fc36-c145-4b83-bf6b-cf429beade5a"
     },
     {
@@ -100,6 +101,7 @@
         2021,
         2026
       ],
+      "notes": "This is one of the most photogenic parks in the entire country. The hikes are superb despite the crowds, heat, and horse crap. I've both hiked and ridden horses; both were great.",
       "cover": "22a997ac-7491-403d-9271-677bad9dc568"
     },
     {
@@ -180,6 +182,7 @@
       "years": [
         2026
       ],
+      "notes": "Any park with the oldest trees in the world must be pretty incredible to some extent. Such is the case here, and its remoteness is likewise a fascination. The caves were unfortunately closed when I visited. I saw deer here.",
       "cover": "b63e7212-cdf0-4745-be23-579134244135"
     },
     {
@@ -196,21 +199,26 @@
       "years": [
         2009,
         2010
-      ]
+      ],
+      "notes": "I've gone both times with my Boy Scout Troop on a canoeing trip. Both times were really fascinating. There are not many hikes, and the best way to appreciate this place is to canoe within it. I love the roots that stick up from the swamps."
     },
     {
       "place": "isle-royale",
       "rank": 24,
       "years": [
-        2008
-      ]
+        2008,
+        2026
+      ],
+      "notes": "I visited as a middle schooler with my brother and parents for a 50 mile backpacking trip. On the second day, my mom fell and broke her arm. It took us two days to find someone and get help, but the rangers were incredible, and we took the ferry out the next day. On the island we saw foxes, moose, and even a wolf with a tracking collar passing our campsite!"
     },
     {
       "place": "acadia",
       "rank": 25,
       "years": [
-        2012
-      ]
+        2012,
+        2026
+      ],
+      "notes": "I went here with my parents. We enjoyed Jordan Lake and popovers at the nearby restaurant. Cadillac Mountain also had great views. I remember seeing starfish and deer."
     },
     {
       "place": "petrified-forest",
@@ -241,7 +249,8 @@
       "rank": 29,
       "years": [
         2022,
-        2023
+        2023,
+        2026
       ]
     },
     {
@@ -249,7 +258,8 @@
       "rank": 30,
       "years": [
         2002
-      ]
+      ],
+      "notes": "I went here as a child and remember finding it really cool."
     },
     {
       "place": "wind-cave",
@@ -416,6 +426,14 @@
     }
   ],
   "outings": [
+    {
+      "id": "87832bcd-9d4a-4a5c-aff6-b2705fab972f",
+      "excursion": "acadia--jordan-pond",
+      "year": 2026,
+      "date": "2026-12-31",
+      "rating": 4,
+      "notes": "It was a beatiful pond and the trail was well-marked"
+    },
     {
       "id": "eb149425-f5e2-4ceb-ac5d-4733563f6fbe",
       "excursion": "american-samoa--mount-alava",
@@ -771,9 +789,11 @@
       "excursion": "grand-canyon--rim-to-river-to-rim",
       "year": 2026,
       "date": "2026-05-23",
+      "partial": true,
       "miles": 17.5,
       "gainFt": 4737,
-      "notes": "Rim to river to rim in a single day: down South Kaibab, across the river at Phantom Ranch, and back up Bright Angel. Needs a shuttle between the trailheads.",
+      "rating": 5,
+      "notes": "Rim to river to rim in a single day: down South Kaibab, across the river at Phantom Ranch, and back up Bright Angel. The lowest section was closed, so I had to instead take the Tonto trail, which was still great.",
       "cover": "f80e0bbf-e031-4eaf-b205-8a73e21ba36e"
     },
     {
@@ -861,6 +881,15 @@
       "cover": "7d70e190-8b26-4abe-8fdd-8882cb9f966b"
     },
     {
+      "id": "823299a3-948b-4f83-ad66-37e2702f1848",
+      "excursion": "isle-royale--windigo-to-rock-harbor-via-the-greenstone-ridge-trail",
+      "year": 2026,
+      "date": "2026-12-31",
+      "partial": true,
+      "rating": 4,
+      "notes": "My mom fell and broke her arm Day 2 and we had to take a boat from Daisy Farm to the end. We saw a wolf near Lake Desor with a tracking collar. We saw moose and foxes near Rock Harbor. The mosquitoes were awful. The park rangers were incredible"
+    },
+    {
       "id": "21d597de-4e04-4232-8491-2571b0d9d0cc",
       "excursion": "joshua-tree--arch-rock-heart-rock",
       "year": 2026,
@@ -931,6 +960,34 @@
       "miles": 2.4,
       "gainFt": 298,
       "cover": "9408131a-fe96-49e7-8bb0-20bcd5cab743"
+    },
+    {
+      "id": "3cbeeb4e-32cd-495f-a2b0-7ddb6430ee2c",
+      "excursion": "new-river-gorge--bridge-trail",
+      "year": 2022,
+      "date": "2022-07-24",
+      "rating": 2,
+      "notes": "It's a short and unthrilling hike, too steep for older people and not rewarding in terms of views."
+    },
+    {
+      "id": "f6b27d68-0895-41ed-8b94-c65d9f141997",
+      "excursion": "new-river-gorge--canyon-rim-boardwalk",
+      "year": 2026,
+      "date": "2026-12-31",
+      "rating": 5,
+      "notes": "Quick and easy with rewarding views."
+    },
+    {
+      "id": "d9e2cf28-9168-4c78-9f9d-65f9c4cd858a",
+      "excursion": "new-river-gorge--white-water-rafting",
+      "year": 2026,
+      "date": "2026-12-31",
+      "rating": 5,
+      "notes": "This is some of the best rafting east of the Mississippi. It's high adrenaline and the water is comfortable. Plan ahead because the season is short.",
+      "company": {
+        "name": "Adventures on the Gorge",
+        "url": "https://www.adventuresonthegorge.com/whitewater-rafting/gauley-river-rafting"
+      }
     },
     {
       "id": "ab14811a-a730-48dd-893e-afe5b94153d5",
@@ -1156,6 +1213,8 @@
       "id": "5e568963-0c63-44f7-83b9-31c0417cc156",
       "excursion": "nz-mount-aspiring--rob-roy-glacier-track",
       "year": 2026,
+      "rating": 4,
+      "notes": "I did this on the first day of a 3 day trek crossing Cascade Saddle and going down Dart Valley. This was a great appetizer for what was to come, and I highly recommend to anyone who can, continuing the walk for as long as they wish/can.",
       "cover": "e2e99bf5-0e97-4ec4-ac67-fddef89f0705"
     },
     {

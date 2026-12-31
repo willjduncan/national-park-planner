@@ -1,4 +1,40 @@
 {
+  "grand-canyon": [
+    {
+      "id": "134a9846-cfb9-4d3f-b26c-219920fa67e6",
+      "kind": "link",
+      "category": "getting-there",
+      "text": "Grand Canyon offers free shuttles to get around the South Rim",
+      "link": {
+        "name": "Shuttle Schedule",
+        "url": "https://www.nps.gov/grca/planyourvisit/shuttle-buses.htm"
+      }
+    },
+    {
+      "id": "e28e22a4-4049-4ec3-8f37-9f4dc3047c02",
+      "kind": "tip",
+      "category": "trail-notes",
+      "text": "If you go down into the canyon, make sure you are prepared for no water, tough inclines, and plenty of exposure. Bring extra water and know your limits.",
+      "showOn": [
+        "day-hike",
+        "overnight-hike"
+      ]
+    }
+  ],
+  "great-basin": [
+    {
+      "id": "791072b5-fc11-4607-b087-b13fcac30015",
+      "kind": "tip",
+      "category": "food-and-water",
+      "text": "Baker is a very small town with limited restaurants and lodging. Be prepared."
+    },
+    {
+      "id": "c6a436b3-4385-4f7e-92f0-13ca7199eb3f",
+      "kind": "tip",
+      "category": "getting-there",
+      "text": "Get gas at every opportunity. This place is remote."
+    }
+  ],
   "mesa-verde--long-house-tour": [
     {
       "id": "d5cdbeea-4c8d-4859-bfcc-3cef2d379a19",
@@ -229,6 +265,14 @@
       }
     }
   ],
+  "nz-mount-aspiring--rob-roy-glacier-track": [
+    {
+      "id": "955f010d-9a37-40b3-afc4-00afc63ee56c",
+      "kind": "tip",
+      "category": "before-you-go",
+      "text": "The parking lot can fill up quickly. I recommend leaving Wanaka at 7am to beat crowds."
+    }
+  ],
   "nz-nelson-lakes--travers-sabine-circuit": [
     {
       "id": "57f896dd-7e42-4d4f-86af-3e24ddd98fd3",
@@ -257,6 +301,14 @@
       "kind": "tip",
       "category": "getting-there",
       "text": "A speedboat is available to take trampers from St. Arnaud to the Lakehead Hut at the end of Lake Rotoiti and the mouth of the Travers River. Likewise boats can also be arranged for Sabine Hut on the edge of Lake Rotoroa."
+    }
+  ],
+  "nz-paparoa": [
+    {
+      "id": "24af48bf-9c16-4062-ba46-19bec2308004",
+      "kind": "tip",
+      "category": "weather",
+      "text": "The west side of the South Island has rougher weather. Be prepared for rain and wind."
     }
   ],
   "nz-paparoa--paparoa-track": [
@@ -309,6 +361,14 @@
       "kind": "tip",
       "category": "before-you-go",
       "text": "The most popular part is also often done as a point-to-point day trip, called the Tongariro Crossing."
+    }
+  ],
+  "nz-westland-tai-poutini": [
+    {
+      "id": "4b8e5a4b-aa8b-421c-bc29-b7a7c2842d24",
+      "kind": "tip",
+      "category": "weather",
+      "text": "The west side of the South Island has rougher weather. Be prepared for rain and wind."
     }
   ]
 }

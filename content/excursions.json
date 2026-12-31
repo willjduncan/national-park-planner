@@ -1,4 +1,14 @@
 {
+  "acadia--jordan-pond": {
+    "name": "Jordan Pond",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 3.3,
+    "gainFt": 52,
+    "estHours": 1,
+    "alltrails": "https://www.alltrails.com/trail/us/maine/jordan-pond-path"
+  },
   "american-samoa--mount-alava": {
     "name": "Mount ʻAlava",
     "type": "hike",
@@ -737,6 +747,21 @@
     "gainFt": 29,
     "alltrails": "https://www.alltrails.com/trail/hawaii/hawaii/thurston-lava-tube-trail"
   },
+  "isle-royale--windigo-to-rock-harbor-via-the-greenstone-ridge-trail": {
+    "name": "Windigo to Rock Harbor via the Greenstone Ridge Trail",
+    "type": "hike",
+    "style": "multi-day",
+    "route": "point-to-point",
+    "miles": 39.9,
+    "gainFt": 3795,
+    "bestMonths": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/michigan/the-greenstone-ridge-trail"
+  },
   "joshua-tree--arch-rock-heart-rock": {
     "name": "Arch Rock & Heart Rock",
     "type": "hike",
@@ -905,6 +930,37 @@
       11
     ],
     "alltrails": "https://www.alltrails.com/trail/us/colorado/petroglyph-point-trail"
+  },
+  "new-river-gorge--bridge-trail": {
+    "name": "Bridge Trail",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 1.5,
+    "gainFt": 380,
+    "estHours": 1,
+    "alltrails": "https://www.alltrails.com/trail/us/west-virginia/bridge-trail--3"
+  },
+  "new-river-gorge--canyon-rim-boardwalk": {
+    "name": "Canyon Rim Boardwalk",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 0.4,
+    "gainFt": 75,
+    "estHours": 0.5,
+    "alltrails": "https://www.alltrails.com/trail/us/west-virginia/canyon-rim-boardwalk-and-lower-canyon-rim-boardwalk"
+  },
+  "new-river-gorge--white-water-rafting": {
+    "name": "White Water Rafting",
+    "type": "rafting",
+    "route": "point-to-point",
+    "estHours": 6,
+    "days": "1",
+    "bestMonths": [
+      9,
+      10
+    ]
   },
   "north-cascades--blue-lake": {
     "name": "Blue Lake",
