@@ -17,7 +17,7 @@ My own history:
 - `content/profile.json`: a saved copy of what the API returns, built into the site so pages open instantly and work if the API is down. Don't edit it by hand.
 
 ## Editing on the site
-Sign in with GitHub from the link at the bottom of any page. You can then edit your take on a park, your review and rating of a hike or other outing, and the useful links and tips on either. A link has a short note, and a tip can have a link. Both are grouped by category, such as Getting there or Camping and huts. Edits go live without a commit. Azure runs the sign-in, so it only works on the deployed site, not with `npm run dev`.
+Sign in with GitHub from the link at the bottom of any page. You can then log an outing from the Hikes page, a park or a hike, and edit or delete it later. You can also edit your take on a park and the years you went, and the useful links and tips on a park or hike. The first outing in a park adds your visit, ranked last. Brand-new hikes still start with `npm run outing:new`. A link has a short note, and a tip can have a link. Both are grouped by category, such as Getting there or Camping and huts. Edits go live without a commit. Azure runs the sign-in, so it only works on the deployed site, not with `npm run dev`.
 
 Only a linked account can edit. To link one, sign in, copy the ID shown at the bottom of the page, and run `npm run identity:link -- <ID>` (a dry run until you add `--apply`).
 

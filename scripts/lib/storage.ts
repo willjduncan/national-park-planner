@@ -2,6 +2,7 @@
  * Converts between content/owner.json and the rows in Azure Table Storage.
  * Pure functions, so they can be tested without Azure. The tables are described in docs/PLAN.md.
  */
+import { isDeepStrictEqual } from 'node:util';
 import { photoId } from '../photos';
 import { countryOf, photoRef, type OwnerProfile } from './schema';
 
@@ -41,16 +42,16 @@ const photoKey = (placeId: unknown, name: unknown) => `${placeId}|${photoId(Stri
 
 /**
  * @param file looks up a photo by its place and its id in owner.json
+ * @param owner after addOutingIds, or outings already in storage are added again
  * @param existing rows already in storage, whose random ids are kept
  */
 export function toRows(
   owner: OwnerProfile,
   file: (place: string, photo: string) => PhotoFile,
-  existing: Pick<Rows, 'Handles' | 'Outings' | 'Photos'>,
+  existing: Pick<Rows, 'Handles' | 'Photos'>,
   newId: () => string,
 ): Rows {
   const userId = (existing.Handles.find((h) => h.partitionKey === owner.handle)?.userId as string | undefined) ?? newId();
-  const outingIds = new Map(existing.Outings.map((o) => [outingKey(o.excursionId, o.year, o.date), o.rowKey]));
   const photoIds = new Map(existing.Photos.map((p) => [photoKey(p.placeId, p.originalName), p.rowKey]));
 
   const idOf = new Map<string, string>();
@@ -62,7 +63,7 @@ export function toRows(
 
   const outingOf = new Map<string, string>();
   const outings = owner.outings.map((o) => {
-    const id = outingIds.get(outingKey(o.excursion, o.year, o.date)) ?? newId();
+    const id = o.id ?? newId();
     const keys = o.photos.map((p) => photoRef(o.excursion, p));
     for (const k of keys) outingOf.set(k, id);
     return row(userId, id, {
@@ -112,45 +113,107 @@ export function toRows(
   };
 }
 
-/** What the app can edit. Rows it has changed have an `editedAt`. */
-const EDITABLE = ['notes', 'rating'] as const;
+/** Gives outings that are in storage the id they have there. Those without one are new, written by hand. */
+export function addOutingIds(owner: OwnerProfile, rows: Pick<Rows, 'Outings'>): number {
+  const ids = new Map(rows.Outings.map((r) => [outingKey(r.excursionId, r.year, r.date), r.rowKey]));
+  const missing = owner.outings.filter((o) => !o.id && ids.has(outingKey(o.excursion, o.year, o.date)));
+  for (const o of missing) o.id = ids.get(outingKey(o.excursion, o.year, o.date));
+  return missing.length;
+}
 
-/**
- * Keeps `editedAt` on rows about to be written over, and names those whose edits
- * aren't in owner.json yet, because writing them would undo the edits.
- */
-export function keepEdits(rows: Rows, existing: Rows): string[] {
-  const lost: string[] = [];
+/** Keeps `editedAt` on rows about to be written over. */
+export function keepEditedAt(rows: Rows, existing: Rows): void {
   for (const table of ['Visits', 'Outings'] as const) {
-    const edited = new Map(existing[table].filter((r) => r.editedAt).map((r) => [`${r.partitionKey}|${r.rowKey}`, r]));
+    const edited = new Map(existing[table].filter((r) => r.editedAt).map((r) => [`${r.partitionKey}|${r.rowKey}`, r.editedAt]));
     for (const r of rows[table]) {
-      const old = edited.get(`${r.partitionKey}|${r.rowKey}`);
-      if (!old) continue;
-      r.editedAt = old.editedAt;
-      if (EDITABLE.some((c) => old[c] !== r[c])) lost.push(table === 'Visits' ? r.rowKey : `${r.excursionId} ${r.date ?? r.year}`);
+      const at = edited.get(`${r.partitionKey}|${r.rowKey}`);
+      if (at) r.editedAt = at;
     }
   }
-  return lost;
 }
 
-/** Copies edits made in the app into `owner`, and returns what changed. */
-export function pullEdits(owner: OwnerProfile, rows: Pick<Rows, 'Visits' | 'Outings'>): string[] {
+/**
+ * Copies what was added, changed and deleted on the site into `owner`, and returns what that changed.
+ * Rows changed on the site have an `editedAt`. In all others, `owner` may have something newer.
+ *
+ * @param owner after addOutingIds, or outings already in storage are added again
+ * @param published the parks visited when the site was last backed up (content/profile.json). One of these that
+ *   isn't in storage was removed on the site. Any other was written by hand and isn't there yet.
+ */
+export function pullEdits(owner: OwnerProfile, rows: Pick<Rows, 'Visits' | 'Outings'>, published: ReadonlySet<string>): string[] {
   const changed: string[] = [];
-  const pull = (target: { notes?: string; rating?: number } | undefined, r: Row, label: string) => {
-    if (!target) throw new Error(`${label} was edited in the app but isn't in owner.json`);
-    if (EDITABLE.every((c) => target[c] === r[c])) return;
-    delete target.notes;
-    delete target.rating;
-    Object.assign(target, Object.fromEntries(EDITABLE.filter((c) => c in r).map((c) => [c, r[c]])));
-    changed.push(label);
-  };
-  for (const r of rows.Visits.filter((v) => v.editedAt)) pull(owner.visits.find((v) => v.place === r.rowKey), r, r.rowKey);
-  const outings = new Map(owner.outings.map((o) => [outingKey(o.excursion, o.year, o.date), o]));
-  for (const r of rows.Outings.filter((o) => o.editedAt)) {
-    pull(outings.get(outingKey(r.excursionId, r.year, r.date)), r, `${r.excursionId} ${r.date ?? r.year}`);
+  const label = (o: Outing) => `${o.excursion} ${o.date ?? o.year}`;
+
+  const stored = new Map(rows.Outings.map((r) => [r.rowKey, r]));
+  owner.outings = owner.outings.flatMap((o) => {
+    if (!o.id) return [o];
+    const r = stored.get(o.id);
+    stored.delete(o.id);
+    if (!r) {
+      changed.push(`${label(o)} (deleted)`);
+      return [];
+    }
+    const now = { ...outingFrom(r), photos: o.photos };
+    if (!r.editedAt || isDeepStrictEqual(o, now)) return [o];
+    changed.push(label(now));
+    return [now];
+  });
+  for (const r of stored.values()) {
+    const added = { ...outingFrom(r), photos: [] };
+    owner.outings.push(added);
+    changed.push(`${label(added)} (new)`);
   }
+  owner.outings.sort((a, b) => a.excursion.localeCompare(b.excursion) || a.year - b.year);
+
+  const inStorage = new Map(rows.Visits.map((r) => [r.rowKey, r]));
+  const visits = owner.visits.length;
+  owner.visits = owner.visits.filter((v) => {
+    if (inStorage.has(v.place) || !published.has(v.place)) return true;
+    changed.push(`${v.place} (deleted)`);
+    return false;
+  });
+  let reranked = owner.visits.length !== visits;
+  for (const r of rows.Visits) {
+    // Outings written by hand have added their year to the visit, which storage doesn't know yet.
+    const unsent = owner.outings.filter((o) => !o.id && placeOf(o.excursion) === r.rowKey).map((o) => o.year);
+    const years = [...new Set([...(JSON.parse(r.years as string) as number[]), ...unsent])].sort((a, b) => a - b);
+    const visit = owner.visits.find((v) => v.place === r.rowKey);
+    if (!visit) {
+      owner.visits.push({ place: r.rowKey, rank: (r.rankPosition as number) / STEP, years, ...optional(r, 'notes'), photos: [] });
+      changed.push(`${r.rowKey} (new)`);
+      reranked = true;
+    } else if (r.editedAt && !isDeepStrictEqual([visit.years, visit.notes], [years, r.notes])) {
+      visit.years = years;
+      if (r.notes === undefined) delete visit.notes;
+      else visit.notes = r.notes as string;
+      changed.push(r.rowKey);
+    }
+  }
+  if (reranked) closeRanks(owner);
   return changed;
 }
+
+/** Numbers each country's parks 1, 2, 3 again, keeping their order and ties. */
+function closeRanks(owner: OwnerProfile): void {
+  const ranks = new Map<string, number[]>();
+  for (const v of owner.visits) ranks.set(countryOf(v.place), [...(ranks.get(countryOf(v.place)) ?? []), v.rank]);
+  for (const [country, all] of ranks) ranks.set(country, [...new Set(all)].sort((a, b) => a - b));
+  for (const v of owner.visits) v.rank = ranks.get(countryOf(v.place))!.indexOf(v.rank) + 1;
+}
+
+type Outing = OwnerProfile['outings'][number];
+
+const optional = (r: Row, ...columns: string[]) => Object.fromEntries(columns.filter((c) => c in r).map((c) => [c, r[c]]));
+
+/** A row as owner.json has it, without its photos. */
+const outingFrom = (r: Row): Omit<Outing, 'photos'> => ({
+  id: r.rowKey,
+  excursion: r.excursionId as string,
+  year: r.year as number,
+  ...(r.isPartial === true && { partial: true }),
+  ...optional(r, 'date', 'miles', 'gainFt', 'rating', 'notes'),
+  ...('companyName' in r && { company: { name: r.companyName as string, ...('companyUrl' in r && { url: r.companyUrl as string }) } }),
+});
 
 /** Puts the rows back into the shape of owner.json, to check that nothing was lost. */
 export function fromRows(rows: Rows, photoName: (originalName: string) => string): OwnerProfile {
@@ -169,7 +232,6 @@ export function fromRows(rows: Rows, photoName: (originalName: string) => string
     return new Set(ahead.map((x) => x.rankPosition)).size + 1;
   };
 
-  const optional = (r: Row, ...columns: string[]) => Object.fromEntries(columns.filter((c) => c in r).map((c) => [c, r[c]]));
   return {
     handle: user.handle as string,
     displayName: user.displayName as string,
@@ -181,11 +243,7 @@ export function fromRows(rows: Rows, photoName: (originalName: string) => string
       photos: coverFirst(byPosition.filter((p) => p.placeId === v.rowKey), v.coverPhotoId, v.rowKey),
     })),
     outings: rows.Outings.map((o) => ({
-      excursion: o.excursionId as string,
-      year: o.year as number,
-      ...(o.isPartial === true && { partial: true }),
-      ...optional(o, 'date', 'miles', 'gainFt', 'rating', 'notes'),
-      ...('companyName' in o && { company: { name: o.companyName as string, ...('companyUrl' in o && { url: o.companyUrl as string }) } }),
+      ...outingFrom(o),
       photos: coverFirst(byTime.filter((p) => p.outingId === o.rowKey), o.coverPhotoId, placeOf(o.excursionId as string)),
     })),
   };

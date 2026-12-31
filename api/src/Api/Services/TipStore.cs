@@ -1,4 +1,3 @@
-using Azure;
 using Azure.Data.Tables;
 using ParkPlanner.Api.Models;
 
@@ -10,7 +9,7 @@ public interface ITipStore
     Task<IReadOnlyDictionary<string, IReadOnlyList<Tip>>> GetAllAsync(CancellationToken ct);
 
     /// <param name="edit">Tidied and checked.</param>
-    Task<TipResult> EditAsync(string slug, Guid id, TipEdit edit, string userId, CancellationToken ct);
+    Task<EditResult<TipContent>> EditAsync(string slug, Guid id, Edit<TipContent> edit, string userId, CancellationToken ct);
 }
 
 /// <summary>One row per tip, so each can have its own author. The table is described in docs/PLAN.md.</summary>
@@ -28,40 +27,15 @@ public sealed class TableTipStore(TableStorage storage) : ITipStore
         return InOrder(rows);
     }, ct);
 
-    public Task<TipResult> EditAsync(string slug, Guid id, TipEdit edit, string userId, CancellationToken ct) => storage.Use(async client =>
-    {
-        var table = client.GetTableClient(Table);
-        // A second try covers a change that lands between the read and the write.
-        for (var attempt = 1; ; attempt++)
+    public Task<EditResult<TipContent>> EditAsync(string slug, Guid id, Edit<TipContent> edit, string userId, CancellationToken ct) =>
+        storage.Edit(Table, slug, id.ToString(), edit, e => ToTip(e).Content, async (client, old, after) =>
         {
-            var row = await TableStorage.Get(client, Table, slug, id.ToString(), ct);
-            var current = row is null ? null : ToTip(row).Content;
-            // Already done is also fine: the reply to an earlier try may have been lost.
-            if (current == edit.After) return new TipResult(EditStatus.Saved, current);
-            if (current != edit.Before) return new TipResult(EditStatus.Conflict, current);
-            try
-            {
-                if (edit.After is not { } after)
-                {
-                    await table.DeleteEntityAsync(row!, row!.ETag, ct);
-                }
-                else
-                {
-                    var last = after.Category == current?.Category
-                        ? (double?)null
-                        : (await TableStorage.List(client, Table, slug, e => e, ct))
-                            .Where(e => e.GetString("category") == after.Category).Select(Position).DefaultIfEmpty(0).Max();
-                    var next = ToRow(slug, id, after, row, last + Step, userId, DateTimeOffset.UtcNow);
-                    if (row is null) await table.AddEntityAsync(next, ct);
-                    else await table.UpdateEntityAsync(next, row.ETag, TableUpdateMode.Replace, ct);
-                }
-                return new TipResult(EditStatus.Saved, edit.After);
-            }
-            catch (RequestFailedException ex) when (ex.Status is 404 or 409 or 412 && attempt == 1)
-            {
-            }
-        }
-    }, ct);
+            var last = after.Category == edit.Before?.Category
+                ? (double?)null
+                : (await TableStorage.List(client, Table, slug, e => e, ct))
+                    .Where(e => e.GetString("category") == after.Category).Select(Position).DefaultIfEmpty(0).Max();
+            return ToRow(slug, id, after, old, last + Step, userId, DateTimeOffset.UtcNow);
+        }, null, ct);
 
     /// <summary>Sorted all the way, so the site can tell whether anything changed.</summary>
     public static IReadOnlyDictionary<string, IReadOnlyList<Tip>> InOrder(IEnumerable<TableEntity> rows) =>

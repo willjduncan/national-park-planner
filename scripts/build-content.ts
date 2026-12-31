@@ -1,7 +1,7 @@
 /**
  * Reads the shared places and excursions, the owner's history and its saved copy from the API, validates them, merges the
  * source snapshots, and writes web/src/generated/content.json. The site joins them (web/src/lib/profile.ts).
- * Also writes the list of places the API serves conditions for.
+ * Also writes the lists of places and excursions the API knows.
  * Exits non-zero on any invalid content so a bad file can never reach production.
  */
 import { randomUUID } from 'node:crypto';
@@ -145,6 +145,7 @@ const apiPlaces = places.flatMap(({ slug, country, npsCode, details }) =>
 );
 mkdirSync(apiOutDir, { recursive: true });
 writeFileSync(join(apiOutDir, 'places.json'), JSON.stringify(apiPlaces));
+writeFileSync(join(apiOutDir, 'excursions.json'), JSON.stringify(excursions.map((e) => e.slug)));
 console.log(
   `✔ ${places.length} places (${visits.size} visited, ${places.filter((p) => p.details).length} with details), ${excursions.length} excursions, ${owner?.outings.length} outings`,
 );

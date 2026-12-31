@@ -1,13 +1,15 @@
 using System.Text.Json;
-using Azure;
 using Azure.Data.Tables;
 using ParkPlanner.Api.Models;
 
 namespace ParkPlanner.Api.Services;
 
 /// <summary>Reads and changes Azure Table Storage. The tables are described in docs/PLAN.md.</summary>
-public sealed class TableProfileStore(TableStorage storage) : IProfileStore
+public sealed class TableProfileStore(TableStorage storage, PlaceDirectory places) : IProfileStore
 {
+    /// <summary>A gap between positions, so a park can move between two others by changing one row.</summary>
+    private const double RankStep = 1000;
+
     public Task<StoredUser?> FindUserAsync(string handle, CancellationToken ct) => storage.Use(async client =>
     {
         var owner = await TableStorage.Get(client, "Handles", handle, "handle", ct);
@@ -46,50 +48,107 @@ public sealed class TableProfileStore(TableStorage storage) : IProfileStore
         return new StoredHistory(visits.Result, outings.Result, photos.Result);
     }, ct);
 
-    public Task<EditResult> EditVisitAsync(string userId, string place, Editable before, Editable after, CancellationToken ct) =>
-        Edit("Visits", userId, place, before, after, ct);
+    public Task<EditResult<VisitContent>> EditVisitAsync(string userId, string place, Edit<VisitContent> edit, CancellationToken ct) =>
+        storage.Edit("Visits", userId, place, edit, ToVisitContent,
+            async (client, old, after) => ApplyTo(old ?? await NewVisit(client, userId, place, ct), after, DateTimeOffset.UtcNow),
+            async client =>
+            {
+                var outings = (await TableStorage.List(client, "Outings", userId, ToOutingContent, ct)).Where(o => o.Place == place).ToList();
+                if (edit.After is { } after)
+                {
+                    // Only years being removed: an old gap shouldn't get in the way of editing notes.
+                    var removed = (edit.Before?.Years ?? []).Except(after.Years!).Intersect(outings.Select(o => o.Year!.Value)).ToList();
+                    return removed.Count > 0 ? $"You've logged outings there in {string.Join(", ", removed)}. Delete those first." : null;
+                }
+                if (outings.Count > 0) return "You've logged outings there. Delete those first.";
+                var photos = await TableStorage.List(client, "Photos", userId, e => e.GetString("placeId"), ct);
+                return photos.Contains(place) ? "You have photos from there, so the visit has to stay." : null;
+            }, ct);
 
-    public Task<EditResult> EditOutingAsync(string userId, string outingId, Editable before, Editable after, CancellationToken ct) =>
-        Edit("Outings", userId, outingId, before, after, ct);
+    public Task<EditResult<OutingContent>> EditOutingAsync(string userId, Guid id, Edit<OutingContent> edit, CancellationToken ct) =>
+        storage.Edit("Outings", userId, id.ToString(), edit, ToOutingContent,
+            async (client, old, after) =>
+            {
+                // First, so there is never an outing in a park they haven't been to.
+                if (after.Year != edit.Before?.Year) await AddVisitYear(client, userId, after.Place, after.Year!.Value, ct);
+                return ApplyTo(old ?? new TableEntity(userId, id.ToString()), after, DateTimeOffset.UtcNow);
+            },
+            async client =>
+            {
+                if (edit.After is not { } after) return null;
+                var same = await TableStorage.List(client, "Outings", userId, e => e, ct);
+                return same.Any(e => e.RowKey != id.ToString() && When(ToOutingContent(e)) == When(after))
+                    ? $"That's already logged for {after.Date ?? after.Year.ToString()}."
+                    : null;
+            }, ct);
 
-    private Task<EditResult> Edit(string table, string userId, string row, Editable before, Editable after, CancellationToken ct) => storage.Use(async client =>
+    /// <summary>What tells two outings on the same excursion apart.</summary>
+    private static (string?, string?) When(OutingContent o) => (o.Excursion, o.Date ?? o.Year.ToString());
+
+    private async Task AddVisitYear(TableServiceClient client, string userId, string place, int year, CancellationToken ct)
     {
-        // A second try covers a change that lands between the read and the write.
-        for (var attempt = 1; ; attempt++)
+        for (var attempt = 1; attempt <= 3; attempt++)
         {
-            if (await TableStorage.Get(client, table, userId, row, ct) is not { } e) return new EditResult(EditStatus.NotFound, null);
-            var current = ToEditable(e);
-            // Already saying it is also fine: the reply to an earlier try may have been lost.
-            if (current == after) return new EditResult(EditStatus.Saved, after);
-            if (current != before) return new EditResult(EditStatus.Conflict, current);
-
-            Apply(e, after, DateTimeOffset.UtcNow);
-            try
-            {
-                // Replace, because merging can't remove a column.
-                await client.GetTableClient(table).UpdateEntityAsync(e, e.ETag, TableUpdateMode.Replace, ct);
-                return new EditResult(EditStatus.Saved, after);
-            }
-            catch (RequestFailedException ex) when (ex.Status == 412 && attempt == 1)
-            {
-            }
+            var old = await TableStorage.Get(client, "Visits", userId, place, ct);
+            var visit = old is null ? new VisitContent([], null) : ToVisitContent(old);
+            if (visit.Years!.Contains(year)) return;
+            var next = ApplyTo(old ?? await NewVisit(client, userId, place, ct), (visit with { Years = [.. visit.Years!, year] }).Tidy(), DateTimeOffset.UtcNow);
+            if (await TableStorage.TryReplace(client.GetTableClient("Visits"), old, next, ct)) return;
         }
-    }, ct);
+        throw new StoreUnavailableException("The visit keeps changing.");
+    }
 
-    public static Editable ToEditable(TableEntity e) => new Editable(e.GetString("notes"), (int?)Number(e, "rating")).Tidy();
-
-    /// <summary>Marks the row as edited in the app, so scripts/storage-import.ts won't write over it.</summary>
-    public static void Apply(TableEntity e, Editable edit, DateTimeOffset now)
+    /// <summary>Ranked last in its country.</summary>
+    private async Task<TableEntity> NewVisit(TableServiceClient client, string userId, string place, CancellationToken ct)
     {
-        Set("notes", edit.Notes);
-        Set("rating", edit.Rating);
+        var visits = await TableStorage.List(client, "Visits", userId, ToVisit, ct);
+        return new TableEntity(userId, place) { ["rankPosition"] = LastPosition(visits, place) };
+    }
+
+    public double LastPosition(IEnumerable<StoredVisit> visits, string place) =>
+        visits.Where(v => places.Find(v.Place)?.Country == places.Find(place)?.Country && v.RankPosition < double.MaxValue)
+            .Select(v => v.RankPosition).DefaultIfEmpty(0).Max() + RankStep;
+
+    public static VisitContent ToVisitContent(TableEntity e) => new VisitContent(ToVisit(e).Years, e.GetString("notes")).Tidy();
+
+    public static OutingContent ToOutingContent(TableEntity e) => Content(ToOuting(e)).Tidy();
+
+    private static OutingContent Content(Outing o) => new(o.Excursion, o.Year, o.Date, o.Partial, o.Miles, o.GainFt, o.Rating, o.Notes, o.Company);
+
+    public static TableEntity ApplyTo(TableEntity e, VisitContent visit, DateTimeOffset now)
+    {
+        Set(e, "years", JsonSerializer.Serialize(visit.Years));
+        Set(e, "notes", visit.Notes);
+        return MarkEdited(e, now);
+    }
+
+    /// <summary>Leaves what the app doesn't edit, such as the cover photo.</summary>
+    public static TableEntity ApplyTo(TableEntity e, OutingContent outing, DateTimeOffset now)
+    {
+        Set(e, "excursionId", outing.Excursion);
+        Set(e, "year", outing.Year);
+        Set(e, "date", outing.Date);
+        Set(e, "isPartial", outing.Partial);
+        Set(e, "miles", outing.Miles);
+        Set(e, "gainFt", outing.GainFt);
+        Set(e, "rating", outing.Rating);
+        Set(e, "notes", outing.Notes);
+        Set(e, "companyName", outing.Company?.Name);
+        Set(e, "companyUrl", outing.Company?.Url);
+        return MarkEdited(e, now);
+    }
+
+    /// <summary>So scripts/storage-import.ts won't write over it.</summary>
+    private static TableEntity MarkEdited(TableEntity e, DateTimeOffset now)
+    {
         e["editedAt"] = now.ToString("O");
+        return e;
+    }
 
-        void Set(string column, object? value)
-        {
-            if (value is null) e.Remove(column);
-            else e[column] = value;
-        }
+    private static void Set(TableEntity e, string column, object? value)
+    {
+        if (value is null) e.Remove(column);
+        else e[column] = value;
     }
 
     public static StoredVisit ToVisit(TableEntity e) => new(

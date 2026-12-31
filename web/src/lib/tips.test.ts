@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fetchNewerTips, groupTips, tidyTip, tipProblem, webAddress, withTip, type TipContent } from './tips';
+import { fetchNewerTips, groupTips, tidyTip, tipProblem, withTip, type TipContent } from './tips';
+import { webAddress } from './webAddress';
 
 const categories = [{ id: 'getting-there', name: 'Getting there' }, { id: 'camping', name: 'Camping and huts' }];
 const tip = (id: string, category: string, heading?: string) => ({ id, kind: 'tip' as const, category, text: id, ...(heading && { heading }) });

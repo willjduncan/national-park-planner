@@ -42,23 +42,17 @@ public sealed class TipsFunction(ITipStore tips, PlaceDirectory places, IMemoryC
     [Function("EditTip")]
     public Task<IActionResult> Edit(
         [HttpTrigger(AuthorizationLevel.Anonymous, "put", Route = "tips/{slug}/{id:guid}")] HttpRequest req, string slug, Guid id, CancellationToken ct) =>
-        requests.Handle(req, async user =>
-        {
-            if (!user.IsOwner) return SignedInRequests.Error(403, "Only the site's owner can change tips.");
-            if (!IsKnown(slug)) return SignedInRequests.Error(404, "There's no such park or excursion.");
-            if (await SignedInRequests.ReadAsync<TipEdit>(req, ct) is not { } body || body is { Before: null, After: null })
-                return SignedInRequests.Error(400, "The request isn't valid.");
-            var edit = new TipEdit(body.Before?.Tidy(), body.After?.Tidy());
-            if (edit.After?.Problem() is { } problem) return SignedInRequests.Error(400, problem);
-
-            var result = await tips.EditAsync(slug, id, edit, user.Id, ct);
-            if (result.Status == EditStatus.Saved) cache.Remove(CacheKey);
-            return result.Status == EditStatus.Saved
-                ? new JsonResult(new { tip = result.Current }, ApiJson.Options)
-                : new JsonResult(new { error = "This was changed somewhere else.", current = result.Current }, ApiJson.Options) { StatusCode = 409 };
-        }, ct);
+        requests.HandleEdit<TipContent>(
+            req,
+            (user, _) =>
+                !user.IsOwner ? SignedInRequests.Error(403, "Only the site's owner can change tips.")
+                : !IsKnown(slug) ? SignedInRequests.Error(404, "There's no such park or excursion.")
+                : null,
+            (user, edit) => tips.EditAsync(slug, id, edit, user.Id, ct),
+            _ => cache.Remove(CacheKey),
+            ct);
 
     /// <summary>A park's slug, or an excursion's, which is its park's plus "--" and a name.</summary>
     private bool IsKnown(string slug) =>
-        slug.Length <= 200 && slug.All(c => char.IsAsciiLetterLower(c) || char.IsAsciiDigit(c) || c == '-') && places.Find(slug.Split("--")[0]) is not null;
+        Text.IsSlug(slug) && places.Find(slug.Split("--")[0]) is not null;
 }

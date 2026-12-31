@@ -38,6 +38,14 @@ public class ProfileServiceTests
     }
 
     [Fact]
+    public async Task Leaves_photos_of_a_deleted_outing_with_the_park()
+    {
+        StoredPhoto From(string id, string outing) => Taken(id, 1000) is var p ? p with { Photo = p.Photo with { Outing = outing } } : null!;
+        _store.History = new StoredHistory([], [new("o1", "zion--x", 2026, null, false, null, null, null, null, null, null)], [From("a", "o1"), From("b", "gone")]);
+        Assert.Equal(["o1", null], (await _sut.GetPublicAsync("owner", default))!.Photos.Select(p => p.Outing));
+    }
+
+    [Fact]
     public async Task Hides_a_private_profile_without_reading_its_history()
     {
         _store.IsPrivate = true;
@@ -70,7 +78,7 @@ public class ProfileServiceTests
     [InlineData("\"DefaultEndpointsProtocol=https;AccountName=example;AccountKey=eA==;EndpointSuffix=core.windows.net\"", "not a valid")]
     public async Task Says_what_is_wrong_with_the_connection_string(string? connection, string expected)
     {
-        var ex = await Assert.ThrowsAsync<StoreUnavailableException>(() => new TableProfileStore(TableStorage.Connect(connection)).FindUserAsync("owner", default));
+        var ex = await Assert.ThrowsAsync<StoreUnavailableException>(() => new TableProfileStore(TableStorage.Connect(connection), new PlaceDirectory([])).FindUserAsync("owner", default));
         Assert.Contains(expected, ex.Message);
         Assert.DoesNotContain("eA==", ex.Message);
     }

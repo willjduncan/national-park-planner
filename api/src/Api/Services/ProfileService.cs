@@ -30,13 +30,16 @@ public sealed partial class ProfileService(IProfileStore store, PlaceDirectory p
     private async Task<Profile> BuildAsync(StoredUser user, CancellationToken ct)
     {
         var history = await store.GetHistoryAsync(user.Id, ct);
+        var outings = history.Outings.Select(o => o.Id).ToHashSet();
         return new Profile(
             user.Handle,
             user.DisplayName,
             user.PhotoBaseUrl,
             Rank(history.Visits),
             [.. history.Outings.OrderBy(o => o.Excursion, StringComparer.Ordinal).ThenBy(o => o.Year).ThenBy(o => o.Date, StringComparer.Ordinal)],
-            [.. history.Photos.OrderBy(p => p.Photo.Place, StringComparer.Ordinal).ThenBy(p => p.Position).Select(p => p.Photo)]);
+            [.. history.Photos.OrderBy(p => p.Photo.Place, StringComparer.Ordinal).ThenBy(p => p.Position).Select(p => p.Photo)
+                // When an outing is deleted, its photos stay with the park.
+                .Select(p => p.Outing is not null && !outings.Contains(p.Outing) ? p with { Outing = null } : p)]);
     }
 
     /// <summary>Numbers the parks in each country by position. Parks at the same position share a number.</summary>

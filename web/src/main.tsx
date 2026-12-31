@@ -7,6 +7,7 @@ import './index.css';
 import { ExcursionPage } from './pages/ExcursionPage';
 import { HikesPage } from './pages/HikesPage';
 import { Home } from './pages/Home';
+import { LogPage } from './pages/LogPage';
 import { NotFound } from './pages/NotFound';
 import { PlacePage } from './pages/PlacePage';
 
@@ -19,6 +20,7 @@ const router = createBrowserRouter([
       { path: '/hikes', element: <HikesPage /> },
       { path: '/hikes/:slug', element: <ExcursionPage /> },
       { path: '/excursions/:slug', element: <ExcursionPage /> },
+      { path: '/log', element: <LogPage /> },
       { path: '*', element: <NotFound /> },
     ],
   },

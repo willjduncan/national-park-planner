@@ -1,5 +1,6 @@
 using Azure;
 using Azure.Data.Tables;
+using ParkPlanner.Api.Models;
 
 namespace ParkPlanner.Api.Services;
 
@@ -44,6 +45,52 @@ public sealed class TableStorage
                                    || (ex is OperationCanceledException && !ct.IsCancellationRequested))
         {
             throw new StoreUnavailableException("Could not reach Azure Table Storage.", ex);
+        }
+    }
+
+    /// <summary>Makes an edit, only if the row still says what the person saw.</summary>
+    /// <param name="edit">Tidied and checked.</param>
+    /// <param name="read">What a row says now.</param>
+    /// <param name="write">The row to store, given the old one if there is any.</param>
+    /// <param name="refuse">Why the edit can't be made, or null.</param>
+    public Task<EditResult<T>> Edit<T>(
+        string table, string partition, string row, Edit<T> edit,
+        Func<TableEntity, T> read,
+        Func<TableServiceClient, TableEntity?, T, Task<TableEntity>> write,
+        Func<TableServiceClient, Task<string?>>? refuse,
+        CancellationToken ct) where T : class => Use(async client =>
+    {
+        // A second try covers a change that lands between the read and the write.
+        for (var attempt = 1; ; attempt++)
+        {
+            var old = await Get(client, table, partition, row, ct);
+            var current = old is null ? null : read(old);
+            // Already done is also fine: the reply to an earlier try may have been lost.
+            if (Equals(current, edit.After)) return new EditResult<T>(EditStatus.Saved, current);
+            if (!Equals(current, edit.Before)) return new EditResult<T>(EditStatus.Conflict, current);
+            if (refuse is not null && await refuse(client) is { } problem) return new EditResult<T>(EditStatus.Refused, current, problem);
+
+            var next = edit.After is { } after ? await write(client, old, after) : null;
+            if (await TryReplace(client.GetTableClient(table), old, next, ct)) return new EditResult<T>(EditStatus.Saved, edit.After);
+            if (attempt == 2) throw new StoreUnavailableException("The row keeps changing.");
+        }
+    }, ct);
+
+    /// <summary>Adds, replaces or removes a row.</summary>
+    /// <returns>False when someone else changed it since <paramref name="old"/> was read.</returns>
+    public static async Task<bool> TryReplace(TableClient table, TableEntity? old, TableEntity? next, CancellationToken ct)
+    {
+        try
+        {
+            if (next is null) await table.DeleteEntityAsync(old!, old!.ETag, ct);
+            else if (old is null) await table.AddEntityAsync(next, ct);
+            // Replace, because merging can't remove a column.
+            else await table.UpdateEntityAsync(next, old.ETag, TableUpdateMode.Replace, ct);
+            return true;
+        }
+        catch (RequestFailedException ex) when (ex.Status is 404 or 409 or 412)
+        {
+            return false;
         }
     }
 

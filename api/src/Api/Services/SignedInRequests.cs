@@ -2,6 +2,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
+using ParkPlanner.Api.Models;
 
 namespace ParkPlanner.Api.Services;
 
@@ -29,6 +30,28 @@ public sealed class SignedInRequests(IProfileStore store, ILogger<SignedInReques
             return Error(503, "Your records are temporarily unavailable.");
         }
     }
+
+    /// <summary>Adds, changes or removes one record. Answers with the record as it is now.</summary>
+    /// <param name="refuse">Why this person can't make this edit, or null.</param>
+    public Task<IActionResult> HandleEdit<T>(
+        HttpRequest req, Func<StoredUser, Edit<T>, IActionResult?> refuse, Func<StoredUser, Edit<T>, Task<EditResult<T>>> save, Action<StoredUser> saved,
+        CancellationToken ct) where T : class, IContent<T> =>
+        Handle(req, async user =>
+        {
+            if (await ReadAsync<Edit<T>>(req, ct) is not { } body || body is { Before: null, After: null }) return Error(400, "The request isn't valid.");
+            var edit = new Edit<T>(body.Before?.Tidy(), body.After?.Tidy());
+            if (refuse(user, edit) is { } refusal) return refusal;
+            if (edit.After?.Problem() is { } problem) return Error(400, problem);
+
+            var result = await save(user, edit);
+            if (result.Status == EditStatus.Saved) saved(user);
+            return result.Status switch
+            {
+                EditStatus.Saved => new JsonResult(new { current = result.Current }, ApiJson.Options),
+                EditStatus.Conflict => new JsonResult(new { error = "This was changed somewhere else.", current = result.Current }, ApiJson.Options) { StatusCode = 409 },
+                _ => Error(400, result.Problem!),
+            };
+        }, ct);
 
     /// <returns>Null when the body isn't JSON of the right shape, or is far too big.</returns>
     public static async Task<T?> ReadAsync<T>(HttpRequest req, CancellationToken ct) where T : class

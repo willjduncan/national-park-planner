@@ -125,7 +125,7 @@ public class TipTests
     {
         await Edit("zion", """{"before":{"kind":"tip","category":"camping","text":"Old\r\n","link":{"name":" "}},"after":{"kind":"tip","category":"camping","text":" New ","link":{"name":" Book ","url":" https://example.com "}}}""");
         Assert.Equal(
-            [new TipEdit(new("tip", "camping", null, "Old", null), new("tip", "camping", null, "New", new TipLink("Book", "https://example.com")))],
+            [new Edit<TipContent>(new("tip", "camping", null, "Old", null), new("tip", "camping", null, "New", new TipLink("Book", "https://example.com")))],
             _tips.Edits);
     }
 
@@ -157,7 +157,7 @@ public class TipTests
     {
         public int Reads { get; private set; }
         public EditStatus Next { get; set; } = EditStatus.Saved;
-        public List<TipEdit> Edits { get; } = [];
+        public List<Edit<TipContent>> Edits { get; } = [];
 
         public Task<IReadOnlyDictionary<string, IReadOnlyList<Tip>>> GetAllAsync(CancellationToken ct)
         {
@@ -165,10 +165,10 @@ public class TipTests
             return Task.FromResult<IReadOnlyDictionary<string, IReadOnlyList<Tip>>>(new Dictionary<string, IReadOnlyList<Tip>>());
         }
 
-        public Task<TipResult> EditAsync(string slug, Guid id, TipEdit edit, string userId, CancellationToken ct)
+        public Task<EditResult<TipContent>> EditAsync(string slug, Guid id, Edit<TipContent> edit, string userId, CancellationToken ct)
         {
             Edits.Add(edit);
-            return Task.FromResult(new TipResult(Next, edit.After));
+            return Task.FromResult(new EditResult<TipContent>(Next, edit.After));
         }
     }
 }

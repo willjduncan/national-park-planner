@@ -11,8 +11,8 @@ internal sealed class FakeStore : IProfileStore
     public bool IsDown { get; set; }
     public StoredHistory History { get; set; } = new([], [], []);
     public int HistoryReads { get; private set; }
-    public EditResult NextEdit { get; set; } = new(EditStatus.Saved, null);
-    public List<(string User, string Record, Editable Before, Editable After)> Edits { get; } = [];
+    public EditStatus NextStatus { get; set; } = EditStatus.Saved;
+    public List<(string User, string Record, object Edit)> Edits { get; } = [];
 
     private StoredUser Owner => new("u1", "owner", "Owner", IsPrivate, "https://photos/u1/", IsOwner);
 
@@ -28,15 +28,15 @@ internal sealed class FakeStore : IProfileStore
         return Task.FromResult(History);
     }
 
-    public Task<EditResult> EditVisitAsync(string userId, string place, Editable before, Editable after, CancellationToken ct) =>
-        Edit(userId, $"visit {place}", before, after);
+    public Task<EditResult<VisitContent>> EditVisitAsync(string userId, string place, Edit<VisitContent> edit, CancellationToken ct) =>
+        Save(userId, $"visit {place}", edit);
 
-    public Task<EditResult> EditOutingAsync(string userId, string outingId, Editable before, Editable after, CancellationToken ct) =>
-        Edit(userId, $"outing {outingId}", before, after);
+    public Task<EditResult<OutingContent>> EditOutingAsync(string userId, Guid id, Edit<OutingContent> edit, CancellationToken ct) =>
+        Save(userId, $"outing {id}", edit);
 
-    private Task<EditResult> Edit(string userId, string record, Editable before, Editable after)
+    private Task<EditResult<T>> Save<T>(string userId, string record, Edit<T> edit) where T : class
     {
-        Edits.Add((userId, record, before, after));
-        return Task.FromResult(NextEdit with { Current = NextEdit.Current ?? after });
+        Edits.Add((userId, record, edit));
+        return Task.FromResult(new EditResult<T>(NextStatus, edit.After, NextStatus == EditStatus.Refused ? "No." : null));
     }
 }

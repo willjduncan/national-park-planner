@@ -47,7 +47,7 @@ export const excursionTypes = z.array(ExcursionTypeSchema).min(1).parse(excursio
 
 export const hikeStyles = ['day-hike', 'overnight', 'multi-day', 'scramble', 'summit'] as const;
 
-const year = z.number().int().min(1990).max(2100);
+const year = z.number().int().min(1900).max(2100);
 const slug = z.string().regex(/^[a-z0-9-]+$/);
 
 /*
@@ -157,6 +157,8 @@ export const VisitSchema = z.strictObject({
 /** One time a person did an excursion. */
 export const OutingSchema = z
   .strictObject({
+    /** Set once it's in storage. */
+    id: z.uuid().optional(),
     excursion: slug,
     year,
     date: z.iso.date().optional(),
@@ -193,7 +195,7 @@ export const PublicProfileSchema = z.object({
   displayName: z.string().min(1),
   photoBaseUrl: z.url(),
   visits: z.array(z.object({ place: slug, rank: z.number().int().positive(), years: z.array(year), coverPhotoId: z.string().optional() })),
-  outings: z.array(z.object({ id: z.string(), excursion: slug, year, partial: z.boolean() })),
+  outings: z.array(z.object({ id: z.uuid(), excursion: slug, year, partial: z.boolean() })),
   photos: z.array(z.object({ id: z.string(), place: slug.optional(), outing: z.string().optional() })),
 });
 

@@ -12,10 +12,25 @@ public sealed class PlaceDirectory(IEnumerable<Place> places)
 
     public int Count => _bySlug.Count;
 
-    public static PlaceDirectory Load()
+    public static PlaceDirectory Load() => new(Generated.Read<List<Place>>("places.json"));
+}
+
+/// <summary>The slugs of the hikes and other excursions we have pages for, such as "zion--angels-landing".</summary>
+public sealed class ExcursionDirectory(IEnumerable<string> slugs)
+{
+    private readonly HashSet<string> _slugs = [.. slugs];
+
+    public bool Contains(string? slug) => slug is not null && _slugs.Contains(slug);
+
+    public static ExcursionDirectory Load() => new(Generated.Read<List<string>>("excursions.json"));
+}
+
+/// <summary>Files that `npm run content` writes from the same content as the site.</summary>
+internal static class Generated
+{
+    public static T Read<T>(string file)
     {
-        using var stream = typeof(PlaceDirectory).Assembly.GetManifestResourceStream("places.json")
-            ?? throw new InvalidOperationException("places.json is not embedded.");
-        return new PlaceDirectory(JsonSerializer.Deserialize<List<Place>>(stream, JsonSerializerOptions.Web)!);
+        using var stream = typeof(Generated).Assembly.GetManifestResourceStream(file) ?? throw new InvalidOperationException($"{file} is not embedded.");
+        return JsonSerializer.Deserialize<T>(stream, JsonSerializerOptions.Web)!;
     }
 }

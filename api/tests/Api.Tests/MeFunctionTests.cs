@@ -13,7 +13,10 @@ namespace ParkPlanner.Api.Tests;
 public class MeFunctionTests
 {
     private const string OwnerSignIn = """{"identityProvider":"github","userId":"123","userDetails":"owner","userRoles":["anonymous","authenticated"]}""";
-    private const string NoChange = """{"notes":"new","before":{}}""";
+    private const string Visit = """{"after":{"years":[2026],"notes":"new"}}""";
+    private const string Outing = """{"after":{"excursion":"zion--narrows","year":2026}}""";
+    private static readonly Guid Id = Guid.Parse("7f3c0000-0000-4000-8000-000000000001");
+    private static readonly DateTimeOffset Now = new(2026, 12, 28, 9, 0, 0, TimeSpan.Zero);
 
     private readonly FakeStore _store = new();
     private readonly ProfileService _profiles;
@@ -21,8 +24,9 @@ public class MeFunctionTests
 
     public MeFunctionTests()
     {
-        _profiles = new ProfileService(_store, new PlaceDirectory([]), new MemoryCache(new MemoryCacheOptions()));
-        _sut = new MeFunction(_store, _profiles, new SignedInRequests(_store, NullLogger<SignedInRequests>.Instance));
+        var places = new PlaceDirectory([new Place("zion", "US", 0, 0, "NPS", [])]);
+        _profiles = new ProfileService(_store, places, new MemoryCache(new MemoryCacheOptions()));
+        _sut = new MeFunction(_store, _profiles, places, new ExcursionDirectory(["zion--narrows"]), new SignedInRequests(_store, NullLogger<SignedInRequests>.Instance));
     }
 
     public static TheoryData<string?> NotSignedIn => new()
@@ -43,8 +47,8 @@ public class MeFunctionTests
     public async Task Turns_away_anyone_not_signed_in(string? header)
     {
         Assert.Equal(401, Status(await _sut.Get(Request(header), default)));
-        Assert.Equal(401, Status(await _sut.EditVisit(Request(header, NoChange), "zion", default)));
-        Assert.Equal(401, Status(await _sut.EditOuting(Request(header, NoChange), "o1", default)));
+        Assert.Equal(401, Status(await _sut.EditVisit(Request(header, Visit), "zion", default)));
+        Assert.Equal(401, Status(await _sut.EditOuting(Request(header, Outing), Id, default)));
         Assert.Empty(_store.Edits);
     }
 
@@ -57,7 +61,7 @@ public class MeFunctionTests
         var result = await _sut.Get(Request(header), default);
         Assert.Equal(403, Status(result));
         Assert.Contains(id, ((ObjectResult)result).Value!.ToString());
-        Assert.Equal(403, Status(await _sut.EditOuting(Request(header, NoChange), "o1", default)));
+        Assert.Equal(403, Status(await _sut.EditOuting(Request(header, Outing), Id, default)));
         Assert.Empty(_store.Edits);
     }
 
@@ -72,59 +76,108 @@ public class MeFunctionTests
     }
 
     [Fact]
-    public async Task Saves_tidied_notes_and_a_rating_to_the_signed_in_persons_record()
+    public async Task Saves_a_tidied_outing_to_the_signed_in_persons_records()
     {
-        var req = Request(Encode(OwnerSignIn), """{"notes":"  Go early\r\n\r\nBring water ","rating":5,"userId":"u2","before":{"notes":"Old\r\n"}}""");
-        Assert.Equal(200, Status(await _sut.EditOuting(req, "o1", default)));
-        Assert.Equal([("u1", "outing o1", new Editable("Old", null), new Editable("Go early\n\nBring water", 5))], _store.Edits);
+        await EditOuting("""
+            {"userId":"u2",
+             "before":{"excursion":"zion--narrows","year":2026,"notes":"Old\r\n"},
+             "after":{"excursion":"zion--narrows","year":2026,"date":"2026-06-20","partial":true,"miles":3.5,"gainFt":0,"rating":5,
+                      "notes":"  Go early\r\n\r\nBring water ","company":{"name":" River Co ","url":" "}}}
+            """);
+        var before = new OutingContent("zion--narrows", 2026, null, false, null, null, null, "Old", null);
+        var after = new OutingContent("zion--narrows", 2026, "2026-06-20", true, 3.5, 0, 5, "Go early\n\nBring water", new Company("River Co", null));
+        Assert.Equal([("u1", $"outing {Id}", new Edit<OutingContent>(before, after))], _store.Edits);
     }
 
     [Fact]
-    public async Task Clears_empty_notes()
+    public async Task Saves_a_visit_with_its_years_in_order()
     {
-        await _sut.EditVisit(Request(Encode(OwnerSignIn), """{"notes":"  ","before":{"notes":"Old"}}"""), "zion", default);
-        Assert.Equal(new Editable(null, null), _store.Edits.Single().After);
+        await EditVisit("""{"before":{"notes":"Old"},"after":{"years":[2026,2009,2026],"notes":"  "}}""");
+        Assert.Equal([("u1", "visit zion", new Edit<VisitContent>(new([], "Old"), new([2009, 2026], null)))], _store.Edits);
+    }
+
+    [Fact]
+    public async Task Can_remove_a_record()
+    {
+        Assert.Equal(200, Status(await EditOuting("""{"before":{"excursion":"zion--narrows","year":2026}}""")));
+        Assert.Null(((Edit<OutingContent>)_store.Edits.Single().Edit).After);
     }
 
     [Fact]
     public async Task Shows_an_edit_in_the_public_profile_right_away()
     {
         await _profiles.GetPublicAsync("owner", default);
-        await _sut.EditVisit(Request(Encode(OwnerSignIn), NoChange), "zion", default);
+        await EditVisit(Visit);
         await _profiles.GetPublicAsync("owner", default);
         Assert.Equal(2, _store.HistoryReads);
     }
 
     [Theory]
-    [InlineData("""{"notes":"x"}""")] // No "before".
-    [InlineData("""{"rating":6,"before":{}}""")]
-    [InlineData("""{"rating":0,"before":{}}""")]
-    [InlineData("""{"rating":4.5,"before":{}}""")]
-    [InlineData("""{"notes":""")]
+    [InlineData("{}")]
     [InlineData("null")]
-    [InlineData("""{"notes":"x","before":{}}""", "text/plain")]
+    [InlineData("""{"after":""")]
+    [InlineData("""{"after":{"excursion":"zion--narrows","year":2026}}""", "text/plain")]
+    [InlineData("""{"notes":"x","rating":5,"before":{"notes":"y"}}""")] // What pages sent before outings could be added. Never a removal.
     public async Task Rejects_a_bad_request(string body, string type = "application/json")
     {
-        Assert.Equal(400, Status(await _sut.EditOuting(Request(Encode(OwnerSignIn), body, type), "o1", default)));
+        _store.NextStatus = EditStatus.Conflict; // As storage would answer the last one.
+        Assert.NotEqual(200, Status(await _sut.EditOuting(Request(Encode(OwnerSignIn), body, type), Id, default)));
+    }
+
+    [Theory]
+    [InlineData(""" "year":2026 """)] // No excursion.
+    [InlineData(""" "excursion":"zion--unknown","year":2026 """)]
+    [InlineData(""" "excursion":"zion--narrows" """)]
+    [InlineData(""" "excursion":"zion--narrows","year":1850 """)]
+    [InlineData(""" "excursion":"zion--narrows","year":2999 """)]
+    [InlineData(""" "excursion":"zion--narrows","year":2025,"date":"2024-06-01" """)]
+    [InlineData(""" "excursion":"zion--narrows","year":2025,"date":"2025-02-30" """)]
+    [InlineData(""" "excursion":"zion--narrows","year":2025,"date":"June 1" """)]
+    [InlineData(""" "excursion":"zion--narrows","year":2026,"rating":6 """)]
+    [InlineData(""" "excursion":"zion--narrows","year":2026,"rating":0 """)]
+    [InlineData(""" "excursion":"zion--narrows","year":2026,"rating":4.5 """)]
+    [InlineData(""" "excursion":"zion--narrows","year":2026,"miles":0 """)]
+    [InlineData(""" "excursion":"zion--narrows","year":2026,"gainFt":100 """)]
+    [InlineData(""" "excursion":"zion--narrows","year":2026,"company":{"url":"https://example.com"} """)]
+    [InlineData(""" "excursion":"zion--narrows","year":2026,"company":{"name":"x","url":"javascript:alert(1)"} """)]
+    public async Task Rejects_a_bad_outing(string fields)
+    {
+        Assert.Equal(400, Status(await EditOuting($$"""{"after":{ {{fields}} } }""")));
         Assert.Empty(_store.Edits);
     }
 
     [Fact]
-    public async Task Rejects_notes_that_are_too_long_and_ratings_on_parks()
+    public async Task Accepts_today_but_not_a_later_date()
     {
-        var longNotes = """{"notes":"LONG","before":{}}""".Replace("LONG", new string('x', MeFunction.MaxNotesLength + 1));
-        Assert.Equal(400, Status(await _sut.EditVisit(Request(Encode(OwnerSignIn), longNotes), "zion", default)));
-        Assert.Equal(400, Status(await _sut.EditVisit(Request(Encode(OwnerSignIn), """{"rating":4,"before":{}}"""), "zion", default)));
+        string Body(DateOnly day) => $$"""{"after":{"excursion":"zion--narrows","year":{{day.Year}},"date":"{{day:yyyy-MM-dd}}"} }""";
+        Assert.Equal(200, Status(await EditOuting(Body(DateOnly.FromDateTime(DateTime.UtcNow)))));
+        Assert.Equal(400, Status(await EditOuting(Body(DateOnly.FromDateTime(DateTime.UtcNow.AddDays(2))))));
+    }
+
+    [Fact]
+    public async Task Never_turns_an_outing_into_another_excursion()
+    {
+        Assert.Equal(400, Status(await EditOuting("""{"before":{"excursion":"zion--old","year":2026},"after":{"excursion":"zion--narrows","year":2026}}""")));
+        Assert.Empty(_store.Edits);
+    }
+
+    [Fact]
+    public async Task Rejects_a_bad_visit()
+    {
+        var longNotes = new string('x', Text.MaxNotesLength + 1);
+        Assert.Equal(400, Status(await EditVisit($$"""{"after":{"notes":"{{longNotes}}"} }""")));
+        Assert.Equal(400, Status(await EditVisit("""{"after":{"years":[20266]}}""")));
+        Assert.Equal(404, Status(await _sut.EditVisit(Request(Encode(OwnerSignIn), Visit), "nowhere", default)));
         Assert.Empty(_store.Edits);
     }
 
     [Theory]
     [InlineData(EditStatus.Conflict, 409)]
-    [InlineData(EditStatus.NotFound, 404)]
+    [InlineData(EditStatus.Refused, 400)]
     public async Task Says_when_an_edit_was_not_saved(EditStatus status, int expected)
     {
-        _store.NextEdit = new EditResult(status, new Editable("Theirs", 2));
-        Assert.Equal(expected, Status(await _sut.EditOuting(Request(Encode(OwnerSignIn), NoChange), "o1", default)));
+        _store.NextStatus = status;
+        Assert.Equal(expected, Status(await EditOuting(Outing)));
     }
 
     [Fact]
@@ -135,13 +188,35 @@ public class MeFunctionTests
     }
 
     [Fact]
-    public void Changes_only_the_edited_columns_of_a_row()
+    public void Loses_nothing_in_storage()
     {
-        var e = new TableEntity("u", "o1") { ["excursionId"] = "zion--x", ["miles"] = 3.5, ["notes"] = "Old", ["rating"] = 2 };
-        TableProfileStore.Apply(e, new Editable(null, 4), new DateTimeOffset(2026, 12, 28, 9, 0, 0, TimeSpan.Zero));
-        Assert.Equal(new Editable(null, 4), TableProfileStore.ToEditable(e));
-        Assert.False(e.ContainsKey("notes"));
-        Assert.Equal((3.5, "zion--x"), (e.GetDouble("miles"), e.GetString("excursionId")));
-        Assert.StartsWith("2026-12-28T09:00", e.GetString("editedAt"));
+        var full = new OutingContent("zion--narrows", 2026, "2026-06-20", true, 3.5, 0, 5, "Wet", new Company("River Co", "https://example.com"));
+        var bare = new OutingContent("zion--narrows", 2026, null, false, null, null, null, null, null);
+        var row = TableProfileStore.ApplyTo(new TableEntity("u", "o1") { ["coverPhotoId"] = "p1" }, full, Now);
+        Assert.Equal(full, TableProfileStore.ToOutingContent(row));
+        Assert.StartsWith("2026-12-28T09:00", row.GetString("editedAt"));
+
+        // Clearing everything leaves only what the app doesn't edit.
+        Assert.Equal(bare, TableProfileStore.ToOutingContent(TableProfileStore.ApplyTo(row, bare, Now)));
+        Assert.Equal(["coverPhotoId", "editedAt", "excursionId", "isPartial", "year"], row.Keys.Except(["PartitionKey", "RowKey"]).Order());
+
+        var visit = new VisitContent([2009, 2026], "Go");
+        var place = TableProfileStore.ApplyTo(new TableEntity("u", "zion") { ["rankPosition"] = 4000 }, visit, Now);
+        Assert.Equal(visit, TableProfileStore.ToVisitContent(place));
+        Assert.Equal(4000, TableProfileStore.ToVisit(place).RankPosition);
     }
+
+    [Fact]
+    public void Ranks_a_new_visit_last_in_its_country()
+    {
+        Place In(string slug, string country) => new(slug, country, 0, 0, "x", []);
+        var store = new TableProfileStore(TableStorage.Connect(null), new PlaceDirectory([In("zion", "US"), In("arches", "US"), In("nz-a", "NZ"), In("nz-b", "NZ")]));
+        StoredVisit[] visits = [new("zion", 4000, [], null, null), new("nz-a", 2000, [], null, null)];
+        Assert.Equal(5000, store.LastPosition(visits, "arches"));
+        Assert.Equal(3000, store.LastPosition(visits, "nz-b"));
+        Assert.Equal(1000, store.LastPosition([], "zion"));
+    }
+
+    private Task<IActionResult> EditOuting(string body) => _sut.EditOuting(Request(Encode(OwnerSignIn), body), Id, default);
+    private Task<IActionResult> EditVisit(string body) => _sut.EditVisit(Request(Encode(OwnerSignIn), body), "zion", default);
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { photoId } from '../photos';
 import type { OwnerProfile } from './schema';
-import { fromRows, keepEdits, pullEdits, takenAt, toRows, type Rows } from './storage';
+import { addOutingIds, fromRows, keepEditedAt, pullEdits, takenAt, toRows, type Row, type Rows } from './storage';
 
 const owner: OwnerProfile = {
   handle: 'owner',
@@ -14,17 +14,17 @@ const owner: OwnerProfile = {
     { place: 'yosemite', rank: 3, years: [2021], photos: [] },
   ],
   outings: [
-    { excursion: 'zion--narrows', year: 2021, date: '2021-06-20', partial: true, miles: 3, gainFt: 0, photos: ['img-3', 'img-1'] },
-    { excursion: 'zion--narrows', year: 2026, company: { name: 'River Co', url: 'https://example.com' }, photos: ['nz-fiordland/img-7'] },
+    { id: '11111111-1111-4111-8111-111111111111', excursion: 'zion--narrows', year: 2021, date: '2021-06-20', partial: true, miles: 3, gainFt: 0, photos: ['img-3', 'img-1'] },
+    { id: '22222222-2222-4222-8222-222222222222', excursion: 'zion--narrows', year: 2026, company: { name: 'River Co', url: 'https://example.com' }, photos: ['nz-fiordland/img-7'] },
   ],
 };
 const file = (_place: string, id: string) => ({ width: 1600, height: 1200, originalName: `20210620-090${id.at(-1)}_${id.toUpperCase().replace('-', '_')}.jpeg` });
-const none = { Handles: [], Outings: [], Photos: [] };
+const none = { Handles: [], Photos: [] };
 const counter = () => {
   let n = 0;
   return () => `id${++n}`;
 };
-const convert = (existing: Pick<Rows, 'Handles' | 'Outings' | 'Photos'> = none, newId = counter()) => toRows(owner, file, existing, newId);
+const convert = (existing: Pick<Rows, 'Handles' | 'Photos'> = none, newId = counter()) => toRows(owner, file, existing, newId);
 
 describe('storage rows', () => {
   it('loses nothing on the way there and back', () => {
@@ -56,43 +56,85 @@ describe('storage rows', () => {
   });
 });
 
-describe('edits made in the app', () => {
-  const edited = () => {
+describe('changes made on the site', () => {
+  const at = '2026-12-28T09:00:00Z';
+  const published = new Set(owner.visits.map((v) => v.place));
+  /** What is in storage once `change` was made on the site. */
+  const after = (change: (rows: Rows) => void) => {
     const rows = convert();
-    Object.assign(rows.Visits[0], { notes: 'Edited', editedAt: '2026-12-28T09:00:00Z' });
-    Object.assign(rows.Outings[0], { rating: 5, editedAt: '2026-12-28T09:01:00Z' });
-    delete rows.Outings[0].notes;
+    change(rows);
     return rows;
   };
+  const pull = (rows: Rows, mine = structuredClone(owner)) => ({ changed: pullEdits(mine, rows, published), mine });
+  const newOuting = (year = 2026): Row => ({ partitionKey: 'id1', rowKey: '33333333-3333-4333-8333-333333333333', excursionId: 'arches--delicate-arch', year, isPartial: false, rating: 5, editedAt: at });
 
-  it('are not written over by an older owner.json', () => {
-    expect(keepEdits(convert(edited()), edited())).toEqual(['zion', 'zion--narrows 2021-06-20']);
-  });
+  it('are copied into owner.json once, and are then safe to import', () => {
+    const rows = after((r) => {
+      Object.assign(r.Visits[0], { notes: 'Edited', years: '[2009,2021,2026]', editedAt: at });
+      Object.assign(r.Outings[0], { year: 2020, date: '2020-06-20', rating: 5, editedAt: at });
+      delete r.Outings[0].miles;
+      delete r.Outings[0].gainFt;
+    });
+    const { changed, mine } = pull(rows);
+    expect(changed).toEqual(['zion--narrows 2020-06-20', 'zion']);
+    expect(mine.visits[0]).toEqual({ ...owner.visits[0], notes: 'Edited', years: [2009, 2021, 2026] });
+    const { miles: _, gainFt: __, ...kept } = owner.outings[0];
+    expect(mine.outings[0]).toEqual({ ...kept, year: 2020, date: '2020-06-20', rating: 5 });
+    expect(pull(rows, mine).changed).toEqual([]);
 
-  it('can be pulled into owner.json, and are then safe to import', () => {
-    const mine = structuredClone(owner);
-    expect(pullEdits(mine, edited())).toEqual(['zion', 'zion--narrows 2021-06-20']);
-    expect(mine.visits[0]).toEqual({ ...owner.visits[0], notes: 'Edited' });
-    expect(mine.outings).toEqual([{ ...owner.outings[0], rating: 5 }, owner.outings[1]]);
-    expect(pullEdits(mine, edited())).toEqual([]);
-
-    const rows = toRows(mine, file, edited(), counter());
-    expect(keepEdits(rows, edited())).toEqual([]);
-    expect(rows).toEqual(edited());
+    const again = toRows(mine, file, rows, counter());
+    keepEditedAt(again, rows);
+    expect(again).toEqual(rows);
   });
 
   it('can be a cleared note', () => {
-    const rows = edited();
-    delete rows.Visits[0].notes;
-    const mine = structuredClone(owner);
-    pullEdits(mine, rows);
+    const { mine } = pull(after((r) => {
+      delete r.Visits[0].notes;
+      r.Visits[0].editedAt = at;
+    }));
     expect(mine.visits[0]).not.toHaveProperty('notes');
   });
 
-  it('do not stop changes to rows the app never touched', () => {
-    const mine = { ...owner, visits: owner.visits.map((v) => ({ ...v, notes: 'From the file' })) };
-    expect(keepEdits(toRows(mine, file, convert(), counter()), convert())).toEqual([]);
+  it('can be a new outing in a new park, ranked last', () => {
+    const { changed, mine } = pull(after((r) => {
+      r.Outings.push(newOuting());
+      r.Visits.push({ partitionKey: 'id1', rowKey: 'olympic', rankPosition: 4000, years: '[2026]', editedAt: at });
+    }));
+    expect(changed).toEqual(['arches--delicate-arch 2026 (new)', 'olympic (new)']);
+    expect(mine.outings[0]).toEqual({ id: newOuting().rowKey, excursion: 'arches--delicate-arch', year: 2026, rating: 5, photos: [] });
+    expect(mine.visits.at(-1)).toEqual({ place: 'olympic', rank: 4, years: [2026], photos: [] });
   });
+
+  it('can be a deleted outing, whose photos stay with the park', () => {
+    const { changed, mine } = pull(after((r) => void r.Outings.shift()));
+    expect(changed).toEqual(['zion--narrows 2021-06-20 (deleted)']);
+    expect(mine.outings).toEqual([owner.outings[1]]);
+    expect(mine.visits).toEqual(owner.visits);
+  });
+
+  it('can be a deleted visit, which closes the gap in the ranking but keeps ties', () => {
+    const { changed, mine } = pull(after((r) => void (r.Visits = r.Visits.filter((v) => v.rowKey !== 'zion'))));
+    expect(changed).toEqual(['zion (deleted)']);
+    expect(mine.visits.map((v) => [v.place, v.rank])).toEqual([['nz-fiordland', 1], ['arches', 1], ['kings-canyon', 1], ['yosemite', 2]]);
+  });
+
+  it('leave alone what was written by hand and is not in storage yet', () => {
+    const mine = structuredClone(owner);
+    mine.visits.push({ place: 'olympic', rank: 4, years: [2027], photos: [] });
+    mine.visits[0].years.push(2027);
+    mine.visits[2].notes = 'From the file';
+    mine.outings.push({ excursion: 'zion--narrows', year: 2027, photos: [] });
+    const before = structuredClone(mine);
+    expect(pull(after((r) => (r.Visits[0].editedAt = at)), mine).changed).toEqual([]);
+    expect(mine).toEqual(before);
+  });
+});
+
+it('finds the ids of outings written without one, so they are not added again', () => {
+  const { id: _, ...unnumbered } = owner.outings[0];
+  const mine: OwnerProfile = { ...owner, outings: [unnumbered, { excursion: 'zion--narrows', year: 2030, photos: [] }] };
+  expect(addOutingIds(mine, convert())).toBe(1);
+  expect(mine.outings.map((o) => o.id)).toEqual([owner.outings[0].id, undefined]);
 });
 
 it('reads the capture time from a file name', () => {

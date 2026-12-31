@@ -145,7 +145,9 @@ Added when the app can edit them (step 6): `Countries`, `Places`, `ExcursionType
 - **`userId` is our own random ID.** Google sign-in later means a custom provider, which turns off the built-in GitHub and Microsoft ones. With `Identities`, an account can be linked to a new provider without moving its data.
 - **Rank is a position with gaps, not a number.** Moving a park changes one record. The number shown is its place in the list, and parks at the same position are tied.
 - **Edits say what they replace.** The app sends what the note said when editing began, and the API answers 409 if it says something else now. ETags cover the moment between its read and its write.
-- **`editedAt` marks rows edited in the app.** `storage:import` stops if `owner.json` doesn't have those edits. `npm run backup` copies them there.
+- **Storage has the real copy, and `owner.json` is its backup.** `npm run backup` copies what was added, changed or deleted on the site into it. `storage:import` stops if that hasn't been done, so it can't undo a change or bring back something deleted. Each outing in `owner.json` has its `id` from storage, so one without an `id` is new. `editedAt` marks rows changed in the app. Into empty storage, the import restores everything.
+- **Outings and visits are edited like tips:** the app sends the whole record before and after. No before adds it, and no after deletes it. The page makes up the ID, so sending it twice logs it once.
+- **An outing always has a visit.** Logging one adds its year to the park, or a new visit ranked last. Deleting it leaves the visit, and its photos stay with the park. A visit can't be deleted while it has outings or photos.
 
 ### Excursions, outings and photos
 An **excursion** is something anyone could do: a hike, a tour, a rafting trip. An **outing** is one time one person did it. Planning uses excursions, and history uses outings, so "what haven't I done here?" is one minus the other.
@@ -161,6 +163,24 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
   - Each row is one of two kinds, shown in two sections. A `link` is something to open, such as a shuttle company, with a short note. A `tip` is something to read, such as a tide warning, and can have a link too. The kind is stored rather than guessed from the link, so advice never lands among the links. Only http and https links are accepted.
   - Categories are in `content/tip-categories.json`, so pages group both kinds under the same names in the same order. "Other" has a heading of its own. If one keeps coming up, add it to the list.
   - One row per tip records who wrote it, so other people could add tips later, and each could be approved, credited or removed. For now, only a user with the `owner` role can edit them.
+- **Park tips on excursion pages (step 6.4, not built yet):** a park's links and tips also show on its excursions. Each is still stored once, on the park, so it's corrected once.
+  - The excursion's own come first and stay open. Below them, "For all of Fiordland" has a collapsible section per category, with a count. "Know before you go" starts open, because closures and safety advice go there. A link leads to all of the park's tips, so anything left out is easy to find.
+  - Shared ones are edited on the park page. The form on an excursion asks "Just this one" or "All of the park", and an existing tip can be switched between them.
+  - Which categories show depends on the activity. The defaults are kept in `content/`, next to the categories. Hikes are split by `style`, so short walks don't get hut advice: `overnight` and `multi-day` are overnight hikes, and the rest are day hikes.
+  - The owner can change this for one tip. `showOn`, a new column on `Tips`, lists the activities it shows on, and is only filled in when it differs from the defaults. A blank one follows the defaults, even when they change.
+  - Not planned: hiding a tip on one excursion, and an admin screen for the defaults. Tips for a whole country could work the same way later.
+
+  | Park tips about | Day hikes, cycling, climbing | Overnight hikes, paddling, rafting | Viewpoints, scenic drives | Tours, boat trips, wildlife, stargazing |
+  |---|---|---|---|---|
+  | Know before you go | yes | yes | yes | yes |
+  | Weather and season (new category) | yes | yes | yes | yes |
+  | Getting there | yes | yes | yes | yes |
+  | Booking and permits | yes | yes | no | no |
+  | Camping and huts | no | yes | no | no |
+  | Trail notes | yes | yes | no | no |
+  | Food and water | yes | yes | no | no |
+  | What to bring | yes | yes | no | no |
+
 - **Choosing a cover** stays manual: one for each outing and one for each park.
 - **The Hikes page is photo cards,** with the table as a second view for sorting and comparing. An outing without photos shows its park's cover.
 - **Moving over (done in `owner.json`):** each hike became an excursion with an outing per year. The owner sorted every photo, and those from no outing stay with the park.
@@ -178,12 +198,11 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
 |---|---|
 | `GET /api/users/{handle}` | A public profile with its visits, outings and photos. Cached for a minute. A private profile gets the same 404 as an unknown one. The site loads the owner's by default. |
 | `GET /api/me` | The signed-in person's own profile, never cached. 401 when signed out, and 403 with the sign-in ID when it isn't linked. |
-| `PUT /api/me/visits/{place}` | Notes. Later: years and photo order, and `DELETE`. |
+| `PUT /api/me/visits/{place}` | Add, change or delete a visit: its years and notes. |
 | `PUT /api/me/visits/{place}/rank` | Not built. Move a park between two others. |
-| `PUT /api/me/outings/{id}` | Notes and rating. |
+| `PUT /api/me/outings/{id}` | Log, change or delete an outing. |
 | `GET /api/tips` | Every tip and useful link. Cached for a minute, except for someone signed in. |
 | `PUT /api/tips/{slug}/{id}` | Add, change or remove one tip. Owner only. The page makes up the ID of a new one, so sending it twice adds it once. |
-| `POST /api/me/outings`, `DELETE /api/me/outings/{id}` | Not built. Log or remove an outing. |
 | `POST /api/me/photos`, `DELETE /api/me/photos/{id}` | Not built. Upload or remove one photo. |
 
 Storage sits behind an interface (`IProfileStore`), like the NPS client, so tests don't need Azure and SQL could replace it.
@@ -251,8 +270,10 @@ Each step is its own pull request, and the live site keeps working throughout.
 6. **Sign-in and editing.**
    1. Sign-in, notes and ratings (done).
    2. Useful links and tips (done). `storage:import` adds the ones in `content/tips.json` that have no `id` yet, and never changes one that's already in storage.
-   3. Logging, editing and deleting outings and visits, and adding excursions, which move to storage.
-   4. Ranking.
+   3. Logging, editing and deleting outings and visits (done).
+   4. Park tips on excursion pages, chosen by activity.
+   5. Adding excursions, which move to storage.
+   6. Ranking.
 7. **Photo upload** from the app. (The photos are already out of the repo and the site.)
 8. **Photos for the other New Zealand parks**, then **open it up** to other people.
 

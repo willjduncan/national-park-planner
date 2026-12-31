@@ -15,6 +15,7 @@
   <ItemGroup>
     <!-- Written by `npm run content` from the same files as the site. -->
     <EmbeddedResource Include="Generated/places.json" LogicalName="places.json" />
+    <EmbeddedResource Include="Generated/excursions.json" LogicalName="excursions.json" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Azure.Data.Tables" Version="12.13.0" />

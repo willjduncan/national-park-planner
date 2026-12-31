@@ -1,8 +1,8 @@
-import { startTransition, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { loadAccount, saveEdit, saveTipEdit, withEdit, type Account } from '../lib/account';
+import { startTransition, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { loadAccount, saveOuting, saveTip, saveVisit, withOuting, withVisit, type Account } from '../lib/account';
 import { fetchNewerProfile } from '../lib/fetchProfile';
 import { fetchNewerTips, withTip } from '../lib/tips';
-import { dataFor, savedTips, savedProfile } from './content';
+import { countryOfPlace, dataFor, savedTips, savedProfile } from './content';
 import { AccountContext, type AccountState } from './useAccount';
 import { DataContext } from './useData';
 
@@ -38,21 +38,27 @@ export function DataProvider({ children }: Readonly<{ children: ReactNode }>) {
     return () => controller.abort();
   }, []);
 
-  const save = useCallback<AccountState['save']>(async (kind, id, before, after) => {
-    const result = await saveEdit(kind, id, before, after);
-    if (result.status === 'saved') setProfile((p) => withEdit(p, kind, id, result.reply));
-    return result;
-  }, []);
-
-  const saveTip = useCallback<AccountState['saveTip']>(async (slug, id, before, after) => {
-    const result = await saveTipEdit(slug, id, before, after);
-    if (result.status === 'saved') setTips((t) => withTip(t, slug, id, result.reply.tip ?? null));
-    return result;
-  }, []);
-
   const accountState = useMemo<AccountState>(
-    () => ({ account, save, saveTip, canEdit: account.status === 'linked' && account.profile.handle === savedProfile.handle }),
-    [account, save, saveTip],
+    () => ({
+      account,
+      canEdit: account.status === 'linked' && account.profile.handle === savedProfile.handle,
+      async saveVisit(place, before, after) {
+        const result = await saveVisit(place, before, after);
+        if (result.status === 'saved') setProfile((p) => withVisit(p, place, result.current, countryOfPlace));
+        return result;
+      },
+      async saveOuting(id, before, after) {
+        const result = await saveOuting(id, before, after);
+        if (result.status === 'saved') setProfile((p) => withOuting(p, id, result.current, countryOfPlace));
+        return result;
+      },
+      async saveTip(slug, id, before, after) {
+        const result = await saveTip(slug, id, before, after);
+        if (result.status === 'saved') setTips((t) => withTip(t, slug, id, result.current));
+        return result;
+      },
+    }),
+    [account],
   );
 
   return (

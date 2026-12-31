@@ -1,5 +1,7 @@
-import type { Outing, Profile, Visit } from './profile';
+import type { OutingContent } from './outings';
+import type { Profile } from './profile';
 import type { TipContent } from './tips';
+import type { VisitContent } from './visits';
 
 /** Who is signed in, and whether they can edit. Most readers are signed out. */
 export type Account =
@@ -10,14 +12,8 @@ export type Account =
   /** Signed in, but the API can't be reached. */
   | { status: 'unavailable'; name: string };
 
-/** What can be edited on a visit or an outing. */
-export interface Editable {
-  notes?: string;
-  rating?: number;
-}
-
 /** `T` is what was edited, as it is now. */
-export type SaveResult<T> = { status: 'saved' } | SaveProblem<T>;
+export type SaveResult<T> = { status: 'saved'; current: T } | SaveProblem<T>;
 export type SaveProblem<T> =
   /** It was changed somewhere else since the page loaded. */
   | { status: 'conflict'; current: T }
@@ -49,40 +45,57 @@ export async function loadAccount(signal?: AbortSignal): Promise<Account> {
 }
 
 /**
- * Sends an edit, with what it replaces so that it can't undo a change the person never saw.
- * @typeParam T what was edited
- * @typeParam R what the API answers once it's saved
+ * Adds something (no before), changes it, or removes it (no after). It says what it replaces,
+ * so that it can't undo a change the person never saw.
  */
-async function put<T, R>(path: string, body: unknown): Promise<{ status: 'saved'; reply: R } | SaveProblem<T>> {
+async function put<T>(path: string, before: T | null, after: T | null): Promise<SaveResult<T | null>> {
   try {
-    const res = await fetch(path, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const res = await fetch(path, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ before, after }) });
     if (res.status === 401) return { status: 'signed-out' };
     const reply = await res.json();
-    if (res.ok) return { status: 'saved', reply };
-    if (res.status === 409) return { status: 'conflict', current: reply.current };
+    // The API leaves out empty fields, so something that's gone arrives as undefined.
+    if (res.ok) return { status: 'saved', current: reply.current ?? null };
+    if (res.status === 409) return { status: 'conflict', current: reply.current ?? null };
     return { status: 'failed', message: reply.error ?? "That didn't save." };
   } catch {
     return { status: 'failed', message: "That didn't save. Check your connection and try again." };
   }
 }
 
-export const saveEdit = (kind: 'visits' | 'outings', id: string, before: Editable, after: Editable) =>
-  put<Editable, Editable>(`/api/me/${kind}/${encodeURIComponent(id)}`, { ...after, before });
+export const saveVisit = (place: string, before: VisitContent | null, after: VisitContent | null) =>
+  put(`/api/me/visits/${encodeURIComponent(place)}`, before, after);
 
-/** Adds a tip (no before), changes it, or removes it (no after). */
-export const saveTipEdit = (slug: string, id: string, before: TipContent | null, after: TipContent | null) =>
-  put<TipContent | null, { tip?: TipContent }>(`/api/tips/${encodeURIComponent(slug)}/${id}`, { before, after }).then((result) =>
-    // The API leaves out empty fields, so a tip that's gone arrives as undefined.
-    result.status === 'conflict' ? { ...result, current: result.current ?? null } : result,
-  );
+export const saveOuting = (id: string, before: OutingContent | null, after: OutingContent | null) =>
+  put(`/api/me/outings/${encodeURIComponent(id)}`, before, after);
 
-const replaceEditable = <T extends Visit | Outing>(record: T, { notes, rating }: Editable): T => ({ ...record, notes, rating });
+export const saveTip = (slug: string, id: string, before: TipContent | null, after: TipContent | null) =>
+  put(`/api/tips/${encodeURIComponent(slug)}/${id}`, before, after);
 
-/** The profile with one edit made, to show it without loading everything again. */
-export function withEdit(profile: Profile, kind: 'visits' | 'outings', id: string, edit: Editable): Profile {
-  return kind === 'visits'
-    ? { ...profile, visits: profile.visits.map((v) => (v.place === id ? replaceEditable(v, edit) : v)) }
-    : { ...profile, outings: profile.outings.map((o) => (o.id === id ? replaceEditable(o, edit) : o)) };
+/*
+ * The profile with one edit made, to show it without loading everything again.
+ * They match what the API does (api/src/Api/Services/TableProfileStore.cs).
+ */
+
+/** @param countryOf the country of a park, by its slug. A new visit is ranked last there. */
+export function withVisit(profile: Profile, place: string, content: VisitContent | null, countryOf: (place: string) => string | undefined): Profile {
+  const others = profile.visits.filter((v) => v.place !== place);
+  if (!content) return { ...profile, visits: others };
+  const old = profile.visits.find((v) => v.place === place);
+  const rank = old?.rank ?? Math.max(0, ...others.filter((v) => countryOf(v.place) === countryOf(place)).map((v) => v.rank)) + 1;
+  return { ...profile, visits: [...others, { place, rank, coverPhotoId: old?.coverPhotoId, ...content }] };
+}
+
+/** Also adds the year to the visit to its park, or the visit if it's the first. */
+export function withOuting(profile: Profile, id: string, content: OutingContent | null, countryOf: (place: string) => string | undefined): Profile {
+  const old = profile.outings.find((o) => o.id === id);
+  const others = profile.outings.filter((o) => o.id !== id);
+  if (!content) return { ...profile, outings: others };
+  const next = { ...profile, outings: [...others, { id, coverPhotoId: old?.coverPhotoId, ...content }] };
+  const place = content.excursion.split('--')[0];
+  const visit = profile.visits.find((v) => v.place === place);
+  if (content.year === old?.year || visit?.years.includes(content.year)) return next;
+  const years = [...(visit?.years ?? []), content.year].sort((a, b) => a - b);
+  return withVisit(next, place, { years, notes: visit?.notes }, countryOf);
 }
 
 /** Comes back to `path` afterwards. */
