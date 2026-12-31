@@ -19,6 +19,8 @@ export const CountrySchema = z.strictObject({
   /** ISO 3166 code. */
   code: z.string().regex(/^[A-Z]{2}$/),
   name: z.string().min(1),
+  /** For the middle of a sentence, when that differs: "the United States". */
+  nameInText: z.string().min(1).optional(),
   /** What its regions are called, such as "States". */
   regionLabel: z.string().min(1),
   units: z.enum(['imperial', 'metric']),
@@ -167,7 +169,7 @@ const TipSchema = z
   .refine((t) => (t.kind === 'link' ? t.link : t.text), 'needs a link if it is a link, or text if it is a tip')
   .refine((t) => t.kind === 'tip' || (t.text ?? '').length <= 300, { path: ['text'], message: 'can be up to 300 characters for a link' });
 
-/** Tips by the slug of the park or excursion they're about. */
+/** Tips by the slug of the park or excursion they're about, or a country's code in lower case. */
 export const TipsSchema = z.record(slug, z.array(TipSchema));
 export type Tips = z.infer<typeof TipsSchema>;
 

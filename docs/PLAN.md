@@ -135,7 +135,7 @@ Move to a SQL database only if features need to query across users, such as lead
 | `Visits` | `userId` | placeId | years, rankPosition, notes, coverPhotoId, editedAt |
 | `Outings` | `userId` | outing ID | excursionId, year, date, isPartial, miles, gainFt, rating, notes, coverPhotoId, companyName, companyUrl, editedAt |
 | `Excursions` | place slug | excursion slug | name, type, style, route, miles, gainFt, estHours, days, permit, bestMonths, alltrails, guide, createdBy, createdAt, editedAt |
-| `Tips` | place or excursion slug | tip ID | kind, category, heading, text, linkName, linkUrl, showOn, position, createdBy, createdAt, editedAt |
+| `Tips` | place or excursion slug, or a country's code (`nz`) | tip ID | kind, category, heading, text, linkName, linkUrl, showOn, position, createdBy, createdAt, editedAt |
 | `Photos` | `userId` | photo ID | placeId, outingId, position, takenAt, caption, width, height, originalName |
 
 Added if the app can edit them later: `Countries`, `Places` and `ExcursionTypes`. Their keys are today's slugs, so nothing needs converting.
@@ -174,7 +174,8 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
   - Shared ones are edited on the park page. The form's "About" list has the park and its excursions, so a tip can move between them. A move adds it in the new place before removing the old one, so a failure never loses it.
   - Which categories show depends on the activity. The defaults are `showOn` in `content/tip-categories.json`. Hikes are split by `style`, so short walks don't get hut advice: `overnight` and `multi-day` are overnight hikes, and the rest are day hikes.
   - The owner can change this for one tip. `showOn`, a new column on `Tips`, lists the activities it shows on, and is only there when it differs from the defaults. One without it follows the defaults, even when they change. An empty one shows only on the park.
-  - Not planned: hiding a tip on one excursion, and an admin screen for the defaults. Tips for a whole country could work the same way later.
+  - **Tips for a whole country** work the same way, one level up. They're stored under its code and edited on its Parks page. Parks show all of them, and excursions show the ones that suit the activity, in a "For all of New Zealand" section below the park's. Its categories all start collapsed, because they apply less closely than the park's own.
+  - Not planned: hiding a tip on one excursion, and an admin screen for the defaults.
 
   | Park tips about | Day hikes, cycling, climbing | Overnight hikes, paddling, rafting | Viewpoints, scenic drives | Tours, boat trips, wildlife, stargazing |
   |---|---|---|---|---|
@@ -277,7 +278,7 @@ Each step is its own pull request, and the live site keeps working throughout.
    1. Sign-in, notes and ratings (done).
    2. Useful links and tips (done). `storage:import` adds the ones in `content/tips.json` that have no `id` yet, and never changes one that's already in storage.
    3. Logging, editing and deleting outings and visits (done).
-   4. Park tips on excursion pages, chosen by activity (done).
+   4. Park tips on excursion pages, chosen by activity (done), and country tips on both (done).
    5. Adding and editing excursions, which moved to storage, with a route type (done).
    6. Ranking.
 7. **Photo upload** from the app. (The photos are already out of the repo and the site.)

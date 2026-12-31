@@ -6,7 +6,7 @@ import { Notes } from '../components/Notes';
 import { OutingEditor } from '../components/OutingEditor';
 import { PartialBadge } from '../components/PartialBadge';
 import { PhotoGrid } from '../components/PhotoGrid';
-import { ParkTips, Tips } from '../components/Tips';
+import { CountryTips, ParkTips, Tips } from '../components/Tips';
 import { getCountry, typeName } from '../data/content';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
@@ -91,6 +91,7 @@ function EditableFacts({ slug, onDeleted }: Readonly<{ slug: string; onDeleted?:
 function NotDoneYet({ excursion, onDeleted }: Readonly<{ excursion: Excursion; onDeleted: () => void }>) {
   const { getPlace } = useData();
   const { canEdit } = useAccount();
+  const { code } = useCountry();
   return (
     <article className="page">
       <Link to={`/places/${excursion.place}`} className="back-link back-link--dark">← {getPlace(excursion.place)?.name}</Link>
@@ -100,6 +101,7 @@ function NotDoneYet({ excursion, onDeleted }: Readonly<{ excursion: Excursion; o
       <EditableFacts slug={excursion.slug} onDeleted={onDeleted} />
       <Tips slug={excursion.slug} />
       <ParkTips excursion={excursion} />
+      <CountryTips code={code} excursion={excursion} />
     </article>
   );
 }
@@ -198,6 +200,7 @@ export function ExcursionPage() {
 
       <Tips key={slug} slug={slug} />
       <ParkTips key={`park of ${slug}`} excursion={excursion} />
+      <CountryTips key={`country of ${slug}`} code={code} excursion={excursion} />
 
       <PhotoGrid title="My photos" photos={photosForExcursion(excursion)} />
 

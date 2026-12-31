@@ -9,7 +9,7 @@ Shared facts, the same for everyone:
 - `content/places/`: one file per place.
 - `content/countries.json`: countries, with their regions, units and map shortcuts.
 - `content/nps/` and `content/doc/`: saved data from the US National Park Service and New Zealand's Department of Conservation (DOC). Refresh with `npm run nps:snapshot` and `npm run doc:snapshot`.
-- `content/tips.json`: useful links (shuttles, hut bookings) and tips (tide times, what to bring) for parks and excursions. Edited on the site, so this is a saved copy. A park's also show on its hikes and other excursions. The categories, and which activities show each one, are in `content/tip-categories.json`.
+- `content/tips.json`: useful links (shuttles, hut bookings) and tips (tide times, what to bring) for countries, parks and excursions. Edited on the site, so this is a saved copy. A park's also show on its hikes and other excursions, and a country's (under its code, `nz`) on both. The categories, and which activities show each one, are in `content/tip-categories.json`.
 - `content/excursions.json`: every hike, tour or other thing to do, with the listed distance, gain and route type. Edited on the site, so this is a saved copy. The kinds are in `content/excursion-types.json`.
 
 My own history:

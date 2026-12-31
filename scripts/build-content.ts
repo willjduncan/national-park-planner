@@ -12,6 +12,7 @@ import type { ZodError } from 'zod';
 import { activities, countries, excursionTypes, ExcursionsSchema, photoRef, PlaceSchema, ProfileSchema, PublicProfileSchema, tipCategories, TipsSchema } from './lib/schema';
 import { sent } from './lib/excursions';
 import { addIds } from './lib/tips';
+import { countrySlug } from '../web/src/lib/tips';
 import { detailsFromDoc, type DocSnapshot } from './lib/doc';
 import { detailsFromNps, type NpsPark } from './lib/nps';
 
@@ -77,10 +78,11 @@ for (const [slug, e] of Object.entries(excursions)) {
 const unsentExcursions = Object.values(excursions).filter((e) => e.unsent).length;
 if (unsentExcursions) console.warn(`⚠ ${unsentExcursions} excursion(s) in excursions.json aren't on the site yet. Run \`npm run storage:import -- --apply\`.`);
 
+const countrySlugs = new Set(countries.map((c) => countrySlug(c.code)));
 const tips = TipsSchema.safeParse(JSON.parse(readFileSync(tipsFile, 'utf8')));
 if (!tips.success) errors.push(`tips.json: ${issues(tips.error)}`);
 for (const slug of Object.keys(tips.data ?? {})) {
-  if (!placeSlugs.has(slug) && !(slug in excursions)) errors.push(`tips.json: unknown park or excursion "${slug}"`);
+  if (!countrySlugs.has(slug) && !placeSlugs.has(slug) && !(slug in excursions)) errors.push(`tips.json: unknown country, park or excursion "${slug}"`);
 }
 const unsent = addIds(tips.data ?? {}, randomUUID);
 if (unsent.added.length) console.warn(`⚠ ${unsent.added.length} tip(s) in tips.json aren't on the site yet. Run \`npm run storage:import -- --apply\`.`);

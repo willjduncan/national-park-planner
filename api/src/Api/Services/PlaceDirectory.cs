@@ -10,6 +10,9 @@ public sealed class PlaceDirectory(IEnumerable<Place> places)
 
     public Place? Find(string slug) => _bySlug.GetValueOrDefault(slug);
 
+    /// <summary>Whether it's a country's code in lower case, such as "nz", which is what its tips are stored under.</summary>
+    public bool IsCountry(string slug) => _bySlug.Values.Any(p => p.Country.ToLowerInvariant() == slug);
+
     public int Count => _bySlug.Count;
 
     public static PlaceDirectory Load() => new(Generated.Read<List<Place>>("places.json"));

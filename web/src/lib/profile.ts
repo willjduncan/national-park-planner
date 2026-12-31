@@ -3,6 +3,8 @@ import { effortBand, effortScore, type EffortBand } from './effort';
 export interface Country {
   code: string;
   name: string;
+  /** For the middle of a sentence, when that differs: "the United States". */
+  nameInText?: string;
   /** What its regions are called, such as "States". */
   regionLabel: string;
   units: 'imperial' | 'metric';

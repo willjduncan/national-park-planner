@@ -850,14 +850,18 @@ html:has(.viewer[open]) { overflow: hidden; }
 
 /* Linked to from a park's excursions, and clear of the fixed header. */
 #tips { scroll-margin-top: calc(var(--header-h) + 1rem); }
-/* A park's tips on its excursions' pages. */
-.park-tips { border-bottom: 1px solid var(--line); }
-.park-tips summary { padding: 0.6rem 0; cursor: pointer; }
-.park-tips h3 { display: inline; margin: 0; font-size: 1rem; }
-.park-tips ul { margin: 0; padding: 0 0 0.9rem 1.1rem; }
-.park-tips li + li { margin-top: 0.7rem; }
-.park-tips li p { margin: 0 0 0.3rem; }
-.park-tips + p { margin-top: 0.9rem; }
+/* Tips kept on a park or a country, on the pages of what's in it. */
+.shared-tips { border-bottom: 1px solid var(--line); }
+.shared-tips summary { padding: 0.6rem 0; cursor: pointer; }
+.shared-tips h3 { display: inline; margin: 0; font-size: 1rem; }
+.shared-tips ul { margin: 0; padding: 0 0 0.9rem 1.1rem; }
+.shared-tips li + li { margin-top: 0.7rem; }
+.shared-tips li p { margin: 0 0 0.3rem; }
+.shared-tips + p { margin-top: 0.9rem; }
+.explore__tips { margin-bottom: 1rem; }
+.explore__tips h2 { margin: 0.6rem 0 0.4rem; font-size: 1.2rem; }
+.explore__tips h3 { display: block; margin: 0.6rem 0 0.4rem; }
+.explore__tips section:last-child { margin-bottom: 1rem; }
 
 .editor__problem { margin: 0; padding: 0.8rem 1rem; border-left: 4px solid var(--canyon); background: var(--canyon-soft); }
 .editor__problem p:last-child { margin: 0; }

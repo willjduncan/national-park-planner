@@ -1,15 +1,16 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { activities, tipCategories } from '../data/content';
+import { activities, getCountry, tipCategories } from '../data/content';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
+import { countryPath } from '../lib/countryUrl';
 import type { Excursion } from '../lib/profile';
-import { activityOf, groupTips, shownOn, type Tip, type TipContent, type TipKind } from '../lib/tips';
+import { activityOf, countrySlug, groupTips, shownOn, type Tip, type TipContent, type TipKind } from '../lib/tips';
 import { Notes } from './Notes';
 import { TipEditor } from './TipEditor';
 
 interface Props {
-  /** The slug of a park or an excursion. */
+  /** The slug of a country, a park or an excursion. */
   slug: string;
 }
 
@@ -70,32 +71,75 @@ function TipSection({ slug, kind, title }: Readonly<Props & { kind: TipKind; tit
   );
 }
 
-/** The park's links and tips that suit this kind of excursion. They're kept, and edited, on the park. */
-export function ParkTips({ excursion }: Readonly<{ excursion: Pick<Excursion, 'place' | 'type' | 'style'> }>) {
-  const { getPlace, tipsFor } = useData();
-  const { canEdit } = useAccount();
-  const place = getPlace(excursion.place);
-  const all = tipsFor(excursion.place);
-  if (!place || !all.length) return null;
+interface SharedProps {
+  /** The park or country they're about. */
+  name: string;
+  tips: Tip[];
+  /** Where all of them are, and are edited. */
+  to: string;
+  linkText: string;
+  /** Whether closures and safety advice start open. */
+  openFirst?: boolean;
+}
 
-  const activity = activityOf(excursion);
-  const tips = all.filter((t) => shownOn(t, tipCategories, activities).includes(activity));
+/** Links and tips kept somewhere else, by category. Each category opens on its own. */
+function SharedTips({ name, tips, to, linkText, openFirst }: Readonly<SharedProps>) {
   // Links to open first, as in the sections above.
   const groups = groupTips([...tips.filter((t) => t.kind === 'link'), ...tips.filter((t) => t.kind === 'tip')], tipCategories);
   return (
     <section>
-      <h2>For all of {place.name}</h2>
+      <h2>For all of {name}</h2>
       {groups.map((g) => (
-        // Closures and safety advice go in this one.
-        <details key={g.name} className="park-tips" open={g.tips[0].category === 'before-you-go'}>
+        <details key={g.name} className="shared-tips" open={openFirst && g.tips[0].category === 'before-you-go'}>
           <summary><h3>{g.name}</h3> <span className="muted">({g.tips.length})</span></summary>
           <ul>
             {g.tips.map((t) => <li key={t.id}><TipBody tip={t} /></li>)}
           </ul>
         </details>
       ))}
-      <p><Link to={`/places/${place.slug}#tips`}>{canEdit ? 'Edit on the park page' : `All links and tips for ${place.name}`}</Link></p>
+      <p><Link to={to}>{linkText}</Link></p>
     </section>
+  );
+}
+
+type Shown = Pick<Excursion, 'place' | 'type' | 'style'>;
+
+const suits = (excursion: Shown) => (tip: Tip) => shownOn(tip, tipCategories, activities).includes(activityOf(excursion));
+
+/** The park's links and tips that suit this kind of excursion. They're kept, and edited, on the park. */
+export function ParkTips({ excursion }: Readonly<{ excursion: Shown }>) {
+  const { getPlace, tipsFor } = useData();
+  const { canEdit } = useAccount();
+  const place = getPlace(excursion.place);
+  const all = tipsFor(excursion.place);
+  if (!place || !all.length) return null;
+  return (
+    <SharedTips
+      name={place.name}
+      tips={all.filter(suits(excursion))}
+      to={`/places/${place.slug}#tips`}
+      linkText={canEdit ? 'Edit on the park page' : `All links and tips for ${place.name}`}
+      openFirst
+    />
+  );
+}
+
+/** The country's links and tips: all of them on a park's page, or those that suit an excursion. They're edited on the country's list of parks. */
+export function CountryTips({ code, excursion }: Readonly<{ code: string; excursion?: Shown }>) {
+  const { tipsFor } = useData();
+  const { canEdit } = useAccount();
+  const country = getCountry(code);
+  const name = country.nameInText ?? country.name;
+  const all = tipsFor(countrySlug(code));
+  const tips = excursion ? all.filter(suits(excursion)) : all;
+  if (!tips.length) return null;
+  return (
+    <SharedTips
+      name={name}
+      tips={tips}
+      to={`${countryPath('/', code)}#tips`}
+      linkText={canEdit ? `Edit on the ${country.name} page` : `All links and tips for ${name}`}
+    />
   );
 }
 

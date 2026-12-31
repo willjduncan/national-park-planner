@@ -10,7 +10,7 @@ export interface TipCategory {
   showOn?: string[];
 }
 
-/** What a park's tips can be shown for: every type of excursion, with hikes in two. */
+/** What a park's or a country's tips can be shown for: every type of excursion, with hikes in two. */
 export interface Activity {
   id: string;
   name: string;
@@ -19,7 +19,7 @@ export interface Activity {
 /** A link is something to open. A tip is something to read. */
 export type TipKind = 'link' | 'tip';
 
-/** A useful link or a piece of advice about a park or an excursion, the same for everyone. */
+/** A useful link or a piece of advice about a country, a park or an excursion, the same for everyone. */
 export interface TipContent {
   kind: TipKind;
   /** A category's id, or "other" for one with its own heading. */
@@ -29,16 +29,16 @@ export interface TipContent {
   text?: string;
   /** Such as a hut's booking page, or a shuttle company. A tip can have one too. */
   link?: { name: string; url: string };
-  /** For a park's tip: the activities whose pages show it too. Missing follows its category, and empty means none. */
+  /** For a park's or a country's tip: the activities whose pages show it too. Missing follows its category, and empty means none. */
   showOn?: string[];
 }
 
-/** With the slug of the park or excursion it's about, which can change. */
+/** With the slug of the country, park or excursion it's about, which can change. */
 export type PlacedTip = TipContent & { slug: string };
 
 export type Tip = TipContent & { id: string };
 
-/** Tips in order, by the slug of the park or excursion they're about. */
+/** Tips in order, by the slug of the country, park or excursion they're about. */
 export type Tips = Record<string, Tip[]>;
 
 export const OTHER = 'other';
@@ -75,8 +75,11 @@ export function toggleShownOn(tip: Pick<TipContent, 'category' | 'showOn'>, id: 
   return next.length === usual.length && usual.every((x) => next.includes(x)) ? undefined : next;
 }
 
-/** An excursion's slug is its park's, plus "--" and a name. */
-export const isParkSlug = (slug: string) => !slug.includes('--');
+/** What a country's tips are kept under. */
+export const countrySlug = (code: string) => code.toLowerCase();
+
+/** On a park or a country, so it shows on excursions too. An excursion's slug is its park's, plus "--" and a name. */
+export const isShared = (slug: string) => !slug.includes('--');
 
 /** Trimmed, without empty parts. */
 export function tidyTip({ kind, category, heading, text, link, showOn }: TipContent): TipContent {

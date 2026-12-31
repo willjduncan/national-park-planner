@@ -1,4 +1,4 @@
-/** Tips and useful links on parks and excursions: content/tips.json, and rows in Azure Table Storage. */
+/** Tips and useful links on countries, parks and excursions: content/tips.json, and rows in Azure Table Storage. */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { TipsSchema, type Tips } from './schema';
