@@ -1114,6 +1114,14 @@
     "route": "out-and-back",
     "miles": 5.4,
     "gainFt": 2109,
+    "bestMonths": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/southland/gertrude-saddle-route"
   },
   "nz-fiordland--hump-ridge-track": {
@@ -1480,6 +1488,8 @@
     "days": "3-4",
     "permit": "Great Walk: book huts and campsites with DOC in season",
     "bestMonths": [
+      10,
+      11,
       12,
       1,
       2,
