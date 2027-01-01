@@ -383,7 +383,8 @@
       "place": "nz-kahurangi",
       "rank": 7,
       "years": [
-        2025
+        2025,
+        2026
       ],
       "cover": "f0c73e98-d5f4-4cab-9ff7-7833746ee84c"
     },
@@ -1720,6 +1721,105 @@
       "miles": 9.4,
       "gainFt": 600,
       "cover": "cf386cdd-7f6b-4305-8cd3-f2d72f1fdfa9"
+    },
+    {
+      "excursion": "nz--black-abyss",
+      "year": 2025,
+      "date": "2025-10-09",
+      "company": {
+        "name": "The Legendary Black Water Rafting Co.",
+        "url": "https://www.waitomo.com/experiences/black-abyss"
+      }
+    },
+    {
+      "excursion": "nz--kaituna-and-wairoa-rafting",
+      "year": 2025,
+      "date": "2025-10-12"
+    },
+    {
+      "excursion": "nz--clifden-caves",
+      "year": 2025
+    },
+    {
+      "excursion": "nz--slope-point",
+      "year": 2025
+    },
+    {
+      "excursion": "nz--elephant-rocks",
+      "year": 2025
+    },
+    {
+      "excursion": "nz--bridal-veil-falls",
+      "year": 2026,
+      "date": "2026-01-12"
+    },
+    {
+      "excursion": "nz--raglan-pancake-rocks",
+      "year": 2026,
+      "date": "2026-01-14"
+    },
+    {
+      "excursion": "nz--queen-charlotte-track",
+      "year": 2026,
+      "date": "2026-02-21",
+      "partial": true,
+      "miles": 3.1,
+      "company": {
+        "name": "E-Ko Tours",
+        "url": "https://www.e-ko.nz/"
+      }
+    },
+    {
+      "excursion": "nz--kaikoura-whale-watching",
+      "year": 2026,
+      "date": "2026-02-23",
+      "company": {
+        "name": "Whale Watch Kaikōura",
+        "url": "https://whalewatch.co.nz/your-experience/our-tours/whale-watch-tour/"
+      }
+    },
+    {
+      "excursion": "nz--queenstown-rafting",
+      "year": 2026,
+      "date": "2026-03-04",
+      "company": {
+        "name": "RealNZ",
+        "url": "https://www.realnz.com/en/experiences/rafting/"
+      }
+    },
+    {
+      "excursion": "nz--glenorchy-horseback-ride",
+      "year": 2026,
+      "date": "2026-03-07",
+      "company": {
+        "name": "High Country Horses",
+        "url": "https://highcountryhorses.nz/"
+      }
+    },
+    {
+      "excursion": "nz--lake-waikaremoana",
+      "year": 2025,
+      "date": "2025-10-18"
+    },
+    {
+      "excursion": "nz--ben-lomond-and-moonlight-track",
+      "year": 2025,
+      "date": "2025-11-09"
+    },
+    {
+      "excursion": "nz-kahurangi--old-ghost-road",
+      "year": 2026,
+      "date": "2026-04-11"
+    },
+    {
+      "excursion": "nz--pinnacles",
+      "year": 2026,
+      "date": "2026-04-19"
+    },
+    {
+      "excursion": "nz--rangitoto-summit",
+      "year": 2026,
+      "date": "2026-04-26"
     }
   ],
   "photos": [
