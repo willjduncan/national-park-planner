@@ -2286,7 +2286,12 @@
   },
   "us--chimney-rock": {
     "name": "Chimney Rock",
-    "type": "viewpoint",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 1,
+    "gainFt": 118,
+    "alltrails": "https://www.alltrails.com/trail/us/nebraska/chimney-rock-trail-2",
     "area": "Chimney Rock National Historic Site",
     "regions": [
       "Nebraska"
@@ -2513,7 +2518,12 @@
   },
   "us--scotts-bluff": {
     "name": "Scotts Bluff",
-    "type": "sightseeing",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 3.3,
+    "gainFt": 580,
+    "alltrails": "https://www.alltrails.com/trail/us/nebraska/saddle-rock-trail",
     "area": "Scotts Bluff National Monument",
     "regions": [
       "Nebraska"
