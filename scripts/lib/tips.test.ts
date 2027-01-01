@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { TipsSchema, type Tips } from './schema';
-import { addIds, dropIds, fromTipRows, mergeTips, toTipRows } from './tips';
+import { addIds, dropIds, fromTipRows, mergeTips, publishedTips, toTipRows } from './tips';
 
 const written: Tips = {
   zion: [{ kind: 'tip', category: 'camping', text: 'Book early' }, { kind: 'link', category: 'booking', link: { name: 'NPS', url: 'https://example.com' } }],
@@ -23,6 +23,10 @@ describe('tips in storage', () => {
     expect(dropIds(tips, new Set())).toEqual(tips);
     const more = addIds({ zion: [...tips.zion, { kind: 'tip', category: 'gear', text: 'Poles' }] }, () => 'new');
     expect(toTipRows(more.tips, more.added, rows, 'u1', 'now')).toMatchObject([{ rowKey: 'new', position: 6000 }]);
+  });
+
+  it('are the only ones built into the site', () => {
+    expect(publishedTips({ ...tips, arches: written.arches, zion: [...tips.zion, ...written.zion] })).toEqual({ zion: tips.zion, 'zion--narrows': tips['zion--narrows'] });
   });
 
   it('are backed up without bringing back removed ones, or dropping ones not sent yet', () => {

@@ -19,6 +19,9 @@ export function saveExcursions(excursions: Excursions): void {
 export const sent = (excursions: Excursions): Excursions =>
   Object.fromEntries(Object.entries(excursions).map(([slug, { unsent: _, ...e }]) => [slug, e]));
 
+/** Only the ones in storage. */
+export const published = (excursions: Excursions): Excursions => Object.fromEntries(Object.entries(excursions).filter(([, e]) => !e.unsent));
+
 export function toExcursionRows(excursions: Excursions, userId: string, now: string): Row[] {
   return Object.entries(sent(excursions)).map(([slug, { bestMonths, regions, location, ...columns }]) => ({
     partitionKey: slug.split('--')[0],

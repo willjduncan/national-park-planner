@@ -131,8 +131,8 @@ export function Home() {
         <CountryTipList key={country.code} code={country.code} name={country.nameInText ?? country.name} />
 
         <div className="filters">
-          {/* Only once there's something to switch to. */}
-          {beyond.length > 0 && (
+          {/* Only once there's something to switch to, but always with a way back to the parks. */}
+          {(beyond.length > 0 || show !== 'parks') && (
             <div className="segmented" role="group" aria-label="Show">
               {(
                 [

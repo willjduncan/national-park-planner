@@ -4,14 +4,13 @@
  * Also writes the list of places the API knows.
  * Exits non-zero on any invalid content so a bad file can never reach production.
  */
-import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import matter from 'gray-matter';
 import type { ZodError } from 'zod';
 import { activities, countries, excursionTypes, ExcursionsSchema, PlaceSchema, ProfileSchema, PublicProfileSchema, tipCategories, TipsSchema } from './lib/schema';
-import { sent } from './lib/excursions';
-import { addIds } from './lib/tips';
+import { published } from './lib/excursions';
+import { publishedTips } from './lib/tips';
 import { countrySlug } from '../web/src/lib/countries';
 import { detailsFromDoc, type DocSnapshot } from './lib/doc';
 import { detailsFromNps, type NpsPark } from './lib/nps';
@@ -87,8 +86,8 @@ if (!tips.success) errors.push(`tips.json: ${issues(tips.error)}`);
 for (const slug of Object.keys(tips.data ?? {})) {
   if (!regionsBySlug.has(slug) && !placeSlugs.has(slug) && !(slug in excursions)) errors.push(`tips.json: unknown country, park or excursion "${slug}"`);
 }
-const unsent = addIds(tips.data ?? {}, randomUUID);
-if (unsent.added.length) console.warn(`⚠ ${unsent.added.length} tip(s) in tips.json aren't on the site yet. Run \`npm run storage:import -- --apply\`.`);
+const unsentTips = Object.values(tips.data ?? {}).flat().filter((t) => !t.id).length;
+if (unsentTips) console.warn(`⚠ ${unsentTips} tip(s) in tips.json aren't on the site yet. Run \`npm run storage:import -- --apply\`.`);
 
 const ownerResult = ProfileSchema.safeParse(JSON.parse(readFileSync(ownerFile, 'utf8')));
 if (!ownerResult.success) errors.push(`owner.json: ${issues(ownerResult.error)}`);
@@ -141,7 +140,8 @@ if (errors.length) {
 if (missingLinks.length) console.warn(`⚠ ${missingLinks.length} hike(s) have no alltrails or guide link: ${missingLinks.join(', ')}`);
 
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, 'content.json'), JSON.stringify({ countries, excursionTypes, activities, tipCategories, places, excursions: sent(excursions), tips: unsent.tips, profile }));
+// Only what's in storage: the site replaces this with what the API has, so anything else would show up and then vanish.
+writeFileSync(join(outDir, 'content.json'), JSON.stringify({ countries, excursionTypes, activities, tipCategories, places, excursions: published(excursions), tips: publishedTips(tips.data ?? {}), profile }));
 
 const apiPlaces = places.flatMap(({ slug, country, npsCode, details }) =>
   details
