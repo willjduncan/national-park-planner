@@ -2069,6 +2069,30 @@
       "miles": 9.4,
       "gainFt": 600,
       "cover": "cf386cdd-7f6b-4305-8cd3-f2d72f1fdfa9"
+    },
+    {
+      "id": "ad931b04-6da0-4588-a472-afdadd37b51a",
+      "excursion": "nz--mclean-falls",
+      "year": 2025,
+      "date": "2025-12-10"
+    },
+    {
+      "id": "42ab1e40-1755-406e-93a6-41a4aedce2ae",
+      "excursion": "nz--koropuku-falls",
+      "year": 2025,
+      "date": "2025-12-10"
+    },
+    {
+      "id": "4f8a2232-2213-49c3-a1fe-387a99ee885d",
+      "excursion": "nz--putangirua-pinnacles",
+      "year": 2025,
+      "date": "2025-10-27"
+    },
+    {
+      "id": "ce4cdaa5-178f-4e95-8be7-e2763b3c0b77",
+      "excursion": "nz-tongariro--waitonga-falls",
+      "year": 2025,
+      "date": "2025-10-07"
     }
   ],
   "photos": [

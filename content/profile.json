@@ -1273,6 +1273,13 @@
    "partial": false
   },
   {
+   "id": "42ab1e40-1755-406e-93a6-41a4aedce2ae",
+   "excursion": "nz--koropuku-falls",
+   "year": 2025,
+   "date": "2025-12-10",
+   "partial": false
+  },
+  {
    "id": "42d26ef8-73e1-4421-9ab7-5fd03dcb2508",
    "excursion": "nz--lake-waikaremoana",
    "year": 2025,
@@ -1286,6 +1293,13 @@
    "partial": false
   },
   {
+   "id": "ad931b04-6da0-4588-a472-afdadd37b51a",
+   "excursion": "nz--mclean-falls",
+   "year": 2025,
+   "date": "2025-12-10",
+   "partial": false
+  },
+  {
    "id": "6ef58645-8966-447b-b1a4-0daca2e82ec4",
    "excursion": "nz--moke-lake-loop",
    "year": 2025,
@@ -1296,6 +1310,13 @@
    "excursion": "nz--pinnacles",
    "year": 2026,
    "date": "2026-04-19",
+   "partial": false
+  },
+  {
+   "id": "4f8a2232-2213-49c3-a1fe-387a99ee885d",
+   "excursion": "nz--putangirua-pinnacles",
+   "year": 2025,
+   "date": "2025-10-27",
    "partial": false
   },
   {
@@ -1627,6 +1648,13 @@
    "rating": 5,
    "notes": "Did it counter-clockwise, 3 days 2 nights. Day 2 was epic, with very high levels of wind which knocked me off my feet once. Going up the mountainside was fairly empty but going down the crowds from day trips could be seen. Left early the next morning, not quite completing it, being offered a ride at the Mangatepopo Car Lot by a fellow tramper and encouraged to accept by the weather prediction and the hut ranger.",
    "coverPhotoId": "63d6ffdc-5b18-4ed1-8df0-2d9342c64f1c"
+  },
+  {
+   "id": "ce4cdaa5-178f-4e95-8be7-e2763b3c0b77",
+   "excursion": "nz-tongariro--waitonga-falls",
+   "year": 2025,
+   "date": "2025-10-07",
+   "partial": false
   },
   {
    "id": "098b7abc-9ec5-4460-bd9b-648afe4c5cd0",
