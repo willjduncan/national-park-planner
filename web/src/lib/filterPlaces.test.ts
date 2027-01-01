@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Place } from '../data/content';
-import { defaultFilters, filterBeyond, filterPlaces, filtersFromParams, filtersToParams } from './filterPlaces';
+import { defaultFilters, filterBeyond, filterPlaces, filtersFromParams, filtersToParams, regionOptions } from './filterPlaces';
 
 const place = (p: Partial<Place> & Pick<Place, 'name' | 'slug'>): Place => ({
   type: 'national-park',
@@ -77,5 +77,16 @@ describe('filterBeyond', () => {
     expect(slugs({ query: 'arizona' })).toEqual(['us--monument-valley']);
     expect(slugs({ status: 'visited' })).toEqual(['us--zebra']);
     expect(slugs({ status: 'not-visited' })).toEqual(['us--monument-valley']);
+  });
+});
+
+describe('regionOptions', () => {
+  it('lists each region once, including ones without a park', () => {
+    expect(regionOptions([zion, arches, { regions: ['Nebraska'] }, { regions: ['Utah', 'Arizona'] }, {}], '')).toEqual(['Arizona', 'Nebraska', 'Utah']);
+  });
+
+  it('keeps the chosen region, so it can be cleared after switching views', () => {
+    expect(regionOptions([denali], 'Nebraska')).toEqual(['Alaska', 'Nebraska']);
+    expect(regionOptions([denali], 'Alaska')).toEqual(['Alaska']);
   });
 });

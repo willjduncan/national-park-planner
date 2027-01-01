@@ -53,12 +53,6 @@ export const typeName = (id: string) => content.excursionTypes.find((t) => t.id 
 
 export const { activities, tipCategories } = content;
 
-/** Regions with at least one park, for the filter. */
-export function regionsIn(country: string): string[] {
-  const regions = content.places.filter((p) => p.country === country).flatMap((p) => p.regions);
-  return [...new Set(regions)].sort((a, b) => a.localeCompare(b));
-}
-
 /** The owner's history when the site was built. The API may have something newer (see DataProvider). */
 export const savedProfile = content.profile;
 export const savedTips = content.tips;

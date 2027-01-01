@@ -1,6 +1,5 @@
 import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { regionsIn } from '../data/content';
 import type { Pin } from '../components/ParkMap';
 import { SiteFooter } from '../components/SiteFooter';
 import { Tips } from '../components/Tips';
@@ -13,6 +12,7 @@ import {
   filterPlaces,
   filtersFromParams,
   filtersToParams,
+  regionOptions,
   type PlaceFilters,
   type PlaceSort,
   type Show,
@@ -91,6 +91,10 @@ export function Home() {
   const { show } = filters;
   const shown = useMemo(() => (show === 'beyond' ? [] : filterPlaces(places, filters)), [places, filters, show]);
   const shownBeyond = useMemo(() => (show === 'parks' ? [] : filterBeyond(beyond, filters)), [beyond, filters, show]);
+  const regions = useMemo(
+    () => regionOptions([...(show === 'beyond' ? [] : places), ...(show === 'parks' ? [] : beyond)], filters.region),
+    [places, beyond, show, filters.region],
+  );
   const pins = useMemo<Pin[]>(
     () => [
       ...shown.map(({ slug, name, visited, details }) => ({ slug, name, visited, location: details?.location, isPark: true })),
@@ -169,7 +173,7 @@ export function Home() {
           <div className="filters__row">
             <select aria-label={country.regionLabel} value={filters.region} onChange={(e) => update({ region: e.target.value })}>
               <option value="">All {regionLabel}</option>
-              {regionsIn(country.code).map((s) => (
+              {regions.map((s) => (
                 <option key={s}>{s}</option>
               ))}
             </select>

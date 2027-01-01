@@ -54,6 +54,13 @@ export function filterBeyond<T extends Excursion & { done: boolean }>(excursions
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/** The regions to choose from: every one that something is in, and the chosen one, so that it can be seen and cleared. */
+export function regionOptions(items: { regions?: string[] }[], chosen: string): string[] {
+  const regions = new Set(items.flatMap((i) => i.regions ?? []));
+  if (chosen) regions.add(chosen);
+  return [...regions].sort((a, b) => a.localeCompare(b));
+}
+
 export function filtersFromParams(params: URLSearchParams): PlaceFilters {
   const status = params.get('status');
   const sort = params.get('sort');
