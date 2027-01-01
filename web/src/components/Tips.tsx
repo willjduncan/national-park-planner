@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom';
 import { activities, getCountry, tipCategories } from '../data/content';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
+import { countrySlug } from '../lib/countries';
 import { countryPath } from '../lib/countryUrl';
 import type { Excursion } from '../lib/profile';
-import { activityOf, countrySlug, groupTips, shownOn, type Tip, type TipContent, type TipKind } from '../lib/tips';
+import { activityOf, groupTips, shownOn, type Tip, type TipContent, type TipKind } from '../lib/tips';
 import { Notes } from './Notes';
 import { TipEditor } from './TipEditor';
 

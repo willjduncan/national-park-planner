@@ -1091,6 +1091,370 @@
     ],
     "alltrails": "https://www.alltrails.com/trail/us/washington/washington-pass-overlook-trail"
   },
+  "nz--ben-lomond-and-moonlight-track": {
+    "name": "Ben Lomond and Moonlight Track",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "point-to-point",
+    "miles": 11,
+    "gainFt": 3595,
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/arthurs-point-via-ben-lomond-walkway-and-moonlight-track",
+    "area": "Queenstown",
+    "regions": [
+      "Otago"
+    ],
+    "location": {
+      "lat": -45.0275,
+      "lng": 168.6525
+    },
+    "unsent": true
+  },
+  "nz--big-hill-loop": {
+    "name": "Big Hill Loop",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 10.9,
+    "gainFt": 2650,
+    "bestMonths": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/big-hill-loop",
+    "area": "Arrowtown",
+    "regions": [
+      "Otago"
+    ],
+    "location": {
+      "lat": -44.9406,
+      "lng": 168.8351
+    },
+    "unsent": true
+  },
+  "nz--black-abyss": {
+    "name": "Black Abyss",
+    "type": "caving",
+    "area": "Ruakuri Cave, Waitomo",
+    "regions": [
+      "Waikato"
+    ],
+    "location": {
+      "lat": -38.2639,
+      "lng": 175.1258
+    },
+    "unsent": true
+  },
+  "nz--bridal-veil-falls": {
+    "name": "Wairēinga / Bridal Veil Falls",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 1,
+    "gainFt": 209,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/waikato/bridal-veil-falls-walkway",
+    "area": "Raglan",
+    "regions": [
+      "Waikato"
+    ],
+    "location": {
+      "lat": -37.9081,
+      "lng": 174.8962
+    },
+    "unsent": true
+  },
+  "nz--castle-hill": {
+    "name": "Kura Tāwhiti / Castle Hill",
+    "type": "sightseeing",
+    "area": "Castle Hill",
+    "regions": [
+      "Canterbury"
+    ],
+    "location": {
+      "lat": -43.2337,
+      "lng": 171.7224
+    },
+    "unsent": true
+  },
+  "nz--cave-stream": {
+    "name": "Cave Stream",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 0.6,
+    "gainFt": 95,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/canterbury/cave-stream-loop-track",
+    "area": "Cave Stream Scenic Reserve",
+    "regions": [
+      "Canterbury"
+    ],
+    "location": {
+      "lat": -43.1967,
+      "lng": 171.7423
+    },
+    "unsent": true
+  },
+  "nz--clifden-caves": {
+    "name": "Clifden Caves",
+    "type": "caving",
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/southland/clifden-limestone-caves",
+    "area": "Clifden",
+    "regions": [
+      "Southland"
+    ],
+    "location": {
+      "lat": -46.0182,
+      "lng": 167.741
+    },
+    "unsent": true
+  },
+  "nz--elephant-rocks": {
+    "name": "Elephant Rocks",
+    "type": "sightseeing",
+    "area": "Waitaki Valley",
+    "regions": [
+      "Canterbury"
+    ],
+    "location": {
+      "lat": -44.8932,
+      "lng": 170.6581
+    },
+    "unsent": true
+  },
+  "nz--glenorchy-horseback-ride": {
+    "name": "Glenorchy Horseback Ride",
+    "type": "horseback-riding",
+    "area": "Glenorchy",
+    "regions": [
+      "Otago"
+    ],
+    "location": {
+      "lat": -44.7995,
+      "lng": 168.3778
+    },
+    "unsent": true
+  },
+  "nz--kaikoura-whale-watching": {
+    "name": "Kaikōura Whale Watching",
+    "type": "wildlife",
+    "area": "Kaikōura",
+    "regions": [
+      "Canterbury"
+    ],
+    "location": {
+      "lat": -42.3961,
+      "lng": 173.6808
+    },
+    "unsent": true
+  },
+  "nz--kaituna-and-wairoa-rafting": {
+    "name": "Kaituna and Wairoa Rafting",
+    "type": "rafting",
+    "area": "Rotorua and Tauranga",
+    "regions": [
+      "Bay of Plenty"
+    ],
+    "location": {
+      "lat": -38.0172,
+      "lng": 176.3447
+    },
+    "unsent": true
+  },
+  "nz--lake-waikaremoana": {
+    "name": "Lake Waikaremoana Track",
+    "type": "hike",
+    "style": "multi-day",
+    "route": "point-to-point",
+    "miles": 32.4,
+    "gainFt": 4829,
+    "days": "3-4",
+    "permit": "Great Walk: book huts and campsites with DOC",
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/hawke-s-bay/lake-waikaremoana-track",
+    "area": "Te Urewera",
+    "regions": [
+      "Hawke's Bay"
+    ],
+    "location": {
+      "lat": -38.8104,
+      "lng": 177.0547
+    },
+    "unsent": true
+  },
+  "nz--maungawhau-mount-eden": {
+    "name": "Maungawhau / Mount Eden",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 1.3,
+    "gainFt": 252,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/auckland/maungawhau-mt-eden-path",
+    "regions": [
+      "Auckland"
+    ],
+    "location": {
+      "lat": -36.8762,
+      "lng": 174.7646
+    },
+    "unsent": true
+  },
+  "nz--pinnacles": {
+    "name": "Kauaeranga Kauri Trail (Pinnacles Track)",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 9.2,
+    "gainFt": 2559,
+    "bestMonths": [
+      9,
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/waikato/the-pinnacles-track",
+    "area": "Coromandel Forest Park",
+    "regions": [
+      "Waikato"
+    ],
+    "location": {
+      "lat": -37.066,
+      "lng": 175.668
+    },
+    "unsent": true
+  },
+  "nz--queen-charlotte-track": {
+    "name": "Queen Charlotte Track",
+    "type": "hike",
+    "style": "multi-day",
+    "route": "point-to-point",
+    "miles": 45.8,
+    "gainFt": 7545,
+    "days": "3-5",
+    "permit": "Track pass for the private land between Kenepuru Saddle and Anakiwa",
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/marlborough/queen-charlotte-track",
+    "area": "Marlborough Sounds",
+    "regions": [
+      "Marlborough"
+    ],
+    "location": {
+      "lat": -41.0964,
+      "lng": 174.2461
+    },
+    "unsent": true
+  },
+  "nz--queenstown-rafting": {
+    "name": "Queenstown White Water Rafting",
+    "type": "rafting",
+    "area": "Queenstown",
+    "regions": [
+      "Otago"
+    ],
+    "location": {
+      "lat": -44.9212,
+      "lng": 168.6859
+    },
+    "unsent": true
+  },
+  "nz--raglan-pancake-rocks": {
+    "name": "Raglan Pancake Rocks",
+    "type": "paddling",
+    "area": "Raglan",
+    "regions": [
+      "Waikato"
+    ],
+    "location": {
+      "lat": -37.7998,
+      "lng": 174.8682
+    },
+    "unsent": true
+  },
+  "nz--rangitoto-summit": {
+    "name": "Rangitoto Summit Track",
+    "type": "hike",
+    "style": "summit",
+    "route": "out-and-back",
+    "miles": 3.6,
+    "gainFt": 836,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/auckland/rangitoto-island-summit-track",
+    "area": "Rangitoto Island",
+    "regions": [
+      "Auckland"
+    ],
+    "location": {
+      "lat": -36.8088,
+      "lng": 174.8622
+    },
+    "unsent": true
+  },
+  "nz--roys-peak": {
+    "name": "Roys Peak",
+    "type": "hike",
+    "style": "summit",
+    "route": "out-and-back",
+    "miles": 10.2,
+    "gainFt": 4101,
+    "bestMonths": [
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/roys-peak-track",
+    "area": "Wānaka",
+    "regions": [
+      "Otago"
+    ],
+    "location": {
+      "lat": -44.6728,
+      "lng": 169.0717
+    },
+    "unsent": true
+  },
+  "nz--slope-point": {
+    "name": "Slope Point",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 1,
+    "gainFt": 68,
+    "bestMonths": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/southland/slope-point-walk",
+    "area": "The Catlins",
+    "regions": [
+      "Southland"
+    ],
+    "location": {
+      "lat": -46.6743,
+      "lng": 169.0016
+    },
+    "unsent": true
+  },
   "nz-abel-tasman--abel-tasman-coast-track": {
     "name": "Abel Tasman Coast Track",
     "type": "hike",
@@ -1280,6 +1644,16 @@
     "days": "4-6",
     "permit": "Great Walk: book huts and campsites with DOC",
     "alltrails": "https://www.alltrails.com/trail/new-zealand/nelson-tasman/heaphy-track"
+  },
+  "nz-kahurangi--old-ghost-road": {
+    "name": "Old Ghost Road",
+    "type": "hike",
+    "style": "multi-day",
+    "route": "point-to-point",
+    "miles": 50.5,
+    "gainFt": 7198,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/west-coast/the-old-ghost-road",
+    "unsent": true
   },
   "nz-mount-aspiring--blue-pools-track": {
     "name": "Blue Pools Track",
@@ -1897,6 +2271,157 @@
       9
     ],
     "alltrails": "https://www.alltrails.com/trail/us/north-dakota/sperati-point"
+  },
+  "us--chimney-rock": {
+    "name": "Chimney Rock",
+    "type": "viewpoint",
+    "area": "Chimney Rock National Historic Site",
+    "regions": [
+      "Nebraska"
+    ],
+    "location": {
+      "lat": 41.7025,
+      "lng": -103.3474
+    },
+    "unsent": true
+  },
+  "us--garden-of-the-gods": {
+    "name": "Garden of the Gods",
+    "type": "sightseeing",
+    "area": "Colorado Springs",
+    "regions": [
+      "Colorado"
+    ],
+    "location": {
+      "lat": 38.8744,
+      "lng": -104.8824
+    },
+    "unsent": true
+  },
+  "us--goblin-valley": {
+    "name": "Goblin Valley",
+    "type": "sightseeing",
+    "area": "Goblin Valley State Park",
+    "regions": [
+      "Utah"
+    ],
+    "location": {
+      "lat": 38.5982,
+      "lng": -110.7
+    },
+    "unsent": true
+  },
+  "us--goosenecks": {
+    "name": "Goosenecks of the San Juan River",
+    "type": "viewpoint",
+    "area": "Goosenecks State Park",
+    "regions": [
+      "Utah"
+    ],
+    "location": {
+      "lat": 37.174,
+      "lng": -109.9268
+    },
+    "unsent": true
+  },
+  "us--horseshoe-bend": {
+    "name": "Horseshoe Bend",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 1.6,
+    "gainFt": 193,
+    "alltrails": "https://www.alltrails.com/trail/us/arizona/horseshoe-bend-trail",
+    "area": "Glen Canyon National Recreation Area",
+    "regions": [
+      "Arizona"
+    ],
+    "location": {
+      "lat": 36.8766,
+      "lng": -111.5026
+    },
+    "unsent": true
+  },
+  "us--lost-sea": {
+    "name": "The Lost Sea",
+    "type": "caving",
+    "area": "Sweetwater",
+    "regions": [
+      "Tennessee"
+    ],
+    "location": {
+      "lat": 35.5356,
+      "lng": -84.431
+    },
+    "unsent": true
+  },
+  "us--monument-valley-horseback-ride": {
+    "name": "Monument Valley Horseback Ride",
+    "type": "horseback-riding",
+    "area": "Monument Valley",
+    "regions": [
+      "Arizona",
+      "Utah"
+    ],
+    "location": {
+      "lat": 36.9824,
+      "lng": -110.1118
+    },
+    "unsent": true
+  },
+  "us--salmon-river-rafting": {
+    "name": "Salmon River Rafting",
+    "type": "rafting",
+    "area": "Riggins",
+    "regions": [
+      "Idaho"
+    ],
+    "location": {
+      "lat": 45.4221,
+      "lng": -116.3154
+    },
+    "unsent": true
+  },
+  "us--upper-antelope-canyon": {
+    "name": "Upper Antelope Canyon",
+    "type": "tour",
+    "area": "Page",
+    "regions": [
+      "Arizona"
+    ],
+    "location": {
+      "lat": 36.8626,
+      "lng": -111.3747
+    },
+    "unsent": true
+  },
+  "us--zebra-slot-canyon": {
+    "name": "Zebra Slot Canyon",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 5.2,
+    "gainFt": 344,
+    "bestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "alltrails": "https://www.alltrails.com/trail/us/utah/zebra-canyon",
+    "area": "Grand Staircase-Escalante National Monument",
+    "regions": [
+      "Utah"
+    ],
+    "location": {
+      "lat": 37.6395,
+      "lng": -111.4455
+    },
+    "unsent": true
   },
   "wind-cave--cave-tour": {
     "name": "Cave Tour",

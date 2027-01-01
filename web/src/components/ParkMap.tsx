@@ -1,48 +1,41 @@
 import type { FeatureCollection, Point } from 'geojson';
-import {
-  Map as MapLibreMap,
-  NavigationControl,
-  Popup,
-  type GeoJSONSource,
-  setWorkerUrl,
-  type MapLayerMouseEvent,
-} from 'maplibre-gl';
-import 'maplibre-gl/dist/maplibre-gl.css';
-// MapLibre computes its worker path at runtime, which Vite can't follow: dev pre-bundling
-// breaks the path and the build drops the file. `?worker&url` has Vite serve and bundle it
-// as a real worker (a plain `?url` import gets the dev client injected, which kills the worker).
-import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+import { Map as MapLibreMap, NavigationControl, Popup, type ExpressionSpecification, type GeoJSONSource, type MapLayerMouseEvent } from 'maplibre-gl';
 import { useEffect, useRef, useState } from 'react';
-import type { Place } from '../data/content';
 import type { Country } from '../lib/profile';
+import { STYLE_URL } from './mapStyle';
 
-setWorkerUrl(workerUrl);
+/** A park, or something outside the parks. */
+export interface Pin {
+  slug: string;
+  name: string;
+  /** Without one, it's only on the list. */
+  location?: { lat: number; lng: number };
+  visited: boolean;
+  isPark: boolean;
+}
 
-const STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
-
-function toGeoJson(places: Place[]): FeatureCollection<Point> {
+function toGeoJson(pins: Pin[]): FeatureCollection<Point> {
   return {
     type: 'FeatureCollection',
-    features: places
-      .filter((p) => p.details)
-      .map((p) => ({
-        type: 'Feature',
-        geometry: { type: 'Point', coordinates: [p.details!.location.lng, p.details!.location.lat] },
-        properties: { slug: p.slug, name: p.name, visited: p.visited, rank: p.rank ?? null },
-      })),
+    features: pins.flatMap(({ location, ...properties }) =>
+      location ? [{ type: 'Feature', geometry: { type: 'Point', coordinates: [location.lng, location.lat] }, properties }] : [],
+    ),
   };
 }
+
+/** The one being pointed at, on the map or the list. */
+const hover: ExpressionSpecification = ['boolean', ['feature-state', 'hover'], false];
 
 interface Props {
   /** Shortcut buttons. The map opens on the first, and moves there when they change. */
   views: Country['mapViews'];
-  places: Place[];
+  pins: Pin[];
   hovered: string | null;
   onHover: (slug: string | null) => void;
   onSelect: (slug: string) => void;
 }
 
-export function ParkMap({ views, places, hovered, onHover, onSelect }: Props) {
+export function ParkMap({ views, pins, hovered, onHover, onSelect }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -93,10 +86,11 @@ export function ParkMap({ views, places, hovered, onHover, onSelect }: Props) {
         type: 'circle',
         source: 'places',
         paint: {
-          'circle-radius': ['case', ['boolean', ['feature-state', 'hover'], false], 10, 7],
-          'circle-color': ['case', ['get', 'visited'], '#2f5d46', '#b9b2a3'],
-          'circle-stroke-color': ['case', ['boolean', ['feature-state', 'hover'], false], '#c4552d', '#ffffff'],
-          'circle-stroke-width': ['case', ['boolean', ['feature-state', 'hover'], false], 3, 2],
+          // Parks are dots, and what's outside them are smaller rings, so they differ by more than color.
+          'circle-radius': ['case', hover, 10, ['get', 'isPark'], 7, 5],
+          'circle-color': ['case', ['!', ['get', 'isPark']], '#ffffff', ['get', 'visited'], '#2f5d46', '#b9b2a3'],
+          'circle-stroke-color': ['case', ['all', ['!', ['get', 'isPark']], ['!', ['get', 'visited']]], '#b9b2a3', ['any', hover, ['!', ['get', 'isPark']]], '#c4552d', '#ffffff'],
+          'circle-stroke-width': ['case', ['any', hover, ['!', ['get', 'isPark']]], 3, 2],
         },
       });
       setLoaded(true);
@@ -139,8 +133,8 @@ export function ParkMap({ views, places, hovered, onHover, onSelect }: Props) {
 
   useEffect(() => {
     if (!loaded) return;
-    void (map.current!.getSource('places') as GeoJSONSource).setData(toGeoJson(places));
-  }, [loaded, places]);
+    void (map.current!.getSource('places') as GeoJSONSource).setData(toGeoJson(pins));
+  }, [loaded, pins]);
 
   useEffect(() => {
     const m = map.current;
@@ -148,7 +142,7 @@ export function ParkMap({ views, places, hovered, onHover, onSelect }: Props) {
     if (lastHovered.current) m.setFeatureState({ source: 'places', id: lastHovered.current }, { hover: false });
     if (hovered) m.setFeatureState({ source: 'places', id: hovered }, { hover: true });
     lastHovered.current = hovered;
-  }, [loaded, hovered, places]);
+  }, [loaded, hovered, pins]);
 
   return (
     <div className="park-map">
@@ -161,8 +155,9 @@ export function ParkMap({ views, places, hovered, onHover, onSelect }: Props) {
         ))}
       </div>
       <div className="park-map__legend" aria-hidden="true">
-        <span><i className="dot dot--visited" /> Visited</span>
-        <span><i className="dot" /> Not yet</span>
+        {pins.some((p) => p.isPark) && <span><i className="dot dot--visited" /> Visited</span>}
+        {pins.some((p) => !p.visited) && <span><i className="dot" /> Not yet</span>}
+        {pins.some((p) => !p.isPark) && <span><i className="dot dot--beyond" /> Beyond the parks</span>}
       </div>
     </div>
   );

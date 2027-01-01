@@ -27,7 +27,7 @@ export function ExcursionCards({ excursions, showPlace = true }: Readonly<Props>
 
 function ExcursionCard({ excursion: e, showPlace }: Readonly<{ excursion: DoneExcursion; showPlace: boolean }>) {
   const { units } = useCountry();
-  const { coverFor, getPlace } = useData();
+  const { coverFor, whereIs } = useData();
   const cover = coverFor(e);
   const facts = [
     !isHike(e) && typeName(e.type),
@@ -45,7 +45,7 @@ function ExcursionCard({ excursion: e, showPlace }: Readonly<{ excursion: DoneEx
       </span>
       <span className="excursion-card__body">
         <span className="excursion-card__name">{e.name}{e.partial && <PartialBadge />}</span>
-        {showPlace && <span className="excursion-card__place">{getPlace(e.place)?.name}</span>}
+        {showPlace && <span className="excursion-card__place">{whereIs(e)}</span>}
         <span className="excursion-card__facts">{facts.join(' · ')}</span>
       </span>
     </Link>

@@ -8,10 +8,11 @@ import { OutingEditor } from '../components/OutingEditor';
 import { PartialBadge } from '../components/PartialBadge';
 import { PhotoGrid } from '../components/PhotoGrid';
 import { CountryTips, ParkTips, Tips } from '../components/Tips';
-import { getCountry, typeName } from '../data/content';
+import { countryOfPlace, getCountry, typeName } from '../data/content';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
-import { countryPath } from '../lib/countryUrl';
+import { isCountrySlug } from '../lib/countries';
+import { countryPath, withCountry } from '../lib/countryUrl';
 import { formatDays, hikeStyles, routeTypes } from '../lib/excursions';
 import { formatMonths } from '../lib/months';
 import { stars, whenDone } from '../lib/outings';
@@ -65,7 +66,7 @@ function EditableOutings({ excursion, units }: Readonly<{ excursion: DoneExcursi
 
 /** Edits what's listed, which is the same for everyone. Shows nothing to readers. */
 function EditableFacts({ slug, onDeleted }: Readonly<{ slug: string; onDeleted?: () => void }>) {
-  const { getListed, getPlace } = useData();
+  const { getListed } = useData();
   const { canEdit, saveExcursion } = useAccount();
   const [editing, setEditing] = useState(false);
   const listed = getListed(slug);
@@ -77,7 +78,7 @@ function EditableFacts({ slug, onDeleted }: Readonly<{ slug: string; onDeleted?:
       <ExcursionEditor
         place={listed.place}
         excursion={listed}
-        units={getCountry(getPlace(listed.place)!.country).units}
+        units={getCountry(countryOfPlace(listed.place)!).units}
         onSave={async (...edit) => {
           const result = await saveExcursion(...edit);
           if (result.status === 'saved' && !result.current) onDeleted?.();
@@ -89,14 +90,17 @@ function EditableFacts({ slug, onDeleted }: Readonly<{ slug: string; onDeleted?:
   );
 }
 
+/** The page that lists everything at a park, or outside a country's parks. */
+const pathOf = (place: string) => (isCountrySlug(place) ? `/?${withCountry(new URLSearchParams({ show: 'beyond' }), countryOfPlace(place)!)}` : `/places/${place}`);
+
 /** One that is listed, but not in the owner's history. */
 function NotDoneYet({ excursion, onDeleted }: Readonly<{ excursion: Excursion; onDeleted: () => void }>) {
-  const { getPlace } = useData();
+  const { whereIs } = useData();
   const { canEdit } = useAccount();
   const { code } = useCountry();
   return (
     <article className="page">
-      <Link to={`/places/${excursion.place}`} className="back-link back-link--dark">← {getPlace(excursion.place)?.name}</Link>
+      <Link to={pathOf(excursion.place)} className="back-link back-link--dark">← {whereIs(excursion)}</Link>
       <h1>{excursion.name}</h1>
       <p className="muted">I haven't done this one yet.</p>
       {canEdit && <p><Link className="button" to={`/log?excursion=${excursion.slug}`}>+ Log it</Link></p>}
@@ -112,11 +116,11 @@ function NotDoneYet({ excursion, onDeleted }: Readonly<{ excursion: Excursion; o
 export function ExcursionPage() {
   const { slug = '' } = useParams();
   const { code, units } = useCountry();
-  const { getExcursion, getListed, getPlace, hikesAt, loading, otherExcursionsAt, photosForExcursion, thumbnailFor } = useData();
+  const { getExcursion, getListed, getPlace, hikesAt, loading, otherExcursionsAt, photosForExcursion, thumbnailFor, whereIs } = useData();
   const { canEdit } = useAccount();
-  /** The park to go to once this has been deleted. Only one that nobody has done can be. */
+  /** The park, or the country, to go to once this has been deleted. Only one that nobody has done can be. */
   const [leaveTo, setLeaveTo] = useState<string>();
-  if (leaveTo) return <Navigate to={`/places/${leaveTo}`} replace />;
+  if (leaveTo) return <Navigate to={pathOf(leaveTo)} replace />;
   const excursion = getExcursion(slug);
   if (!excursion) {
     const listed = getListed(slug);
@@ -125,7 +129,10 @@ export function ExcursionPage() {
   }
   const hike = isHike(excursion) ? excursion : undefined;
   const place = getPlace(excursion.place);
-  const others = [...hikesAt(excursion.place), ...otherExcursionsAt(excursion.place)].filter((e) => e.slug !== slug);
+  const others = [...hikesAt(excursion.place), ...otherExcursionsAt(excursion.place)].filter(
+    // Outside the parks, only what's in the same area: a whole country is too much.
+    (e) => e.slug !== slug && (place || (e.area && e.area === excursion.area)),
+  );
 
   // Only the listed distance: what they did themselves may have been there and back.
   const oneWay = excursion.route === 'point-to-point' && excursion.miles === getListed(slug)?.miles;
@@ -165,11 +172,13 @@ export function ExcursionPage() {
           <PartialBadge label /> <span className="muted">Treat the distance and gain as approximate.</span>
         </p>
       )}
-      {place && (
+      {place ? (
         <Link to={`/places/${place.slug}`} className="hike-page__place">
           {thumb && <img src={thumb} alt="" />}
           <span>{place.name}</span>
         </Link>
+      ) : (
+        <p className="muted">{whereIs(excursion)}</p>
       )}
 
       <dl className="stats">
@@ -208,7 +217,7 @@ export function ExcursionPage() {
 
       {others.length > 0 && (
         <section>
-          <h2>More in {place?.name}</h2>
+          <h2>More in {place?.name ?? excursion.area}</h2>
           <ul className="hike-list">
             {others.map((e) => (
               <li key={e.slug}>

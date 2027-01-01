@@ -1106,6 +1106,8 @@
    "partial": false,
    "miles": 4.4,
    "gainFt": 889,
+   "rating": 5,
+   "notes": "This was super cool and I saw a couple mountain goats on this trail!",
    "coverPhotoId": "e8e089f7-1543-4ad3-86b8-ee836af15789"
   },
   {
@@ -1116,6 +1118,8 @@
    "partial": false,
    "miles": 0.4,
    "gainFt": 85,
+   "rating": 3,
+   "notes": "The was color is super cool.",
    "coverPhotoId": "98de2095-bc17-4fb2-8484-1d3958c5023f"
   },
   {
@@ -1126,6 +1130,8 @@
    "partial": false,
    "miles": 7.2,
    "gainFt": 2125,
+   "rating": 5,
+   "notes": "Absolutely incredible. Mountains for miles.",
    "coverPhotoId": "88b7122d-bd60-4ed1-8afe-38acafd1ee5b"
   },
   {
@@ -1134,6 +1140,8 @@
    "year": 2021,
    "date": "2021-07-14",
    "partial": false,
+   "rating": 4,
+   "notes": "short and sweet.",
    "coverPhotoId": "27e48f82-f0ab-4a9e-8bd7-bc89202d65c9"
   },
   {
@@ -1154,7 +1162,9 @@
    "year": 2021,
    "partial": false,
    "miles": 3.6,
-   "gainFt": 666
+   "gainFt": 666,
+   "rating": 4,
+   "notes": "It's a beautiful lake, without a doubt."
   },
   {
    "id": "9a9779d9-9e01-4a63-a434-77d4d2aaf561",
@@ -3608,6 +3618,14 @@
    "height": 1200
   },
   {
+   "id": "b52046b5-388f-4604-b300-536ba669e13b",
+   "place": "north-cascades",
+   "outing": "d303e133-0372-429c-a154-6a2f7720b411",
+   "takenAt": "2021-07-13T17:02",
+   "width": 1600,
+   "height": 1200
+  },
+  {
    "id": "88b7122d-bd60-4ed1-8afe-38acafd1ee5b",
    "place": "north-cascades",
    "outing": "4b449975-d761-462c-86db-6cd5af05c29e",
@@ -3680,12 +3698,52 @@
    "height": 1200
   },
   {
+   "id": "3276b8de-53b9-420f-bab0-69d71590e00b",
+   "place": "north-cascades",
+   "outing": "ab14811a-a730-48dd-893e-afe5b94153d5",
+   "takenAt": "2021-07-14T12:51",
+   "width": 1600,
+   "height": 1200
+  },
+  {
    "id": "e8e089f7-1543-4ad3-86b8-ee836af15789",
    "place": "north-cascades",
    "outing": "ab14811a-a730-48dd-893e-afe5b94153d5",
    "takenAt": "2021-07-14T13:04",
    "width": 1600,
    "height": 763
+  },
+  {
+   "id": "40a4f757-0435-414d-83a9-2757eb519d80",
+   "place": "north-cascades",
+   "outing": "ab14811a-a730-48dd-893e-afe5b94153d5",
+   "takenAt": "2021-07-14T13:17",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "dcf40547-1924-4164-8455-0606e8003c7d",
+   "place": "north-cascades",
+   "outing": "9a9779d9-9e01-4a63-a434-77d4d2aaf561",
+   "takenAt": "2021-07-14T14:12",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "e1e4185b-c186-4114-ac0e-209bb02992e1",
+   "place": "north-cascades",
+   "outing": "9a9779d9-9e01-4a63-a434-77d4d2aaf561",
+   "takenAt": "2021-07-14T14:13",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "cdf8bb12-928b-4ef1-a15e-dfed8eb80fe9",
+   "place": "north-cascades",
+   "outing": "9a9779d9-9e01-4a63-a434-77d4d2aaf561",
+   "takenAt": "2021-07-14T14:15",
+   "width": 1600,
+   "height": 595
   },
   {
    "id": "98de2095-bc17-4fb2-8484-1d3958c5023f",
@@ -3696,12 +3754,36 @@
    "height": 1200
   },
   {
+   "id": "3a73e721-f915-4cd3-ad60-be8f396f8d21",
+   "place": "north-cascades",
+   "outing": "a620e127-2490-4973-9a55-6a0c68f27f5b",
+   "takenAt": "2021-07-15T11:19",
+   "width": 1600,
+   "height": 1200
+  },
+  {
    "id": "a2b85dde-81de-4265-a12f-fdb5622aed1d",
    "place": "north-cascades",
    "outing": "a620e127-2490-4973-9a55-6a0c68f27f5b",
    "takenAt": "2021-07-15T11:38",
    "width": 1600,
    "height": 1027
+  },
+  {
+   "id": "1f36c2fe-ff8b-41d7-9919-30bd155d6c50",
+   "place": "north-cascades",
+   "outing": "a620e127-2490-4973-9a55-6a0c68f27f5b",
+   "takenAt": "2021-07-15T12:22",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "ef059874-8141-4832-8133-13272366f27c",
+   "place": "north-cascades",
+   "outing": "a620e127-2490-4973-9a55-6a0c68f27f5b",
+   "takenAt": "2021-07-15T12:46",
+   "width": 1600,
+   "height": 1200
   },
   {
    "id": "0bc30e0a-ed9f-4211-bab2-91427841decb",

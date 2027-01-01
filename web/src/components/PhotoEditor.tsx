@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { countryOfPlace, getCountry } from '../data/content';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
 import type { Covered, PhotoSpot, SaveResult } from '../lib/account';
+import { isCountrySlug, placeOf } from '../lib/countries';
 import { whenDone } from '../lib/outings';
 import { SaveProblem } from './SaveProblem';
 
@@ -42,14 +44,15 @@ export function PhotoEditor({ id }: Readonly<{ id: string }>) {
     </label>
   );
 
-  // Its own park first. A photo can also be from an outing that began in another park, which has to be on the list too.
-  const groups = profile.visits
-    .map(({ place }) => ({ place, name: getPlace(place)?.name ?? place }))
-    .sort((a, b) => Number(b.place === spot.place) - Number(a.place === spot.place) || a.name.localeCompare(b.name))
+  // Its own park first, and what's outside the parks last. A photo can also be from an outing that began in another park, which has to be on the list too.
+  const beyond = new Set([spot.place, ...profile.outings.map((o) => placeOf(o.excursion))].filter(isCountrySlug));
+  const groups = [...profile.visits.map((v) => v.place), ...beyond]
+    .map((place) => ({ place, isPark: !isCountrySlug(place), name: getPlace(place)?.name ?? `Outside the parks (${getCountry(countryOfPlace(place)!).name})` }))
+    .sort((a, b) => Number(b.place === spot.place) - Number(a.place === spot.place) || Number(b.isPark) - Number(a.isPark) || a.name.localeCompare(b.name))
     .map((park) => ({
       ...park,
       outings: profile.outings
-        .filter((o) => o.excursion.split('--')[0] === park.place || (park.place === spot.place && o.id === spot.outing))
+        .filter((o) => placeOf(o.excursion) === park.place || (park.place === spot.place && o.id === spot.outing))
         .map((o) => ({ key: keyOf({ place: park.place, outing: o.id }), name: `${nameOf(o.excursion)}, ${whenDone(o)}` }))
         .sort((a, b) => a.name.localeCompare(b.name)),
     }));
@@ -63,14 +66,14 @@ export function PhotoEditor({ id }: Readonly<{ id: string }>) {
     <div className="viewer__edit">
       {/* Not disabled while saving: that would drop the keyboard's focus, and the arrow keys with it. */}
       <div className="viewer__fields" aria-busy={saving}>
-        {cover(getPlace(spot.place)?.name ?? spot.place, { visit: spot.place }, profile.visits.find((v) => v.place === spot.place)?.coverPhotoId)}
+        {!isCountrySlug(spot.place) && cover(getPlace(spot.place)?.name ?? spot.place, { visit: spot.place }, profile.visits.find((v) => v.place === spot.place)?.coverPhotoId)}
         {outing && cover(nameOf(outing.excursion), { outing: outing.id }, outing.coverPhotoId)}
         <label>
           From{' '}
           <select value={keyOf(spot)} onChange={(e) => move(e.target.value)}>
             {groups.map((g) => (
               <optgroup key={g.place} label={g.name}>
-                <option value={keyOf({ place: g.place })}>Just the park: {g.name}</option>
+                {g.isPark && <option value={keyOf({ place: g.place })}>Just the park: {g.name}</option>}
                 {g.outings.map((o) => <option key={o.key} value={o.key}>{o.name}</option>)}
               </optgroup>
             ))}

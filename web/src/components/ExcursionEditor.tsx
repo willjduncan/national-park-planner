@@ -1,12 +1,15 @@
-import { useState } from 'react';
-import { excursionTypes } from '../data/content';
+import { lazy, Suspense, useState } from 'react';
+import { countryOfPlace, excursionTypes, getCountry } from '../data/content';
 import { useData } from '../data/useData';
 import type { SaveResult } from '../lib/account';
+import { isCountrySlug } from '../lib/countries';
 import {
   excursionForm,
   excursionProblem,
+  formatLocation,
   hikeStyles,
   readExcursion,
+  readLocation,
   routeTypes,
   tidyExcursion,
   timeIn,
@@ -21,8 +24,11 @@ import { slugify } from '../lib/slugify';
 import { distance, elevation, type Units } from '../lib/units';
 import { EditorForm } from './EditorForm';
 
+// MapLibre is large, so it's loaded only when there's a pin to place.
+const LocationPicker = lazy(() => import('./LocationPicker').then((m) => ({ default: m.LocationPicker })));
+
 interface Props {
-  /** The park's slug. */
+  /** The park's slug, or the country's for something outside its parks. */
   place: string;
   /** Null to add one. */
   excursion: Excursion | null;
@@ -39,11 +45,20 @@ export function ExcursionEditor({ place, excursion, units, onSave, onClose }: Re
   const update = (patch: Partial<ExcursionForm>) => setForm((f) => ({ ...f, ...patch }));
   const isHike = form.type === 'hike';
   const time = timeIn(form);
+  const beyond = isCountrySlug(place);
+  const country = getCountry(countryOfPlace(place)!);
+
   // It keeps its address when it's renamed.
-  const slugOf = (e: ExcursionContent) => excursion?.slug ?? `${place}--${slugify(e.name)}`;
+  function slugOf(e: ExcursionContent) {
+    if (excursion) return excursion.slug;
+    const slug = `${place}--${slugify(e.name)}`;
+    const taken = beyond ? getListed(slug) : undefined;
+    // Many places share a name, such as Bridal Veil Falls. They're told apart by state.
+    return taken && e.regions && !e.regions.some((r) => taken.regions?.includes(r)) ? `${slug}-${slugify(e.regions[0])}` : slug;
+  }
 
   function problemWith(draft: ExcursionContent) {
-    const problem = excursionProblem(draft);
+    const problem = excursionProblem(draft) ?? (beyond && !draft.regions ? 'Choose the state or region it\'s in.' : null);
     if (problem || excursion) return problem;
     if (!slugify(draft.name)) return 'Use some letters or numbers in the name.';
     return getListed(slugOf(draft)) ? "That's already listed here. Choose it from the list instead." : null;
@@ -105,6 +120,37 @@ export function ExcursionEditor({ place, excursion, units, onSave, onClose }: Re
         AllTrails link (optional)
         <input value={form.alltrails} maxLength={2000} inputMode="url" autoCapitalize="none" spellCheck={false} onChange={(e) => update({ alltrails: e.target.value })} />
       </label>
+
+      {beyond && (
+        <>
+          <label className="editor__wide">
+            Area (optional)
+            <input value={form.area} maxLength={120} placeholder="Such as Goblin Valley State Park" onChange={(e) => update({ area: e.target.value })} />
+          </label>
+          {/* One more than is chosen, for places that cross a border. */}
+          {[...form.regions, ''].map((region, i) => (
+            <label key={i}>
+              {i === 0 ? country.regionLabel : 'Also in (optional)'}
+              <select
+                value={region}
+                onChange={({ target: { value } }) => update({ regions: value ? form.regions.toSpliced(i, 1, value) : form.regions.toSpliced(i, 1) })}
+              >
+                <option value="">{i === 0 ? 'Choose one' : 'Nowhere else'}</option>
+                {country.regions.filter((r) => r === region || !form.regions.includes(r)).map((r) => <option key={r}>{r}</option>)}
+              </select>
+            </label>
+          ))}
+          <div className="editor__wide">
+            <label>
+              Where it starts (optional)
+              <input value={form.location} maxLength={60} placeholder="Tap the map, or paste coordinates" onChange={(e) => update({ location: e.target.value })} />
+            </label>
+            <Suspense fallback={<div className="location-picker" />}>
+              <LocationPicker value={readLocation(form.location)} view={country.mapViews[0]} onPick={(at) => update({ location: formatLocation(at) })} />
+            </Suspense>
+          </div>
+        </>
+      )}
 
       <details className="editor__wide">
         <summary>{isHike ? 'Months, permit and time' : 'Distance, months, permit and time'}</summary>

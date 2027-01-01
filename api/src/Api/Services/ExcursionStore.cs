@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Azure.Data.Tables;
 using ParkPlanner.Api.Models;
 
@@ -14,7 +15,7 @@ public interface IExcursionStore
     Task<EditResult<ExcursionContent>> EditAsync(string slug, Edit<ExcursionContent> edit, string userId, CancellationToken ct);
 }
 
-/// <summary>One row per excursion, in its park's partition. The table is described in docs/PLAN.md.</summary>
+/// <summary>One row per excursion, in the partition of its park, or of its country outside the parks. The table is described in docs/PLAN.md.</summary>
 public sealed class TableExcursionStore(TableStorage storage) : IExcursionStore
 {
     private const string Table = "Excursions";
@@ -56,7 +57,10 @@ public sealed class TableExcursionStore(TableStorage storage) : IExcursionStore
         e.GetString("permit"),
         e.GetString("bestMonths")?.Split(',').Select(int.Parse).ToArray(),
         e.GetString("alltrails"),
-        e.GetString("guide")).Tidy();
+        e.GetString("guide"),
+        e.GetString("area"),
+        e.GetString("regions") is { } regions ? JsonSerializer.Deserialize<string[]>(regions) : null,
+        TableStorage.Number(e, "lat") is { } lat && TableStorage.Number(e, "lng") is { } lng ? new MapPoint(lat, lng) : null).Tidy();
 
     /// <param name="old">The row being changed, whose author and creation time stay.</param>
     public static TableEntity ToRow(string slug, ExcursionContent excursion, TableEntity? old, string userId, DateTimeOffset now)
@@ -74,6 +78,10 @@ public sealed class TableExcursionStore(TableStorage storage) : IExcursionStore
         TableStorage.Set(e, "bestMonths", excursion.BestMonths is { } months ? string.Join(',', months) : null);
         TableStorage.Set(e, "alltrails", excursion.Alltrails);
         TableStorage.Set(e, "guide", excursion.Guide);
+        TableStorage.Set(e, "area", excursion.Area);
+        TableStorage.Set(e, "regions", excursion.Regions is { } regions ? JsonSerializer.Serialize(regions) : null);
+        TableStorage.Set(e, "lat", excursion.Location?.Lat);
+        TableStorage.Set(e, "lng", excursion.Location?.Lng);
         if (old is not null) e["editedAt"] = now.ToString("O");
         return e;
     }

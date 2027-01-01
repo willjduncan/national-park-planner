@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Place } from '../data/content';
-import { defaultFilters, filterPlaces, filtersFromParams, filtersToParams } from './filterPlaces';
+import { defaultFilters, filterBeyond, filterPlaces, filtersFromParams, filtersToParams, regionOptions } from './filterPlaces';
 
 const place = (p: Partial<Place> & Pick<Place, 'name' | 'slug'>): Place => ({
   type: 'national-park',
@@ -45,7 +45,7 @@ describe('filterPlaces', () => {
 
 describe('filter URL params', () => {
   it('round-trips and omits defaults', () => {
-    const f = { query: 'utah', status: 'visited', region: 'Utah', sort: 'name' } as const;
+    const f = { show: 'all', query: 'utah', status: 'visited', region: 'Utah', sort: 'name' } as const;
     expect(filtersFromParams(filtersToParams(f))).toEqual(f);
     expect(filtersToParams(defaultFilters).toString()).toBe('');
   });
@@ -56,5 +56,37 @@ describe('filter URL params', () => {
 
   it('falls back to defaults for unknown values', () => {
     expect(filtersFromParams(new URLSearchParams('status=bogus&sort=bogus'))).toEqual(defaultFilters);
+  });
+});
+
+describe('filterBeyond', () => {
+  const trips = [
+    { slug: 'us--zebra', place: 'us', name: 'Zebra Slot Canyon', type: 'hike', area: 'Grand Staircase-Escalante', regions: ['Utah'], done: true },
+    { slug: 'us--monument-valley', place: 'us', name: 'Monument Valley', type: 'horseback-riding', regions: ['Utah', 'Arizona'], done: false },
+  ];
+  const slugs = (f: Partial<typeof defaultFilters>) => filterBeyond(trips, { ...defaultFilters, ...f }).map((e) => e.slug);
+
+  it('finds a place under every state it is in', () => {
+    expect(slugs({})).toEqual(['us--monument-valley', 'us--zebra']);
+    expect(slugs({ region: 'Arizona' })).toEqual(['us--monument-valley']);
+    expect(slugs({ region: 'Utah' })).toHaveLength(2);
+  });
+
+  it('searches names, areas and states, and filters by whether it was done', () => {
+    expect(slugs({ query: 'escalante' })).toEqual(['us--zebra']);
+    expect(slugs({ query: 'arizona' })).toEqual(['us--monument-valley']);
+    expect(slugs({ status: 'visited' })).toEqual(['us--zebra']);
+    expect(slugs({ status: 'not-visited' })).toEqual(['us--monument-valley']);
+  });
+});
+
+describe('regionOptions', () => {
+  it('lists each region once, including ones without a park', () => {
+    expect(regionOptions([zion, arches, { regions: ['Nebraska'] }, { regions: ['Utah', 'Arizona'] }, {}], '')).toEqual(['Arizona', 'Nebraska', 'Utah']);
+  });
+
+  it('keeps the chosen region, so it can be cleared after switching views', () => {
+    expect(regionOptions([denali], 'Nebraska')).toEqual(['Alaska', 'Nebraska']);
+    expect(regionOptions([denali], 'Alaska')).toEqual(['Alaska']);
   });
 });

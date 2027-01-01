@@ -1,8 +1,9 @@
+import { countrySlug, isCountrySlug, placeOf } from './countries';
 import type { ExcursionContent } from './excursions';
 import type { OutingContent } from './outings';
 import { byTime, type Profile, type ProfilePhoto } from './profile';
 import type { Ranking } from './ranking';
-import { countrySlug, type PlacedTip, type TipContent } from './tips';
+import type { PlacedTip, TipContent } from './tips';
 import type { VisitContent } from './visits';
 
 /** Who is signed in, and whether they can edit. Most readers are signed out. */
@@ -78,7 +79,7 @@ export async function saveRanking(country: string, before: Ranking, after: Ranki
   return 'current' in result ? { ...result, current: result.current?.places ?? null } : result;
 }
 
-/** Where a photo belongs: to an outing, or just to the park. */
+/** Where a photo belongs: to an outing, or just to the park. Outside the parks, the place is the country's slug, and there's always an outing. */
 export type PhotoSpot = { place: string; outing?: string };
 
 /** @param id made up by the page, so that sending a photo twice adds it once */
@@ -141,13 +142,14 @@ export function withVisit(profile: Profile, place: string, content: VisitContent
   return { ...profile, visits: [...others, { place, rank, coverPhotoId: old?.coverPhotoId, ...content }] };
 }
 
-/** Also adds the year to the visit to its park, or the visit if it's the first. */
+/** Also adds the year to the visit to its park, or the visit if it's the first. There are no visits outside the parks. */
 export function withOuting(profile: Profile, id: string, content: OutingContent | null, countryOf: (place: string) => string | undefined): Profile {
   const old = profile.outings.find((o) => o.id === id);
   const others = profile.outings.filter((o) => o.id !== id);
   if (!content) return { ...profile, outings: others };
   const next = { ...profile, outings: [...others, { id, coverPhotoId: old?.coverPhotoId, ...content }] };
-  const place = content.excursion.split('--')[0];
+  const place = placeOf(content.excursion);
+  if (isCountrySlug(place)) return next;
   const visit = profile.visits.find((v) => v.place === place);
   if (content.year === old?.year || visit?.years.includes(content.year)) return next;
   const years = [...(visit?.years ?? []), content.year].sort((a, b) => a - b);

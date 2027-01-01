@@ -70,12 +70,17 @@ public sealed class TableProfileStore(TableStorage storage, PlaceDirectory place
             async (client, old, after) =>
             {
                 // First, so there is never an outing in a park they haven't been to.
-                if (after.Year != edit.Before?.Year) await AddVisitYear(client, userId, after.Place, after.Year!.Value, ct);
+                if (after.Year != edit.Before?.Year && !places.IsCountry(after.Place)) await AddVisitYear(client, userId, after.Place, after.Year!.Value, ct);
                 return ApplyTo(old ?? new TableEntity(userId, id.ToString()), after, DateTimeOffset.UtcNow);
             },
             async client =>
             {
-                if (edit.After is not { } after) return null;
+                if (edit.After is not { } after)
+                {
+                    if (!places.IsCountry(edit.Before!.Place)) return null;
+                    var photos = await TableStorage.List(client, "Photos", userId, e => e.GetString("outingId"), ct);
+                    return photos.Contains(id.ToString()) ? "It has photos. Move or delete those first." : null;
+                }
                 var same = await TableStorage.List(client, "Outings", userId, e => e, ct);
                 return same.Any(e => e.RowKey != id.ToString() && When(ToOutingContent(e)) == When(after))
                     ? $"That's already logged for {after.Date ?? after.Year.ToString()}."
@@ -139,9 +144,13 @@ public sealed class TableProfileStore(TableStorage storage, PlaceDirectory place
     public Task<string?> PhotoProblemAsync(string userId, PhotoContent content, CancellationToken ct) =>
         storage.Use(client => PhotoProblem(client, userId, content, ct), ct);
 
-    private static async Task<string?> PhotoProblem(TableServiceClient client, string userId, PhotoContent content, CancellationToken ct)
+    private async Task<string?> PhotoProblem(TableServiceClient client, string userId, PhotoContent content, CancellationToken ct)
     {
-        if (await TableStorage.Get(client, "Visits", userId, content.Place!, ct) is null) return "Add a visit to that park first.";
+        if (places.IsCountry(content.Place!))
+        {
+            if (content.Outing is null) return "Choose an outing.";
+        }
+        else if (await TableStorage.Get(client, "Visits", userId, content.Place!, ct) is null) return "Add a visit to that park first.";
         if (content.Outing is not null && await TableStorage.Get(client, "Outings", userId, content.Outing, ct) is null) return "That outing is gone.";
         return null;
     }

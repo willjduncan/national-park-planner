@@ -99,6 +99,12 @@ describe('the profile after an edit', () => {
     expect(log('zion--narrows', 2021).visits).toBe(profile.visits);
   });
 
+  it('has no visit for an outing outside the parks', () => {
+    const next = log('us--monument-valley', 2020);
+    expect(next.outings).toHaveLength(3);
+    expect(next.visits).toBe(profile.visits);
+  });
+
   it('ranks a new park last in its country', () => {
     expect(visit(log('olympic--hoh', 2026), 'olympic')).toMatchObject({ rank: 3, years: [2026] });
     expect(visit(log('nz-tongariro--crossing', 2026), 'nz-tongariro')).toMatchObject({ rank: 1 });

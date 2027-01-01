@@ -62,10 +62,11 @@ export interface ExcursionType {
   featured?: boolean;
 }
 
-/** Something anyone could do in a park. Miles and gain are the listed route. */
+/** Something anyone could do. Miles and gain are the listed route. */
 export interface Excursion {
   slug: string;
   name: string;
+  /** The park's slug, or the country's when it's outside the parks (see countries.ts). */
   place: string;
   /** An id from content/excursion-types.json. */
   type: string;
@@ -84,6 +85,12 @@ export interface Excursion {
   bestMonths?: number[];
   alltrails?: string;
   guide?: string;
+  /** Outside a park: where it is, such as "Marlborough Sounds". */
+  area?: string;
+  /** Outside a park: the states or regions it's in. */
+  regions?: string[];
+  /** Where it starts, for the map. */
+  location?: { lat: number; lng: number };
 }
 
 /*

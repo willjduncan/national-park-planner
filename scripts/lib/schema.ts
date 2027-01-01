@@ -113,7 +113,7 @@ export const PlaceSchema = z
 
 const CompanySchema = z.strictObject({ name: z.string().min(1), url: z.url({ protocol: /^https?$/ }).optional() });
 
-/** Something anyone could do in a park. Miles and gain are the listed route. The API checks the same rules (api/src/Api/Models/Excursion.cs). */
+/** Something anyone could do. Miles and gain are the listed route. The API checks the same rules (api/src/Api/Models/Excursion.cs). */
 export const ExcursionSchema = z
   .strictObject({
     name: z.string().min(1).max(120),
@@ -131,13 +131,19 @@ export const ExcursionSchema = z
     alltrails: z.url().optional(),
     /** A write-up elsewhere, for routes AllTrails doesn't list. */
     guide: z.url().optional(),
+    /** Outside a park: where it is, such as "Marlborough Sounds". */
+    area: z.string().min(1).max(120).optional(),
+    /** Outside a park: the states or regions it's in, from content/countries.json. It can cross into another. */
+    regions: z.array(z.string().min(1)).min(1).optional(),
+    /** Where it starts, for the map. */
+    location: z.strictObject({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180) }).optional(),
     /** Written by hand, and not in storage yet. The import takes this off. */
     unsent: z.literal(true).optional(),
   })
   .refine((e) => (e.type === 'hike') === (e.style !== undefined), { path: ['style'], message: 'is needed for hikes, and only those' })
   .refine((e) => e.type !== 'hike' || e.miles !== undefined, { path: ['miles'], message: 'is needed for hikes' });
 
-/** By slug, which is the park's plus "--" and a name. */
+/** By slug, which is the park's plus "--" and a name. Outside the parks, it starts with the country's code in lower case instead. */
 export const ExcursionsSchema = z.record(z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*--[a-z0-9]+(-[a-z0-9]+)*$/), ExcursionSchema);
 export type Excursions = z.infer<typeof ExcursionsSchema>;
 

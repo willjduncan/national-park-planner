@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { activities, countries, tipCategories } from '../data/content';
 import { useData } from '../data/useData';
 import type { SaveResult } from '../lib/account';
-import { countrySlug, isShared, OTHER, shownOn, tidyTip, tipProblem, toggleShownOn, type PlacedTip, type Tip, type TipKind } from '../lib/tips';
+import { countrySlug, placeOf } from '../lib/countries';
+import { isShared, OTHER, shownOn, tidyTip, tipProblem, toggleShownOn, type PlacedTip, type Tip, type TipKind } from '../lib/tips';
 import { EditorForm } from './EditorForm';
 import { TipBody } from './Tips';
 
@@ -29,17 +30,18 @@ export function TipEditor({ slug, kind, tip, onSave, onClose }: Readonly<Props>)
 
   const [showOn, setShowOn] = useState(tip?.showOn);
 
-  const park = slug.split('--')[0];
+  const park = placeOf(slug);
+  const country = countries.find((c) => countrySlug(c.code) === park);
   // From an excursion, only its park: the park's own page has the rest.
   const excursions = isShared(slug) ? listedAt(park) : [getListed(slug)!];
-  const isCountry = countries.some((c) => countrySlug(c.code) === slug);
+  const isCountry = country !== undefined && isShared(slug);
   const shown = shownOn({ category, showOn }, tipCategories, activities);
   const placeFields = (
     <>
       {!isCountry && <label className="editor__wide">
         About
         <select value={target} onChange={(e) => setTarget(e.target.value)}>
-          <option value={park}>All of {getPlace(park)?.name}</option>
+          <option value={park}>All of {country ? (country.nameInText ?? country.name) : getPlace(park)?.name}</option>
           {excursions.map((e) => <option key={e.slug} value={e.slug}>Just {e.name}</option>)}
         </select>
       </label>}

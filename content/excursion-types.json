@@ -9,5 +9,8 @@
   { "id": "cycling", "name": "Cycling" },
   { "id": "climbing", "name": "Climbing" },
   { "id": "wildlife", "name": "Wildlife watching" },
-  { "id": "stargazing", "name": "Stargazing" }
+  { "id": "stargazing", "name": "Stargazing" },
+  { "id": "caving", "name": "Caving" },
+  { "id": "horseback-riding", "name": "Horseback riding" },
+  { "id": "sightseeing", "name": "Sightseeing" }
 ]

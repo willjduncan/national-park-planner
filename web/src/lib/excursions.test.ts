@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { excursionForm, excursionProblem, fetchNewerExcursions, formatDays, listExcursions, readExcursion, tidyExcursion, withExcursion, type ExcursionContent } from './excursions';
+import { excursionForm, excursionProblem, fetchNewerExcursions, formatDays, listExcursions, readExcursion, readLocation, tidyExcursion, whereabouts, withExcursion, type ExcursionContent } from './excursions';
 
 const angels: ExcursionContent = {
   name: 'Angels Landing',
@@ -99,5 +99,30 @@ describe('fetchNewerExcursions', () => {
       answer(body, status);
       expect(await fetchNewerExcursions(saved)).toBeNull();
     }
+  });
+});
+
+describe('outside the parks', () => {
+  const valley: ExcursionContent = { name: 'Monument Valley', type: 'horseback-riding', area: 'Navajo Nation', regions: ['Utah', 'Arizona'], location: { lat: 36.98, lng: -110.1 } };
+
+  it('keeps the area, states and pin through the form', () => {
+    expect(readExcursion(excursionForm(valley, 'imperial'), 'imperial', valley)).toEqual(valley);
+    expect(readExcursion({ ...excursionForm(valley, 'imperial'), area: ' ', location: '' }, 'imperial', valley)).toEqual({ name: valley.name, type: valley.type, regions: valley.regions });
+  });
+
+  it('says where it is', () => {
+    expect(whereabouts(valley)).toBe('Navajo Nation, Utah and Arizona');
+    expect(whereabouts({ regions: ['Otago'] })).toBe('Otago');
+  });
+
+  it.each([
+    ['36.98, -110.1', { lat: 36.98, lng: -110.1 }],
+    ['(−44.69123456,168.8)', { lat: -44.69123, lng: 168.8 }],
+    ['Utah', undefined],
+    ['36.98', undefined],
+  ])('reads %j', (typed, expected) => expect(readLocation(typed)).toEqual(expected));
+
+  it.each(['somewhere', '91, 0', '0, 181'])('explains coordinates it cannot use: %s', (location) => {
+    expect(excursionProblem(readExcursion({ ...excursionForm(valley, 'imperial'), location }, 'imperial', valley))).toMatch(/coordinates/);
   });
 });

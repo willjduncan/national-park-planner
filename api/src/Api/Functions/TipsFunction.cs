@@ -29,13 +29,9 @@ public sealed class TipsFunction(ITipStore tips, PlaceDirectory places, SharedRe
             req,
             (user, _) =>
                 !user.IsOwner ? SignedInRequests.Error(403, "Only the site's owner can change tips.")
-                : !IsKnown(slug) ? SignedInRequests.Error(404, "There's no such country, park or excursion.")
+                : !(Text.IsSlug(slug) && places.Covers(slug)) ? SignedInRequests.Error(404, "There's no such country, park or excursion.")
                 : null,
             (user, edit) => tips.EditAsync(slug, id, edit, user.Id, ct),
             _ => reads.Forget(Name),
             ct);
-
-    /// <summary>A country's code, a park's slug, or an excursion's, which is its park's plus "--" and a name.</summary>
-    private bool IsKnown(string slug) =>
-        Text.IsSlug(slug) && (places.IsCountry(slug) || places.Find(slug.Split("--")[0]) is not null);
 }

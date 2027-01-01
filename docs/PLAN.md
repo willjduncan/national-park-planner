@@ -132,7 +132,7 @@ Move to a SQL database only if features need to query across users, such as lead
 | `Identities` | provider | provider's user ID | userId |
 | `Visits` | `userId` | placeId | years, rankPosition, notes, coverPhotoId, editedAt |
 | `Outings` | `userId` | outing ID | excursionId, year, date, isPartial, miles, gainFt, rating, notes, coverPhotoId, companyName, companyUrl, editedAt |
-| `Excursions` | place slug | excursion slug | name, type, style, route, miles, gainFt, estHours, days, permit, bestMonths, alltrails, guide, createdBy, createdAt, editedAt |
+| `Excursions` | place slug, or a country's code (`us`) outside the parks | excursion slug | name, type, style, route, miles, gainFt, estHours, days, permit, bestMonths, alltrails, guide, area, regions, lat, lng, createdBy, createdAt, editedAt |
 | `Tips` | place or excursion slug, or a country's code (`nz`) | tip ID | kind, category, heading, text, linkName, linkUrl, showOn, position, createdBy, createdAt, editedAt |
 | `Photos` | `userId` | photo ID | placeId, outingId, takenAt, caption, width, height, originalName, createdAt |
 
@@ -159,7 +159,12 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
 - **Route type is a column on the excursion** (`route`): out-and-back, loop, lollipop or point-to-point. The types come from AllTrails, except lollipop, which AllTrails counts as a loop. A point-to-point distance is one way. Activities that aren't hikes can leave it blank.
 - **There's no separate trails table.** Nearly every hike is one trail, so it would hold the same facts twice. If combined routes need it, a `Trails` table could come later, with each excursion listing the trails it uses.
 - **A combined route is its own excursion,** such as Four Mile, Panorama and Mist, so distance isn't counted twice.
-- **Excursions won't always need a park** (step 5). They will have a country and region instead, so Elephant Rocks, the Old Ghost Road and the Whanganui canoe trip have a home.
+- **Excursions don't need a park.** Outside the parks, the slug starts with the country's code, as in `us--monument-valley`, and the same code is its partition, and the place of its photos.
+  - `regions` lists every state or region it's in, as JSON, because some are in two. It isn't in the slug, so it can be corrected. `area` is the name of where it is, such as Goblin Valley State Park. `lat` and `lng` are its pin. Ones in a park can have a pin too, for planning drives later.
+  - Visits and the ranking are only about parks. An outing outside them has no visit, so its photos always belong to the outing, and it can't be deleted until they're moved or deleted.
+  - If an area needs a page of its own later, it can show everything with that `area`. No slug has to change.
+  - The map and list show parks by default. "Beyond" and "Everything" add the rest, as rings instead of dots. The choice only appears once a country has something to switch to.
+  - Places that share a name, such as Bridal Veil Falls, get the state added to the second one's slug.
 - **A photo is stored once and belongs to an outing,** or to a park when it isn't from one. Nothing keeps a second list of the same photos.
 - **Galleries are looked up, not picked by hand.** A park shows its own photos plus those of every outing there. A region shows every outing in it.
 - **A photo can be filed under one park and belong to a hike listed in another.** Routeburn starts in Fiordland and ends in Mount Aspiring.
@@ -274,7 +279,7 @@ Each step is its own pull request, and the live site keeps working throughout.
 2. **Add country and regions (done)** to places. They replace `states`. Slugs outside the US must start with the country code.
 3. **Tongariro (done)**, as described under Beyond the US.
 4. **Excursions and outings (done)**, in `content/`. Then **storage (done)**: `npm run storage:import` copies `owner.json` and the photos, then reads them back and compares. **Read API (done):** `GET /api/users/{handle}`. **The site reads it (done):** it opens with `content/profile.json`, a saved copy, then shows anything newer from the API. Photos come from Blob Storage.
-5. **Outings on the site.** Photo cards on the Hikes page, a page for every outing, and tour companies (done). Still to do: galleries by park and region, and outings outside the parks.
+5. **Outings on the site.** Photo cards on the Hikes page, a page for every outing, and tour companies (done). Outings outside the parks (done). Still to do: filtering the map by activity, Australia, and galleries by park and region.
 6. **Sign-in and editing.**
    1. Sign-in, notes and ratings (done).
    2. Useful links and tips (done). `storage:import` adds the ones in `content/tips.json` that have no `id` yet, and never changes one that's already in storage.

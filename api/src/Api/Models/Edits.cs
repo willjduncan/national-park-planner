@@ -43,7 +43,7 @@ public sealed record OutingContent(
     string? Excursion, int? Year, string? Date, bool Partial, double? Miles, double? GainFt, int? Rating, string? Notes, Company? Company)
     : IContent<OutingContent>
 {
-    /// <summary>The slug of the park it's in.</summary>
+    /// <summary>The slug of the park it's in, or the country's code when it's outside the parks.</summary>
     public string Place => Excursion!.Split("--")[0];
 
     public OutingContent Tidy() => this with
@@ -76,7 +76,7 @@ public sealed record OutingContent(
 
 /// <summary>Where a photo belongs.</summary>
 /// <param name="Place">The slug of its park. It can differ from the outing's, because a hike can cross into another park.</param>
-/// <param name="Outing">The outing's ID. Null when the photo is just of the park.</param>
+/// <param name="Outing">The outing's ID. Null when the photo is just of the park. Outside the parks, there always is one.</param>
 public sealed record PhotoContent(string? Place, string? Outing) : IContent<PhotoContent>
 {
     public PhotoContent Tidy() => new(Text.Clean(Place), Text.Clean(Outing));
