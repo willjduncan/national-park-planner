@@ -26,13 +26,13 @@ const sorters: Record<HikeSort, (a: Hike, b: Hike) => number> = {
   name: () => 0,
 };
 
-/** placeName lets the search match park names as well as hike names. */
-export function filterHikes(hikes: Hike[], f: HikeFilters, placeName: (slug: string) => string = (s) => s): Hike[] {
+/** whereIs lets the search match parks and areas as well as hike names. */
+export function filterHikes(hikes: Hike[], f: HikeFilters, whereIs: (hike: Hike) => string = (h) => h.place): Hike[] {
   const q = f.query.trim().toLowerCase();
   return hikes
     .filter(
       (h) =>
-        (!q || h.name.toLowerCase().includes(q) || placeName(h.place).toLowerCase().includes(q)) &&
+        (!q || h.name.toLowerCase().includes(q) || whereIs(h).toLowerCase().includes(q)) &&
         (!f.place || h.place === f.place) &&
         (!f.effort || h.effortBand === f.effort) &&
         (!f.route || h.route === f.route) &&

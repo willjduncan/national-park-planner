@@ -111,7 +111,8 @@ public class TipTests
     [InlineData("zion--angels-landing", 200)]
     [InlineData("us", 200)]
     [InlineData("US", 404)]
-    [InlineData("us--hike", 404)]
+    [InlineData("us--hike", 200)] // Outside the parks.
+    [InlineData("ca--hike", 404)]
     [InlineData("nz", 404)] // No parks there in this test.
     [InlineData("nowhere", 404)]
     [InlineData("nowhere--hike", 404)]

@@ -17,7 +17,10 @@ public interface IProfileStore
     /// <param name="edit">Tidied and checked.</param>
     Task<EditResult<VisitContent>> EditVisitAsync(string userId, string place, Edit<VisitContent> edit, CancellationToken ct);
 
-    /// <summary>Also adds the year to the visit to its park, or the visit if it's the first. Removing an outing leaves both.</summary>
+    /// <summary>
+    /// Also adds the year to the visit to its park, or the visit if it's the first. Removing an outing leaves both.
+    /// Outside the parks there are no visits, so one can't be removed while it has photos: they'd belong nowhere.
+    /// </summary>
     /// <param name="edit">Tidied and checked.</param>
     Task<EditResult<OutingContent>> EditOutingAsync(string userId, Guid id, Edit<OutingContent> edit, CancellationToken ct);
 

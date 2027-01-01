@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 
 namespace ParkPlanner.Api.Models;
 
-/// <summary>Something anyone could do in a park, such as a hike or a tour. Distance and climb are the listed route.</summary>
+/// <summary>Something anyone could do, such as a hike or a tour. Distance and climb are the listed route.</summary>
 /// <param name="Type">An id from content/excursion-types.json.</param>
 /// <param name="Style">For hikes, and only those.</param>
 /// <param name="Route">The shape of the route. For point-to-point, the distance is one way.</param>
@@ -10,9 +10,13 @@ namespace ParkPlanner.Api.Models;
 /// <param name="Days">How long it usually takes, such as "4" or "3-4". For longer trips, instead of hours.</param>
 /// <param name="BestMonths">From 1 to 12. None means any time of year.</param>
 /// <param name="Guide">A write-up elsewhere, for routes AllTrails doesn't list.</param>
+/// <param name="Area">Outside a park: where it is, such as "Marlborough Sounds".</param>
+/// <param name="Regions">Outside a park: the states or regions it's in, from content/countries.json. It can cross into another.</param>
+/// <param name="Location">Where it starts, for the map.</param>
 public sealed partial record ExcursionContent(
     string? Name, string? Type, string? Style, string? Route, double? Miles, double? GainFt, double? EstHours, string? Days, string? Permit,
-    IReadOnlyList<int>? BestMonths, string? Alltrails, string? Guide) : IContent<ExcursionContent>
+    IReadOnlyList<int>? BestMonths, string? Alltrails, string? Guide,
+    string? Area = null, IReadOnlyList<string>? Regions = null, MapPoint? Location = null) : IContent<ExcursionContent>
 {
     public const string Hike = "hike";
     private static readonly string[] Styles = ["day-hike", "overnight", "multi-day", "scramble", "summit"];
@@ -26,6 +30,10 @@ public sealed partial record ExcursionContent(
         BestMonths = BestMonths is { Count: > 0 } ? SortMonths(BestMonths) : null,
         Alltrails = Text.Clean(Alltrails),
         Guide = Text.Clean(Guide),
+        Area = Text.Clean(Area),
+        Regions = (Regions ?? []).Select(Text.Clean).OfType<string>().Distinct().ToList() is { Count: > 0 } regions ? regions : null,
+        // To about a meter.
+        Location = Location is { } at ? new(Math.Round(at.Lat, 5), Math.Round(at.Lng, 5)) : null,
     };
 
     public string? Problem()
@@ -44,6 +52,9 @@ public sealed partial record ExcursionContent(
         if (BestMonths?.All(m => m is >= 1 and <= 12) == false) return "Check the months.";
         if (Alltrails is not null && !(Text.IsWebAddress(Alltrails) && AllTrailsHost().IsMatch(new Uri(Alltrails).Host))) return "That isn't an AllTrails link.";
         if (Guide is not null && !Text.IsWebAddress(Guide)) return "The guide's link isn't a web address.";
+        if (Area?.Length > 120) return "An area's name can be up to 120 characters.";
+        if (Regions?.Count > 20 || Regions?.Any(r => r.Length > 60) == true) return "Check the states or regions.";
+        if (Location is not (null or { Lat: >= -90 and <= 90, Lng: >= -180 and <= 180 })) return "Check the coordinates.";
         return null;
     }
 
@@ -59,7 +70,10 @@ public sealed partial record ExcursionContent(
         return [.. all.OrderBy(m => (m - first + 12) % 12)];
     }
 
-    /// <summary>A park's slug, "--" and a name, such as "zion--angels-landing".</summary>
+    /// <summary>
+    /// A park's slug, "--" and a name, such as "zion--angels-landing". Outside the parks, it starts with the country's code
+    /// instead, such as "us--monument-valley", and not a state: some trips are in two, and a slug can't be corrected.
+    /// </summary>
     public static bool IsSlug(string? slug) => slug is { Length: <= 200 } && SlugPattern().IsMatch(slug);
 
     // Records compare lists by reference.
@@ -67,6 +81,8 @@ public sealed partial record ExcursionContent(
         other is not null
         && (Name, Type, Style, Route, Miles, GainFt, EstHours) == (other.Name, other.Type, other.Style, other.Route, other.Miles, other.GainFt, other.EstHours)
         && (Days, Permit, Alltrails, Guide) == (other.Days, other.Permit, other.Alltrails, other.Guide)
+        && (Area, Location) == (other.Area, other.Location)
+        && (Regions ?? []).SequenceEqual(other.Regions ?? [])
         && (BestMonths ?? []).SequenceEqual(other.BestMonths ?? []);
     public override int GetHashCode() => HashCode.Combine(Name, Type, Style, Route, Miles, GainFt, Alltrails);
 
@@ -82,3 +98,5 @@ public sealed partial record ExcursionContent(
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*--[a-z0-9]+(-[a-z0-9]+)*\\z")]
     private static partial Regex SlugPattern();
 }
+
+public sealed record MapPoint(double Lat, double Lng);

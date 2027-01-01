@@ -1,3 +1,4 @@
+import { placeOf } from './countries';
 import { fetchNewer } from './fetchNewer';
 import { sortMonths } from './months';
 import type { Excursion } from './profile';
@@ -7,7 +8,7 @@ import { isWebAddress, webAddress } from './webAddress';
 /** What can be edited on a hike or anything else that's listed. */
 export type ExcursionContent = Omit<Excursion, 'slug' | 'place'>;
 
-/** By slug, which is the park's plus "--" and a name. */
+/** By slug, which is the park's, or the country's outside the parks, plus "--" and a name. */
 export type Excursions = Record<string, ExcursionContent>;
 
 export type HikeStyle = NonNullable<Excursion['style']>;
@@ -46,7 +47,22 @@ function isDays(days: string) {
 }
 
 export const listExcursions = (excursions: Excursions): Excursion[] =>
-  Object.entries(excursions).map(([slug, e]) => ({ slug, place: slug.split('--')[0], ...e }));
+  Object.entries(excursions).map(([slug, e]) => ({ slug, place: placeOf(slug), ...e }));
+
+/** "Marlborough Sounds, Marlborough", or "Utah and Arizona" when there's no name for where it is. */
+export const whereabouts = ({ area, regions = [] }: Pick<Excursion, 'area' | 'regions'>) =>
+  [area, regions.join(' and ')].filter(Boolean).join(', ');
+
+/** "36.98, -110.1", as map apps copy it. Undefined when it's anything else. */
+export function readLocation(typed: string): Excursion['location'] {
+  const [, lat, lng] = /^\(?\s*([-−]?\d+(?:\.\d+)?)\s*,\s*([-−]?\d+(?:\.\d+)?)\s*\)?$/.exec(typed.trim()) ?? [];
+  return lat && lng ? { lat: degrees(lat), lng: degrees(lng) } : undefined;
+}
+
+/** To about a meter. */
+const degrees = (n: number | string) => Math.round(Number(String(n).replace('−', '-')) * 1e5) / 1e5;
+
+export const formatLocation = ({ lat, lng }: NonNullable<Excursion['location']>) => `${degrees(lat)}, ${degrees(lng)}`;
 
 /** Always with its parts in the same order, and without empty ones. */
 export function tidyExcursion(e: ExcursionContent): ExcursionContent {
@@ -66,11 +82,14 @@ export function tidyExcursion(e: ExcursionContent): ExcursionContent {
     // Without what AllTrails adds to follow who shared it.
     ...(alltrails && { alltrails: alltrails.split(/[?#]/)[0] }),
     ...(guide && { guide }),
+    ...(e.area?.trim() && { area: e.area.trim() }),
+    ...(e.regions?.length && { regions: e.regions }),
+    ...(e.location && { location: { lat: e.location.lat, lng: e.location.lng } }),
   };
 }
 
 /** What is wrong with a tidied one, or null. The API checks the same things (api/src/Api/Models/Excursion.cs). */
-export function excursionProblem({ name, type, style, miles, gainFt, estHours, days, alltrails, guide }: ExcursionContent): string | null {
+export function excursionProblem({ name, type, style, miles, gainFt, estHours, days, alltrails, guide, location }: ExcursionContent): string | null {
   if (!name) return 'Give it a name.';
   if (!type) return 'Choose what kind of activity it is.';
   if (type === 'hike' && !style) return 'Choose what kind of hike it is.';
@@ -81,6 +100,7 @@ export function excursionProblem({ name, type, style, miles, gainFt, estHours, d
   if (days !== undefined && !isDays(days)) return 'Write the days as a number or a range, such as 4 or 3-4.';
   if (alltrails && !(isWebAddress(alltrails) && /^(www\.)?alltrails\.com$/.test(new URL(alltrails).hostname))) return "That isn't an AllTrails link.";
   if (guide && !isWebAddress(guide)) return "The guide's link isn't a web address.";
+  if (location && !(Math.abs(location.lat) <= 90 && Math.abs(location.lng) <= 180)) return 'Check the coordinates. They look like 36.98, -110.1.';
   return null;
 }
 
@@ -99,6 +119,10 @@ export interface ExcursionForm {
   months: number[];
   alltrails: string;
   guide: string;
+  area: string;
+  regions: string[];
+  /** Coordinates. */
+  location: string;
 }
 
 export const excursionForm = (e: ExcursionContent | null, units: Units): ExcursionForm => ({
@@ -114,6 +138,9 @@ export const excursionForm = (e: ExcursionContent | null, units: Units): Excursi
   months: e?.bestMonths ?? [],
   alltrails: e?.alltrails ?? '',
   guide: e?.guide ?? '',
+  area: e?.area ?? '',
+  regions: e?.regions ?? [],
+  location: e?.location ? formatLocation(e.location) : '',
 });
 
 /**
@@ -139,6 +166,9 @@ export function readExcursion(form: ExcursionForm, units: Units, saved: Excursio
     bestMonths: form.months,
     alltrails: form.alltrails,
     guide: form.guide,
+    area: form.area,
+    regions: form.regions,
+    location: form.location.trim() ? (readLocation(form.location) ?? { lat: NaN, lng: NaN }) : undefined,
   });
 }
 

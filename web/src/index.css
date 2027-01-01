@@ -154,6 +154,8 @@ select {
 .explore__intro p { color: var(--muted); }
 .explore__intro strong { color: var(--pine); }
 
+.explore__beyond { margin: 1.4rem 0 0.4rem; font-size: 1.2rem; }
+
 .explore__map { position: relative; min-height: 0; }
 
 .explore__count {
@@ -321,6 +323,7 @@ select {
   display: inline-block;
 }
 .dot--visited { background: var(--pine); }
+.dot--beyond { width: 11px; height: 11px; border: 3px solid var(--canyon); background: #fff; box-shadow: none; }
 
 .maplibregl-popup-content {
   font: 600 0.9rem var(--sans);
@@ -893,6 +896,9 @@ html:has(.viewer[open]) { overflow: hidden; }
 .stars input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .stars label:focus-within { outline: 2px solid var(--canyon); border-radius: 4px; }
 .stars .link-button { margin-left: 0.6rem; }
+
+/* A small map inside a form. */
+.location-picker { height: 260px; margin-top: 0.6rem; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #e9e6df; }
 
 /* The height is also ROW in RankingEditor.tsx. */
 .ranking { margin: 0; padding: 0; list-style: none; }

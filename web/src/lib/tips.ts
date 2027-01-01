@@ -75,9 +75,6 @@ export function toggleShownOn(tip: Pick<TipContent, 'category' | 'showOn'>, id: 
   return next.length === usual.length && usual.every((x) => next.includes(x)) ? undefined : next;
 }
 
-/** What a country's tips are kept under. */
-export const countrySlug = (code: string) => code.toLowerCase();
-
 /** On a park or a country, so it shows on excursions too. An excursion's slug is its park's, plus "--" and a name. */
 export const isShared = (slug: string) => !slug.includes('--');
 

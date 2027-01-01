@@ -10,11 +10,14 @@ public sealed class PlaceDirectory(IEnumerable<Place> places)
 
     public Place? Find(string slug) => _bySlug.GetValueOrDefault(slug);
 
-    /// <summary>Whether it's a country's code in lower case, such as "nz", which is what its tips are stored under.</summary>
+    /// <summary>Whether it's a country's code in lower case, such as "nz". Its tips, and its excursions outside the parks, are stored under that.</summary>
     public bool IsCountry(string slug) => _bySlug.Values.Any(p => IsIn(p, slug));
 
     /// <param name="country">A country's code in lower case.</param>
     public bool IsIn(string place, string country) => Find(place) is { } found && IsIn(found, country);
+
+    /// <param name="slug">A country's, a park's, or that of an excursion in one.</param>
+    public bool Covers(string slug) => slug.Split("--")[0] is var place && (Find(place) is not null || IsCountry(place));
 
     private static bool IsIn(Place place, string country) => place.Country.ToLowerInvariant() == country;
 

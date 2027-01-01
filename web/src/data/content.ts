@@ -13,7 +13,8 @@ import {
   type Profile,
   type ProfilePhoto,
 } from '../lib/profile';
-import { listExcursions, type Excursions } from '../lib/excursions';
+import { countrySlug, isCountrySlug } from '../lib/countries';
+import { listExcursions, whereabouts, type Excursions } from '../lib/excursions';
 import type { Activity, TipCategory, Tips } from '../lib/tips';
 
 export type { EffortBand } from '../lib/effort';
@@ -40,8 +41,9 @@ export function getCountry(code: string): Country {
   return country;
 }
 
+/** @param slug a park's, or a country's for what's outside its parks */
 export function countryOfPlace(slug: string): string | undefined {
-  return content.places.find((p) => p.slug === slug)?.country;
+  return content.places.find((p) => p.slug === slug)?.country ?? countries.find((c) => countrySlug(c.code) === slug)?.code;
 }
 
 export const { excursionTypes } = content;
@@ -123,11 +125,18 @@ export function dataFor(profile: Profile, tips: Tips, excursions: Excursions) {
     /** A hike or anything else I've done. */
     getExcursion: (slug: string) => excursionBySlug.get(slug),
     hikesAt: (slug: string) => hikes.filter((h) => h.place === slug),
-    hikesIn: (country: string) => hikes.filter((h) => getPlace(h.place)?.country === country),
+    hikesIn: (country: string) => hikes.filter((h) => countryOfPlace(h.place) === country),
 
     /** Tours, viewpoints and anything else done here that isn't a hike. */
     otherExcursionsAt: (slug: string) => otherExcursions.filter((e) => e.place === slug),
-    otherExcursionsIn: (country: string) => otherExcursions.filter((e) => getPlace(e.place)?.country === country),
+    otherExcursionsIn: (country: string) => otherExcursions.filter((e) => countryOfPlace(e.place) === country),
+
+    /** Everything outside the parks, done or not. */
+    beyondIn: (country: string) =>
+      listed.filter((e) => e.place === countrySlug(country)).map((e) => ({ ...e, done: excursionBySlug.has(e.slug), years: excursionBySlug.get(e.slug)?.completed ?? [] })),
+
+    /** Its park, or where it is outside the parks. */
+    whereIs: (e: Excursion) => (isCountrySlug(e.place) ? whereabouts(e) : (getPlace(e.place)?.name ?? e.place)),
 
     /** Practical advice about a country (see countrySlug), a park or an excursion. */
     tipsFor: (slug: string) => tips[slug] ?? [],
@@ -147,6 +156,10 @@ export function dataFor(profile: Profile, tips: Tips, excursions: Excursions) {
       if (place.photos.length) return photoUrl(place.photos[0].id, 480);
       const image = place.details?.images[0];
       return image?.thumbUrl ?? image?.url;
+    },
+    thumbnailForExcursion(slug: string): string | undefined {
+      const photo = excursionBySlug.get(slug)?.photos.at(0);
+      return photo && photoUrl(photo.id, 480);
     },
   };
 }

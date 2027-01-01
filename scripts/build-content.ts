@@ -12,7 +12,7 @@ import type { ZodError } from 'zod';
 import { activities, countries, excursionTypes, ExcursionsSchema, PlaceSchema, ProfileSchema, PublicProfileSchema, tipCategories, TipsSchema } from './lib/schema';
 import { sent } from './lib/excursions';
 import { addIds } from './lib/tips';
-import { countrySlug } from '../web/src/lib/tips';
+import { countrySlug } from '../web/src/lib/countries';
 import { detailsFromDoc, type DocSnapshot } from './lib/doc';
 import { detailsFromNps, type NpsPark } from './lib/nps';
 
@@ -47,7 +47,7 @@ if (!existsSync(npsFile)) console.warn('⚠ No NPS snapshot yet. Run `npm run np
 
 const doc: DocSnapshot = existsSync(docFile) ? JSON.parse(readFileSync(docFile, 'utf8')) : { acquired: '', parks: {} };
 
-/** An excursion's slug starts with its place's. */
+/** An excursion's slug starts with its park's, or its country's code when it's outside the parks. */
 const placeOf = (excursion: string) => excursion.split('--')[0];
 const issues = (e: ZodError) => e.issues.map((i) => `${i.path.join('.')} ${i.message}`.trim()).join('; ');
 
@@ -66,23 +66,26 @@ const places = readMarkdown(placesDir).flatMap(({ file, data }) => {
   return [{ ...p, details }];
 });
 const placeSlugs = new Set(places.map((p) => p.slug));
+const regionsBySlug = new Map(countries.map((c) => [countrySlug(c.code), c.regions]));
 
 // Saved copies of what the API returns, like profile.json.
 const excursionsResult = ExcursionsSchema.safeParse(JSON.parse(readFileSync(excursionsFile, 'utf8')));
 if (!excursionsResult.success) errors.push(`excursions.json: ${issues(excursionsResult.error)}`);
 const excursions = excursionsResult.data ?? {};
 for (const [slug, e] of Object.entries(excursions)) {
-  if (!placeSlugs.has(placeOf(slug))) errors.push(`excursions.json: ${slug} is in an unknown place`);
+  const regions = regionsBySlug.get(placeOf(slug));
+  if (!regions && !placeSlugs.has(placeOf(slug))) errors.push(`excursions.json: ${slug} is in an unknown place`);
+  if (!regions !== !e.regions) errors.push(`excursions.json: ${slug}: regions are needed outside the parks, and only there`);
+  for (const r of e.regions ?? []) if (regions && !regions.includes(r)) errors.push(`excursions.json: ${slug}: "${r}" isn't a region of its country`);
   if (e.type === 'hike' && !e.alltrails && !e.guide) missingLinks.push(slug);
 }
 const unsentExcursions = Object.values(excursions).filter((e) => e.unsent).length;
 if (unsentExcursions) console.warn(`⚠ ${unsentExcursions} excursion(s) in excursions.json aren't on the site yet. Run \`npm run storage:import -- --apply\`.`);
 
-const countrySlugs = new Set(countries.map((c) => countrySlug(c.code)));
 const tips = TipsSchema.safeParse(JSON.parse(readFileSync(tipsFile, 'utf8')));
 if (!tips.success) errors.push(`tips.json: ${issues(tips.error)}`);
 for (const slug of Object.keys(tips.data ?? {})) {
-  if (!countrySlugs.has(slug) && !placeSlugs.has(slug) && !(slug in excursions)) errors.push(`tips.json: unknown country, park or excursion "${slug}"`);
+  if (!regionsBySlug.has(slug) && !placeSlugs.has(slug) && !(slug in excursions)) errors.push(`tips.json: unknown country, park or excursion "${slug}"`);
 }
 const unsent = addIds(tips.data ?? {}, randomUUID);
 if (unsent.added.length) console.warn(`⚠ ${unsent.added.length} tip(s) in tips.json aren't on the site yet. Run \`npm run storage:import -- --apply\`.`);
@@ -105,13 +108,15 @@ for (const o of owner?.outings ?? []) {
     errors.push(`owner.json: outing on unknown excursion "${o.excursion}"`);
     continue;
   }
+  // There are no visits outside the parks.
+  if (regionsBySlug.has(placeOf(o.excursion))) continue;
   if (!visits.has(placeOf(o.excursion))) errors.push(`owner.json: ${label} has no visit to ${placeOf(o.excursion)}`);
   else if (!visits.get(placeOf(o.excursion))!.years.includes(o.year)) errors.push(`owner.json: ${label} needs ${o.year} in the years of its visit`);
 }
 const photos = new Map(owner?.photos.map((p) => [p.id, p]));
 const outingIds = new Set(owner?.outings.map((o) => o.id));
 for (const p of owner?.photos ?? []) {
-  if (!visits.has(p.place)) errors.push(`owner.json: photo ${p.id} is from ${p.place}, which has no visit`);
+  if (regionsBySlug.has(p.place) ? !p.outing : !visits.has(p.place)) errors.push(`owner.json: photo ${p.id} is from ${p.place}, which has no visit, and it has no outing`);
   if (p.outing && !outingIds.has(p.outing)) errors.push(`owner.json: photo ${p.id} is on an unknown outing`);
 }
 for (const v of owner?.visits ?? []) if (v.cover && photos.get(v.cover)?.place !== v.place) errors.push(`owner.json: the cover of ${v.place} isn't one of its photos`);

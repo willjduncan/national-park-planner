@@ -3,9 +3,10 @@ import { Navigate, useSearchParams } from 'react-router-dom';
 import { ExcursionEditor } from '../components/ExcursionEditor';
 import { OutingEditor } from '../components/OutingEditor';
 import { OwnerOnly } from '../components/OwnerOnly';
-import { countries, getCountry } from '../data/content';
+import { countries, countryOfPlace, getCountry } from '../data/content';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
+import { countrySlug, placeOf } from '../lib/countries';
 import { countryPath } from '../lib/countryUrl';
 import { excursionPath, type Excursion } from '../lib/profile';
 import { useCountry } from '../lib/useCountry';
@@ -14,14 +15,14 @@ const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompar
 /** In place of a slug, to add one that isn't listed. */
 const NEW = 'new';
 
-/** Logs an outing: choose the park, then what was done there, or add it to the list. `?place=` or `?excursion=` chooses for them. */
+/** Logs an outing: choose the park, or a country for what's outside its parks, then what was done there, or add it to the list. `?place=` or `?excursion=` chooses for them. */
 export function LogPage() {
   const { saveExcursion, saveOuting } = useAccount();
   const { getExcursion, getListed, getPlace, listedAt, loading, placesIn } = useData();
   const { code } = useCountry();
   const [params] = useSearchParams();
   const asked = params.get('excursion') ?? '';
-  const [place, setPlace] = useState(asked.split('--')[0] || (params.get('place') ?? ''));
+  const [place, setPlace] = useState(placeOf(asked) || (params.get('place') ?? ''));
   const [slug, setSlug] = useState(asked);
   // Made here, so that sending it twice logs it once.
   const [id] = useState(() => crypto.randomUUID());
@@ -32,19 +33,20 @@ export function LogPage() {
   const excursion = getListed(slug);
   const here = listedAt(place).sort(byName);
   const kinds: [string, Excursion[]][] = [['Hikes', here.filter((e) => e.type === 'hike')], ['Everything else', here.filter((e) => e.type !== 'hike')]];
-  const { units } = getCountry(getPlace(place)?.country ?? code);
+  const { units } = getCountry(countryOfPlace(place) ?? code);
 
   return (
     <OwnerOnly title="Log an outing">
       <div className="editor">
         <div className="editor__fields">
           <label className="editor__wide">
-            Park
+            Where
             <select value={place} onChange={(e) => { setPlace(e.target.value); setSlug(''); }}>
               <option value="" disabled>Choose one</option>
               {/* The country being browsed comes first. */}
               {countries.toSorted((a, b) => Number(b.code === code) - Number(a.code === code)).map((c) => (
                 <optgroup key={c.code} label={c.name}>
+                  <option value={countrySlug(c.code)}>Outside the national parks</option>
                   {placesIn(c.code).sort(byName).map((p) => <option key={p.slug} value={p.slug}>{p.name}</option>)}
                 </optgroup>
               ))}

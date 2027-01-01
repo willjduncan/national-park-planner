@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { EffortBadge } from '../components/EffortBadge';
 import { ExcursionCards } from '../components/ExcursionCards';
@@ -14,6 +14,7 @@ import {
   type HikeSort,
 } from '../lib/filterHikes';
 import { routeTypes, type RouteType } from '../lib/excursions';
+import { countrySlug, isCountrySlug } from '../lib/countries';
 import { countryPath, withCountry } from '../lib/countryUrl';
 import { monthNames } from '../lib/months';
 import { distance, elevation } from '../lib/units';
@@ -24,15 +25,16 @@ const bands: EffortBand[] = ['Easy', 'Moderate', 'Hard', 'Very hard', 'Brutal'];
 
 export function HikesPage() {
   const { code, units } = useCountry();
-  const { getPlace, hikesIn, otherExcursionsIn } = useData();
+  const { getPlace, hikesIn, otherExcursionsIn, whereIs } = useData();
   const { canEdit } = useAccount();
-  const placeName = useCallback((slug: string) => getPlace(slug)?.name ?? slug, [getPlace]);
+  const placeName = (slug: string) => getPlace(slug)?.name ?? slug;
   const hikes = useMemo(() => hikesIn(code), [hikesIn, code]);
-  const hikePlaces = [...new Set(hikes.map((h) => h.place))].sort((a, b) => placeName(a).localeCompare(placeName(b)));
+  const beyondCount = hikes.filter((h) => isCountrySlug(h.place)).length;
+  const hikePlaces = [...new Set(hikes.map((h) => h.place).filter((p) => !isCountrySlug(p)))].sort((a, b) => placeName(a).localeCompare(placeName(b)));
   const [params, setParams] = useSearchParams();
   const key = params.toString();
   const filters = useMemo(() => hikeFiltersFromParams(new URLSearchParams(key)), [key]);
-  const shown = useMemo(() => filterHikes(hikes, filters, placeName), [hikes, filters, placeName]);
+  const shown = useMemo(() => filterHikes(hikes, filters, whereIs), [hikes, filters, whereIs]);
   // flushSync, or on slow devices the change waits behind loading photos and typing loses letters.
   const update = (patch: Partial<HikeFilters>) =>
     setParams(withCountry(hikeFiltersToParams({ ...filters, ...patch }), code), { replace: true, flushSync: true });
@@ -49,7 +51,7 @@ export function HikesPage() {
       <h1>Hikes</h1>
       {canEdit && <p><Link className="button" to={countryPath('/log', code)}>+ Log an outing</Link></p>}
       <p className="muted">
-        {hikes.length} {hikes.length === 1 ? 'hike' : 'hikes'} across {hikePlaces.length} {hikePlaces.length === 1 ? 'park' : 'parks'}, about{' '}
+        {hikes.length} {hikes.length === 1 ? 'hike' : 'hikes'} across {hikePlaces.length} {hikePlaces.length === 1 ? 'park' : 'parks'}{beyondCount > 0 && ` and ${beyondCount} ${beyondCount === 1 ? 'place' : 'places'} beyond them`}, about{' '}
         {number.format(Math.round(distance.value(totalMiles, units)))} {units === 'metric' ? 'kilometers' : 'miles'}{' '}
         on foot{partialCount > 0 && <>, plus {partialCount} I only partly finished<PartialBadge /></>}. Effort is √(elevation gain × 2 × miles), the formula Shenandoah uses for its trail ratings{units === 'metric' && ', worked out in feet and miles'}.
       </p>
@@ -67,6 +69,7 @@ export function HikesPage() {
           {hikePlaces.map((s) => (
             <option key={s} value={s}>{placeName(s)}</option>
           ))}
+          {beyondCount > 0 && <option value={countrySlug(code)}>Outside the parks</option>}
         </select>
         <select
           aria-label="Effort"
@@ -127,7 +130,7 @@ export function HikesPage() {
                     {h.partial && <PartialBadge />}
                     {h.permit && <span className="tag">Permit</span>}
                   </td>
-                  <td><Link to={`/places/${h.place}`}>{placeName(h.place)}</Link></td>
+                  <td>{isCountrySlug(h.place) ? whereIs(h) : <Link to={`/places/${h.place}`}>{placeName(h.place)}</Link>}</td>
                   <td className="num">{distance.value(h.miles, units)}</td>
                   <td className="num">{h.gainFt === undefined ? '–' : elevation.value(h.gainFt, units)}</td>
                   <td><EffortBadge band={h.effortBand} score={h.effort} /></td>

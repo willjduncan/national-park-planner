@@ -39,7 +39,7 @@ describe('filterHikes', () => {
   it('searches hike and park names', () => {
     const names = { 'rocky-mountain': 'Rocky Mountain', zion: 'Zion' } as Record<string, string>;
     const f = { ...defaultHikeFilters, query: 'rocky' };
-    expect(filterHikes(hikes, f, (s) => names[s]).map((h) => h.slug)).toEqual(['sky']);
+    expect(filterHikes(hikes, f, (h) => names[h.place]).map((h) => h.slug)).toEqual(['sky']);
   });
 
   it('keeps hikes with no months when filtering by month', () => {
