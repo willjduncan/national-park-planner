@@ -384,7 +384,8 @@
    "place": "nz-kahurangi",
    "rank": 7,
    "years": [
-    2025
+    2025,
+    2026
    ],
    "coverPhotoId": "f0c73e98-d5f4-4cab-9ff7-7833746ee84c"
   },
@@ -397,21 +398,21 @@
    "coverPhotoId": "9b4ae5b6-c46a-4c16-ab13-4dbb91632c8c"
   },
   {
-   "place": "nz-arthurs-pass",
+   "place": "nz-whanganui",
    "rank": 9,
-   "years": [
-    2025,
-    2026
-   ],
-   "coverPhotoId": "3b9ee2f8-1f0a-463f-98d0-53341f154aaa"
-  },
-  {
-   "place": "nz-westland-tai-poutini",
-   "rank": 10,
    "years": [
     2025
    ],
-   "coverPhotoId": "6b17bdf5-f100-4c1a-9cbb-25b299b7e89a"
+   "notes": "I paddled the Whanganui River by canoe over four days in October 2025.",
+   "coverPhotoId": "aa4fec79-8112-42cb-8b9a-2ecc8f8f1f32"
+  },
+  {
+   "place": "nz-paparoa",
+   "rank": 10,
+   "years": [
+    2026
+   ],
+   "coverPhotoId": "eaf374ed-8a9e-49fe-8d4e-412e5762fcc0"
   },
   {
    "place": "nz-rakiura",
@@ -422,21 +423,21 @@
    "coverPhotoId": "88f54193-530c-47c7-83ad-ae4934ca00b3"
   },
   {
-   "place": "nz-whanganui",
+   "place": "nz-arthurs-pass",
    "rank": 12,
+   "years": [
+    2025,
+    2026
+   ],
+   "coverPhotoId": "3b9ee2f8-1f0a-463f-98d0-53341f154aaa"
+  },
+  {
+   "place": "nz-westland-tai-poutini",
+   "rank": 13,
    "years": [
     2025
    ],
-   "notes": "I paddled the Whanganui River by canoe over four days in October 2025.",
-   "coverPhotoId": "aa4fec79-8112-42cb-8b9a-2ecc8f8f1f32"
-  },
-  {
-   "place": "nz-paparoa",
-   "rank": 13,
-   "years": [
-    2026
-   ],
-   "coverPhotoId": "eaf374ed-8a9e-49fe-8d4e-412e5762fcc0"
+   "coverPhotoId": "6b17bdf5-f100-4c1a-9cbb-25b299b7e89a"
   }
  ],
  "outings": [
@@ -601,6 +602,16 @@
    "miles": 6.4,
    "gainFt": 1466,
    "coverPhotoId": "2cba8915-228f-405f-9544-4712b1a9610c"
+  },
+  {
+   "id": "5c01559f-d231-49c7-b506-57f24487b536",
+   "excursion": "bryce-canyon--horseback-ride",
+   "year": 2026,
+   "date": "2026-05-25",
+   "partial": false,
+   "company": {
+    "name": "Canyon Trail Rides"
+   }
   },
   {
    "id": "2b20eb2e-a752-4193-a9e1-099d69a48620",
@@ -1175,6 +1186,168 @@
    "gainFt": 32
   },
   {
+   "id": "db67f42e-8cd6-4e0b-9985-b83024ce028b",
+   "excursion": "nz--ben-lomond-and-moonlight-track",
+   "year": 2025,
+   "date": "2025-11-09",
+   "partial": false,
+   "notes": "I began from Queenstown, climbing the steep first section, and summited. Then I took Moonlight and eventually ended back in Queenstown in a big loop."
+  },
+  {
+   "id": "ad8005f1-705a-4b57-aefa-1d90c6df366a",
+   "excursion": "nz--big-hill-loop",
+   "year": 2025,
+   "partial": false
+  },
+  {
+   "id": "3409449c-eacd-4632-806e-1d7bd6c45ca2",
+   "excursion": "nz--black-abyss",
+   "year": 2025,
+   "date": "2025-10-09",
+   "partial": false,
+   "company": {
+    "name": "The Legendary Black Water Rafting Co.",
+    "url": "https://www.waitomo.com/experiences/black-abyss"
+   }
+  },
+  {
+   "id": "30f0e8d2-1085-477b-ae89-e9cfd43a5645",
+   "excursion": "nz--bridal-veil-falls",
+   "year": 2026,
+   "date": "2026-01-12",
+   "partial": false
+  },
+  {
+   "id": "7c30954a-faa4-44eb-93f2-539b0ab91f9a",
+   "excursion": "nz--castle-hill",
+   "year": 2025,
+   "date": "2025-12-16",
+   "partial": false
+  },
+  {
+   "id": "41e78686-26ba-45cc-9e0a-76a18fe2fa46",
+   "excursion": "nz--cave-stream",
+   "year": 2025,
+   "date": "2025-12-16",
+   "partial": false
+  },
+  {
+   "id": "dc33b804-488c-4688-8409-846fd48642e7",
+   "excursion": "nz--clifden-caves",
+   "year": 2025,
+   "partial": false
+  },
+  {
+   "id": "239fcbc0-b5fd-4d5f-87ba-1f46ca48437f",
+   "excursion": "nz--elephant-rocks",
+   "year": 2025,
+   "partial": false
+  },
+  {
+   "id": "3dedf5aa-ff2a-4412-ba07-cf0ae1311b3a",
+   "excursion": "nz--glenorchy-horseback-ride",
+   "year": 2026,
+   "date": "2026-03-07",
+   "partial": false,
+   "company": {
+    "name": "High Country Horses",
+    "url": "https://highcountryhorses.nz/"
+   }
+  },
+  {
+   "id": "e880ecd7-330c-4214-b99a-ac400e61b577",
+   "excursion": "nz--kaikoura-whale-watching",
+   "year": 2026,
+   "date": "2026-02-23",
+   "partial": false,
+   "company": {
+    "name": "Whale Watch Kaikōura",
+    "url": "https://whalewatch.co.nz/your-experience/our-tours/whale-watch-tour/"
+   }
+  },
+  {
+   "id": "749f44ec-edf3-4003-a619-d7d1b992a13f",
+   "excursion": "nz--kaituna-and-wairoa-rafting",
+   "year": 2025,
+   "date": "2025-10-12",
+   "partial": false
+  },
+  {
+   "id": "42d26ef8-73e1-4421-9ab7-5fd03dcb2508",
+   "excursion": "nz--lake-waikaremoana",
+   "year": 2025,
+   "date": "2025-10-18",
+   "partial": false
+  },
+  {
+   "id": "f4d5a77f-1f0d-4f9b-8335-59429a766a79",
+   "excursion": "nz--maungawhau-mount-eden",
+   "year": 2025,
+   "partial": false
+  },
+  {
+   "id": "6ef58645-8966-447b-b1a4-0daca2e82ec4",
+   "excursion": "nz--moke-lake-loop",
+   "year": 2025,
+   "partial": false
+  },
+  {
+   "id": "2f5b7f76-9c7d-4ef7-8e91-0055f82233ec",
+   "excursion": "nz--pinnacles",
+   "year": 2026,
+   "date": "2026-04-19",
+   "partial": false
+  },
+  {
+   "id": "81000e7c-c825-4378-8a4d-40d541c2e386",
+   "excursion": "nz--queen-charlotte-track",
+   "year": 2026,
+   "date": "2026-02-21",
+   "partial": true,
+   "miles": 3.1,
+   "company": {
+    "name": "E-Ko Tours",
+    "url": "https://www.e-ko.nz/"
+   }
+  },
+  {
+   "id": "19cac6dd-397e-4a6f-82b3-5b21f3dcd5c2",
+   "excursion": "nz--queenstown-rafting",
+   "year": 2026,
+   "date": "2026-03-04",
+   "partial": false,
+   "company": {
+    "name": "RealNZ",
+    "url": "https://www.realnz.com/en/experiences/rafting/"
+   }
+  },
+  {
+   "id": "576a31c2-b12b-4cda-8fe5-8d0754a2b989",
+   "excursion": "nz--raglan-pancake-rocks",
+   "year": 2026,
+   "date": "2026-01-14",
+   "partial": false
+  },
+  {
+   "id": "47c61a16-73e1-4d3a-8497-ccaa570cc8c2",
+   "excursion": "nz--rangitoto-summit",
+   "year": 2026,
+   "date": "2026-04-26",
+   "partial": false
+  },
+  {
+   "id": "f34772ae-35f1-42c4-a6d9-997fb89ce90a",
+   "excursion": "nz--roys-peak",
+   "year": 2025,
+   "partial": false
+  },
+  {
+   "id": "624f7643-0669-40e7-bab6-5194d13bf46b",
+   "excursion": "nz--slope-point",
+   "year": 2025,
+   "partial": false
+  },
+  {
    "id": "e97bd33a-6db8-4834-9cff-d9d3635e9bc9",
    "excursion": "nz-abel-tasman--abel-tasman-coast-track",
    "year": 2025,
@@ -1297,6 +1470,13 @@
    "rating": 5,
    "notes": "Did this one starting on Christmas. Great weather overall, cyclists weren't allowed at the time, must assume it's seasonal.",
    "coverPhotoId": "d3e3c865-c4c7-4afd-b873-9d73b806e523"
+  },
+  {
+   "id": "8b45ea38-bd9f-4598-ab4c-e7b291373563",
+   "excursion": "nz-kahurangi--old-ghost-road",
+   "year": 2026,
+   "date": "2026-04-11",
+   "partial": false
   },
   {
    "id": "2c8a035c-77c2-4642-b122-b06eba6c12d3",
@@ -1676,6 +1856,211 @@
    "id": "31fd1669-19da-4e7f-a4ee-533c957e54f5",
    "excursion": "theodore-roosevelt--sperati-point",
    "year": 2021,
+   "partial": false
+  },
+  {
+   "id": "3b326c3e-37b5-449d-959e-c995a252bbf3",
+   "excursion": "us--bodie",
+   "year": 2021,
+   "date": "2021-07-01",
+   "partial": false
+  },
+  {
+   "id": "8b2c52be-c349-45d8-b0ba-4e80e7ed80ec",
+   "excursion": "us--chimney-rock",
+   "year": 2021,
+   "date": "2021-06-05",
+   "partial": false
+  },
+  {
+   "id": "8ad92c73-41ba-40a6-a78d-43f83eecb5c6",
+   "excursion": "us--colorado-national-monument",
+   "year": 2021,
+   "date": "2021-06-12",
+   "partial": false
+  },
+  {
+   "id": "48f0a0db-334b-430d-8569-b58a6ff06101",
+   "excursion": "us--dead-horse-point",
+   "year": 2026,
+   "partial": false
+  },
+  {
+   "id": "adfbf85c-67f8-4c71-8d7a-91c97569538b",
+   "excursion": "us--devils-tower",
+   "year": 2021,
+   "date": "2021-07-29",
+   "partial": false
+  },
+  {
+   "id": "66339dc2-eb01-4a1a-aadc-f45728c24031",
+   "excursion": "us--garden-of-the-gods",
+   "year": 2021,
+   "date": "2021-06-07",
+   "partial": false
+  },
+  {
+   "id": "41772a13-d347-4dde-81c5-d13bf5f7700e",
+   "excursion": "us--goblin-valley",
+   "year": 2026,
+   "date": "2026-05-26",
+   "partial": false
+  },
+  {
+   "id": "f2eb327b-29e3-4d4f-b0f5-37efd171ec66",
+   "excursion": "us--goosenecks",
+   "year": 2021,
+   "partial": false
+  },
+  {
+   "id": "c3f793e6-852a-4ede-ab7e-ceadf93d8566",
+   "excursion": "us--gunnison-rafting",
+   "year": 2021,
+   "date": "2021-06-14",
+   "partial": false,
+   "company": {
+    "name": "Three Rivers Resort"
+   }
+  },
+  {
+   "id": "2c988fc0-9bf1-42a1-9b9b-4c14640c7f3c",
+   "excursion": "us--horseshoe-bend",
+   "year": 2021,
+   "date": "2021-06-17",
+   "partial": false
+  },
+  {
+   "id": "b8511c53-0beb-4199-b603-7e3875f294a4",
+   "excursion": "us--horseshoe-bend",
+   "year": 2026,
+   "date": "2026-05-24",
+   "partial": false
+  },
+  {
+   "id": "93481cbc-7921-4305-a749-f9b980edc472",
+   "excursion": "us--little-wild-horse-canyon",
+   "year": 2026,
+   "date": "2026-05-26",
+   "partial": true
+  },
+  {
+   "id": "5d62d8d0-3b56-4d1c-9fdd-37156dcc7b32",
+   "excursion": "us--lost-sea",
+   "year": 2007,
+   "partial": false
+  },
+  {
+   "id": "e66b4c7c-aebd-4063-9654-300446513c0a",
+   "excursion": "us--moab-rock-climbing",
+   "year": 2026,
+   "date": "2026-05-31",
+   "partial": false,
+   "company": {
+    "name": "Red River Adventures",
+    "url": "https://redriveradventures.com/"
+   }
+  },
+  {
+   "id": "03ec0fef-34df-4035-892f-31f357335548",
+   "excursion": "us--monument-rocks",
+   "year": 2021,
+   "date": "2021-06-05",
+   "partial": false
+  },
+  {
+   "id": "464dffa6-266b-4881-9bbb-af7fbd9f586b",
+   "excursion": "us--monument-valley-horseback-ride",
+   "year": 2021,
+   "date": "2021-06-17",
+   "partial": false
+  },
+  {
+   "id": "6379e3d3-c3af-4ceb-971a-2c20f3289161",
+   "excursion": "us--mount-rushmore",
+   "year": 2021,
+   "date": "2021-07-31",
+   "partial": false
+  },
+  {
+   "id": "287c63d2-bf37-485e-a035-f10add596f1c",
+   "excursion": "us--pikes-peak",
+   "year": 2021,
+   "date": "2021-06-06",
+   "partial": false
+  },
+  {
+   "id": "5d77e07f-83fe-42f5-b0e0-300d6cb00dba",
+   "excursion": "us--red-rock-canyon",
+   "year": 2021,
+   "date": "2021-06-24",
+   "partial": false
+  },
+  {
+   "id": "f0232009-582b-4774-9978-e2ce211e9548",
+   "excursion": "us--salmon-river-rafting",
+   "year": 2021,
+   "date": "2021-07-21",
+   "partial": false,
+   "company": {
+    "name": "Mountain River Outfitters"
+   }
+  },
+  {
+   "id": "bd037813-90fd-4951-892e-b2e6476df50c",
+   "excursion": "us--scotts-bluff",
+   "year": 2021,
+   "partial": false
+  },
+  {
+   "id": "dffae544-3604-435a-b6e9-d65d6b3e0bb5",
+   "excursion": "us--teton-horseback-ride",
+   "year": 2021,
+   "date": "2021-07-28",
+   "partial": false,
+   "company": {
+    "name": "Swift Creek Outfitters"
+   }
+  },
+  {
+   "id": "21f4df21-ae93-4f87-b648-34affe529981",
+   "excursion": "us--the-wave",
+   "year": 2021,
+   "date": "2021-06-18",
+   "partial": false,
+   "company": {
+    "name": "Dreamland Tours",
+    "url": "https://dreamlandtours.net/"
+   }
+  },
+  {
+   "id": "22fb0d63-f7e1-4c76-9e18-674d2d138458",
+   "excursion": "us--upper-antelope-canyon",
+   "year": 2026,
+   "date": "2026-05-24",
+   "partial": false,
+   "company": {
+    "name": "Antelope Canyon Navajo Tours",
+    "url": "https://navajotours.com/"
+   }
+  },
+  {
+   "id": "d5d7ce8b-577d-429f-92f1-c4c4ef25f8ef",
+   "excursion": "us--valley-of-fire",
+   "year": 2021,
+   "date": "2021-06-23",
+   "partial": false
+  },
+  {
+   "id": "609c947f-abe1-4c69-a921-b47c78ee9981",
+   "excursion": "us--valley-of-the-gods",
+   "year": 2021,
+   "partial": false
+  },
+  {
+   "id": "39e98373-13e4-4da0-87e2-4b13bf3b88e0",
+   "excursion": "us--zebra-slot-canyon",
+   "year": 2026,
+   "date": "2026-05-26",
    "partial": false
   },
   {

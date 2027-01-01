@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fromExcursionRows, mergeExcursions, sent, toExcursionRows } from './excursions';
+import { fromExcursionRows, mergeExcursions, published, sent, toExcursionRows } from './excursions';
 import { ExcursionsSchema, type Excursions } from './schema';
 
 const listed: Excursions = {
@@ -23,6 +23,10 @@ describe('excursions in storage', () => {
     const stored = { 'zion--tour': { ...listed['zion--tour'], name: 'Renamed' } };
     expect(mergeExcursions({ ...listed, ...byHand }, stored)).toEqual({ ...stored, ...byHand });
     expect(sent(byHand)).toEqual({ 'zion--new': { name: 'New', type: 'tour' } });
+  });
+
+  it('are the only ones built into the site, so none show up and then vanish', () => {
+    expect(published({ ...listed, ...byHand })).toEqual(listed);
   });
 });
 

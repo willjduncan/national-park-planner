@@ -77,6 +77,10 @@ export function fromTipRows(rows: Row[]): Tips {
   return tips;
 }
 
+/** Only the tips in storage. */
+export const publishedTips = (tips: Tips): Tips =>
+  Object.fromEntries(Object.entries(tips).map(([slug, list]) => [slug, list.filter((t) => t.id)] as const).filter(([, list]) => list.length));
+
 /** What's in storage, plus tips written by hand that aren't there yet. */
 export function mergeTips(file: Tips, stored: Tips): Tips {
   const merged = structuredClone(stored);

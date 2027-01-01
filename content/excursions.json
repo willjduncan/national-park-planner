@@ -219,6 +219,10 @@
     ],
     "alltrails": "https://www.alltrails.com/trail/us/utah/wall-street-and-queens-garden-loop-to-peekaboo-loop-figure-eight-trail"
   },
+  "bryce-canyon--horseback-ride": {
+    "name": "Bryce Canyon Horseback Ride",
+    "type": "horseback-riding"
+  },
   "bryce-canyon--rim-trail": {
     "name": "Rim Trail",
     "type": "hike",
@@ -1113,8 +1117,7 @@
     "location": {
       "lat": -45.0275,
       "lng": 168.6525
-    },
-    "unsent": true
+    }
   },
   "nz--big-hill-loop": {
     "name": "Big Hill Loop",
@@ -1143,8 +1146,7 @@
     "location": {
       "lat": -44.9406,
       "lng": 168.8351
-    },
-    "unsent": true
+    }
   },
   "nz--black-abyss": {
     "name": "Black Abyss",
@@ -1156,8 +1158,7 @@
     "location": {
       "lat": -38.2639,
       "lng": 175.1258
-    },
-    "unsent": true
+    }
   },
   "nz--bridal-veil-falls": {
     "name": "Wairēinga / Bridal Veil Falls",
@@ -1174,8 +1175,7 @@
     "location": {
       "lat": -37.9081,
       "lng": 174.8962
-    },
-    "unsent": true
+    }
   },
   "nz--castle-hill": {
     "name": "Kura Tāwhiti / Castle Hill",
@@ -1187,8 +1187,7 @@
     "location": {
       "lat": -43.2337,
       "lng": 171.7224
-    },
-    "unsent": true
+    }
   },
   "nz--cave-stream": {
     "name": "Cave Stream",
@@ -1205,8 +1204,7 @@
     "location": {
       "lat": -43.1967,
       "lng": 171.7423
-    },
-    "unsent": true
+    }
   },
   "nz--clifden-caves": {
     "name": "Clifden Caves",
@@ -1219,8 +1217,7 @@
     "location": {
       "lat": -46.0182,
       "lng": 167.741
-    },
-    "unsent": true
+    }
   },
   "nz--elephant-rocks": {
     "name": "Elephant Rocks",
@@ -1232,8 +1229,7 @@
     "location": {
       "lat": -44.8932,
       "lng": 170.6581
-    },
-    "unsent": true
+    }
   },
   "nz--glenorchy-horseback-ride": {
     "name": "Glenorchy Horseback Ride",
@@ -1245,8 +1241,7 @@
     "location": {
       "lat": -44.7995,
       "lng": 168.3778
-    },
-    "unsent": true
+    }
   },
   "nz--kaikoura-whale-watching": {
     "name": "Kaikōura Whale Watching",
@@ -1258,8 +1253,7 @@
     "location": {
       "lat": -42.3961,
       "lng": 173.6808
-    },
-    "unsent": true
+    }
   },
   "nz--kaituna-and-wairoa-rafting": {
     "name": "Kaituna and Wairoa Rafting",
@@ -1271,8 +1265,7 @@
     "location": {
       "lat": -38.0172,
       "lng": 176.3447
-    },
-    "unsent": true
+    }
   },
   "nz--lake-waikaremoana": {
     "name": "Lake Waikaremoana Track",
@@ -1291,8 +1284,7 @@
     "location": {
       "lat": -38.8104,
       "lng": 177.0547
-    },
-    "unsent": true
+    }
   },
   "nz--maungawhau-mount-eden": {
     "name": "Maungawhau / Mount Eden",
@@ -1308,8 +1300,24 @@
     "location": {
       "lat": -36.8762,
       "lng": 174.7646
-    },
-    "unsent": true
+    }
+  },
+  "nz--moke-lake-loop": {
+    "name": "Moke Lake Loop",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 14,
+    "gainFt": 1837,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/moke-lake-mtb-loop",
+    "area": "Queenstown",
+    "regions": [
+      "Otago"
+    ],
+    "location": {
+      "lat": -44.9987,
+      "lng": 168.574
+    }
   },
   "nz--pinnacles": {
     "name": "Kauaeranga Kauri Trail (Pinnacles Track)",
@@ -1337,8 +1345,7 @@
     "location": {
       "lat": -37.066,
       "lng": 175.668
-    },
-    "unsent": true
+    }
   },
   "nz--queen-charlotte-track": {
     "name": "Queen Charlotte Track",
@@ -1357,8 +1364,7 @@
     "location": {
       "lat": -41.0964,
       "lng": 174.2461
-    },
-    "unsent": true
+    }
   },
   "nz--queenstown-rafting": {
     "name": "Queenstown White Water Rafting",
@@ -1370,8 +1376,7 @@
     "location": {
       "lat": -44.9212,
       "lng": 168.6859
-    },
-    "unsent": true
+    }
   },
   "nz--raglan-pancake-rocks": {
     "name": "Raglan Pancake Rocks",
@@ -1383,8 +1388,7 @@
     "location": {
       "lat": -37.7998,
       "lng": 174.8682
-    },
-    "unsent": true
+    }
   },
   "nz--rangitoto-summit": {
     "name": "Rangitoto Summit Track",
@@ -1401,8 +1405,7 @@
     "location": {
       "lat": -36.8088,
       "lng": 174.8622
-    },
-    "unsent": true
+    }
   },
   "nz--roys-peak": {
     "name": "Roys Peak",
@@ -1426,8 +1429,7 @@
     "location": {
       "lat": -44.6728,
       "lng": 169.0717
-    },
-    "unsent": true
+    }
   },
   "nz--slope-point": {
     "name": "Slope Point",
@@ -1452,8 +1454,7 @@
     "location": {
       "lat": -46.6743,
       "lng": 169.0016
-    },
-    "unsent": true
+    }
   },
   "nz-abel-tasman--abel-tasman-coast-track": {
     "name": "Abel Tasman Coast Track",
@@ -1652,8 +1653,7 @@
     "route": "point-to-point",
     "miles": 50.5,
     "gainFt": 7198,
-    "alltrails": "https://www.alltrails.com/trail/new-zealand/west-coast/the-old-ghost-road",
-    "unsent": true
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/west-coast/the-old-ghost-road"
   },
   "nz-mount-aspiring--blue-pools-track": {
     "name": "Blue Pools Track",
@@ -2272,6 +2272,18 @@
     ],
     "alltrails": "https://www.alltrails.com/trail/us/north-dakota/sperati-point"
   },
+  "us--bodie": {
+    "name": "Bodie Ghost Town",
+    "type": "sightseeing",
+    "area": "Bodie State Historic Park",
+    "regions": [
+      "California"
+    ],
+    "location": {
+      "lat": 38.2155,
+      "lng": -119.011
+    }
+  },
   "us--chimney-rock": {
     "name": "Chimney Rock",
     "type": "viewpoint",
@@ -2282,8 +2294,43 @@
     "location": {
       "lat": 41.7025,
       "lng": -103.3474
-    },
-    "unsent": true
+    }
+  },
+  "us--colorado-national-monument": {
+    "name": "Colorado National Monument",
+    "type": "sightseeing",
+    "area": "Grand Junction",
+    "regions": [
+      "Colorado"
+    ],
+    "location": {
+      "lat": 39.0511,
+      "lng": -108.6979
+    }
+  },
+  "us--dead-horse-point": {
+    "name": "Dead Horse Point",
+    "type": "viewpoint",
+    "area": "Dead Horse Point State Park",
+    "regions": [
+      "Utah"
+    ],
+    "location": {
+      "lat": 38.5142,
+      "lng": -109.7388
+    }
+  },
+  "us--devils-tower": {
+    "name": "Devils Tower",
+    "type": "sightseeing",
+    "area": "Devils Tower National Monument",
+    "regions": [
+      "Wyoming"
+    ],
+    "location": {
+      "lat": 44.5898,
+      "lng": -104.7152
+    }
   },
   "us--garden-of-the-gods": {
     "name": "Garden of the Gods",
@@ -2295,8 +2342,7 @@
     "location": {
       "lat": 38.8744,
       "lng": -104.8824
-    },
-    "unsent": true
+    }
   },
   "us--goblin-valley": {
     "name": "Goblin Valley",
@@ -2308,8 +2354,7 @@
     "location": {
       "lat": 38.5982,
       "lng": -110.7
-    },
-    "unsent": true
+    }
   },
   "us--goosenecks": {
     "name": "Goosenecks of the San Juan River",
@@ -2321,8 +2366,19 @@
     "location": {
       "lat": 37.174,
       "lng": -109.9268
-    },
-    "unsent": true
+    }
+  },
+  "us--gunnison-rafting": {
+    "name": "Gunnison Rafting",
+    "type": "rafting",
+    "area": "Almont",
+    "regions": [
+      "Colorado"
+    ],
+    "location": {
+      "lat": 38.6633,
+      "lng": -106.8438
+    }
   },
   "us--horseshoe-bend": {
     "name": "Horseshoe Bend",
@@ -2339,8 +2395,24 @@
     "location": {
       "lat": 36.8766,
       "lng": -111.5026
-    },
-    "unsent": true
+    }
+  },
+  "us--little-wild-horse-canyon": {
+    "name": "Little Wild Horse and Bell Canyon Loop",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 8.2,
+    "gainFt": 725,
+    "alltrails": "https://www.alltrails.com/trail/us/utah/little-wild-horse-bell-canyon-trail",
+    "area": "San Rafael Swell",
+    "regions": [
+      "Utah"
+    ],
+    "location": {
+      "lat": 38.5831,
+      "lng": -110.8029
+    }
   },
   "us--lost-sea": {
     "name": "The Lost Sea",
@@ -2352,8 +2424,31 @@
     "location": {
       "lat": 35.5356,
       "lng": -84.431
-    },
-    "unsent": true
+    }
+  },
+  "us--moab-rock-climbing": {
+    "name": "Moab Rock Climbing",
+    "type": "climbing",
+    "area": "Moab",
+    "regions": [
+      "Utah"
+    ],
+    "location": {
+      "lat": 38.5738,
+      "lng": -109.5462
+    }
+  },
+  "us--monument-rocks": {
+    "name": "Monument Rocks",
+    "type": "sightseeing",
+    "area": "Gove County",
+    "regions": [
+      "Kansas"
+    ],
+    "location": {
+      "lat": 38.7935,
+      "lng": -100.7621
+    }
   },
   "us--monument-valley-horseback-ride": {
     "name": "Monument Valley Horseback Ride",
@@ -2366,8 +2461,43 @@
     "location": {
       "lat": 36.9824,
       "lng": -110.1118
-    },
-    "unsent": true
+    }
+  },
+  "us--mount-rushmore": {
+    "name": "Mount Rushmore",
+    "type": "sightseeing",
+    "area": "Black Hills",
+    "regions": [
+      "South Dakota"
+    ],
+    "location": {
+      "lat": 43.8789,
+      "lng": -103.459
+    }
+  },
+  "us--pikes-peak": {
+    "name": "Pikes Peak",
+    "type": "scenic-drive",
+    "area": "Colorado Springs",
+    "regions": [
+      "Colorado"
+    ],
+    "location": {
+      "lat": 38.8404,
+      "lng": -105.044
+    }
+  },
+  "us--red-rock-canyon": {
+    "name": "Red Rock Canyon",
+    "type": "scenic-drive",
+    "area": "Las Vegas",
+    "regions": [
+      "Nevada"
+    ],
+    "location": {
+      "lat": 36.1356,
+      "lng": -115.4279
+    }
   },
   "us--salmon-river-rafting": {
     "name": "Salmon River Rafting",
@@ -2379,8 +2509,49 @@
     "location": {
       "lat": 45.4221,
       "lng": -116.3154
-    },
-    "unsent": true
+    }
+  },
+  "us--scotts-bluff": {
+    "name": "Scotts Bluff",
+    "type": "sightseeing",
+    "area": "Scotts Bluff National Monument",
+    "regions": [
+      "Nebraska"
+    ],
+    "location": {
+      "lat": 41.8339,
+      "lng": -103.7057
+    }
+  },
+  "us--teton-horseback-ride": {
+    "name": "Teton Horseback Ride",
+    "type": "horseback-riding",
+    "area": "Teton Village",
+    "regions": [
+      "Wyoming"
+    ],
+    "location": {
+      "lat": 43.5876,
+      "lng": -110.827
+    }
+  },
+  "us--the-wave": {
+    "name": "The Wave",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 6.4,
+    "permit": "Permit lottery",
+    "guide": "https://www.blm.gov/programs/recreation/permits-and-passes/lotteries-and-permit-systems/arizona/coyote-buttes-north",
+    "area": "Coyote Buttes North",
+    "regions": [
+      "Arizona",
+      "Utah"
+    ],
+    "location": {
+      "lat": 37.0191,
+      "lng": -112.0249
+    }
   },
   "us--upper-antelope-canyon": {
     "name": "Upper Antelope Canyon",
@@ -2392,8 +2563,31 @@
     "location": {
       "lat": 36.8626,
       "lng": -111.3747
-    },
-    "unsent": true
+    }
+  },
+  "us--valley-of-fire": {
+    "name": "Valley of Fire",
+    "type": "sightseeing",
+    "area": "Valley of Fire State Park",
+    "regions": [
+      "Nevada"
+    ],
+    "location": {
+      "lat": 36.4989,
+      "lng": -114.5341
+    }
+  },
+  "us--valley-of-the-gods": {
+    "name": "Valley of the Gods",
+    "type": "scenic-drive",
+    "area": "Bears Ears",
+    "regions": [
+      "Utah"
+    ],
+    "location": {
+      "lat": 37.2427,
+      "lng": -109.8603
+    }
   },
   "us--zebra-slot-canyon": {
     "name": "Zebra Slot Canyon",
@@ -2420,8 +2614,7 @@
     "location": {
       "lat": 37.6395,
       "lng": -111.4455
-    },
-    "unsent": true
+    }
   },
   "wind-cave--cave-tour": {
     "name": "Cave Tour",

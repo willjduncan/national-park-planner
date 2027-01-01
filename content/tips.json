@@ -44,6 +44,18 @@
       ]
     }
   ],
+  "channel-islands": [
+    {
+      "id": "c74c645c-3c04-4245-8952-308a4cc81d0b",
+      "kind": "link",
+      "category": "getting-there",
+      "text": "The park's ferry, from Ventura and Oxnard. Book ahead.",
+      "link": {
+        "name": "Island Packers",
+        "url": "https://islandpackers.com/"
+      }
+    }
+  ],
   "grand-canyon": [
     {
       "id": "134a9846-cfb9-4d3f-b26c-219920fa67e6",
