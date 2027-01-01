@@ -1820,6 +1820,34 @@
       "excursion": "nz--rangitoto-summit",
       "year": 2026,
       "date": "2026-04-26"
+    },
+    {
+      "excursion": "us--chimney-rock",
+      "year": 2021,
+      "date": "2021-06-05"
+    },
+    {
+      "excursion": "us--garden-of-the-gods",
+      "year": 2021,
+      "date": "2021-06-07"
+    },
+    {
+      "excursion": "us--monument-valley-horseback-ride",
+      "year": 2021,
+      "date": "2021-06-17"
+    },
+    {
+      "excursion": "us--horseshoe-bend",
+      "year": 2021,
+      "date": "2021-06-17"
+    },
+    {
+      "excursion": "us--salmon-river-rafting",
+      "year": 2021,
+      "date": "2021-07-21",
+      "company": {
+        "name": "Mountain River Outfitters"
+      }
     }
   ],
   "photos": [

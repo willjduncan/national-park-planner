@@ -2369,6 +2369,19 @@
     },
     "unsent": true
   },
+  "us--salmon-river-rafting": {
+    "name": "Salmon River Rafting",
+    "type": "rafting",
+    "area": "Riggins",
+    "regions": [
+      "Idaho"
+    ],
+    "location": {
+      "lat": 45.4221,
+      "lng": -116.3154
+    },
+    "unsent": true
+  },
   "us--upper-antelope-canyon": {
     "name": "Upper Antelope Canyon",
     "type": "tour",
