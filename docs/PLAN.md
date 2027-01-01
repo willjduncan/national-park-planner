@@ -209,15 +209,15 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
 | `PUT /api/me/outings/{id}` | Log, change or delete an outing. |
 | `GET /api/tips` | Every tip and useful link. Cached for a minute, except for someone signed in. |
 | `PUT /api/tips/{slug}/{id}` | Add, change or remove one tip. Owner only. The page makes up the ID of a new one, so sending it twice adds it once. |
-| `PUT /api/me/photos/{id}/file` | Not built. Upload one photo, to an outing or a park. The page makes up the ID, so sending it twice adds it once. |
-| `PUT /api/me/photos/{id}` | Not built. Move a photo to another outing or the park, or delete it. |
-| `PUT /api/me/outings/{id}/cover`, `PUT /api/me/visits/{place}/cover` | Not built. Choose the cover. |
+| `PUT /api/me/photos/{id}/file?place=&outing=&takenAt=&name=` | Upload one photo, to an outing or a park. The body is the image. The page makes up the ID, so sending it twice adds it once. |
+| `PUT /api/me/photos/{id}` | Move a photo to another outing or park, or delete it. It stops being the cover of anything it leaves. |
+| `PUT /api/me/outings/{id}/cover`, `PUT /api/me/visits/{place}/cover` | Choose the cover, or none. |
 
 Storage sits behind an interface (`IProfileStore`), like the NPS client, so tests don't need Azure and SQL could replace it.
 
 ### Photos
-1. The browser reads the capture time, shrinks the photo to 1600 px and uploads only that copy, so the location never leaves the phone. That stays far below the 30 MB request limit and works on slow connections. If the phone doesn't pass on the capture time, it uses the outing's date, or asks.
-2. The API decodes it and writes new 480, 1024 and 1600 px files. Re-encoding drops all metadata, including GPS, and rejects files that aren't images. Safari can't be relied on to make WebP files, so the browser doesn't. The files are saved before the row, so no row points to a missing file.
+1. The browser reads the capture time, shrinks the photo to 1600 px and uploads only that copy, so the location never leaves the phone. That stays far below the 30 MB request limit and works on slow connections. If the phone doesn't pass on the capture time, it uses the outing's date, or asks. Two are sent at a time, and any that fail can be tried again.
+2. The API decodes it with SkiaSharp and writes new 480, 1024 and 1600 px WebP files. The publish step leaves out the platforms SkiaSharp supports but Azure doesn't use, which takes the API from 480 MB to 49. Re-encoding drops all metadata, including GPS, and rejects files that aren't images. Safari can't be relied on to make WebP files, so the browser doesn't. The files are saved before the row, so no row points to a missing file.
 3. Blobs are named `<userId>/<photoId>-<width>` with random photo IDs, and served with long cache times.
 
 ### Excursion links
@@ -284,7 +284,7 @@ Each step is its own pull request, and the live site keeps working throughout.
    6. Ranking.
 7. **Photo upload** from the app.
    1. Back up photos from storage, with the image files, and remove `photos:add`, `photos` and `outing:new` (done).
-   2. Upload, move and delete photos, and choose covers.
+   2. Upload, move and delete photos, and choose covers (done).
 8. **Photos for the other New Zealand parks**, then **open it up** to other people.
 
 ### Decided

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { loadAccount, saveOuting, savePlacedTip, withOuting, withVisit, type SaveResult } from './account';
+import { loadAccount, saveOuting, savePlacedTip, uploadPhoto, withCover, withNewPhoto, withOuting, withPhoto, withVisit, type SaveResult } from './account';
 import type { TipContent } from './tips';
 import type { OutingContent } from './outings';
 import type { Profile } from './profile';
@@ -114,6 +114,39 @@ describe('the profile after an edit', () => {
   it('can have a visit changed or deleted', () => {
     expect(visit(withVisit(profile, 'zion', { years: [2009] }, countryOf), 'zion')).toEqual({ place: 'zion', rank: 1, years: [2009] });
     expect(visit(withVisit(profile, 'zion', null, countryOf), 'zion')).toBeUndefined();
+  });
+});
+
+describe('photos', () => {
+  const photo = (id: string, takenAt?: string, outing?: string) => ({ id, place: 'zion', takenAt, outing, width: 1, height: 1 });
+  const covered: Profile = {
+    ...profile,
+    visits: profile.visits.map((v) => (v.place === 'zion' ? { ...v, coverPhotoId: 'b' } : v)),
+    outings: profile.outings.map((o) => (o.id === 'o1' ? { ...o, coverPhotoId: 'b' } : o)),
+    photos: [photo('a', '2021-06-01T09:00', 'o1'), photo('b', '2021-06-03T09:00', 'o1'), photo('c')],
+  };
+  const covers = (p: Profile) => [p.visits[0].coverPhotoId, p.outings[0].coverPhotoId];
+
+  it('sends only what is known about a photo', async () => {
+    answer({ '/api/me/photos/p1/file?place=zion&name=IMG+1.jpeg': [200, { current: photo('p1') }] });
+    expect(await uploadPhoto('p1', new Blob(['x']), { place: 'zion', outing: undefined, takenAt: undefined, name: 'IMG 1.jpeg' })).toEqual({ status: 'saved', current: photo('p1') });
+  });
+  it('adds a photo by time, once', () => {
+    const added = withNewPhoto(withNewPhoto(covered, photo('n', '2021-06-02')), photo('n', '2021-06-02'));
+    expect(added.photos.map((p) => p.id)).toEqual(['a', 'n', 'b', 'c']);
+  });
+  it('stops a photo from being the cover of what it leaves', () => {
+    expect(covers(withPhoto(covered, 'b', { place: 'zion', outing: 'o1' }))).toEqual(['b', 'b']);
+    expect(covers(withPhoto(covered, 'b', { place: 'zion', outing: 'o2' }))).toEqual(['b', undefined]);
+    expect(covers(withPhoto(covered, 'b', { place: 'arches' }))).toEqual([undefined, undefined]);
+    expect(covers(withPhoto(covered, 'a', null))).toEqual(['b', 'b']);
+    const gone = withPhoto(covered, 'b', null);
+    expect(covers(gone)).toEqual([undefined, undefined]);
+    expect(gone.photos.map((p) => p.id)).toEqual(['a', 'c']);
+  });
+  it('chooses a cover, or none', () => {
+    expect(covers(withCover(covered, { visit: 'zion' }, { photo: 'a' }))).toEqual(['a', 'b']);
+    expect(covers(withCover(covered, { outing: 'o1' }, {}))).toEqual(['b', undefined]);
   });
 });
 

@@ -731,11 +731,20 @@ html:has(.viewer[open]) { overflow: hidden; }
   color: #f6f3ec;
 }
 .viewer[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; }
+.viewer:focus { outline: none; }
 .viewer::backdrop { background: none; }
 .viewer img { min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }
 .viewer__caption { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 1rem; font-size: 0.9rem; text-align: center; }
 .viewer__caption small { color: #cfd6d1; }
 .viewer__caption a { color: inherit; }
+.viewer .link-button { color: inherit; }
+.viewer__edit { max-width: 100%; font-size: 0.95rem; }
+.viewer__fields { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1.2rem; }
+.viewer__fields[aria-busy="true"] { opacity: 0.6; }
+.viewer__edit label { max-width: 100%; }
+.viewer__edit [type="checkbox"] { width: 1.2rem; height: 1.2rem; vertical-align: -0.2rem; accent-color: var(--pine); }
+.viewer__edit select { max-width: min(20rem, 70vw); padding: 0.35rem; color: var(--ink); background: var(--surface); font: inherit; font-size: 1rem; }
+.viewer__edit .editor__problem { margin-top: 0.6rem; color: var(--ink); }
 .viewer__button {
   position: absolute;
   display: grid;
@@ -802,6 +811,16 @@ html:has(.viewer[open]) { overflow: hidden; }
 /* A line break in a note stays a line break. */
 .notes { white-space: pre-line; overflow-wrap: anywhere; }
 .outing + .outing { margin-top: 1.5rem; }
+/* Linked to after logging it, and clear of the fixed header. */
+.outing { scroll-margin-top: calc(var(--header-h) + 1rem); }
+
+.add-photos { margin-top: 0.4rem; }
+.add-photos p { margin: 0.3rem 0; }
+.add-photos .editor p { margin: 0; }
+.add-photos progress { display: block; width: 100%; max-width: 20rem; margin-top: 0.4rem; accent-color: var(--pine); }
+.add-photos ul { margin: 0 0 0.6rem; padding-left: 1.1rem; overflow-wrap: anywhere; }
+/* The file input inside is hidden, so its label shows the focus. */
+.add-photos label:focus-within:has([type="file"]:focus-visible) { outline: 2px solid var(--canyon); border-radius: 4px; }
 
 /* Never wider than its place, however long a list's options are. */
 .editor { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }

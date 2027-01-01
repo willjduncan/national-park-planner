@@ -1,4 +1,4 @@
-import { useEffect, useRef, type KeyboardEvent, type TouchEvent } from 'react';
+import { useEffect, useRef, type KeyboardEvent, type ReactNode, type TouchEvent } from 'react';
 import type { Photo } from '../data/content';
 import { PhotoCredit } from './PhotoCredit';
 
@@ -9,10 +9,14 @@ interface Props {
   index: number;
   onMove: (index: number) => void;
   onClose: () => void;
+  /** Shown below the caption. */
+  children?: ReactNode;
 }
 
+
+
 /** Full-screen photos over the page. The dialog element handles Escape, focus and screen readers. */
-export function PhotoViewer({ photos, index, onMove, onClose }: Readonly<Props>) {
+export function PhotoViewer({ photos, index, onMove, onClose, children }: Readonly<Props>) {
   const dialog = useRef<HTMLDialogElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const photo = photos[index];
@@ -22,11 +26,18 @@ export function PhotoViewer({ photos, index, onMove, onClose }: Readonly<Props>)
     if (!dialog.current!.open) dialog.current!.showModal();
   }, []);
 
+  // What had the focus may have gone with the last photo, and the arrow keys only work from inside.
+  useEffect(() => {
+    if (!dialog.current!.contains(document.activeElement)) dialog.current!.focus();
+  }, [photo.src]);
+
   // Closing through the dialog returns focus to the photo that was clicked, then calls onClose.
   const close = () => dialog.current!.close();
   const move = (by: number) => many && onMove((index + by + photos.length) % photos.length);
 
   const onKeyDown = (e: KeyboardEvent) => {
+    // In a list, the arrows change the choice.
+    if ((e.target as Element).closest('select')) return;
     if (e.key === 'ArrowLeft') move(-1);
     if (e.key === 'ArrowRight') move(1);
   };
@@ -47,6 +58,7 @@ export function PhotoViewer({ photos, index, onMove, onClose }: Readonly<Props>)
     <dialog
       ref={dialog}
       className="viewer"
+      tabIndex={-1}
       aria-label="Photo viewer"
       onClose={onClose}
       onKeyDown={onKeyDown}
@@ -54,7 +66,7 @@ export function PhotoViewer({ photos, index, onMove, onClose }: Readonly<Props>)
       onTouchEnd={onTouchEnd}
       // Anywhere that isn't the photo, its caption or a button closes it.
       onClick={(e) => {
-        if (!(e.target as Element).closest('img, button, .viewer__caption')) close();
+        if (!(e.target as Element).closest('img, button, .viewer__caption, .viewer__edit')) close();
       }}
     >
       <img key={photo.src} src={photo.src} srcSet={photo.srcSet} sizes="100vw" alt={photo.alt} />
@@ -63,6 +75,7 @@ export function PhotoViewer({ photos, index, onMove, onClose }: Readonly<Props>)
         {photo.credit && <small>Photo: <PhotoCredit credit={photo.credit} url={photo.creditUrl} /></small>}
         {many && <small aria-live="polite">{index + 1} of {photos.length}</small>}
       </div>
+      {children}
       <button type="button" className="viewer__button viewer__close" aria-label="Close" onClick={close}>✕</button>
       {many && (
         <>

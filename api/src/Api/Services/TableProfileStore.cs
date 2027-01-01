@@ -82,6 +82,72 @@ public sealed class TableProfileStore(TableStorage storage, PlaceDirectory place
                     : null;
             }, ct);
 
+    public Task<EditResult<CoverContent>> EditVisitCoverAsync(string userId, string place, Edit<CoverContent> edit, CancellationToken ct) =>
+        EditCover("Visits", userId, place, edit, photo => photo.Place == place, ct);
+
+    public Task<EditResult<CoverContent>> EditOutingCoverAsync(string userId, Guid id, Edit<CoverContent> edit, CancellationToken ct) =>
+        EditCover("Outings", userId, id.ToString(), edit, photo => photo.Outing == id.ToString(), ct);
+
+    private Task<EditResult<CoverContent>> EditCover(
+        string table, string userId, string row, Edit<CoverContent> edit, Func<Photo, bool> belongs, CancellationToken ct) =>
+        storage.Edit(table, userId, row, edit, ToCoverContent,
+            // There is always a row: without one, what they saw wouldn't match.
+            (_, old, after) => Task.FromResult(ApplyTo(old!, after, DateTimeOffset.UtcNow)),
+            async client =>
+            {
+                if (edit.After?.Photo is not { } id) return null;
+                var photo = await TableStorage.Get(client, "Photos", userId, id, ct);
+                return photo is not null && belongs(ToPhoto(photo).Photo) ? null : "That photo isn't from there.";
+            }, ct);
+
+    public Task<Photo?> FindPhotoAsync(string userId, Guid id, CancellationToken ct) => storage.Use(async client =>
+        await TableStorage.Get(client, "Photos", userId, id.ToString(), ct) is { } row ? ToPhoto(row).Photo : null, ct);
+
+    public Task<string?> PhotoProblemAsync(string userId, PhotoContent content, CancellationToken ct) =>
+        storage.Use(client => PhotoProblem(client, userId, content, ct), ct);
+
+    private static async Task<string?> PhotoProblem(TableServiceClient client, string userId, PhotoContent content, CancellationToken ct)
+    {
+        if (await TableStorage.Get(client, "Visits", userId, content.Place!, ct) is null) return "Add a visit to that park first.";
+        if (content.Outing is not null && await TableStorage.Get(client, "Outings", userId, content.Outing, ct) is null) return "That outing is gone.";
+        return null;
+    }
+
+    public Task<Photo> AddPhotoAsync(string userId, StoredPhoto photo, CancellationToken ct) => storage.Use(async client =>
+    {
+        if (await TableStorage.TryReplace(client.GetTableClient("Photos"), null, ToRow(userId, photo, DateTimeOffset.UtcNow), ct)) return photo.Photo;
+        return await TableStorage.Get(client, "Photos", userId, photo.Photo.Id, ct) is { } first
+            ? ToPhoto(first).Photo
+            : throw new StoreUnavailableException("The photo keeps changing.");
+    }, ct);
+
+    public Task<EditResult<PhotoContent>> EditPhotoAsync(string userId, Guid id, Edit<PhotoContent> edit, CancellationToken ct) => storage.Use(async client =>
+    {
+        var outings = (await TableStorage.List(client, "Outings", userId, e => e.RowKey, ct)).ToHashSet();
+        var result = await storage.Edit("Photos", userId, id.ToString(), edit, e => ToPhotoContent(e, outings),
+            (_, old, after) => Task.FromResult(ApplyTo(old!, after)),
+            async client => edit.After is { } after ? await PhotoProblem(client, userId, after, ct) : null, ct);
+        // Afterwards, and even if the photo was already there, so that trying again finishes a job that stopped halfway.
+        if (result.Status == EditStatus.Saved)
+        {
+            await Task.WhenAll(
+                ClearCovers(client, "Visits", userId, id, keep: edit.After?.Place, ct),
+                ClearCovers(client, "Outings", userId, id, keep: edit.After?.Outing, ct));
+        }
+        return result;
+    }, ct);
+
+    /// <param name="keep">The row the photo still belongs to, if any.</param>
+    private static async Task ClearCovers(TableServiceClient client, string table, string userId, Guid photo, string? keep, CancellationToken ct)
+    {
+        foreach (var row in await TableStorage.List(client, table, userId, e => e, ct))
+        {
+            if (row.RowKey == keep || row.GetString("coverPhotoId") != photo.ToString()) continue;
+            if (!await TableStorage.TryReplace(client.GetTableClient(table), row, ApplyTo(row, new CoverContent(null), DateTimeOffset.UtcNow), ct))
+                throw new StoreUnavailableException("The cover keeps changing.");
+        }
+    }
+
     /// <summary>What tells two outings on the same excursion apart.</summary>
     private static (string?, string?) When(OutingContent o) => (o.Excursion, o.Date ?? o.Year.ToString());
 
@@ -136,6 +202,39 @@ public sealed class TableProfileStore(TableStorage storage, PlaceDirectory place
         TableStorage.Set(e, "companyName", outing.Company?.Name);
         TableStorage.Set(e, "companyUrl", outing.Company?.Url);
         return MarkEdited(e, now);
+    }
+
+    public static CoverContent ToCoverContent(TableEntity e) => new CoverContent(e.GetString("coverPhotoId")).Tidy();
+
+    /// <summary>For a visit or an outing.</summary>
+    public static TableEntity ApplyTo(TableEntity e, CoverContent cover, DateTimeOffset now)
+    {
+        TableStorage.Set(e, "coverPhotoId", cover.Photo);
+        return MarkEdited(e, now);
+    }
+
+    /// <param name="outings">The ones that exist. When an outing is deleted, its photos stay with the park, as in <see cref="ProfileService"/>.</param>
+    public static PhotoContent ToPhotoContent(TableEntity e, IReadOnlySet<string> outings) =>
+        new PhotoContent(e.GetString("placeId"), e.GetString("outingId") is { } outing && outings.Contains(outing) ? outing : null).Tidy();
+
+    public static TableEntity ApplyTo(TableEntity e, PhotoContent photo)
+    {
+        TableStorage.Set(e, "placeId", photo.Place);
+        TableStorage.Set(e, "outingId", photo.Outing);
+        return e;
+    }
+
+    public static TableEntity ToRow(string userId, StoredPhoto photo, DateTimeOffset now)
+    {
+        var p = photo.Photo;
+        var row = ApplyTo(new TableEntity(userId, p.Id), new PhotoContent(p.Place, p.Outing));
+        TableStorage.Set(row, "takenAt", p.TakenAt);
+        TableStorage.Set(row, "caption", p.Caption);
+        TableStorage.Set(row, "width", p.Width);
+        TableStorage.Set(row, "height", p.Height);
+        TableStorage.Set(row, "originalName", photo.OriginalName);
+        TableStorage.Set(row, "createdAt", now.ToString("O"));
+        return row;
     }
 
     /// <summary>So scripts/storage-import.ts won't write over it.</summary>

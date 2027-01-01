@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
 
 namespace ParkPlanner.Api.Models;
@@ -73,6 +74,28 @@ public sealed record OutingContent(
     }
 }
 
+/// <summary>Where a photo belongs.</summary>
+/// <param name="Place">The slug of its park. It can differ from the outing's, because a hike can cross into another park.</param>
+/// <param name="Outing">The outing's ID. Null when the photo is just of the park.</param>
+public sealed record PhotoContent(string? Place, string? Outing) : IContent<PhotoContent>
+{
+    public PhotoContent Tidy() => new(Text.Clean(Place), Text.Clean(Outing));
+
+    public string? Problem() =>
+        Place is null || !Text.IsSlug(Place) ? "Choose a park."
+        : Outing is not null && !Text.IsId(Outing) ? "Choose an outing."
+        : null;
+}
+
+/// <summary>The photo that stands for a visit or an outing.</summary>
+/// <param name="Photo">Its ID, or null for no choice, which shows the oldest.</param>
+public sealed record CoverContent(string? Photo) : IContent<CoverContent>
+{
+    public CoverContent Tidy() => new(Text.Clean(Photo));
+
+    public string? Problem() => Photo is not null && !Text.IsId(Photo) ? "Choose a photo." : null;
+}
+
 /// <summary>Rules that several kinds of content share.</summary>
 public static partial class Text
 {
@@ -82,6 +105,13 @@ public static partial class Text
     public static DateOnly Today => DateOnly.FromDateTime(DateTime.UtcNow.AddHours(14));
 
     public static bool IsPastYear(int year) => year >= 1900 && year <= Today.Year;
+
+    /// <summary>Whether it's an ID as this app writes them: lowercase, with dashes.</summary>
+    public static bool IsId(string s) => Guid.TryParseExact(s, "D", out var id) && id.ToString() == s;
+
+    /// <summary>A date, with a time if it's known, such as "2021-06-15T11:53".</summary>
+    public static bool IsLocalTime(string s) =>
+        DateTime.TryParseExact(s, ["yyyy-MM-ddTHH:mm", "yyyy-MM-dd"], CultureInfo.InvariantCulture, DateTimeStyles.None, out var time) && IsPastYear(time.Year);
 
     /// <summary>In miles, when there is one.</summary>
     public static bool IsDistance(double? miles) => miles is null or (> 0 and <= 10_000);

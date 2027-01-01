@@ -103,7 +103,8 @@ export function LogPage() {
             units={units}
             onSave={async (before, after) => {
               const result = await saveOuting(id, before, after);
-              if (result.status === 'saved') setGoTo(excursionPath(excursion));
+              // To the outing itself, where photos can be added next.
+              if (result.status === 'saved') setGoTo(`${excursionPath(excursion)}#outing-${id}`);
               return result;
             }}
             onClose={() => setGoTo((saved) => saved ?? (getPlace(place) ? `/places/${place}` : countryPath('/hikes', code)))}

@@ -127,7 +127,7 @@ export interface ProfilePhoto {
   place?: string;
   /** Not set when the photo is just of the park. */
   outing?: string;
-  /** Local time where it was taken. */
+  /** Local time where it was taken, or just the date. */
   takenAt?: string;
   caption?: string;
   width: number;
@@ -180,6 +180,9 @@ export interface Hike extends DoneExcursion {
   effortBand: EffortBand | null;
 }
 
+/** Oldest first. Ones with no time go last, as in the API. */
+export const byTime = (a: ProfilePhoto, b: ProfilePhoto) => (a.takenAt ?? '9999').localeCompare(b.takenAt ?? '9999');
+
 const coverFirst = (photos: ProfilePhoto[], cover: string | undefined) =>
   [...photos].sort((a, b) => Number(b.id === cover) - Number(a.id === cover));
 
@@ -205,10 +208,10 @@ function groupOutings(excursions: Excursion[], profile: Profile): [Excursion, Ou
     .filter(([, outings]) => outings.length > 0);
 }
 
-/** Oldest first after the cover. Ones with no time go last, as in the API. */
+/** Oldest first after the cover. */
 const photosOf = (outing: Outing, profile: Profile) =>
   coverFirst(
-    profile.photos.filter((p) => p.outing === outing.id).sort((a, b) => (a.takenAt ?? '9999').localeCompare(b.takenAt ?? '9999')),
+    profile.photos.filter((p) => p.outing === outing.id).sort(byTime),
     outing.coverPhotoId,
   );
 

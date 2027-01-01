@@ -28,6 +28,7 @@ builder.Services.AddTransient<ConditionsService>();
 
 builder.Services.AddSingleton(TableStorage.Connect(builder.Configuration["STORAGE_CONNECTION"]));
 builder.Services.AddSingleton<IProfileStore, TableProfileStore>();
+builder.Services.AddSingleton<IPhotoFiles>(BlobPhotoFiles.Connect(builder.Configuration["STORAGE_CONNECTION"]));
 builder.Services.AddSingleton<ITipStore, TableTipStore>();
 builder.Services.AddSingleton<IExcursionStore, TableExcursionStore>();
 builder.Services.AddSingleton<SharedReads>();

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
+import { AddPhotos } from '../components/AddPhotos';
 import { EffortBadge } from '../components/EffortBadge';
 import { ExcursionEditor } from '../components/ExcursionEditor';
 import { Notes } from '../components/Notes';
@@ -31,7 +32,7 @@ function EditableOutings({ excursion, units }: Readonly<{ excursion: DoneExcursi
   return (
     <>
       {excursion.outings.map((o) => (
-        <div key={o.id} className="outing">
+        <div key={o.id} id={`outing-${o.id}`} className="outing">
           {editing === o.id ? (
             <OutingEditor
               // What's listed, not what was done.
@@ -54,6 +55,7 @@ function EditableOutings({ excursion, units }: Readonly<{ excursion: DoneExcursi
               )}
             </>
           )}
+          <AddPhotos to={{ place: excursion.place, outing: o.id }} label={`from ${whenDone(o)}`} date={o.date} />
         </div>
       ))}
       {!editing && <p className="outing"><Link to={`/log?excursion=${excursion.slug}`}>+ Log another time</Link></p>}

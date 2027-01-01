@@ -32,5 +32,5 @@ public sealed record Outing(
 public sealed record Company(string Name, string? Url);
 
 /// <param name="Outing">Null when the photo is just of the park.</param>
-/// <param name="TakenAt">Local time where it was taken, such as "2021-06-15T11:53".</param>
+/// <param name="TakenAt">Local time where it was taken, such as "2021-06-15T11:53", or just the date.</param>
 public sealed record Photo(string Id, string? Place, string? Outing, string? TakenAt, string? Caption, int Width, int Height);

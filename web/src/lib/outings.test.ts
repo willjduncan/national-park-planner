@@ -8,7 +8,7 @@ const saved: OutingContent = {
   excursion: crossing.slug, year: 2026, date: '2026-02-03', partial: true, miles: 4.83, gainFt: 1804, rating: 4, notes: 'Windy', company: { name: 'Shuttles', url: 'https://a.nz/x' },
 };
 const edit = (patch: Partial<OutingForm>, from: OutingContent | null = saved, units: 'metric' | 'imperial' = 'metric') =>
-  readOuting({ ...outingForm(from, units, today), ...patch }, crossing, units, from);
+  readOuting({ ...outingForm(from, units), ...patch }, crossing, units, from);
 
 describe('the outing form', () => {
   it('changes nothing until something is typed, even where the units are rounded', () => {
@@ -18,9 +18,11 @@ describe('the outing form', () => {
     expect(edit({}, bare)).toEqual(bare);
   });
 
-  it('suggests today for a new one, and needs nothing else', () => {
-    expect(edit({}, null)).toEqual({ excursion: crossing.slug, year: 2026, date: today, partial: false });
-    expect(outingProblem(edit({}, null), today)).toBeNull();
+  it("asks for the date of a new one, rather than suggesting one, and needs nothing else", () => {
+    expect(outingProblem(edit({}, null), today)).toBe('When was it?');
+    expect(outingProblem(edit({ exact: false }, null), today)).toBe('When was it?');
+    expect(edit({ date: today }, null)).toEqual({ excursion: crossing.slug, year: 2026, date: today, partial: false });
+    expect(outingProblem(edit({ date: today }, null), today)).toBeNull();
   });
 
   it('takes the year from the date, or only the year', () => {

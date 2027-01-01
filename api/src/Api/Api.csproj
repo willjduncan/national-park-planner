@@ -18,8 +18,21 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Azure.Data.Tables" Version="12.13.0" />
+    <PackageReference Include="Azure.Storage.Blobs" Version="12.30.2" />
     <PackageReference Include="Microsoft.Azure.Functions.Worker" Version="2.52.0" />
     <PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Http.AspNetCore" Version="2.1.1" />
     <PackageReference Include="Microsoft.Azure.Functions.Worker.Sdk" Version="2.1.0" />
+    <!-- Resizes photos. The main package has the Windows and macOS builds, and this one adds Linux, without needing fonts there. -->
+    <PackageReference Include="SkiaSharp" Version="4.159.0" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
   </ItemGroup>
+  <!-- SkiaSharp comes with every platform it knows and its Windows debug files: 480 MB, where Static Web Apps allows 250 for the whole site.
+       Azure doesn't say whether it runs this on Linux or Windows, so both stay, and macOS for running it locally. -->
+  <Target Name="TrimImageLibrary" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <SkiaFile Include="@(ResolvedFileToPublish)" Condition="$([System.String]::new('%(Filename)').StartsWith('libSkiaSharp'))" />
+      <SkiaFile Remove="@(SkiaFile)" Condition="'%(Extension)' != '.pdb' And $([System.Text.RegularExpressions.Regex]::IsMatch('%(RelativePath)', '^runtimes[\\/](linux-x64|win-x64|osx)[\\/]'))" />
+      <ResolvedFileToPublish Remove="@(SkiaFile)" />
+    </ItemGroup>
+  </Target>
 </Project>
