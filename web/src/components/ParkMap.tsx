@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import type { Country } from '../lib/profile';
 import { STYLE_URL } from './mapStyle';
 
-/** A park, or something outside the parks. */
+/** A park, or one or more trips outside the parks. */
 export interface Pin {
-  slug: string;
+  /** The page it opens, which also tells it apart. */
+  path: string;
   name: string;
   /** Without one, it's only on the list. */
   location?: { lat: number; lng: number };
@@ -31,8 +32,8 @@ interface Props {
   views: Country['mapViews'];
   pins: Pin[];
   hovered: string | null;
-  onHover: (slug: string | null) => void;
-  onSelect: (slug: string) => void;
+  onHover: (path: string | null) => void;
+  onSelect: (path: string) => void;
 }
 
 export function ParkMap({ views, pins, hovered, onHover, onSelect }: Props) {
@@ -80,7 +81,7 @@ export function ParkMap({ views, pins, hovered, onHover, onSelect }: Props) {
         m.getLayer('waterway_line_label') ? 'waterway_line_label' : undefined,
       );
 
-      m.addSource('places', { type: 'geojson', data: toGeoJson([]), promoteId: 'slug' });
+      m.addSource('places', { type: 'geojson', data: toGeoJson([]), promoteId: 'path' });
       m.addLayer({
         id: 'places',
         type: 'circle',
@@ -100,7 +101,7 @@ export function ParkMap({ views, pins, hovered, onHover, onSelect }: Props) {
       const feature = e.features?.[0];
       if (!feature) return;
       m.getCanvas().style.cursor = 'pointer';
-      handlers.current.onHover(feature.properties.slug as string);
+      handlers.current.onHover(feature.properties.path as string);
       popup
         .setLngLat((feature.geometry as Point).coordinates as [number, number])
         .setText(feature.properties.name as string)
@@ -112,8 +113,8 @@ export function ParkMap({ views, pins, hovered, onHover, onSelect }: Props) {
       popup.remove();
     });
     m.on('click', 'places', (e: MapLayerMouseEvent) => {
-      const slug = e.features?.[0]?.properties.slug as string | undefined;
-      if (slug) handlers.current.onSelect(slug);
+      const path = e.features?.[0]?.properties.path as string | undefined;
+      if (path) handlers.current.onSelect(path);
     });
 
     return () => {

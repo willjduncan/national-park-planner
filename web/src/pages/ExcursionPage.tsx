@@ -11,6 +11,7 @@ import { CountryTips, ParkTips, Tips } from '../components/Tips';
 import { countryOfPlace, getCountry, typeName } from '../data/content';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
+import { areaPath, areaSlug } from '../lib/areas';
 import { isCountrySlug } from '../lib/countries';
 import { countryPath, withCountry } from '../lib/countryUrl';
 import { formatDays, hikeStyles, routeTypes } from '../lib/excursions';
@@ -129,9 +130,10 @@ export function ExcursionPage() {
   }
   const hike = isHike(excursion) ? excursion : undefined;
   const place = getPlace(excursion.place);
+  const area = place ? undefined : areaSlug(excursion);
   const others = [...hikesAt(excursion.place), ...otherExcursionsAt(excursion.place)].filter(
     // Outside the parks, only what's in the same area: a whole country is too much.
-    (e) => e.slug !== slug && (place || (e.area && e.area === excursion.area)),
+    (e) => e.slug !== slug && (place || (area && areaSlug(e) === area)),
   );
 
   // Only the listed distance: what they did themselves may have been there and back.
@@ -178,7 +180,7 @@ export function ExcursionPage() {
           <span>{place.name}</span>
         </Link>
       ) : (
-        <p className="muted">{whereIs(excursion)}</p>
+        <p className="muted">{area && others.length > 0 ? <Link to={areaPath(area)}>{whereIs(excursion)}</Link> : whereIs(excursion)}</p>
       )}
 
       <dl className="stats">
