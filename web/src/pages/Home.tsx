@@ -5,7 +5,7 @@ import { SiteFooter } from '../components/SiteFooter';
 import { Tips } from '../components/Tips';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
-import { withCountry } from '../lib/countryUrl';
+import { countryPath, withCountry } from '../lib/countryUrl';
 import {
   filterPlaces,
   filtersFromParams,
@@ -40,6 +40,7 @@ function CountryTipList({ code, name }: Readonly<{ code: string; name: string }>
 export function Home() {
   const country = useCountry();
   const { placesIn, thumbnailFor, visitedCountIn } = useData();
+  const { canEdit } = useAccount();
   const places = useMemo(() => placesIn(country.code), [placesIn, country]);
   const regionLabel = country.regionLabel.toLowerCase();
   const [params, setParams] = useSearchParams();
@@ -61,6 +62,7 @@ export function Home() {
             <strong>{visitedCountIn(country.code)}</strong> of {places.length} national parks visited so far, ranked
             from favorite on down. Pick one from the list or the map.
           </p>
+          {canEdit && visitedCountIn(country.code) > 1 && <p><Link to={countryPath('/ranking', country.code)}>Change the ranking</Link></p>}
         </div>
 
         <CountryTipList key={country.code} code={country.code} name={country.nameInText ?? country.name} />

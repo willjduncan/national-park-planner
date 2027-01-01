@@ -28,7 +28,7 @@ Rules for the numbers:
 
 ## 2. The park
 - Each country has its own ranking. New Zealand slugs start with `nz-`. The site converts distances to the units of the country.
-- Rank a first visit last in its country. Ask where it belongs, then renumber the `rank` values in `content/owner.json`.
+- Rank a first visit last in its country, and leave every other `rank` alone. The ranking is edited on the site, so the import stops if those differ. Once it's published, the user can move the park with "Change the ranking" on the Parks page.
 - Offer to add their take as `notes` on the visit, in their words. If a note was already edited on the site, change it there instead: the import won't write over it.
 
 ## 3. Check

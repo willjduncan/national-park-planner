@@ -7,7 +7,7 @@ namespace ParkPlanner.Api.Services;
 /// <summary>Reads and changes Azure Table Storage. The tables are described in docs/PLAN.md.</summary>
 public sealed class TableProfileStore(TableStorage storage, PlaceDirectory places) : IProfileStore
 {
-    /// <summary>A gap between positions, so a park can move between two others by changing one row.</summary>
+    /// <summary>The gap between positions. The same as in scripts/lib/storage.ts.</summary>
     private const double RankStep = 1000;
 
     public Task<StoredUser?> FindUserAsync(string handle, CancellationToken ct) => storage.Use(async client =>
@@ -87,6 +87,39 @@ public sealed class TableProfileStore(TableStorage storage, PlaceDirectory place
 
     public Task<EditResult<CoverContent>> EditOutingCoverAsync(string userId, Guid id, Edit<CoverContent> edit, CancellationToken ct) =>
         EditCover("Outings", userId, id.ToString(), edit, photo => photo.Outing == id.ToString(), ct);
+
+    public Task<EditResult<RankingContent>> EditRankingAsync(string userId, string country, Edit<RankingContent> edit, CancellationToken ct) => storage.Use(async client =>
+    {
+        // As in TableStorage.Edit, but for many rows.
+        for (var attempt = 1; ; attempt++)
+        {
+            var rows = (await TableStorage.List(client, "Visits", userId, e => e, ct)).Where(e => places.IsIn(e.RowKey, country)).ToList();
+            var current = ToRankingContent(rows);
+            if (current == edit.After) return new EditResult<RankingContent>(EditStatus.Saved, current);
+            if (current != edit.Before) return new EditResult<RankingContent>(EditStatus.Conflict, current);
+            if (!edit.After!.HasSameParksAs(current)) return new EditResult<RankingContent>(EditStatus.Refused, current, "Rank every park you've been to, and no others.");
+
+            if (await TableStorage.TryMergeAll(client.GetTableClient("Visits"), Moves(rows, edit.After), ct)) return new EditResult<RankingContent>(EditStatus.Saved, edit.After);
+            if (attempt == 2) throw new StoreUnavailableException("The ranking keeps changing.");
+        }
+    }, ct);
+
+    public static RankingContent ToRankingContent(IEnumerable<TableEntity> visits) =>
+        new RankingContent([.. visits.Select(ToVisit).GroupBy(v => v.RankPosition).OrderBy(tie => tie.Key).Select(tie => tie.Select(v => v.Place).ToList())]).Tidy();
+
+    /// <summary>
+    /// Only the parks whose position changes, and only that column. They aren't marked as edited, which is about a visit's
+    /// years and notes: scripts/storage-import.ts always takes the ranking from here.
+    /// </summary>
+    public static List<TableEntity> Moves(IEnumerable<TableEntity> visits, RankingContent ranking)
+    {
+        var positions = ranking.Places!.SelectMany((tie, i) => tie.Select(place => (place, position: (i + 1) * RankStep))).ToDictionary(x => x.place, x => x.position);
+        return
+        [
+            .. visits.Where(e => ToVisit(e).RankPosition != positions[e.RowKey])
+                .Select(e => new TableEntity(e.PartitionKey, e.RowKey) { ETag = e.ETag, ["rankPosition"] = positions[e.RowKey] }),
+        ];
+    }
 
     private Task<EditResult<CoverContent>> EditCover(
         string table, string userId, string row, Edit<CoverContent> edit, Func<Photo, bool> belongs, CancellationToken ct) =>

@@ -10,6 +10,7 @@ import { Home } from './pages/Home';
 import { LogPage } from './pages/LogPage';
 import { NotFound } from './pages/NotFound';
 import { PlacePage } from './pages/PlacePage';
+import { RankingPage } from './pages/RankingPage';
 
 const router = createBrowserRouter([
   {
@@ -21,6 +22,7 @@ const router = createBrowserRouter([
       { path: '/hikes/:slug', element: <ExcursionPage /> },
       { path: '/excursions/:slug', element: <ExcursionPage /> },
       { path: '/log', element: <LogPage /> },
+      { path: '/ranking', element: <RankingPage /> },
       { path: '*', element: <NotFound /> },
     ],
   },

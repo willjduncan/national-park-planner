@@ -27,6 +27,11 @@ public interface IProfileStore
     /// <param name="edit">Tidied and checked, with both a before and an after.</param>
     Task<EditResult<CoverContent>> EditOutingCoverAsync(string userId, Guid id, Edit<CoverContent> edit, CancellationToken ct);
 
+    /// <summary>Changes the order of every park they've been to in one country, all at once.</summary>
+    /// <param name="country">Its code in lower case, such as "nz".</param>
+    /// <param name="edit">Tidied and checked, with both a before and an after.</param>
+    Task<EditResult<RankingContent>> EditRankingAsync(string userId, string country, Edit<RankingContent> edit, CancellationToken ct);
+
     /// <returns>Null when they have no such photo.</returns>
     Task<Photo?> FindPhotoAsync(string userId, Guid id, CancellationToken ct);
 

@@ -74,8 +74,7 @@ public sealed class PhotosFunction(IProfileStore store, IPhotoFiles files, Profi
         HttpRequest req, Func<StoredUser, Edit<CoverContent>, Task<EditResult<CoverContent>>> save, CancellationToken ct) =>
         requests.HandleEdit(
             req,
-            // To a store, no after means deleting the whole row.
-            (_, edit) => edit is { Before: not null, After: not null } ? null : SignedInRequests.Error(400, "The request isn't valid."),
+            SignedInRequests.ChangesOnly,
             save,
             profiles.Forget,
             ct);

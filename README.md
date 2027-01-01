@@ -17,7 +17,7 @@ My own history:
 - `content/profile.json`: a saved copy of what the API returns, built into the site so pages open instantly and work if the API is down. Don't edit it by hand.
 
 ## Editing on the site
-Sign in with GitHub from the link at the bottom of any page. You can then log an outing from the Hikes page, a park or a hike, and edit or delete it later. You can also edit your take on a park and the years you went, and the useful links and tips on a park or hike. The first outing in a park adds your visit, ranked last. If a hike isn't listed yet, choose "Not listed? Add it" when logging it. Its distance, route type, links and other facts can be edited on its page. A link has a short note, and a tip can have a link. Both are grouped by category, such as Getting there or Camping and huts. Edits go live without a commit. Azure runs the sign-in, so it only works on the deployed site, not with `npm run dev`.
+Sign in with GitHub from the link at the bottom of any page. You can then log an outing from the Hikes page, a park or a hike, and edit or delete it later. You can also put the parks in order ("Change the ranking" on the Parks page), and edit your take on a park, the years you went, and the useful links and tips on a park or hike. The first outing in a park adds your visit, ranked last. If a hike isn't listed yet, choose "Not listed? Add it" when logging it. Its distance, route type, links and other facts can be edited on its page. A link has a short note, and a tip can have a link. Both are grouped by category, such as Getting there or Camping and huts. Edits go live without a commit. Azure runs the sign-in, so it only works on the deployed site, not with `npm run dev`.
 
 Only a linked account can edit. To link one, sign in, copy the ID shown at the bottom of the page, and run `npm run identity:link -- <ID>` (a dry run until you add `--apply`).
 
@@ -38,7 +38,7 @@ npm test
 To see live conditions too, run `npm run api` in a second terminal. It needs `NPS_API_KEY`, `DOC_API_KEY` and `STORAGE_CONNECTION` in `api/src/Api/local.settings.json`. Run `npm run content` before building the API any other way, because it reads the list of places from there.
 
 ## Publishing changes to `content/`
-Outings, excursions and tips written by hand, and ranks, reach the site through Azure Storage. The import is a dry run until you add `--apply`. These need `STORAGE_CONNECTION` in the same file.
+Outings, excursions and tips written by hand reach the site through Azure Storage. The import is a dry run until you add `--apply`. These need `STORAGE_CONNECTION` in the same file.
 
 ```sh
 npm run backup                      # copies what was edited on the site into content/

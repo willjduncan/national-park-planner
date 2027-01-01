@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Navigate, useLocation, useSearchParams } from 'react-router-dom';
+import { Navigate, useSearchParams } from 'react-router-dom';
 import { ExcursionEditor } from '../components/ExcursionEditor';
 import { OutingEditor } from '../components/OutingEditor';
+import { OwnerOnly } from '../components/OwnerOnly';
 import { countries, getCountry } from '../data/content';
 import { useAccount } from '../data/useAccount';
 import { useData } from '../data/useData';
-import { signInUrl } from '../lib/account';
 import { countryPath } from '../lib/countryUrl';
 import { excursionPath, type Excursion } from '../lib/profile';
 import { useCountry } from '../lib/useCountry';
@@ -16,9 +16,8 @@ const NEW = 'new';
 
 /** Logs an outing: choose the park, then what was done there, or add it to the list. `?place=` or `?excursion=` chooses for them. */
 export function LogPage() {
-  const { canEdit, saveExcursion, saveOuting } = useAccount();
+  const { saveExcursion, saveOuting } = useAccount();
   const { getExcursion, getListed, getPlace, listedAt, loading, placesIn } = useData();
-  const { pathname, search } = useLocation();
   const { code } = useCountry();
   const [params] = useSearchParams();
   const asked = params.get('excursion') ?? '';
@@ -30,23 +29,13 @@ export function LogPage() {
   const [goTo, setGoTo] = useState<string>();
   if (goTo) return <Navigate to={goTo} replace />;
 
-  if (!canEdit) {
-    return (
-      <div className="page page--narrow">
-        <h1>Log an outing</h1>
-        <p>Only the site's owner can do this. If that's you, <a href={signInUrl(pathname + search)}>sign in</a>.</p>
-      </div>
-    );
-  }
-
   const excursion = getListed(slug);
   const here = listedAt(place).sort(byName);
   const kinds: [string, Excursion[]][] = [['Hikes', here.filter((e) => e.type === 'hike')], ['Everything else', here.filter((e) => e.type !== 'hike')]];
   const { units } = getCountry(getPlace(place)?.country ?? code);
 
   return (
-    <div className="page page--narrow">
-      <h1>Log an outing</h1>
+    <OwnerOnly title="Log an outing">
       <div className="editor">
         <div className="editor__fields">
           <label className="editor__wide">
@@ -111,6 +100,6 @@ export function LogPage() {
           />
         )}
       </div>
-    </div>
+    </OwnerOnly>
   );
 }

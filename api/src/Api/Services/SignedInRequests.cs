@@ -53,6 +53,10 @@ public sealed class SignedInRequests(IProfileStore store, ILogger<SignedInReques
             };
         }, ct);
 
+    /// <summary>A `refuse` for what can only be changed, such as a cover. To a store, no after means deleting the whole row.</summary>
+    public static IActionResult? ChangesOnly<T>(StoredUser user, Edit<T> edit) where T : class =>
+        edit is { Before: not null, After: not null } ? null : Error(400, "The request isn't valid.");
+
     /// <returns>Null when the body isn't JSON of the right shape, or is far too big.</returns>
     public static async Task<T?> ReadAsync<T>(HttpRequest req, CancellationToken ct) where T : class
     {

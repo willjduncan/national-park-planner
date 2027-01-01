@@ -96,6 +96,32 @@ public sealed record CoverContent(string? Photo) : IContent<CoverContent>
     public string? Problem() => Photo is not null && !Text.IsId(Photo) ? "Choose a photo." : null;
 }
 
+/// <summary>The parks someone has been to in one country, favorite first.</summary>
+/// <param name="Places">Their slugs. Parks that are tied share a group.</param>
+public sealed record RankingContent(IReadOnlyList<IReadOnlyList<string>>? Places) : IContent<RankingContent>
+{
+    public RankingContent Tidy() => new(
+    [
+        .. (Places ?? [])
+            .Select(tie => (IReadOnlyList<string>)[.. (tie ?? []).Select(p => Text.Clean(p) ?? "").Order(StringComparer.Ordinal)])
+            .Where(tie => tie.Count > 0),
+    ]);
+
+    public string? Problem()
+    {
+        var all = Places!.SelectMany(tie => tie).ToList();
+        return all.Count == 0 || all.Contains("") || all.Distinct().Count() < all.Count ? "Each park needs one place in the ranking." : null;
+    }
+
+    public bool HasSameParksAs(RankingContent other) =>
+        Places!.SelectMany(tie => tie).ToHashSet().SetEquals(other.Places!.SelectMany(tie => tie));
+
+    // Records compare lists by reference.
+    public bool Equals(RankingContent? other) =>
+        other is not null && (Places ?? []).Select(tie => string.Join('|', tie)).SequenceEqual((other.Places ?? []).Select(tie => string.Join('|', tie)));
+    public override int GetHashCode() => Places?.Count ?? 0;
+}
+
 /// <summary>Rules that several kinds of content share.</summary>
 public static partial class Text
 {

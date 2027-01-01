@@ -94,6 +94,23 @@ public sealed class TableStorage
         }
     }
 
+    /// <summary>Changes the given columns of several rows with the same partition key: all of them, or none.</summary>
+    /// <param name="rows">Up to 100, which is as many as Azure changes at once. Each has the ETag it was read with.</param>
+    /// <returns>False when someone else changed one meanwhile.</returns>
+    public static async Task<bool> TryMergeAll(TableClient table, IReadOnlyCollection<TableEntity> rows, CancellationToken ct)
+    {
+        if (rows.Count == 0) return true;
+        try
+        {
+            await table.SubmitTransactionAsync(rows.Select(r => new TableTransactionAction(TableTransactionActionType.UpdateMerge, r, r.ETag)), ct);
+            return true;
+        }
+        catch (RequestFailedException ex) when (ex.Status is 404 or 412)
+        {
+            return false;
+        }
+    }
+
     public static async Task<TableEntity?> Get(TableServiceClient client, string table, string partition, string row, CancellationToken ct)
     {
         var found = await client.GetTableClient(table).GetEntityIfExistsAsync<TableEntity>(partition, row, cancellationToken: ct);

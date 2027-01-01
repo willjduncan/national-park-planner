@@ -122,6 +122,18 @@ describe('changes made on the site', () => {
     expect(mine.visits.map((v) => [v.place, v.rank])).toEqual([['nz-fiordland', 1], ['arches', 1], ['kings-canyon', 1], ['yosemite', 2]]);
   });
 
+  it('can be a new ranking, in one country', () => {
+    const rows = after((r) => {
+      const position: Record<string, number> = { yosemite: 1000, zion: 2000, arches: 2000, 'kings-canyon': 3000 };
+      for (const v of r.Visits) v.rankPosition = position[v.rowKey] ?? v.rankPosition;
+    });
+    const { changed, mine } = pull(rows);
+    expect(changed).toEqual(['the ranking']);
+    expect(mine.visits.map((v) => [v.place, v.rank])).toEqual([['zion', 2], ['nz-fiordland', 1], ['arches', 2], ['kings-canyon', 3], ['yosemite', 1]]);
+    expect(pull(rows, mine).changed).toEqual([]);
+    expect(toRows(mine, rows, counter())).toEqual(rows);
+  });
+
   it('leave alone what was written by hand and is not in storage yet', () => {
     const mine = structuredClone(owner);
     mine.visits.push({ place: 'olympic', rank: 4, years: [2027] });
