@@ -166,6 +166,8 @@ select {
 
 .filters { display: grid; gap: 0.6rem; }
 .filters__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+/* A third one gets a row to itself. */
+.filters__row > :nth-child(3) { grid-column: 1 / -1; }
 
 .filters input,
 .filters select {

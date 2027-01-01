@@ -115,6 +115,8 @@ export function dataFor(profile: Profile, tips: Tips, excursions: Excursions) {
     /** A hike or anything else there is a page for, done or not. */
     getListed: (slug: string) => listedBySlug.get(slug),
     listedAt: (place: string) => listed.filter((e) => e.place === place),
+    /** The kinds of activity listed there, done or not. */
+    activitiesAt: (place: string) => listed.filter((e) => e.place === place).map((e) => e.type),
 
     /** A hike or anything else I've done. */
     getExcursion: (slug: string) => excursionBySlug.get(slug),

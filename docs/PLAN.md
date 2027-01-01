@@ -164,6 +164,7 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
   - Visits and the ranking are only about parks. An outing outside them has no visit, so its photos always belong to the outing, and it can't be deleted until they're moved or deleted.
   - If an area needs a page of its own later, it can show everything with that `area`. No slug has to change.
   - The map and list show parks by default. "Beyond" and "Everything" add the rest, as rings instead of dots. The choice only appears once a country has something to switch to.
+  - The map and list can be narrowed to one activity. That keeps the trips of that kind, and the parks that have one listed.
   - Places that share a name, such as Bridal Veil Falls, get the state added to the second one's slug.
 - **A photo is stored once and belongs to an outing,** or to a park when it isn't from one. Nothing keeps a second list of the same photos.
 - **Galleries are looked up, not picked by hand.** A park shows its own photos plus those of every outing there. A region shows every outing in it.

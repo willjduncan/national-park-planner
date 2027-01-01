@@ -4,10 +4,12 @@ import type { Pin } from '../components/ParkMap';
 import { SiteFooter } from '../components/SiteFooter';
 import { Tips } from '../components/Tips';
 import { useAccount } from '../data/useAccount';
+import { excursionTypes } from '../data/content';
 import { useData } from '../data/useData';
 import { countrySlug } from '../lib/countries';
 import { countryPath, withCountry } from '../lib/countryUrl';
 import {
+  activityOptions,
   filterBeyond,
   filterPlaces,
   filtersFromParams,
@@ -80,7 +82,7 @@ const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 
 export function Home() {
   const country = useCountry();
-  const { beyondIn, placesIn, thumbnailFor, thumbnailForExcursion, visitedCountIn } = useData();
+  const { activitiesAt, beyondIn, placesIn, thumbnailFor, thumbnailForExcursion, visitedCountIn } = useData();
   const { canEdit } = useAccount();
   const places = useMemo(() => placesIn(country.code), [placesIn, country]);
   const beyond = useMemo(() => beyondIn(country.code), [beyondIn, country]);
@@ -89,11 +91,20 @@ export function Home() {
   const key = params.toString();
   const filters = useMemo(() => filtersFromParams(new URLSearchParams(key)), [key]);
   const { show } = filters;
-  const shown = useMemo(() => (show === 'beyond' ? [] : filterPlaces(places, filters)), [places, filters, show]);
+  const shown = useMemo(() => (show === 'beyond' ? [] : filterPlaces(places, filters, activitiesAt)), [places, filters, show, activitiesAt]);
   const shownBeyond = useMemo(() => (show === 'parks' ? [] : filterBeyond(beyond, filters)), [beyond, filters, show]);
   const regions = useMemo(
     () => regionOptions([...(show === 'beyond' ? [] : places), ...(show === 'parks' ? [] : beyond)], filters.region),
     [places, beyond, show, filters.region],
+  );
+  const activities = useMemo(
+    () =>
+      activityOptions(
+        excursionTypes,
+        [...(show === 'beyond' ? [] : places.flatMap((p) => activitiesAt(p.slug))), ...(show === 'parks' ? [] : beyond.map((e) => e.type))],
+        filters.activity,
+      ),
+    [places, beyond, show, activitiesAt, filters.activity],
   );
   const pins = useMemo<Pin[]>(
     () => [
@@ -175,6 +186,12 @@ export function Home() {
               <option value="">All {regionLabel}</option>
               {regions.map((s) => (
                 <option key={s}>{s}</option>
+              ))}
+            </select>
+            <select aria-label="Activity" value={filters.activity} onChange={(e) => update({ activity: e.target.value })}>
+              <option value="">Any activity</option>
+              {activities.map(({ id, name }) => (
+                <option key={id} value={id}>{name}</option>
               ))}
             </select>
             {show !== 'beyond' && <select
