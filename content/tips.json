@@ -471,6 +471,40 @@
       ]
     }
   ],
+  "us--bodie": [
+    {
+      "id": "e3be3c75-61c3-4406-9d31-5423a07a27d9",
+      "kind": "link",
+      "category": "other",
+      "heading": "Bodie Website",
+      "link": {
+        "name": "Bodie Information",
+        "url": "https://www.monocounty.org/places-to-go/bodie/"
+      }
+    }
+  ],
+  "us--salmon-river-rafting": [
+    {
+      "id": "877282af-9be8-4118-b569-fcedce55bce5",
+      "kind": "link",
+      "category": "booking",
+      "link": {
+        "name": "Mountain River Outfitters",
+        "url": "https://idahoriver.com/"
+      }
+    }
+  ],
+  "us--teton-horseback-ride": [
+    {
+      "id": "a2412d6e-4437-41c9-b863-52a776bd031d",
+      "kind": "link",
+      "category": "booking",
+      "link": {
+        "name": "Swift Creek Outfitters",
+        "url": "https://www.horsebackadv.com/"
+      }
+    }
+  ],
   "white-sands": [
     {
       "id": "672221eb-96b3-4142-b52a-24ed788707b8",

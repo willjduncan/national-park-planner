@@ -39,7 +39,7 @@ interface Props {
 
 /** Adds or edits a hike or anything else there is to do. These are the facts, the same for everyone. */
 export function ExcursionEditor({ place, excursion, units, onSave, onClose }: Readonly<Props>) {
-  const { getListed } = useData();
+  const { beyondIn, getListed } = useData();
   const [saved] = useState(() => excursion && tidyExcursion(excursion));
   const [form, setForm] = useState(() => excursionForm(saved, units));
   const update = (patch: Partial<ExcursionForm>) => setForm((f) => ({ ...f, ...patch }));
@@ -125,8 +125,12 @@ export function ExcursionEditor({ place, excursion, units, onSave, onClose }: Re
         <>
           <label className="editor__wide">
             Area (optional)
-            <input value={form.area} maxLength={120} placeholder="Such as Goblin Valley State Park" onChange={(e) => update({ area: e.target.value })} />
+            <input value={form.area} maxLength={120} placeholder="Such as Goblin Valley State Park" list="areas" onChange={(e) => update({ area: e.target.value })} />
           </label>
+          {/* Trips are grouped by area, so suggest the ones there are. */}
+          <datalist id="areas">
+            {[...new Set(beyondIn(country.code).flatMap((e) => e.area ?? []))].sort((a, b) => a.localeCompare(b)).map((a) => <option key={a} value={a} />)}
+          </datalist>
           {/* One more than is chosen, for places that cross a border. */}
           {[...form.regions, ''].map((region, i) => (
             <label key={i}>

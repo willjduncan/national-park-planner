@@ -4,10 +4,13 @@ import type { Pin } from '../components/ParkMap';
 import { SiteFooter } from '../components/SiteFooter';
 import { Tips } from '../components/Tips';
 import { useAccount } from '../data/useAccount';
+import { excursionTypes } from '../data/content';
 import { useData } from '../data/useData';
+import { groupByArea } from '../lib/areas';
 import { countrySlug } from '../lib/countries';
 import { countryPath, withCountry } from '../lib/countryUrl';
 import {
+  activityOptions,
   filterBeyond,
   filterPlaces,
   filtersFromParams,
@@ -18,7 +21,6 @@ import {
   type Show,
   type VisitStatus,
 } from '../lib/filterPlaces';
-import { excursionPath } from '../lib/profile';
 import { whereabouts } from '../lib/excursions';
 import { useCountry } from '../lib/useCountry';
 
@@ -76,11 +78,12 @@ function PlaceRow({ to, name, thumb, meta, badge, isHovered, onHover }: Readonly
 }
 
 const notYet = <span className="rank-badge rank-badge--todo">Not yet</span>;
+const placePath = (slug: string) => `/places/${slug}`;
 const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 
 export function Home() {
   const country = useCountry();
-  const { beyondIn, placesIn, thumbnailFor, thumbnailForExcursion, visitedCountIn } = useData();
+  const { activitiesAt, beyondIn, placesIn, thumbnailFor, thumbnailForExcursion, visitedCountIn } = useData();
   const { canEdit } = useAccount();
   const places = useMemo(() => placesIn(country.code), [placesIn, country]);
   const beyond = useMemo(() => beyondIn(country.code), [beyondIn, country]);
@@ -89,18 +92,34 @@ export function Home() {
   const key = params.toString();
   const filters = useMemo(() => filtersFromParams(new URLSearchParams(key)), [key]);
   const { show } = filters;
-  const shown = useMemo(() => (show === 'beyond' ? [] : filterPlaces(places, filters)), [places, filters, show]);
+  const shown = useMemo(() => (show === 'beyond' ? [] : filterPlaces(places, filters, activitiesAt)), [places, filters, show, activitiesAt]);
   const shownBeyond = useMemo(() => (show === 'parks' ? [] : filterBeyond(beyond, filters)), [beyond, filters, show]);
+  const stops = useMemo(() => groupByArea(shownBeyond), [shownBeyond]);
   const regions = useMemo(
     () => regionOptions([...(show === 'beyond' ? [] : places), ...(show === 'parks' ? [] : beyond)], filters.region),
     [places, beyond, show, filters.region],
   );
+  const activities = useMemo(
+    () =>
+      activityOptions(
+        excursionTypes,
+        [...(show === 'beyond' ? [] : places.flatMap((p) => activitiesAt(p.slug))), ...(show === 'parks' ? [] : beyond.map((e) => e.type))],
+        filters.activity,
+      ),
+    [places, beyond, show, activitiesAt, filters.activity],
+  );
   const pins = useMemo<Pin[]>(
     () => [
-      ...shown.map(({ slug, name, visited, details }) => ({ slug, name, visited, location: details?.location, isPark: true })),
-      ...shownBeyond.map(({ slug, name, done, location }) => ({ slug, name, visited: done, location, isPark: false })),
+      ...shown.map(({ slug, name, visited, details }) => ({ path: placePath(slug), name, visited, location: details?.location, isPark: true })),
+      ...stops.map(({ path, name, trips, location }) => ({
+        path,
+        name: trips.length > 1 ? `${name}, ${count(trips.length, 'trip')}` : name,
+        visited: trips.some((e) => e.done),
+        location,
+        isPark: false,
+      })),
     ],
-    [shown, shownBeyond],
+    [shown, stops],
   );
   const [hovered, setHovered] = useState<string | null>(null);
   const navigate = useNavigate();
@@ -110,11 +129,8 @@ export function Home() {
   const update = (patch: Partial<PlaceFilters>) =>
     setParams(withCountry(filtersToParams({ ...filters, ...patch }), country.code), { replace: true });
 
-  const hoverOf = (slug: string) => ({ isHovered: hovered === slug, onHover: (on: boolean) => setHovered(on ? slug : null) });
-  const pathTo = (slug: string) => {
-    const trip = shownBeyond.find((e) => e.slug === slug);
-    return trip ? excursionPath(trip) : `/places/${slug}`;
-  };
+  /** Where a row goes, which is also how it's matched with its pin. */
+  const linkTo = (path: string) => ({ to: path, isHovered: hovered === path, onHover: (on: boolean) => setHovered(on ? path : null) });
 
   return (
     <div className="explore">
@@ -177,6 +193,12 @@ export function Home() {
                 <option key={s}>{s}</option>
               ))}
             </select>
+            <select aria-label="Activity" value={filters.activity} onChange={(e) => update({ activity: e.target.value })}>
+              <option value="">Any activity</option>
+              {activities.map(({ id, name }) => (
+                <option key={id} value={id}>{name}</option>
+              ))}
+            </select>
             {show !== 'beyond' && <select
               aria-label="Sort by"
               value={filters.sort}
@@ -202,12 +224,11 @@ export function Home() {
             {shown.map((p) => (
               <PlaceRow
                 key={p.slug}
-                to={`/places/${p.slug}`}
                 name={p.name}
                 thumb={thumbnailFor(p)}
                 meta={p.regions.join(', ')}
                 badge={p.visited ? <span className="rank-badge" title="My ranking">#{p.rank}</span> : notYet}
-                {...hoverOf(p.slug)}
+                {...linkTo(placePath(p.slug))}
               />
             ))}
           </ol>
@@ -216,15 +237,14 @@ export function Home() {
           <>
             {show === 'all' && <h2 className="explore__beyond">Beyond the parks</h2>}
             <ul className="place-list">
-              {shownBeyond.map((e) => (
+              {stops.map(({ path, name, trips }) => (
                 <PlaceRow
-                  key={e.slug}
-                  to={excursionPath(e)}
-                  name={e.name}
-                  thumb={thumbnailForExcursion(e.slug)}
-                  meta={whereabouts(e)}
-                  badge={e.done ? <span className="rank-badge">{e.years.at(-1)}</span> : notYet}
-                  {...hoverOf(e.slug)}
+                  key={path}
+                  name={name}
+                  thumb={trips.map((e) => thumbnailForExcursion(e.slug)).find(Boolean)}
+                  meta={trips.length > 1 ? `${count(trips.length, 'trip')}, ${whereabouts({ regions: [...new Set(trips.flatMap((e) => e.regions ?? []))] })}` : whereabouts(trips[0])}
+                  badge={trips.some((e) => e.done) ? <span className="rank-badge">{Math.max(...trips.flatMap((e) => e.years))}</span> : notYet}
+                  {...linkTo(path)}
                 />
               ))}
             </ul>
@@ -241,7 +261,7 @@ export function Home() {
             pins={pins}
             hovered={hovered}
             onHover={setHovered}
-            onSelect={(slug) => navigate(pathTo(slug))}
+            onSelect={(path) => void navigate(path)}
           />
         </Suspense>
       </section>

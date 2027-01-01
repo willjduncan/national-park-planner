@@ -67,6 +67,7 @@ The content build fails on invalid content: a personal field in a shared file, a
 | `/places/:slug` | Hero photo, the owner's rank and take, hikes and other outings done here, live conditions, and NPS details (fees, directions, official links). |
 | `/hikes` | The core of the site: every hike as photo cards or a table, sortable and filterable by effort, miles, gain, type, permit and month. |
 | `/hikes/:slug` | Stats, effort band, notes, photos, AllTrails link, and its place. |
+| `/areas/:slug` | Everything in one area outside the parks, such as a national monument. |
 | `/excursions/:slug` | The same page for anything that isn't a hike, with the tour company used. |
 | `/ranking` | The owner puts the parks they've been to in order, one country at a time. |
 | `/about` | Who's behind it, and how difficulty is rated. |
@@ -162,8 +163,9 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
 - **Excursions don't need a park.** Outside the parks, the slug starts with the country's code, as in `us--monument-valley`, and the same code is its partition, and the place of its photos.
   - `regions` lists every state or region it's in, as JSON, because some are in two. It isn't in the slug, so it can be corrected. `area` is the name of where it is, such as Goblin Valley State Park. `lat` and `lng` are its pin. Ones in a park can have a pin too, for planning drives later.
   - Visits and the ranking are only about parks. An outing outside them has no visit, so its photos always belong to the outing, and it can't be deleted until they're moved or deleted.
-  - If an area needs a page of its own later, it can show everything with that `area`. No slug has to change.
+  - Trips with the same `area` share one pin, one row and a page, and a trip that's alone in its area opens directly. Grouping comes after the filters, so it only counts trips that match. There's no table of areas: the page's address comes from the name, so renaming an area changes it.
   - The map and list show parks by default. "Beyond" and "Everything" add the rest, as rings instead of dots. The choice only appears once a country has something to switch to.
+  - The map and list can be narrowed to one activity. That keeps the trips of that kind, and the parks that have one listed.
   - Places that share a name, such as Bridal Veil Falls, get the state added to the second one's slug.
 - **A photo is stored once and belongs to an outing,** or to a park when it isn't from one. Nothing keeps a second list of the same photos.
 - **Galleries are looked up, not picked by hand.** A park shows its own photos plus those of every outing there. A region shows every outing in it.

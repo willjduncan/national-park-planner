@@ -1273,6 +1273,13 @@
    "partial": false
   },
   {
+   "id": "42ab1e40-1755-406e-93a6-41a4aedce2ae",
+   "excursion": "nz--koropuku-falls",
+   "year": 2025,
+   "date": "2025-12-10",
+   "partial": false
+  },
+  {
    "id": "42d26ef8-73e1-4421-9ab7-5fd03dcb2508",
    "excursion": "nz--lake-waikaremoana",
    "year": 2025,
@@ -1286,6 +1293,13 @@
    "partial": false
   },
   {
+   "id": "ad931b04-6da0-4588-a472-afdadd37b51a",
+   "excursion": "nz--mclean-falls",
+   "year": 2025,
+   "date": "2025-12-10",
+   "partial": false
+  },
+  {
    "id": "6ef58645-8966-447b-b1a4-0daca2e82ec4",
    "excursion": "nz--moke-lake-loop",
    "year": 2025,
@@ -1296,6 +1310,13 @@
    "excursion": "nz--pinnacles",
    "year": 2026,
    "date": "2026-04-19",
+   "partial": false
+  },
+  {
+   "id": "4f8a2232-2213-49c3-a1fe-387a99ee885d",
+   "excursion": "nz--putangirua-pinnacles",
+   "year": 2025,
+   "date": "2025-10-27",
    "partial": false
   },
   {
@@ -1629,6 +1650,13 @@
    "coverPhotoId": "63d6ffdc-5b18-4ed1-8df0-2d9342c64f1c"
   },
   {
+   "id": "ce4cdaa5-178f-4e95-8be7-e2763b3c0b77",
+   "excursion": "nz-tongariro--waitonga-falls",
+   "year": 2025,
+   "date": "2025-10-07",
+   "partial": false
+  },
+  {
    "id": "098b7abc-9ec5-4460-bd9b-648afe4c5cd0",
    "excursion": "nz-westland-tai-poutini--fox-glacier-south-side-walkway",
    "year": 2025,
@@ -1863,14 +1891,18 @@
    "excursion": "us--bodie",
    "year": 2021,
    "date": "2021-07-01",
-   "partial": false
+   "partial": false,
+   "rating": 5,
+   "notes": "This is a very fascinating ghost town and it's in really good shape in the grand scheme of things. I highly recommend it as a break from hiking to rest one's legs a little. It pairs well with the north part of Yosemite."
   },
   {
    "id": "8b2c52be-c349-45d8-b0ba-4e80e7ed80ec",
    "excursion": "us--chimney-rock",
    "year": 2021,
    "date": "2021-06-05",
-   "partial": false
+   "partial": false,
+   "rating": 4,
+   "notes": "It's a very neat formation, and a worthwhile thing to see in Nebraska"
   },
   {
    "id": "8ad92c73-41ba-40a6-a78d-43f83eecb5c6",
@@ -1965,7 +1997,9 @@
    "excursion": "us--monument-rocks",
    "year": 2021,
    "date": "2021-06-05",
-   "partial": false
+   "partial": false,
+   "rating": 3,
+   "notes": "It was fine. I couldn't find anything better to do in Kansas."
   },
   {
    "id": "464dffa6-266b-4881-9bbb-af7fbd9f586b",
@@ -2001,6 +2035,8 @@
    "year": 2021,
    "date": "2021-07-21",
    "partial": false,
+   "rating": 5,
+   "notes": "This was some great rafting, and my whole family had a blast.",
    "company": {
     "name": "Mountain River Outfitters"
    }
@@ -2009,7 +2045,9 @@
    "id": "bd037813-90fd-4951-892e-b2e6476df50c",
    "excursion": "us--scotts-bluff",
    "year": 2021,
-   "partial": false
+   "partial": false,
+   "rating": 4,
+   "notes": "A really pleasant hike. If you are going to see Chimney Rock, I recommend adding this too."
   },
   {
    "id": "dffae544-3604-435a-b6e9-d65d6b3e0bb5",
@@ -2017,6 +2055,8 @@
    "year": 2021,
    "date": "2021-07-28",
    "partial": false,
+   "rating": 5,
+   "notes": "Great time. Unfortunately visibility was poor but the ride was fun and the guides pleasant.",
    "company": {
     "name": "Swift Creek Outfitters"
    }
@@ -5778,6 +5818,246 @@
    "id": "cbe2f05e-a016-422b-9de7-85b4dba66a69",
    "place": "theodore-roosevelt",
    "takenAt": "2021-07-30T15:13",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "5026a1e9-1991-4947-83bd-dca1c88f3a03",
+   "place": "us",
+   "outing": "03ec0fef-34df-4035-892f-31f357335548",
+   "takenAt": "2021-06-05T09:19",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "de8c7af6-958b-421e-96e1-2f244fa54f18",
+   "place": "us",
+   "outing": "03ec0fef-34df-4035-892f-31f357335548",
+   "takenAt": "2021-06-05T09:21",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "11b8dfdf-b78b-47f5-b08e-016dcebbda89",
+   "place": "us",
+   "outing": "03ec0fef-34df-4035-892f-31f357335548",
+   "takenAt": "2021-06-05T09:22",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "6bc3f303-f111-4505-8769-68ea2d07759d",
+   "place": "us",
+   "outing": "03ec0fef-34df-4035-892f-31f357335548",
+   "takenAt": "2021-06-05T09:29",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "6a39c16b-a4a7-4147-aaa8-07ed18c892cc",
+   "place": "us",
+   "outing": "03ec0fef-34df-4035-892f-31f357335548",
+   "takenAt": "2021-06-05T09:33",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "8f824c4e-3e00-41ba-bb72-c08172c689b3",
+   "place": "us",
+   "outing": "8b2c52be-c349-45d8-b0ba-4e80e7ed80ec",
+   "takenAt": "2021-06-05T14:54",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "51614b84-6223-40b9-943e-8772ee15bd6e",
+   "place": "us",
+   "outing": "8b2c52be-c349-45d8-b0ba-4e80e7ed80ec",
+   "takenAt": "2021-06-05T15:09",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "09dcd009-4b8e-4921-bbbd-b91453986fda",
+   "place": "us",
+   "outing": "8b2c52be-c349-45d8-b0ba-4e80e7ed80ec",
+   "takenAt": "2021-06-05T15:26",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "fbd085ae-61c2-4124-8121-ff5168e49128",
+   "place": "us",
+   "outing": "bd037813-90fd-4951-892e-b2e6476df50c",
+   "takenAt": "2021-06-05T16:14",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "b145f061-da5f-439d-96c1-1c1de8a424e2",
+   "place": "us",
+   "outing": "bd037813-90fd-4951-892e-b2e6476df50c",
+   "takenAt": "2021-06-05T16:17",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "50b6c127-968b-4591-acf6-b552bcc83553",
+   "place": "us",
+   "outing": "bd037813-90fd-4951-892e-b2e6476df50c",
+   "takenAt": "2021-06-05T17:27",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "5871ad00-14ed-4ec7-94b0-3b342fb50237",
+   "place": "us",
+   "outing": "bd037813-90fd-4951-892e-b2e6476df50c",
+   "takenAt": "2021-06-05T17:38",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "0b71c9c6-1dcc-4e61-878c-bf4140cb5a3b",
+   "place": "us",
+   "outing": "bd037813-90fd-4951-892e-b2e6476df50c",
+   "takenAt": "2021-06-05T17:41",
+   "width": 1600,
+   "height": 654
+  },
+  {
+   "id": "982bc006-9484-4673-b703-02c6d080e47b",
+   "place": "us",
+   "outing": "3b326c3e-37b5-449d-959e-c995a252bbf3",
+   "takenAt": "2021-06-30T12:33",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "66aae277-bde7-4e76-aaa0-d76d492ef718",
+   "place": "us",
+   "outing": "3b326c3e-37b5-449d-959e-c995a252bbf3",
+   "takenAt": "2021-06-30T12:33",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "80ff8f20-a3d4-4f7f-a751-92b3fd2b5b86",
+   "place": "us",
+   "outing": "3b326c3e-37b5-449d-959e-c995a252bbf3",
+   "takenAt": "2021-06-30T13:04",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "39cf3d2d-1b60-4775-add3-3e4c3f05d694",
+   "place": "us",
+   "outing": "3b326c3e-37b5-449d-959e-c995a252bbf3",
+   "takenAt": "2021-06-30T13:18",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "3f3216d3-c0a1-425e-8fc6-846d134c0a21",
+   "place": "us",
+   "outing": "3b326c3e-37b5-449d-959e-c995a252bbf3",
+   "takenAt": "2021-06-30T13:22",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "07d5cc63-8dba-42bf-b59e-974581f768d6",
+   "place": "us",
+   "outing": "3b326c3e-37b5-449d-959e-c995a252bbf3",
+   "takenAt": "2021-06-30T13:24",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "fcfb56b0-6341-4a0b-9a24-8b034d78df21",
+   "place": "us",
+   "outing": "3b326c3e-37b5-449d-959e-c995a252bbf3",
+   "takenAt": "2021-06-30T13:44",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "78076146-39bf-4c04-a7ed-4eb25e854ee2",
+   "place": "us",
+   "outing": "3b326c3e-37b5-449d-959e-c995a252bbf3",
+   "takenAt": "2021-06-30T13:53",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "a1afbcd9-ec5a-475a-8d60-5e93bee1d38d",
+   "place": "us",
+   "outing": "3b326c3e-37b5-449d-959e-c995a252bbf3",
+   "takenAt": "2021-06-30T14:05",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "e6737b68-c4bc-499a-965a-a1cb10fefd47",
+   "place": "us",
+   "outing": "3b326c3e-37b5-449d-959e-c995a252bbf3",
+   "takenAt": "2021-06-30T14:07",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "28bb9dd7-66ca-4844-8c5a-0c4fb5cef108",
+   "place": "us",
+   "outing": "f0232009-582b-4774-9978-e2ce211e9548",
+   "takenAt": "2021-07-21T15:39",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "id": "ef91d555-9f3c-432e-b9be-a7a674fe4094",
+   "place": "us",
+   "outing": "f0232009-582b-4774-9978-e2ce211e9548",
+   "takenAt": "2021-07-21T15:59",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "id": "b31455c8-33a3-45c3-ae02-5772b1a15196",
+   "place": "us",
+   "outing": "dffae544-3604-435a-b6e9-d65d6b3e0bb5",
+   "takenAt": "2021-07-28T08:31",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "ed51e3ab-d660-4272-aeeb-390b02558e3d",
+   "place": "us",
+   "outing": "dffae544-3604-435a-b6e9-d65d6b3e0bb5",
+   "takenAt": "2021-07-28T09:11",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "79f0f68a-0e9d-4f37-80b5-7a9512b4aaa8",
+   "place": "us",
+   "outing": "dffae544-3604-435a-b6e9-d65d6b3e0bb5",
+   "takenAt": "2021-07-28T09:11",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "8a13414b-2122-4bab-b873-b0aa757132c1",
+   "place": "us",
+   "outing": "dffae544-3604-435a-b6e9-d65d6b3e0bb5",
+   "takenAt": "2021-07-28T09:22",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "id": "a4c2f308-4890-4bf9-a64f-d44f524dc569",
+   "place": "us",
+   "outing": "dffae544-3604-435a-b6e9-d65d6b3e0bb5",
+   "takenAt": "2021-07-28T10:01",
    "width": 1600,
    "height": 1200
   },

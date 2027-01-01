@@ -1267,6 +1267,32 @@
       "lng": 176.3447
     }
   },
+  "nz--koropuku-falls": {
+    "name": "Koropuku Falls",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 0.4,
+    "gainFt": 45,
+    "bestMonths": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/southland/koropuku-falls-track",
+    "area": "The Catlins",
+    "regions": [
+      "Southland"
+    ],
+    "location": {
+      "lat": -46.5759,
+      "lng": 169.2213
+    }
+  },
   "nz--lake-waikaremoana": {
     "name": "Lake Waikaremoana Track",
     "type": "hike",
@@ -1300,6 +1326,23 @@
     "location": {
       "lat": -36.8762,
       "lng": 174.7646
+    }
+  },
+  "nz--mclean-falls": {
+    "name": "McLean Falls",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 1,
+    "gainFt": 75,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/southland/mclean-falls-walk",
+    "area": "The Catlins",
+    "regions": [
+      "Otago"
+    ],
+    "location": {
+      "lat": -46.5735,
+      "lng": 169.3466
     }
   },
   "nz--moke-lake-loop": {
@@ -1345,6 +1388,23 @@
     "location": {
       "lat": -37.066,
       "lng": 175.668
+    }
+  },
+  "nz--putangirua-pinnacles": {
+    "name": "Putangirua Pinnacles",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 3.2,
+    "gainFt": 912,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/wellington/the-pinnacles-loop",
+    "area": "Putangirua Pinnacles Scenic Reserve",
+    "regions": [
+      "Wellington"
+    ],
+    "location": {
+      "lat": -41.4499,
+      "lng": 175.2244
     }
   },
   "nz--queen-charlotte-track": {
@@ -1935,6 +1995,15 @@
     ],
     "alltrails": "https://www.alltrails.com/trail/new-zealand/manawatu-wanganui/tongariro-northern-circuit-2"
   },
+  "nz-tongariro--waitonga-falls": {
+    "name": "Waitonga Falls",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 2.4,
+    "gainFt": 626,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/manawatu-wanganui/waitonga-falls-track"
+  },
   "nz-westland-tai-poutini--fox-glacier-south-side-walkway": {
     "name": "Fox Glacier South Side Walkway",
     "type": "hike",
@@ -2286,7 +2355,12 @@
   },
   "us--chimney-rock": {
     "name": "Chimney Rock",
-    "type": "viewpoint",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 1,
+    "gainFt": 118,
+    "alltrails": "https://www.alltrails.com/trail/us/nebraska/chimney-rock-trail-2",
     "area": "Chimney Rock National Historic Site",
     "regions": [
       "Nebraska"
@@ -2513,7 +2587,12 @@
   },
   "us--scotts-bluff": {
     "name": "Scotts Bluff",
-    "type": "sightseeing",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 3.3,
+    "gainFt": 580,
+    "alltrails": "https://www.alltrails.com/trail/us/nebraska/saddle-rock-trail",
     "area": "Scotts Bluff National Monument",
     "regions": [
       "Nebraska"
