@@ -1311,6 +1311,24 @@
     },
     "unsent": true
   },
+  "nz--moke-lake-loop": {
+    "name": "Moke Lake Loop",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "loop",
+    "miles": 14,
+    "gainFt": 1837,
+    "alltrails": "https://www.alltrails.com/trail/new-zealand/otago/moke-lake-mtb-loop",
+    "area": "Queenstown",
+    "regions": [
+      "Otago"
+    ],
+    "location": {
+      "lat": -44.9987,
+      "lng": 168.574
+    },
+    "unsent": true
+  },
   "nz--pinnacles": {
     "name": "Kauaeranga Kauri Trail (Pinnacles Track)",
     "type": "hike",
@@ -2272,6 +2290,19 @@
     ],
     "alltrails": "https://www.alltrails.com/trail/us/north-dakota/sperati-point"
   },
+  "us--bodie": {
+    "name": "Bodie Ghost Town",
+    "type": "sightseeing",
+    "area": "Bodie State Historic Park",
+    "regions": [
+      "California"
+    ],
+    "location": {
+      "lat": 38.2155,
+      "lng": -119.011
+    },
+    "unsent": true
+  },
   "us--chimney-rock": {
     "name": "Chimney Rock",
     "type": "viewpoint",
@@ -2282,6 +2313,32 @@
     "location": {
       "lat": 41.7025,
       "lng": -103.3474
+    },
+    "unsent": true
+  },
+  "us--colorado-national-monument": {
+    "name": "Colorado National Monument",
+    "type": "sightseeing",
+    "area": "Grand Junction",
+    "regions": [
+      "Colorado"
+    ],
+    "location": {
+      "lat": 39.0511,
+      "lng": -108.6979
+    },
+    "unsent": true
+  },
+  "us--devils-tower": {
+    "name": "Devils Tower",
+    "type": "sightseeing",
+    "area": "Devils Tower National Monument",
+    "regions": [
+      "Wyoming"
+    ],
+    "location": {
+      "lat": 44.5898,
+      "lng": -104.7152
     },
     "unsent": true
   },
@@ -2324,6 +2381,19 @@
     },
     "unsent": true
   },
+  "us--gunnison-rafting": {
+    "name": "Gunnison Rafting",
+    "type": "rafting",
+    "area": "Almont",
+    "regions": [
+      "Colorado"
+    ],
+    "location": {
+      "lat": 38.6633,
+      "lng": -106.8438
+    },
+    "unsent": true
+  },
   "us--horseshoe-bend": {
     "name": "Horseshoe Bend",
     "type": "hike",
@@ -2355,6 +2425,19 @@
     },
     "unsent": true
   },
+  "us--monument-rocks": {
+    "name": "Monument Rocks",
+    "type": "sightseeing",
+    "area": "Gove County",
+    "regions": [
+      "Kansas"
+    ],
+    "location": {
+      "lat": 38.7935,
+      "lng": -100.7621
+    },
+    "unsent": true
+  },
   "us--monument-valley-horseback-ride": {
     "name": "Monument Valley Horseback Ride",
     "type": "horseback-riding",
@@ -2366,6 +2449,45 @@
     "location": {
       "lat": 36.9824,
       "lng": -110.1118
+    },
+    "unsent": true
+  },
+  "us--mount-rushmore": {
+    "name": "Mount Rushmore",
+    "type": "sightseeing",
+    "area": "Black Hills",
+    "regions": [
+      "South Dakota"
+    ],
+    "location": {
+      "lat": 43.8789,
+      "lng": -103.459
+    },
+    "unsent": true
+  },
+  "us--pikes-peak": {
+    "name": "Pikes Peak",
+    "type": "scenic-drive",
+    "area": "Colorado Springs",
+    "regions": [
+      "Colorado"
+    ],
+    "location": {
+      "lat": 38.8404,
+      "lng": -105.044
+    },
+    "unsent": true
+  },
+  "us--red-rock-canyon": {
+    "name": "Red Rock Canyon",
+    "type": "scenic-drive",
+    "area": "Las Vegas",
+    "regions": [
+      "Nevada"
+    ],
+    "location": {
+      "lat": 36.1356,
+      "lng": -115.4279
     },
     "unsent": true
   },
@@ -2382,6 +2504,51 @@
     },
     "unsent": true
   },
+  "us--scotts-bluff": {
+    "name": "Scotts Bluff",
+    "type": "sightseeing",
+    "area": "Scotts Bluff National Monument",
+    "regions": [
+      "Nebraska"
+    ],
+    "location": {
+      "lat": 41.8339,
+      "lng": -103.7057
+    },
+    "unsent": true
+  },
+  "us--teton-horseback-ride": {
+    "name": "Teton Horseback Ride",
+    "type": "horseback-riding",
+    "area": "Teton Village",
+    "regions": [
+      "Wyoming"
+    ],
+    "location": {
+      "lat": 43.5876,
+      "lng": -110.827
+    },
+    "unsent": true
+  },
+  "us--the-wave": {
+    "name": "The Wave",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 6.4,
+    "permit": "Permit lottery",
+    "guide": "https://www.blm.gov/programs/recreation/permits-and-passes/lotteries-and-permit-systems/arizona/coyote-buttes-north",
+    "area": "Coyote Buttes North",
+    "regions": [
+      "Arizona",
+      "Utah"
+    ],
+    "location": {
+      "lat": 37.0191,
+      "lng": -112.0249
+    },
+    "unsent": true
+  },
   "us--upper-antelope-canyon": {
     "name": "Upper Antelope Canyon",
     "type": "tour",
@@ -2392,6 +2559,32 @@
     "location": {
       "lat": 36.8626,
       "lng": -111.3747
+    },
+    "unsent": true
+  },
+  "us--valley-of-fire": {
+    "name": "Valley of Fire",
+    "type": "sightseeing",
+    "area": "Valley of Fire State Park",
+    "regions": [
+      "Nevada"
+    ],
+    "location": {
+      "lat": 36.4989,
+      "lng": -114.5341
+    },
+    "unsent": true
+  },
+  "us--valley-of-the-gods": {
+    "name": "Valley of the Gods",
+    "type": "scenic-drive",
+    "area": "Bears Ears",
+    "regions": [
+      "Utah"
+    ],
+    "location": {
+      "lat": 37.2427,
+      "lng": -109.8603
     },
     "unsent": true
   },

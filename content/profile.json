@@ -397,21 +397,21 @@
    "coverPhotoId": "9b4ae5b6-c46a-4c16-ab13-4dbb91632c8c"
   },
   {
-   "place": "nz-arthurs-pass",
+   "place": "nz-whanganui",
    "rank": 9,
-   "years": [
-    2025,
-    2026
-   ],
-   "coverPhotoId": "3b9ee2f8-1f0a-463f-98d0-53341f154aaa"
-  },
-  {
-   "place": "nz-westland-tai-poutini",
-   "rank": 10,
    "years": [
     2025
    ],
-   "coverPhotoId": "6b17bdf5-f100-4c1a-9cbb-25b299b7e89a"
+   "notes": "I paddled the Whanganui River by canoe over four days in October 2025.",
+   "coverPhotoId": "aa4fec79-8112-42cb-8b9a-2ecc8f8f1f32"
+  },
+  {
+   "place": "nz-paparoa",
+   "rank": 10,
+   "years": [
+    2026
+   ],
+   "coverPhotoId": "eaf374ed-8a9e-49fe-8d4e-412e5762fcc0"
   },
   {
    "place": "nz-rakiura",
@@ -422,21 +422,21 @@
    "coverPhotoId": "88f54193-530c-47c7-83ad-ae4934ca00b3"
   },
   {
-   "place": "nz-whanganui",
+   "place": "nz-arthurs-pass",
    "rank": 12,
+   "years": [
+    2025,
+    2026
+   ],
+   "coverPhotoId": "3b9ee2f8-1f0a-463f-98d0-53341f154aaa"
+  },
+  {
+   "place": "nz-westland-tai-poutini",
+   "rank": 13,
    "years": [
     2025
    ],
-   "notes": "I paddled the Whanganui River by canoe over four days in October 2025.",
-   "coverPhotoId": "aa4fec79-8112-42cb-8b9a-2ecc8f8f1f32"
-  },
-  {
-   "place": "nz-paparoa",
-   "rank": 13,
-   "years": [
-    2026
-   ],
-   "coverPhotoId": "eaf374ed-8a9e-49fe-8d4e-412e5762fcc0"
+   "coverPhotoId": "6b17bdf5-f100-4c1a-9cbb-25b299b7e89a"
   }
  ],
  "outings": [

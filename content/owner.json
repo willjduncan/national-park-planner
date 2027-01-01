@@ -398,7 +398,7 @@
     },
     {
       "place": "nz-arthurs-pass",
-      "rank": 9,
+      "rank": 12,
       "years": [
         2025,
         2026
@@ -407,7 +407,7 @@
     },
     {
       "place": "nz-westland-tai-poutini",
-      "rank": 10,
+      "rank": 13,
       "years": [
         2025
       ],
@@ -423,7 +423,7 @@
     },
     {
       "place": "nz-whanganui",
-      "rank": 12,
+      "rank": 9,
       "years": [
         2025
       ],
@@ -432,7 +432,7 @@
     },
     {
       "place": "nz-paparoa",
-      "rank": 13,
+      "rank": 10,
       "years": [
         2026
       ],
@@ -1103,6 +1103,100 @@
       "gainFt": 32
     },
     {
+      "excursion": "nz--ben-lomond-and-moonlight-track",
+      "year": 2025,
+      "date": "2025-11-09"
+    },
+    {
+      "excursion": "nz--black-abyss",
+      "year": 2025,
+      "date": "2025-10-09",
+      "company": {
+        "name": "The Legendary Black Water Rafting Co.",
+        "url": "https://www.waitomo.com/experiences/black-abyss"
+      }
+    },
+    {
+      "excursion": "nz--bridal-veil-falls",
+      "year": 2026,
+      "date": "2026-01-12"
+    },
+    {
+      "excursion": "nz--clifden-caves",
+      "year": 2025
+    },
+    {
+      "excursion": "nz--elephant-rocks",
+      "year": 2025
+    },
+    {
+      "excursion": "nz--glenorchy-horseback-ride",
+      "year": 2026,
+      "date": "2026-03-07",
+      "company": {
+        "name": "High Country Horses",
+        "url": "https://highcountryhorses.nz/"
+      }
+    },
+    {
+      "excursion": "nz--kaikoura-whale-watching",
+      "year": 2026,
+      "date": "2026-02-23",
+      "company": {
+        "name": "Whale Watch Kaikōura",
+        "url": "https://whalewatch.co.nz/your-experience/our-tours/whale-watch-tour/"
+      }
+    },
+    {
+      "excursion": "nz--kaituna-and-wairoa-rafting",
+      "year": 2025,
+      "date": "2025-10-12"
+    },
+    {
+      "excursion": "nz--lake-waikaremoana",
+      "year": 2025,
+      "date": "2025-10-18"
+    },
+    {
+      "excursion": "nz--pinnacles",
+      "year": 2026,
+      "date": "2026-04-19"
+    },
+    {
+      "excursion": "nz--queen-charlotte-track",
+      "year": 2026,
+      "date": "2026-02-21",
+      "partial": true,
+      "miles": 3.1,
+      "company": {
+        "name": "E-Ko Tours",
+        "url": "https://www.e-ko.nz/"
+      }
+    },
+    {
+      "excursion": "nz--queenstown-rafting",
+      "year": 2026,
+      "date": "2026-03-04",
+      "company": {
+        "name": "RealNZ",
+        "url": "https://www.realnz.com/en/experiences/rafting/"
+      }
+    },
+    {
+      "excursion": "nz--raglan-pancake-rocks",
+      "year": 2026,
+      "date": "2026-01-14"
+    },
+    {
+      "excursion": "nz--rangitoto-summit",
+      "year": 2026,
+      "date": "2026-04-26"
+    },
+    {
+      "excursion": "nz--slope-point",
+      "year": 2025
+    },
+    {
       "id": "e97bd33a-6db8-4834-9cff-d9d3635e9bc9",
       "excursion": "nz-abel-tasman--abel-tasman-coast-track",
       "year": 2025,
@@ -1214,6 +1308,11 @@
       "rating": 5,
       "notes": "Did this one starting on Christmas. Great weather overall, cyclists weren't allowed at the time, must assume it's seasonal.",
       "cover": "d3e3c865-c4c7-4afd-b873-9d73b806e523"
+    },
+    {
+      "excursion": "nz-kahurangi--old-ghost-road",
+      "year": 2026,
+      "date": "2026-04-11"
     },
     {
       "id": "2c8a035c-77c2-4642-b122-b06eba6c12d3",
@@ -1555,6 +1654,34 @@
       "year": 2021
     },
     {
+      "excursion": "us--chimney-rock",
+      "year": 2021,
+      "date": "2021-06-05"
+    },
+    {
+      "excursion": "us--garden-of-the-gods",
+      "year": 2021,
+      "date": "2021-06-07"
+    },
+    {
+      "excursion": "us--horseshoe-bend",
+      "year": 2021,
+      "date": "2021-06-17"
+    },
+    {
+      "excursion": "us--monument-valley-horseback-ride",
+      "year": 2021,
+      "date": "2021-06-17"
+    },
+    {
+      "excursion": "us--salmon-river-rafting",
+      "year": 2021,
+      "date": "2021-07-21",
+      "company": {
+        "name": "Mountain River Outfitters"
+      }
+    },
+    {
       "id": "73645796-3819-4891-bf4c-284b84971d15",
       "excursion": "wind-cave--cave-tour",
       "year": 2021,
@@ -1723,131 +1850,130 @@
       "cover": "cf386cdd-7f6b-4305-8cd3-f2d72f1fdfa9"
     },
     {
-      "excursion": "nz--black-abyss",
-      "year": 2025,
-      "date": "2025-10-09",
-      "company": {
-        "name": "The Legendary Black Water Rafting Co.",
-        "url": "https://www.waitomo.com/experiences/black-abyss"
-      }
+      "excursion": "us--lost-sea",
+      "year": 2007
     },
     {
-      "excursion": "nz--kaituna-and-wairoa-rafting",
-      "year": 2025,
-      "date": "2025-10-12"
-    },
-    {
-      "excursion": "nz--clifden-caves",
-      "year": 2025
-    },
-    {
-      "excursion": "nz--slope-point",
-      "year": 2025
-    },
-    {
-      "excursion": "nz--elephant-rocks",
-      "year": 2025
-    },
-    {
-      "excursion": "nz--bridal-veil-falls",
-      "year": 2026,
-      "date": "2026-01-12"
-    },
-    {
-      "excursion": "nz--raglan-pancake-rocks",
-      "year": 2026,
-      "date": "2026-01-14"
-    },
-    {
-      "excursion": "nz--queen-charlotte-track",
-      "year": 2026,
-      "date": "2026-02-21",
-      "partial": true,
-      "miles": 3.1,
-      "company": {
-        "name": "E-Ko Tours",
-        "url": "https://www.e-ko.nz/"
-      }
-    },
-    {
-      "excursion": "nz--kaikoura-whale-watching",
-      "year": 2026,
-      "date": "2026-02-23",
-      "company": {
-        "name": "Whale Watch Kaikōura",
-        "url": "https://whalewatch.co.nz/your-experience/our-tours/whale-watch-tour/"
-      }
-    },
-    {
-      "excursion": "nz--queenstown-rafting",
-      "year": 2026,
-      "date": "2026-03-04",
-      "company": {
-        "name": "RealNZ",
-        "url": "https://www.realnz.com/en/experiences/rafting/"
-      }
-    },
-    {
-      "excursion": "nz--glenorchy-horseback-ride",
-      "year": 2026,
-      "date": "2026-03-07",
-      "company": {
-        "name": "High Country Horses",
-        "url": "https://highcountryhorses.nz/"
-      }
-    },
-    {
-      "excursion": "nz--lake-waikaremoana",
-      "year": 2025,
-      "date": "2025-10-18"
-    },
-    {
-      "excursion": "nz--ben-lomond-and-moonlight-track",
-      "year": 2025,
-      "date": "2025-11-09"
-    },
-    {
-      "excursion": "nz-kahurangi--old-ghost-road",
-      "year": 2026,
-      "date": "2026-04-11"
-    },
-    {
-      "excursion": "nz--pinnacles",
-      "year": 2026,
-      "date": "2026-04-19"
-    },
-    {
-      "excursion": "nz--rangitoto-summit",
-      "year": 2026,
-      "date": "2026-04-26"
-    },
-    {
-      "excursion": "us--chimney-rock",
+      "excursion": "us--monument-rocks",
       "year": 2021,
       "date": "2021-06-05"
     },
     {
-      "excursion": "us--garden-of-the-gods",
-      "year": 2021,
-      "date": "2021-06-07"
+      "excursion": "us--scotts-bluff",
+      "year": 2021
     },
     {
-      "excursion": "us--monument-valley-horseback-ride",
+      "excursion": "us--pikes-peak",
       "year": 2021,
-      "date": "2021-06-17"
+      "date": "2021-06-06"
     },
     {
-      "excursion": "us--horseshoe-bend",
+      "excursion": "us--colorado-national-monument",
       "year": 2021,
-      "date": "2021-06-17"
+      "date": "2021-06-12"
     },
     {
-      "excursion": "us--salmon-river-rafting",
+      "excursion": "us--gunnison-rafting",
       "year": 2021,
-      "date": "2021-07-21",
+      "date": "2021-06-14",
       "company": {
-        "name": "Mountain River Outfitters"
+        "name": "Three Rivers Resort"
       }
+    },
+    {
+      "excursion": "us--valley-of-the-gods",
+      "year": 2021
+    },
+    {
+      "excursion": "us--goosenecks",
+      "year": 2021
+    },
+    {
+      "excursion": "us--the-wave",
+      "year": 2021,
+      "date": "2021-06-18",
+      "company": {
+        "name": "Dreamland Tours",
+        "url": "https://dreamlandtours.net/"
+      }
+    },
+    {
+      "excursion": "us--valley-of-fire",
+      "year": 2021,
+      "date": "2021-06-23"
+    },
+    {
+      "excursion": "us--red-rock-canyon",
+      "year": 2021,
+      "date": "2021-06-24"
+    },
+    {
+      "excursion": "us--bodie",
+      "year": 2021,
+      "date": "2021-07-01"
+    },
+    {
+      "excursion": "us--teton-horseback-ride",
+      "year": 2021,
+      "date": "2021-07-28",
+      "company": {
+        "name": "Swift Creek Outfitters"
+      }
+    },
+    {
+      "excursion": "us--devils-tower",
+      "year": 2021,
+      "date": "2021-07-29"
+    },
+    {
+      "excursion": "us--mount-rushmore",
+      "year": 2021,
+      "date": "2021-07-31"
+    },
+    {
+      "excursion": "nz--roys-peak",
+      "year": 2025
+    },
+    {
+      "excursion": "nz--maungawhau-mount-eden",
+      "year": 2025
+    },
+    {
+      "excursion": "nz--big-hill-loop",
+      "year": 2025
+    },
+    {
+      "excursion": "nz--moke-lake-loop",
+      "year": 2025
+    },
+    {
+      "excursion": "nz--castle-hill",
+      "year": 2025,
+      "date": "2025-12-16"
+    },
+    {
+      "excursion": "nz--cave-stream",
+      "year": 2025,
+      "date": "2025-12-16"
+    },
+    {
+      "excursion": "us--upper-antelope-canyon",
+      "year": 2026,
+      "date": "2026-05-24",
+      "company": {
+        "name": "Antelope Canyon Navajo Tours",
+        "url": "https://navajotours.com/"
+      }
+    },
+    {
+      "excursion": "us--zebra-slot-canyon",
+      "year": 2026,
+      "date": "2026-05-26"
+    },
+    {
+      "excursion": "us--goblin-valley",
+      "year": 2026,
+      "date": "2026-05-26"
     }
   ],
   "photos": [
