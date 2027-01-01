@@ -68,7 +68,7 @@ The content build fails on invalid content: a personal field in a shared file, a
 | `/hikes` | The core of the site: every hike as photo cards or a table, sortable and filterable by effort, miles, gain, type, permit and month. |
 | `/hikes/:slug` | Stats, effort band, notes, photos, AllTrails link, and its place. |
 | `/excursions/:slug` | The same page for anything that isn't a hike, with the tour company used. |
-| `/lists` | Not built. Ranking and visits move into Phase 3. |
+| `/ranking` | The owner puts the parks they've been to in order, one country at a time. |
 | `/about` | Who's behind it, and how difficulty is rated. |
 
 ### API (`/api`)
@@ -144,7 +144,7 @@ Added if the app can edit them later: `Countries`, `Places` and `ExcursionTypes`
 - **Table Storage doesn't check that IDs exist,** so the import and the API do.
 - **Private profiles need a private photo container** before other people join. The `photos` container is public, but can't be listed.
 - **`userId` is our own random ID.** Google sign-in later means a custom provider, which turns off the built-in GitHub and Microsoft ones. With `Identities`, an account can be linked to a new provider without moving its data.
-- **Rank is a position with gaps, not a number.** Moving a park changes one record. The number shown is its place in the list, and parks at the same position are tied.
+- **Rank is a position, not a number.** The number shown is its place in the list, and parks at the same position are tied. The app sends the whole order of one country, and the API changes every row that moved in one transaction, so it's never half saved. Those rows don't get an `editedAt`, which is about years and notes. Like photos, the ranking is only changed on the site, so the backup always copies it.
 - **Edits say what they replace.** The app sends what the note said when editing began, and the API answers 409 if it says something else now. ETags cover the moment between its read and its write.
 - **Storage has the real copy, and `owner.json` is its backup.** `npm run backup` copies what was added, changed or deleted on the site into it. `storage:import` stops if that hasn't been done, so it can't undo a change or bring back something deleted. Each outing in `owner.json` has its `id` from storage, so one without an `id` is new. `editedAt` marks rows changed in the app. Photos are only ever changed on the site, so the backup copies their whole list, and the image files into `photos-web/`. Into empty storage, the import restores everything.
 - **Outings and visits are edited like tips:** the app sends the whole record before and after. No before adds it, and no after deletes it. The page makes up the ID, so sending it twice logs it once.
@@ -205,7 +205,7 @@ An **excursion** is something anyone could do: a hike, a tour, a rafting trip. A
 | `GET /api/users/{handle}` | A public profile with its visits, outings and photos. Cached for a minute. A private profile gets the same 404 as an unknown one. The site loads the owner's by default. |
 | `GET /api/me` | The signed-in person's own profile, never cached. 401 when signed out, and 403 with the sign-in ID when it isn't linked. |
 | `PUT /api/me/visits/{place}` | Add, change or delete a visit: its years and notes. |
-| `PUT /api/me/visits/{place}/rank` | Not built. Move a park between two others. |
+| `PUT /api/me/ranking/{country}` | Put every visited park in one country in a new order. Parks that are tied share a group. |
 | `PUT /api/me/outings/{id}` | Log, change or delete an outing. |
 | `GET /api/tips` | Every tip and useful link. Cached for a minute, except for someone signed in. |
 | `PUT /api/tips/{slug}/{id}` | Add, change or remove one tip. Owner only. The page makes up the ID of a new one, so sending it twice adds it once. |
@@ -226,7 +226,7 @@ The site can't use Claude's AllTrails connector, so the form offers existing tra
 ### Screens
 - **Log a trip:** pick a park, add years, add hikes, add photos, save. Designed for a phone first.
 - **Edit in place** on park and hike pages when signed in.
-- **Rank parks** by dragging, with up and down buttons for keyboards. This replaces the planned `/lists`.
+- **Rank parks** by dragging, or with buttons that also work from a keyboard. Nothing is saved until Save, so a slip on a phone does no harm.
 
 ### Beyond the US
 **First: Tongariro, New Zealand.** One park from data to screen, then storage (step 4), then hikes and photos for the other 12 parks. Those waited because the photos took up about 150 MB of the site's 250 MB limit. They are now only in Blob Storage, and the site is about 2 MB.
@@ -281,7 +281,7 @@ Each step is its own pull request, and the live site keeps working throughout.
    3. Logging, editing and deleting outings and visits (done).
    4. Park tips on excursion pages, chosen by activity (done), and country tips on both (done).
    5. Adding and editing excursions, which moved to storage, with a route type (done).
-   6. Ranking.
+   6. Ranking (done).
 7. **Photo upload** from the app.
    1. Back up photos from storage, with the image files, and remove `photos:add`, `photos` and `outing:new` (done).
    2. Upload, move and delete photos, and choose covers (done).
@@ -308,4 +308,5 @@ Each step is its own pull request, and the live site keeps working throughout.
 - [x] Anonymous blob access allowed on it, and blob soft delete turned on
 - [x] A handle for the public profile: `willduncan`
 - [x] A backup of the original photos: they're in the owner's iCloud Photos, so `photos-src/` can go
-- [ ] Indiana Dunes visit year; the `hikingRank` column (optional)
+- [x] Indiana Dunes visit year
+- [ ] The `hikingRank` column (optional)

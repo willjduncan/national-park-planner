@@ -1,4 +1,49 @@
 {
+  "black-canyon-of-the-gunnison": [
+    {
+      "id": "1c4d7084-f30f-4e19-9b1d-a52b66f13ac1",
+      "kind": "tip",
+      "category": "getting-there",
+      "text": "The South Rim is more popular than the North Rim. These can be done on the same day, but the drive is about 2 hours to get from one side to the other."
+    },
+    {
+      "id": "6ada5163-ff0c-451e-82f4-7102c46bc466",
+      "kind": "tip",
+      "category": "before-you-go",
+      "text": "Although there is technically a way down into the canyon, a permit is required to descend and it is considered very ambitious",
+      "link": {
+        "name": "Wilderness Permit",
+        "url": "https://www.recreation.gov/permits/4675344"
+      },
+      "showOn": [
+        "boat-trip",
+        "climbing",
+        "day-hike",
+        "overnight-hike",
+        "paddling",
+        "rafting",
+        "scenic-drive",
+        "stargazing",
+        "tour",
+        "viewpoint",
+        "wildlife"
+      ]
+    }
+  ],
+  "carlsbad-caverns": [
+    {
+      "id": "3500b77b-f106-4ded-bf60-3b3b63f2997a",
+      "kind": "link",
+      "category": "booking",
+      "link": {
+        "name": "Cave Tours and Entry",
+        "url": "https://www.recreation.gov/ticket/facility/234637"
+      },
+      "showOn": [
+        "tour"
+      ]
+    }
+  ],
   "grand-canyon": [
     {
       "id": "134a9846-cfb9-4d3f-b26c-219920fa67e6",
@@ -35,6 +80,21 @@
       "text": "Get gas at every opportunity. This place is remote."
     }
   ],
+  "mesa-verde": [
+    {
+      "id": "0ca20c65-5a0e-4911-bdf7-d9883ac8f563",
+      "kind": "link",
+      "category": "booking",
+      "link": {
+        "name": "Mesa Verde Tour Reservations",
+        "url": "https://www.recreation.gov/ticket/facility/233362"
+      },
+      "showOn": [
+        "day-hike",
+        "tour"
+      ]
+    }
+  ],
   "mesa-verde--long-house-tour": [
     {
       "id": "d5cdbeea-4c8d-4859-bfcc-3cef2d379a19",
@@ -45,6 +105,22 @@
         "name": "Recreation.gov",
         "url": "https://www.recreation.gov/ticket/233362/ticket/501"
       }
+    }
+  ],
+  "new-river-gorge--white-water-rafting": [
+    {
+      "id": "09a61f00-8091-4912-a69d-f4af09c19f4e",
+      "kind": "tip",
+      "category": "before-you-go",
+      "text": "There are two main rivers: the Gauley and the New River. The New River goes underneath the bridge and is easier. The Gauley is for high adventure."
+    }
+  ],
+  "north-cascades--thornton-lakes": [
+    {
+      "id": "9627f208-1c8c-4991-87ab-3f3e3682580d",
+      "kind": "tip",
+      "category": "getting-there",
+      "text": "The road to get to this trail is very bumpy and steep. Think twice before taking your car up there."
     }
   ],
   "nz": [
@@ -369,6 +445,37 @@
       "kind": "tip",
       "category": "weather",
       "text": "The west side of the South Island has rougher weather. Be prepared for rain and wind."
+    }
+  ],
+  "rocky-mountain": [
+    {
+      "id": "65a08ad1-832e-4346-a4ff-6efd5540bf4f",
+      "kind": "tip",
+      "category": "weather",
+      "text": "If going in early summer, invest in microtips for dealing with the snow.",
+      "showOn": [
+        "day-hike",
+        "overnight-hike"
+      ]
+    }
+  ],
+  "white-sands": [
+    {
+      "id": "672221eb-96b3-4142-b52a-24ed788707b8",
+      "kind": "tip",
+      "category": "before-you-go",
+      "text": "Some places nearby offer little places sleds to slide down the dunes on. Rent, bring, or buy some if that sounds like fun!"
+    }
+  ],
+  "wind-cave--cave-tour": [
+    {
+      "id": "75bf0864-9df8-4074-b2c8-dca5b2b15ad6",
+      "kind": "link",
+      "category": "booking",
+      "link": {
+        "name": "Cave Tour Bookings",
+        "url": "https://www.recreation.gov/ticket/facility/10088514"
+      }
     }
   ]
 }

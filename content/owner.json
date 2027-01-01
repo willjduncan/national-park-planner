@@ -8,6 +8,7 @@
       "years": [
         2021
       ],
+      "notes": "I had several grizzly encounters. I saw moose. I beheld some of the coolest sights ever.",
       "cover": "0477c47b-24de-4030-add3-edfe5f3f46af"
     },
     {
@@ -24,6 +25,7 @@
       "years": [
         2021
       ],
+      "notes": "One of the best parks in the country. Phenomenal hiking and wildlife. I saw mule deer and hares and other cirtters.",
       "cover": "2fca865b-ad70-4aa2-a87e-2eb9dfe3e5a8"
     },
     {
@@ -83,7 +85,7 @@
         2017,
         2026
       ],
-      "notes": "One of the most incredible natural wonders in the world. Photos do not do it justice. I recommend staying in the park and enjoying sunrise and sunset.",
+      "notes": "One of the most incredible natural wonders in the world. Photos do not do it justice. I recommend staying in the park and enjoying sunrise and sunset.\n\nI've been twice and I'd go again.",
       "cover": "ffe3fc36-c145-4b83-bf6b-cf429beade5a"
     },
     {
@@ -118,6 +120,7 @@
       "years": [
         2021
       ],
+      "notes": "Incredibly pristine landscape. Young mountains. It's super.",
       "cover": "17b00169-b03c-4b4c-a6be-1689c2ef8158"
     },
     {
@@ -143,6 +146,7 @@
       "years": [
         2021
       ],
+      "notes": "It's a really cool historic place to explore. I highly recommend taking tours",
       "cover": "9a5a3ae5-e74e-4631-aadd-8ebf01adc052"
     },
     {
@@ -159,6 +163,7 @@
       "years": [
         2021
       ],
+      "notes": "Really net formations. I did this one on my own, and it was my last national park on a very long road trip. The hikes were short but fascinating, and I saw several bighorn sheep at close proximities. Lots of prarie dogs too.",
       "cover": "8b6ec1c7-c16f-4abe-be6d-b60e8da60671"
     },
     {
@@ -166,7 +171,9 @@
       "rank": 19,
       "years": [
         2022
-      ]
+      ],
+      "notes": "Beautiful and very popular. I only have been in the winter, but I saw elk near the entrance.",
+      "cover": "97ad3993-7db3-45a0-bacd-0b1ba68f3ee9"
     },
     {
       "place": "carlsbad-caverns",
@@ -174,6 +181,7 @@
       "years": [
         2017
       ],
+      "notes": "I went with two buddies on a road trip in 2017. We were very impressed with the size of the caves. It was a really neat and quick stop.",
       "cover": "a0fe9d08-4853-460a-82e7-7e3c6e416972"
     },
     {
@@ -191,6 +199,7 @@
       "years": [
         2026
       ],
+      "notes": "It's a fascinating place not too terribly far from LA. I can see why it appeals a lot to boulderers. It's a unique landscape for sure.",
       "cover": "e1c87c60-6046-407d-890e-18467cf56cbb"
     },
     {
@@ -206,8 +215,7 @@
       "place": "isle-royale",
       "rank": 24,
       "years": [
-        2008,
-        2026
+        2008
       ],
       "notes": "I visited as a middle schooler with my brother and parents for a 50 mile backpacking trip. On the second day, my mom fell and broke her arm. It took us two days to find someone and get help, but the rangers were incredible, and we took the ferry out the next day. On the island we saw foxes, moose, and even a wolf with a tracking collar passing our campsite!"
     },
@@ -215,8 +223,7 @@
       "place": "acadia",
       "rank": 25,
       "years": [
-        2012,
-        2026
+        2012
       ],
       "notes": "I went here with my parents. We enjoyed Jordan Lake and popovers at the nearby restaurant. Cadillac Mountain also had great views. I remember seeing starfish and deer."
     },
@@ -226,6 +233,7 @@
       "years": [
         2017
       ],
+      "notes": "Visited on a road trip with two buddies. We spent a few hours exploring the place and it was really neat! It felt like walking on the moon at times.",
       "cover": "703254fd-2e4b-45d0-8c34-0e7fc204e366"
     },
     {
@@ -249,8 +257,7 @@
       "rank": 29,
       "years": [
         2022,
-        2023,
-        2026
+        2023
       ]
     },
     {
@@ -274,7 +281,8 @@
       "rank": 32,
       "years": [
         2017
-      ]
+      ],
+      "notes": "I went here on a road trip in 2017 with two buddies, before this officially became a national park. Just wandered about and had fun. It was great."
     },
     {
       "place": "death-valley",
@@ -290,6 +298,7 @@
       "years": [
         2021
       ],
+      "notes": "The walls and sheerness of this canyon is quite magnificent. The hikes are not terribly adventurous, despite running into a snake and a deer.",
       "cover": "46fb6c17-248b-412f-9df9-5ecb5f2372d6"
     },
     {
@@ -298,6 +307,7 @@
       "years": [
         2021
       ],
+      "notes": "visited with my parents, brother, and sister-in-law. I remember they enjoyed the petrified wood, the bison, and the plains. We also saw wild horses here.",
       "cover": "cbe2f05e-a016-422b-9de7-85b4dba66a69"
     },
     {
@@ -311,7 +321,10 @@
     {
       "place": "indiana-dunes",
       "rank": 37,
-      "years": []
+      "years": [
+        2009
+      ],
+      "notes": "I don't precisely remember when I went, but I was young and it wasn't a National Park yet. I remember enjoying leaping off of the sand dunes. They were a lot of fun for that, but the view of factories just nearby ruined the nature aspect for me"
     },
     {
       "place": "nz-fiordland",
@@ -541,6 +554,8 @@
       "excursion": "black-canyon-of-the-gunnison--painted-wall",
       "year": 2021,
       "date": "2021-06-13",
+      "rating": 5,
+      "notes": "Incredible views and quick payoff",
       "cover": "9a57142f-f47e-4324-884c-2cd2bbd5c700"
     },
     {
@@ -724,6 +739,8 @@
       "date": "2021-07-20",
       "miles": 4.6,
       "gainFt": 500,
+      "rating": 5,
+      "notes": "So cool seeing the rock formations and plenty of animals still.",
       "cover": "16a291e5-16ea-4447-82e8-1d39dfb42c84"
     },
     {
@@ -733,7 +750,8 @@
       "date": "2021-07-18",
       "miles": 7.6,
       "gainFt": 380,
-      "notes": "Part of the trail was closed for bear activity, so we improvised a loop instead of the usual route.",
+      "rating": 4,
+      "notes": "Part of the trail was closed for bear activity, so we improvised a loop instead of the usual route. We saw moose! And my parents could handle the hike too.",
       "cover": "04eb2dd2-0ae7-49ea-9a0a-e68ad5d9282f"
     },
     {
@@ -750,7 +768,8 @@
       "date": "2021-07-17",
       "miles": 11.6,
       "gainFt": 1338,
-      "notes": "Logan Pass to the Loop, one way.",
+      "rating": 5,
+      "notes": "Logan Pass to the Loop, one way. I did it the hard way, which made it easier logistically, but made it tough especially for my brother. I'd give this trail 6 stars if possible.",
       "cover": "831f9c2f-4d4b-48c7-896b-273ae7e45a53"
     },
     {
@@ -760,6 +779,8 @@
       "date": "2021-07-19",
       "miles": 9.7,
       "gainFt": 1397,
+      "rating": 5,
+      "notes": "This was super cool. My brother and his wife saw a grizzly on this trail, but I just missed it.",
       "cover": "47fe16fe-afd9-4131-bf91-666f3cae8d6c"
     },
     {
@@ -769,7 +790,8 @@
       "date": "2021-07-19",
       "miles": 5.5,
       "gainFt": 1591,
-      "notes": "Same day as Iceberg Lake. The two share the first 2.6 miles, so this counts only the extra distance.",
+      "rating": 5,
+      "notes": "Same day as Iceberg Lake. The two share the first 2.6 miles, so this counts only the extra distance. Very fascinating",
       "cover": "5e1d61e2-8120-4ad4-9766-5bf50b25981f"
     },
     {
@@ -777,12 +799,15 @@
       "excursion": "glacier--redrock-falls",
       "year": 2021,
       "date": "2021-07-19",
+      "rating": 5,
+      "notes": "short and pretty. Moose was in the lake in the morning. Great for wildlife.",
       "cover": "f677e3bf-1f2c-4c7d-a857-dd6c3693530c"
     },
     {
       "id": "0f829328-623b-4ca2-bc61-ad952ca3c5f4",
       "excursion": "glacier--st-mary-virginia-falls",
-      "year": 2021
+      "year": 2021,
+      "partial": true
     },
     {
       "id": "a78248b1-3c63-43ed-8417-2d4ef0ff8333",
@@ -839,6 +864,15 @@
       "cover": "3218a57b-9585-496f-a4c2-c6a7b644e798"
     },
     {
+      "id": "ead4d52a-fc80-4b1d-9200-025c18e98a8d",
+      "excursion": "great-smoky-mountains--charlies-bunion-and-the-jumpoff",
+      "year": 2022,
+      "date": "2022-01-15",
+      "rating": 5,
+      "notes": "Very beautiful, especially in the snow.",
+      "cover": "97ad3993-7db3-45a0-bacd-0b1ba68f3ee9"
+    },
+    {
       "id": "1563d346-2233-4189-b97b-3388e56541ee",
       "excursion": "haleakala--pipiwai-trail",
       "year": 2025,
@@ -893,18 +927,24 @@
       "excursion": "joshua-tree--arch-rock-heart-rock",
       "year": 2026,
       "date": "2026-05-21",
+      "rating": 4,
+      "notes": "some cute formations",
       "cover": "e1c87c60-6046-407d-890e-18467cf56cbb"
     },
     {
       "id": "7736cdb1-6ff1-45d4-9097-815eb02c4c0b",
       "excursion": "joshua-tree--barker-dam",
-      "year": 2026
+      "year": 2026,
+      "rating": 3,
+      "notes": "a pleasant little loop."
     },
     {
       "id": "b825309a-01d9-453d-ae0e-d3ec327482e0",
       "excursion": "joshua-tree--hidden-valley",
       "year": 2026,
       "date": "2026-05-21",
+      "rating": 5,
+      "notes": "This was a cool one to explore",
       "cover": "f87b2b87-fe89-4f4d-8a42-20668857508b"
     },
     {
@@ -912,6 +952,8 @@
       "excursion": "joshua-tree--split-rock-loop",
       "year": 2026,
       "date": "2026-05-21",
+      "rating": 4,
+      "notes": "neat.",
       "cover": "86633f1a-decd-44ad-8d35-83fc068948b7"
     },
     {
@@ -958,6 +1000,8 @@
       "date": "2021-06-16",
       "miles": 2.4,
       "gainFt": 298,
+      "rating": 5,
+      "notes": "It's a really neat trail and a good way to explore if you're not booked for a tour.",
       "cover": "9408131a-fe96-49e7-8bb0-20bcd5cab743"
     },
     {
@@ -971,16 +1015,16 @@
     {
       "id": "f6b27d68-0895-41ed-8b94-c65d9f141997",
       "excursion": "new-river-gorge--canyon-rim-boardwalk",
-      "year": 2026,
-      "date": "2026-12-31",
+      "year": 2022,
+      "date": "2022-07-24",
       "rating": 5,
       "notes": "Quick and easy with rewarding views."
     },
     {
       "id": "d9e2cf28-9168-4c78-9f9d-65f9c4cd858a",
       "excursion": "new-river-gorge--white-water-rafting",
-      "year": 2026,
-      "date": "2026-12-31",
+      "year": 2023,
+      "date": "2023-10-07",
       "rating": 5,
       "notes": "This is some of the best rafting east of the Mississippi. It's high adrenaline and the water is comfortable. Plan ahead because the season is short.",
       "company": {
@@ -1029,6 +1073,8 @@
       "date": "2021-07-15",
       "miles": 10.4,
       "gainFt": 2933,
+      "rating": 4,
+      "notes": "This one was tough! I was hoping to go even further, but the climb wore me out. Great hike though. The road up there was awful.",
       "cover": "a2b85dde-81de-4265-a12f-fdb5622aed1d"
     },
     {
@@ -1331,6 +1377,8 @@
       "excursion": "petrified-forest--blue-mesa",
       "year": 2017,
       "date": "2017-03-16",
+      "rating": 5,
+      "notes": "Fascinating and rewarding even for just a short loop.",
       "cover": "9c69cd78-46e3-49df-9e28-c577d59bc945"
     },
     {
@@ -1381,6 +1429,8 @@
       "date": "2021-06-10",
       "miles": 8.4,
       "gainFt": 2542,
+      "rating": 5,
+      "notes": "Great time. Got a little lost on the way back down because the mountain was still covered in snow, but it turned out fine.",
       "cover": "d94cceeb-9971-427e-8014-8a11d0277a91"
     },
     {
@@ -1388,7 +1438,8 @@
       "excursion": "rocky-mountain--emerald-haiyaha-mills-loop",
       "year": 2021,
       "date": "2021-06-09",
-      "notes": "One continuous loop that takes in Emerald Lake, Lake Haiyaha and Mills Lake, each also a hike on its own.",
+      "rating": 4,
+      "notes": "One continuous loop that takes in Emerald Lake, Lake Haiyaha and Mills Lake, each also a hike on its own. Each of the lakes are pretty.",
       "cover": "2fca865b-ad70-4aa2-a87e-2eb9dfe3e5a8"
     },
     {
@@ -1398,7 +1449,8 @@
       "date": "2021-06-08",
       "miles": 9.4,
       "gainFt": 1788,
-      "notes": "To Sky Pond and back, passing The Loch on the way.",
+      "rating": 5,
+      "notes": "To Sky Pond and back, passing The Loch on the way. One of the best hikes of my life, and I did it in record time, to make it back by the last shuttle. The good news is that it made me the last person up there, and I enjoyed the view to myself.",
       "cover": "dc0fe072-5587-4a60-a6db-088d4191c3dd"
     },
     {
@@ -1490,6 +1542,15 @@
       "id": "31fd1669-19da-4e7f-a4ee-533c957e54f5",
       "excursion": "theodore-roosevelt--sperati-point",
       "year": 2021
+    },
+    {
+      "id": "73645796-3819-4891-bf4c-284b84971d15",
+      "excursion": "wind-cave--cave-tour",
+      "year": 2021,
+      "date": "2021-08-01",
+      "rating": 5,
+      "notes": "Great way to explore Wind Cave. Some of the formations here are some of the rarest in the world",
+      "cover": "56217f5e-fae5-494f-b79c-a32af0a4fc29"
     },
     {
       "id": "4d49e269-8975-475d-86f1-2019cdcc905e",
@@ -2713,6 +2774,26 @@
       "originalName": "20210719-0635_IMG_4627.jpeg"
     },
     {
+      "id": "db6e80e0-a817-49a7-a97c-d324715aeec7",
+      "place": "glacier",
+      "outing": "ccb4f089-bb8a-486d-81a6-f12a361c4be3",
+      "takenAt": "2021-07-19T07:28",
+      "width": 1600,
+      "height": 1200,
+      "originalName": "IMG_4658.jpeg",
+      "createdAt": "2027-01-01T04:37:37.6043270+00:00"
+    },
+    {
+      "id": "2442f864-2caf-420c-9749-fb6ea4fdc546",
+      "place": "glacier",
+      "outing": "ccb4f089-bb8a-486d-81a6-f12a361c4be3",
+      "takenAt": "2021-07-19T07:36",
+      "width": 1600,
+      "height": 1200,
+      "originalName": "IMG_4665.jpeg",
+      "createdAt": "2027-01-01T04:37:37.7611474+00:00"
+    },
+    {
       "id": "47fe16fe-afd9-4131-bf91-666f3cae8d6c",
       "place": "glacier",
       "outing": "65bed89a-47b0-495c-9dbd-6d3e76a734aa",
@@ -2738,6 +2819,56 @@
       "width": 1600,
       "height": 1200,
       "originalName": "20210719-1324_IMG_4772.jpeg"
+    },
+    {
+      "id": "f0d91f92-dd41-4c18-8078-aca5bad82e3a",
+      "place": "glacier",
+      "outing": "3733e350-b0c3-4f11-b046-6d213d1e9cfb",
+      "takenAt": "2021-07-20T07:26",
+      "width": 1600,
+      "height": 1200,
+      "originalName": "IMG_4804.jpeg",
+      "createdAt": "2027-01-01T04:34:24.3324291+00:00"
+    },
+    {
+      "id": "56a3656a-5711-406e-b41e-3755e57ca83c",
+      "place": "glacier",
+      "outing": "3733e350-b0c3-4f11-b046-6d213d1e9cfb",
+      "takenAt": "2021-07-20T08:09",
+      "width": 1600,
+      "height": 1200,
+      "originalName": "IMG_4818.jpeg",
+      "createdAt": "2027-01-01T04:34:23.1909511+00:00"
+    },
+    {
+      "id": "215a408a-f814-486d-b89a-8fa480640a4d",
+      "place": "glacier",
+      "outing": "3733e350-b0c3-4f11-b046-6d213d1e9cfb",
+      "takenAt": "2021-07-20T08:16",
+      "width": 1600,
+      "height": 1200,
+      "originalName": "IMG_4823.jpeg",
+      "createdAt": "2027-01-01T04:34:21.3208037+00:00"
+    },
+    {
+      "id": "5586ea62-e5e9-4129-8fcb-e6413a4aff32",
+      "place": "glacier",
+      "outing": "3733e350-b0c3-4f11-b046-6d213d1e9cfb",
+      "takenAt": "2021-07-20T08:25",
+      "width": 1600,
+      "height": 1200,
+      "originalName": "IMG_4829.jpeg",
+      "createdAt": "2027-01-01T04:34:21.3207394+00:00"
+    },
+    {
+      "id": "fdfe76c9-474b-4c0d-bde4-5befa26d4f14",
+      "place": "glacier",
+      "outing": "3733e350-b0c3-4f11-b046-6d213d1e9cfb",
+      "takenAt": "2021-07-20T08:57",
+      "width": 1600,
+      "height": 1200,
+      "originalName": "IMG_4838.jpeg",
+      "createdAt": "2027-01-01T04:34:22.9109495+00:00"
     },
     {
       "id": "16a291e5-16ea-4447-82e8-1d39dfb42c84",
@@ -3115,6 +3246,75 @@
       "originalName": "20260605-1557_IMG_3808.jpeg"
     },
     {
+      "id": "dc87349f-b39c-4cd1-9523-586fa746ab83",
+      "place": "great-smoky-mountains",
+      "takenAt": "2022-01-15T09:01",
+      "width": 1600,
+      "height": 1200,
+      "originalName": "IMG_6268.jpeg",
+      "createdAt": "2027-01-01T02:34:23.8840948+00:00"
+    },
+    {
+      "id": "9d37cf60-06b8-45eb-a4cb-88615598a91f",
+      "place": "great-smoky-mountains",
+      "outing": "ead4d52a-fc80-4b1d-9200-025c18e98a8d",
+      "takenAt": "2022-01-15T09:49",
+      "width": 1600,
+      "height": 1200,
+      "originalName": "IMG_6272.jpeg",
+      "createdAt": "2027-01-01T02:31:39.7723569+00:00"
+    },
+    {
+      "id": "d07c5c68-acb8-4c64-933f-5c2299c6a3d1",
+      "place": "great-smoky-mountains",
+      "outing": "ead4d52a-fc80-4b1d-9200-025c18e98a8d",
+      "takenAt": "2022-01-15T11:50",
+      "width": 1600,
+      "height": 1200,
+      "originalName": "IMG_6283.jpeg",
+      "createdAt": "2027-01-01T02:31:40.6442642+00:00"
+    },
+    {
+      "id": "cbeb9bd8-ae6d-46e1-afc1-86740c1dcfb3",
+      "place": "great-smoky-mountains",
+      "outing": "ead4d52a-fc80-4b1d-9200-025c18e98a8d",
+      "takenAt": "2022-01-15T11:52",
+      "width": 1600,
+      "height": 1200,
+      "originalName": "IMG_6287.jpeg",
+      "createdAt": "2027-01-01T02:31:41.1639716+00:00"
+    },
+    {
+      "id": "da04304b-68e5-4940-90c7-70fa2f3d30fc",
+      "place": "great-smoky-mountains",
+      "outing": "ead4d52a-fc80-4b1d-9200-025c18e98a8d",
+      "takenAt": "2022-01-15T11:57",
+      "width": 1600,
+      "height": 1200,
+      "originalName": "IMG_6292.jpeg",
+      "createdAt": "2027-01-01T02:31:41.7118097+00:00"
+    },
+    {
+      "id": "9ec478b2-fc5d-445b-bfad-5a1861c1f320",
+      "place": "great-smoky-mountains",
+      "outing": "ead4d52a-fc80-4b1d-9200-025c18e98a8d",
+      "takenAt": "2022-01-15T11:57",
+      "width": 1600,
+      "height": 1200,
+      "originalName": "IMG_6294.jpeg",
+      "createdAt": "2027-01-01T02:31:42.2289971+00:00"
+    },
+    {
+      "id": "97ad3993-7db3-45a0-bacd-0b1ba68f3ee9",
+      "place": "great-smoky-mountains",
+      "outing": "ead4d52a-fc80-4b1d-9200-025c18e98a8d",
+      "takenAt": "2022-01-15T11:57",
+      "width": 1600,
+      "height": 566,
+      "originalName": "IMG_6295.jpeg",
+      "createdAt": "2027-01-01T02:31:39.3643871+00:00"
+    },
+    {
       "id": "a25878fb-ab76-42eb-a3c6-715a51998559",
       "place": "haleakala",
       "outing": "48f64844-ab21-4e4d-a93a-9a75ac886fbd",
@@ -3481,6 +3681,26 @@
       "width": 1600,
       "height": 1200,
       "originalName": "20210616-1012_IMG_2374.jpeg"
+    },
+    {
+      "id": "88f191a0-afb1-4bf5-b964-d60de1ea4bbb",
+      "place": "new-river-gorge",
+      "outing": "3cbeeb4e-32cd-495f-a2b0-7ddb6430ee2c",
+      "takenAt": "2022-07-23T20:03",
+      "width": 1600,
+      "height": 2133,
+      "originalName": "IMG_6513.jpeg",
+      "createdAt": "2027-01-01T02:06:17.5942482+00:00"
+    },
+    {
+      "id": "906fe1ce-7118-45a5-90ec-c28c5c2a8d50",
+      "place": "new-river-gorge",
+      "outing": "f6b27d68-0895-41ed-8b94-c65d9f141997",
+      "takenAt": "2022-07-24T08:39",
+      "width": 1600,
+      "height": 1200,
+      "originalName": "IMG_6516.jpeg",
+      "createdAt": "2027-01-01T02:07:48.5522930+00:00"
     },
     {
       "id": "88b7122d-bd60-4ed1-8afe-38acafd1ee5b",
@@ -5424,6 +5644,7 @@
     {
       "id": "56217f5e-fae5-494f-b79c-a32af0a4fc29",
       "place": "wind-cave",
+      "outing": "73645796-3819-4891-bf4c-284b84971d15",
       "takenAt": "2021-08-01T09:56",
       "width": 1600,
       "height": 1200,
@@ -5432,6 +5653,7 @@
     {
       "id": "0686cc21-936f-474e-a4da-64246ac1757b",
       "place": "wind-cave",
+      "outing": "73645796-3819-4891-bf4c-284b84971d15",
       "takenAt": "2021-08-01T10:38",
       "width": 1600,
       "height": 1200,

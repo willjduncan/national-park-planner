@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { loadAccount, saveOuting, savePlacedTip, uploadPhoto, withCover, withNewPhoto, withOuting, withPhoto, withVisit, type SaveResult } from './account';
+import { loadAccount, saveOuting, savePlacedTip, saveRanking, uploadPhoto, withCover, withNewPhoto, withOuting, withPhoto, withRanking, withVisit, type SaveResult } from './account';
 import type { TipContent } from './tips';
 import type { OutingContent } from './outings';
 import type { Profile } from './profile';
@@ -75,6 +75,12 @@ describe('saving', () => {
     expect(await saveOuting('o1', before, null)).toEqual(expected);
   });
 
+  it('sends a whole ranking, and reads the one that was saved meanwhile', async () => {
+    answer({ '/api/me/ranking/us': [409, { error: 'changed', current: { places: [['arches', 'zion']] } }] });
+    expect(await saveRanking('US', [['zion'], ['arches']], [['arches'], ['zion']])).toEqual({ status: 'conflict', current: [['arches', 'zion']] });
+    expect(JSON.parse(vi.mocked(fetch).mock.calls[0][1]!.body as string)).toEqual({ before: { places: [['zion'], ['arches']] }, after: { places: [['arches'], ['zion']] } });
+  });
+
   it('says when it is offline', async () => {
     answer({});
     expect(await saveOuting('o1', before, null)).toMatchObject({ status: 'failed' });
@@ -109,6 +115,13 @@ describe('the profile after an edit', () => {
     const next = withOuting(profile, 'o1', null, countryOf);
     expect(next.outings).toEqual([profile.outings[1]]);
     expect(next.visits).toBe(profile.visits);
+  });
+
+  it('has a new ranking, which leaves other countries alone', () => {
+    const both = { ...profile, visits: [...profile.visits, { place: 'nz-tongariro', rank: 4, years: [] }] };
+    const next = withRanking(both, [['arches'], ['zion']]);
+    expect(next.visits.map((v) => [v.place, v.rank])).toEqual([['zion', 2], ['arches', 1], ['nz-tongariro', 4]]);
+    expect(visit(next, 'zion')).toMatchObject({ years: [2021], notes: 'Old' });
   });
 
   it('can have a visit changed or deleted', () => {

@@ -1,7 +1,8 @@
 import type { ExcursionContent } from './excursions';
 import type { OutingContent } from './outings';
 import { byTime, type Profile, type ProfilePhoto } from './profile';
-import type { PlacedTip, TipContent } from './tips';
+import type { Ranking } from './ranking';
+import { countrySlug, type PlacedTip, type TipContent } from './tips';
 import type { VisitContent } from './visits';
 
 /** Who is signed in, and whether they can edit. Most readers are signed out. */
@@ -70,6 +71,12 @@ export const saveVisit = (place: string, before: VisitContent | null, after: Vis
 
 export const saveOuting = (id: string, before: OutingContent | null, after: OutingContent | null) =>
   put(`/api/me/outings/${encodeURIComponent(id)}`, before, after);
+
+/** Saves the order of every park they've been to in one country. */
+export async function saveRanking(country: string, before: Ranking, after: Ranking): Promise<SaveResult<Ranking | null>> {
+  const result = await put(`/api/me/ranking/${countrySlug(country)}`, { places: before }, { places: after });
+  return 'current' in result ? { ...result, current: result.current?.places ?? null } : result;
+}
 
 /** Where a photo belongs: to an outing, or just to the park. */
 export type PhotoSpot = { place: string; outing?: string };
@@ -145,6 +152,12 @@ export function withOuting(profile: Profile, id: string, content: OutingContent 
   if (content.year === old?.year || visit?.years.includes(content.year)) return next;
   const years = [...(visit?.years ?? []), content.year].sort((a, b) => a - b);
   return withVisit(next, place, { years, notes: visit?.notes }, countryOf);
+}
+
+/** The parks that aren't in `ranking`, such as another country's, keep their rank. */
+export function withRanking(profile: Profile, ranking: Ranking): Profile {
+  const ranks = new Map(ranking.flatMap((group, i) => group.map((place) => [place, i + 1])));
+  return { ...profile, visits: profile.visits.map((v) => ({ ...v, rank: ranks.get(v.place) ?? v.rank })) };
 }
 
 export const withNewPhoto = (profile: Profile, photo: ProfilePhoto): Profile => ({

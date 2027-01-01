@@ -1,7 +1,7 @@
 import { startTransition, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
-  loadAccount, saveCover, saveExcursion, saveOuting, savePhoto, savePlacedTip, saveTip, saveVisit, uploadPhoto,
-  withCover, withNewPhoto, withOuting, withPhoto, withVisit, type Account,
+  loadAccount, saveCover, saveExcursion, saveOuting, savePhoto, savePlacedTip, saveRanking, saveTip, saveVisit, uploadPhoto,
+  withCover, withNewPhoto, withOuting, withPhoto, withRanking, withVisit, type Account,
 } from '../lib/account';
 import { fetchNewerExcursions, withExcursion } from '../lib/excursions';
 import { fetchNewerProfile } from '../lib/fetchProfile';
@@ -68,6 +68,11 @@ export function DataProvider({ children }: Readonly<{ children: ReactNode }>) {
       async saveOuting(id, before, after) {
         const result = await saveOuting(id, before, after);
         if (result.status === 'saved') setProfile((p) => withOuting(p, id, result.current, countryOfPlace));
+        return result;
+      },
+      async saveRanking(country, before, after) {
+        const result = await saveRanking(country, before, after);
+        if (result.status === 'saved' && result.current) setProfile((p) => withRanking(p, result.current!));
         return result;
       },
       async addPhoto(...upload) {

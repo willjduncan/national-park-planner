@@ -15,6 +15,7 @@ public class MeFunctionTests
     private const string OwnerSignIn = """{"identityProvider":"github","userId":"123","userDetails":"owner","userRoles":["anonymous","authenticated"]}""";
     private const string Visit = """{"after":{"years":[2026],"notes":"new"}}""";
     private const string Outing = """{"after":{"excursion":"zion--narrows","year":2026}}""";
+    private const string Ranking = """{"before":{"places":[["arches"],["zion","sequoia"]]},"after":{"places":[["zion","sequoia"],[],["arches"]]}}""";
     private static readonly Guid Id = Guid.Parse("7f3c0000-0000-4000-8000-000000000001");
     private static readonly DateTimeOffset Now = new(2026, 12, 28, 9, 0, 0, TimeSpan.Zero);
 
@@ -49,6 +50,7 @@ public class MeFunctionTests
         Assert.Equal(401, Status(await _sut.Get(Request(header), default)));
         Assert.Equal(401, Status(await _sut.EditVisit(Request(header, Visit), "zion", default)));
         Assert.Equal(401, Status(await _sut.EditOuting(Request(header, Outing), Id, default)));
+        Assert.Equal(401, Status(await _sut.EditRanking(Request(header, Ranking), "us", default)));
         Assert.Empty(_store.Edits);
     }
 
@@ -217,6 +219,48 @@ public class MeFunctionTests
         Assert.Equal(1000, store.LastPosition([], "zion"));
     }
 
+    [Fact]
+    public async Task Saves_a_ranking_with_its_ties_in_a_set_order()
+    {
+        Assert.Equal(200, Status(await EditRanking(Ranking)));
+        var (user, record, edit) = _store.Edits.Single();
+        Assert.Equal(("u1", "ranking us"), (user, record));
+        Assert.Equal(new RankingContent([["sequoia", "zion"], ["arches"]]), ((Edit<RankingContent>)edit).After);
+    }
+
+    [Theory]
+    [InlineData("""{"after":{"places":[["zion"]]}}""")]
+    [InlineData("""{"before":{"places":[["zion"]]}}""")]
+    [InlineData("""{"before":{"places":[["zion"]]},"after":{}}""")]
+    [InlineData("""{"before":{"places":[["zion"]]},"after":{"places":[["zion"],["zion"]]}}""")]
+    [InlineData("""{"before":{"places":[["zion"]]},"after":{"places":[["zion",null]]}}""")]
+    [InlineData("""{"before":{"places":[["zion"]]},"after":{"places":["zion"]}}""")]
+    public async Task Rejects_a_bad_ranking(string body)
+    {
+        Assert.Equal(400, Status(await EditRanking(body)));
+        Assert.Equal(404, Status(await _sut.EditRanking(Request(Encode(OwnerSignIn), Ranking), "xx", default)));
+        Assert.Empty(_store.Edits);
+    }
+
+    [Fact]
+    public void Moves_only_the_parks_whose_position_changes()
+    {
+        TableEntity At(string place, object position) => new("u", place) { ["rankPosition"] = position, ["years"] = "[2026]", ["notes"] = "Go" };
+        // Whole numbers and decimals are both in storage.
+        TableEntity[] rows = [At("arches", 1000), At("zion", 2000.0), At("sequoia", 3000), At("kings-canyon", 3000)];
+        Assert.Equal(new RankingContent([["arches"], ["zion"], ["kings-canyon", "sequoia"]]), TableProfileStore.ToRankingContent(rows));
+
+        var after = new RankingContent([["zion"], ["arches"], ["kings-canyon", "sequoia"]]);
+        var moves = TableProfileStore.Moves(rows, after);
+        Assert.Equal([("arches", 2000.0), ("zion", 1000.0)], moves.Select(e => (e.RowKey, e.GetDouble("rankPosition")!.Value)));
+        Assert.All(moves, e => Assert.DoesNotContain("notes", e.Keys));
+        Assert.Empty(TableProfileStore.Moves(rows, TableProfileStore.ToRankingContent(rows)));
+
+        Assert.True(after.HasSameParksAs(TableProfileStore.ToRankingContent(rows)));
+        Assert.False(after.HasSameParksAs(TableProfileStore.ToRankingContent(rows[1..])));
+    }
+
+    private Task<IActionResult> EditRanking(string body) => _sut.EditRanking(Request(Encode(OwnerSignIn), body), "us", default);
     private Task<IActionResult> EditOuting(string body) => _sut.EditOuting(Request(Encode(OwnerSignIn), body), Id, default);
     private Task<IActionResult> EditVisit(string body) => _sut.EditVisit(Request(Encode(OwnerSignIn), body), "zion", default);
 }

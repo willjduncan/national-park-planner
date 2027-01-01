@@ -25,6 +25,17 @@ public sealed class MeFunction(
             profiles.Forget,
             ct);
 
+    /// <param name="country">Its code in lower case, such as "nz". Each country has its own ranking.</param>
+    [Function("EditRanking")]
+    public Task<IActionResult> EditRanking(
+        [HttpTrigger(AuthorizationLevel.Anonymous, "put", Route = "me/ranking/{country}")] HttpRequest req, string country, CancellationToken ct) =>
+        requests.HandleEdit<RankingContent>(
+            req,
+            (user, edit) => places.IsCountry(country) ? SignedInRequests.ChangesOnly(user, edit) : SignedInRequests.Error(404, "There's no such country."),
+            (user, edit) => store.EditRankingAsync(user.Id, country, edit, ct),
+            profiles.Forget,
+            ct);
+
     /// <param name="id">For a new outing, one the page makes up, so that sending it twice logs it once.</param>
     [Function("EditOuting")]
     public Task<IActionResult> EditOuting(

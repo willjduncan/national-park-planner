@@ -42,6 +42,9 @@ internal sealed class FakeStore : IProfileStore
     public Task<EditResult<CoverContent>> EditOutingCoverAsync(string userId, Guid id, Edit<CoverContent> edit, CancellationToken ct) =>
         Save(userId, $"cover of {id}", edit);
 
+    public Task<EditResult<RankingContent>> EditRankingAsync(string userId, string country, Edit<RankingContent> edit, CancellationToken ct) =>
+        Save(userId, $"ranking {country}", edit);
+
     public Task<Photo?> FindPhotoAsync(string userId, Guid id, CancellationToken ct) =>
         Task.FromResult(Photos.Select(p => p.Photo).FirstOrDefault(p => p.Id == id.ToString()));
 

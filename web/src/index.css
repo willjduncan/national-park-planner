@@ -894,6 +894,24 @@ html:has(.viewer[open]) { overflow: hidden; }
 .stars label:focus-within { outline: 2px solid var(--canyon); border-radius: 4px; }
 .stars .link-button { margin-left: 0.6rem; }
 
+/* The height is also ROW in RankingEditor.tsx. */
+.ranking { margin: 0; padding: 0; list-style: none; }
+.ranking li { position: relative; display: grid; grid-template-columns: 2.5rem 2rem minmax(0, 1fr) repeat(3, 2.6rem); align-items: center; height: 56px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.ranking li.is-dragged { z-index: 1; border-radius: 8px; background: var(--surface); box-shadow: var(--shadow); }
+/* Dragging it mustn't scroll the page, select text or open a menu. */
+.ranking__handle { align-self: stretch; display: grid; place-items: center; color: var(--muted); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.is-dragged .ranking__handle { cursor: grabbing; }
+.ranking__number { font-weight: 700; color: var(--pine); }
+.ranking__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.25; }
+.ranking button { align-self: stretch; padding: 0; border: 0; background: none; font-size: 1.15rem; color: var(--pine); cursor: pointer; }
+.ranking button:hover { color: var(--canyon); }
+.ranking button[aria-pressed='true'] { align-self: center; height: 2.2rem; border-radius: 8px; background: var(--pine); color: #fff; }
+.ranking button[aria-disabled='true'] { opacity: 0.25; cursor: default; }
+.ranking__save { position: sticky; bottom: 0; z-index: 2; padding: 0.8rem 0; border-top: 1px solid var(--line); background: var(--bg); }
+/* The other version can be long. Save stays in view below it. */
+.ranking__save [role='alert'] { max-height: 40vh; overflow-y: auto; }
+.ranking__save [role='alert']:not(:empty) { margin-bottom: 0.8rem; }
+
 @media (max-width: 560px) {
   .tips--link { grid-template-columns: 1fr; }
   .editor__fields { grid-template-columns: minmax(0, 1fr); }

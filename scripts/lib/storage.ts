@@ -11,7 +11,7 @@ export type TableName = (typeof tableNames)[number];
 export type Row = { partitionKey: string; rowKey: string } & Record<string, string | number | boolean>;
 export type Rows = Record<TableName, Row[]>;
 
-/** Gaps between positions, so a park can move between two others by changing one row. */
+/** The gap between positions. The API uses the same one (api/src/Api/Services/TableProfileStore.cs). */
 export const STEP = 1000;
 
 const placeOf = (excursionId: string) => excursionId.split('--')[0];
@@ -79,7 +79,7 @@ export function keepEditedAt(rows: Rows, existing: Rows): void {
 /**
  * Copies what was added, changed and deleted on the site into `owner`, and returns what that changed.
  * Visits and outings changed on the site have an `editedAt`. In all others, `owner` may have something newer.
- * Photos are only ever changed on the site, so storage is always right about those.
+ * Photos and the ranking are only ever changed on the site, so storage is always right about those.
  *
  * @param owner after addOutingIds, or outings already in storage are added again
  * @param published the parks visited when the site was last backed up (content/profile.json). One of these that
@@ -111,13 +111,11 @@ export function pullEdits(owner: OwnerProfile, rows: Pick<Rows, 'Visits' | 'Outi
   owner.outings.sort((a, b) => a.excursion.localeCompare(b.excursion) || a.year - b.year);
 
   const inStorage = new Map(rows.Visits.map((r) => [r.rowKey, r]));
-  const visits = owner.visits.length;
   owner.visits = owner.visits.filter((v) => {
     if (inStorage.has(v.place) || !published.has(v.place)) return true;
     changed.push(`${v.place} (deleted)`);
     return false;
   });
-  let reranked = owner.visits.length !== visits;
   for (const r of rows.Visits) {
     // Outings written by hand have added their year to the visit, which storage doesn't know yet.
     const unsent = owner.outings.filter((o) => !o.id && placeOf(o.excursion) === r.rowKey).map((o) => o.year);
@@ -126,14 +124,20 @@ export function pullEdits(owner: OwnerProfile, rows: Pick<Rows, 'Visits' | 'Outi
     if (!visit) {
       owner.visits.push({ place: r.rowKey, rank: (r.rankPosition as number) / STEP, years, ...optional(r, 'notes'), ...coverFrom(r) });
       changed.push(`${r.rowKey} (new)`);
-      reranked = true;
     } else if (r.editedAt && !isDeepStrictEqual([visit.years, visit.notes, visit.cover], [years, r.notes, r.coverPhotoId])) {
       const { notes: _, cover: __, ...kept } = visit;
       owner.visits[owner.visits.indexOf(visit)] = { ...kept, years, ...optional(r, 'notes'), ...coverFrom(r) };
       changed.push(r.rowKey);
     }
   }
-  if (reranked) closeRanks(owner);
+  closeRanks(owner);
+  const ranks = owner.visits.map((v) => v.rank);
+  for (const v of owner.visits) {
+    const r = inStorage.get(v.place);
+    if (r) v.rank = (r.rankPosition as number) / STEP;
+  }
+  closeRanks(owner);
+  if (owner.visits.some((v, i) => v.rank !== ranks[i])) changed.push('the ranking');
 
   const before = new Map(owner.photos.map((p) => [p.id, p]));
   owner.photos = photosFrom(rows);

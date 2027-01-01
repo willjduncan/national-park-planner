@@ -702,6 +702,16 @@
     ],
     "alltrails": "https://www.alltrails.com/trail/us/nevada/bristlecone-pine-glacier-trail--2"
   },
+  "great-smoky-mountains--charlies-bunion-and-the-jumpoff": {
+    "name": "Charlies Bunion and the Jumpoff",
+    "type": "hike",
+    "style": "day-hike",
+    "route": "out-and-back",
+    "miles": 8.1,
+    "gainFt": 1837,
+    "estHours": 5,
+    "alltrails": "https://www.alltrails.com/trail/us/tennessee/charlies-bunion-via-appalachian-trail"
+  },
   "haleakala--pipiwai-trail": {
     "name": "Pīpīwai Trail to Waimoku Falls",
     "type": "hike",
@@ -1887,6 +1897,12 @@
       9
     ],
     "alltrails": "https://www.alltrails.com/trail/us/north-dakota/sperati-point"
+  },
+  "wind-cave--cave-tour": {
+    "name": "Cave Tour",
+    "type": "tour",
+    "estHours": 2,
+    "permit": "booking required"
   },
   "wind-cave--rankin-ridge": {
     "name": "Rankin Ridge",
